@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<rect width="800" height="300" rx="18" fill="#f6f9fb"/>
+<text x="40" y="52" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="26" font-weight="700" fill="#164e63">一条无线链路：功率、增益、损耗，全部用 dB 相加</text>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
+  <rect x="40" y="95" width="130" height="105" rx="12" fill="#fff" stroke="#0e7490" stroke-width="3"/>
+  <text x="105" y="135" font-size="18" font-weight="700" fill="#0e7490">TX</text>
+  <text x="105" y="165" font-size="13" fill="#52667a">0 dBm</text>
+  <path d="M180 148q18-22 36 0t36 0t36 0t36 0" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <text x="300" y="130" font-size="14" fill="#b45309">−140 dB</text>
+  <text x="300" y="180" font-size="13" fill="#64748b">路径损耗</text>
+  <path d="M360 148q18-22 36 0t36 0t36 0t36 0" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <rect x="530" y="95" width="130" height="105" rx="12" fill="#fff" stroke="#b45309" stroke-width="3"/>
+  <text x="595" y="135" font-size="18" font-weight="700" fill="#b45309">RX</text>
+  <text x="595" y="165" font-size="13" fill="#52667a">−136 dBm</text>
+  <text x="700" y="140" font-size="13" fill="#be123c">灵敏度</text>
+  <text x="700" y="165" font-size="13" fill="#be123c">−90 dBm</text>
+</g>
+<text x="400" y="245" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="15" fill="#334155">PRX = PTX + GT − Lpath + GRX − Lother</text>
+<text x="400" y="278" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#64748b">频率越低传得远，频率越高带宽大</text>
+</svg>

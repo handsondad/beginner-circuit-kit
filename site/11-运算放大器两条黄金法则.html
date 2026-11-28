@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 课：运算放大器——两条黄金法则 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 11 / 25 课</span>
+  <span class="quick-jump"><a href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html">‹ 上一课</a><a href="12-%E7%94%B5%E6%BA%90%E6%95%B4%E6%B5%81%E7%A8%B3%E5%8E%8B%E4%B8%8E%E5%BC%80%E5%85%B3%E7%94%B5%E6%BA%90.html">下一课 ›</a></span>
+</nav>
+<h1>第 11 课：运算放大器——两条黄金法则</h1>
+<blockquote><p><strong>阶段三 · 半导体与模拟电路</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson11-hero.svg" alt="运放虚短虚断"></p>
+<blockquote><p>学完这课，你能看懂反相放大器、同相放大器和电压跟随器，也能回答「为什么两个输入端电压几乎一样，却说它们没连在一起」。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 理解运放的「虚短」与「虚断」及成立条件</li><li>✅ 会算反相、同相放大电路的增益</li><li>✅ 知道输出为什么会削顶、轨到轨意味着什么</li><li>✅ 理解电压跟随器如何解决第 3 课的负载效应</li></ol>
+<hr>
+<h2>11.1 运放是什么：一个「拼命让两个输入相等」的器件</h2>
+<p>运算放大器（Op-Amp）有两个输入端（＋、−）和一个输出端。理想运放满足：</p>
+<div class="formula">V<sub>out</sub> = A<sub>OL</sub> × (V_+ - V_-)</div>
+<p>开环增益 <span class="math">A<sub>OL</sub></span> 极大（10⁵–10⁶ 倍）。这意味着只要两个输入端有 1 mV 的差别，输出就想跑到 100 V——实际当然做不到，它会直接冲到电源上限或下限（饱和）。</p>
+<p><strong>所以运放单独用基本只会比较大小</strong>（这就是比较器的用法）。要让输出可控，必须引入<strong>负反馈</strong>：把输出通过电阻送回反相输入端。这时运放会自动调整输出，让 <span class="math">V_+ ≈ V_-</span>。</p>
+<p>于是得到两条黄金法则（成立前提：<strong>负反馈 + 输出未饱和</strong>）：</p>
+<table><thead><tr><th>法则</th><th>内容</th><th>人话解释</th></tr></thead><tbody><tr><td><strong>虚短</strong></td><td><span class="math">V_+ ≈ V_-</span></td><td>两个输入端电压几乎相同，但不是真的连在一起</td></tr><tr><td><strong>虚断</strong></td><td><span class="math">I_+ ≈ I_- ≈ 0</span></td><td>输入端几乎不流进电流</td></tr></tbody></table>
+<!-- 交互组件：运放放大器 · 第 11 课 -->
+<div class="wgt wgt-op" id="wg-op">
+  <div class="wgt-head"><span>交互实验：运放放大器虚拟实验台</span><span class="wgt-badge">切换电路，看增益与削顶</span></div>
+  <div class="wgt-body">
+    <div class="wg-op-bar">
+      <button type="button" data-m="inv" class="active">反相放大</button>
+      <button type="button" data-m="non">同相放大</button>
+      <button type="button" data-m="follow">电压跟随</button>
+    </div>
+    <div class="wg-op-grid">
+      <div class="wg-op-ctrl">
+        <label>输入电压 Vin = <b id="wg-op-vin">0.50</b> V<input type="range" id="wg-op-vinin" min="0" max="3" step="0.05" value="0.5"></label>
+        <label>输入电阻 R1 = <b id="wg-op-r1">10.0</b> kΩ<input type="range" id="wg-op-r1in" min="1" max="50" step="1" value="10"></label>
+        <label>反馈电阻 R2 = <b id="wg-op-r2">100</b> kΩ<input type="range" id="wg-op-r2in" min="1" max="200" step="1" value="100"></label>
+        <label>电源上限 = <b id="wg-op-vcc">5.0</b> V<input type="range" id="wg-op-vccin" min="3" max="12" step="0.5" value="5"></label>
+        <div class="wg-op-read">
+          <div><span>理论增益</span><b id="wg-op-gain">−10.0 ×</b></div>
+          <div><span>理论输出</span><b id="wg-op-theo">−5.00 V</b></div>
+          <div><span>实际输出</span><b id="wg-op-actual">−3.50 V</b></div>
+          <div><span>状态</span><b id="wg-op-state">削顶</b></div>
+        </div>
+        <div id="wg-op-note" class="wg-op-note">输出被电源轨限制，波形顶部被削平。</div>
+      </div>
+      <div class="wg-op-vis">
+        <svg viewBox="0 0 330 145" width="100%" role="img" aria-label="输入与输出波形">
+          <path d="M35 70V12M35 70H315" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M35 25H315" stroke="#be123c" stroke-dasharray="4 3" stroke-width="1"/>
+          <path d="M35 115H315" stroke="#be123c" stroke-dasharray="4 3" stroke-width="1"/>
+          <path id="wg-op-win" d="" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <path id="wg-op-wout" d="" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="300" y="20" fill="#7c3aed" font-size="11">输入</text>
+          <text x="300" y="36" fill="#0e7490" font-size="11">输出</text>
+          <text x="38" y="22" fill="#be123c" font-size="9">电源轨</text>
+        </svg>
+        <div class="wg-op-eq" id="wg-op-eq">Vout = −(R2/R1) × Vin</div>
+      </div>
+    </div>
+    <p class="wgt-hint">反相放大器的负号表示输出与输入反相。切换成同相放大器，增益变成 1 + R2/R1；切换成跟随器，增益恒为 1，但能隔离负载。</p>
+  </div>
+</div>
+<style>
+.wg-op-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.wg-op-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-op-ctrl label { display: block; font-size: .9em; margin-bottom: 8px; }
+.wg-op-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-op-ctrl b { color: #7c3aed; }
+.wg-op-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-op-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-op-read span { display: block; color: #66748a; }
+.wg-op-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-op-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-op-note.warn { background: #fff4e5; color: #b45309; }
+.wg-op-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-op-eq { margin-top: 9px; text-align: center; font-family: Consolas, monospace; color: #5b21b6; background: #f4f1fd; border-radius: 8px; padding: .45em; font-size: .95em; }
+@media (max-width: 620px) { .wg-op-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-op');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-op-bar button');
+  var vin = document.getElementById('wg-op-vinin'), r1 = document.getElementById('wg-op-r1in'), r2 = document.getElementById('wg-op-r2in'), vcc = document.getElementById('wg-op-vccin');
+  var lv = document.getElementById('wg-op-vin'), lr1 = document.getElementById('wg-op-r1'), lr2 = document.getElementById('wg-op-r2'), lc = document.getElementById('wg-op-vcc');
+  var gain = document.getElementById('wg-op-gain'), theo = document.getElementById('wg-op-theo'), actual = document.getElementById('wg-op-actual');
+  var st = document.getElementById('wg-op-state'), note = document.getElementById('wg-op-note');
+  var win = document.getElementById('wg-op-win'), wout = document.getElementById('wg-op-wout'), eq = document.getElementById('wg-op-eq');
+  var mode = 'inv';
+  function calc() {
+    var V = parseFloat(vin.value), a = parseFloat(r1.value), b = parseFloat(r2.value), Vc = parseFloat(vcc.value);
+    var g = mode === 'inv' ? -b / a : (mode === 'non' ? 1 + b / a : 1);
+    var ideal = g * V, hi = Vc - 1.5, lo = 0.1;
+    var out = Math.max(lo, Math.min(hi, ideal));
+    return { V: V, a: a, b: b, Vc: Vc, g: g, ideal: ideal, out: out, clip: Math.abs(out - ideal) > 0.01 };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.V.toFixed(2); lr1.textContent = s.a.toFixed(1); lr2.textContent = s.b.toFixed(1); lc.textContent = s.Vc.toFixed(1);
+    gain.textContent = (s.g > 0 ? '+' : '') + s.g.toFixed(1) + ' ×';
+    theo.textContent = s.ideal.toFixed(2) + ' V';
+    actual.textContent = s.out.toFixed(2) + ' V';
+    st.textContent = s.clip ? '削顶' : '正常放大';
+    note.className = 'wg-op-note' + (s.clip ? ' warn' : '');
+    note.textContent = s.clip ? '输出被电源轨限制，波形被削平：降低增益、提高电源或换轨到轨运放。' : '负反馈成立，虚短虚断可用，输出与理论值一致。';
+    eq.textContent = mode === 'inv' ? 'Vout = −(R2/R1) × Vin' : (mode === 'non' ? 'Vout = (1 + R2/R1) × Vin' : 'Vout = Vin（增益 1，隔离负载）');
+    btns.forEach(function (b) { b.className = b.getAttribute('data-m') === mode ? 'active' : ''; });
+    var pi = '', po = '';
+    for (var j = 0; j <= 100; j++) {
+      var x = 35 + j / 100 * 280;
+      var v = s.V * (0.5 + 0.5 * Math.sin(j / 100 * Math.PI * 4));
+      var o = Math.max(0.1, Math.min(s.Vc - 1.5, s.g * v));
+      pi += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (70 - v * 15).toFixed(1);
+      po += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (70 - o * 10).toFixed(1);
+    }
+    win.setAttribute('d', pi); wout.setAttribute('d', po);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-m'); update(); }); });
+  vin.addEventListener('input', update); r1.addEventListener('input', update); r2.addEventListener('input', update); vcc.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>运放两条黄金法则成立的前提是什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 只要有电就行</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 存在负反馈且输出未饱和</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 输入端必须接地</button></div>
+  <div class="quiz-exp">开环时运放只会饱和；只有引入负反馈且输出在线性范围内，虚短虚断才成立。</div>
+</div>
+<hr>
+<h2>11.2 三个基本电路</h2>
+<h3>反相放大器</h3>
+<p>输入经 R1 接到 − 端，输出经 R2 反馈到 − 端，＋ 端接地。虚短让 − 端为「虚地」(0 V)：</p>
+<div class="formula">V<sub>out</sub> = -<span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span> × V<sub>in</sub></div>
+<p><strong>算例</strong>：R1 = 10 kΩ，R2 = 100 kΩ，Vin = 0.5 V → Vout = −5 V。负号表示反相。</p>
+<h3>同相放大器</h3>
+<p>输入直接接 ＋ 端，反馈网络接 − 端：</p>
+<div class="formula">V<sub>out</sub> = (1 + <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>) × V<sub>in</sub></div>
+<p>增益永远 ≥ 1，且输入输出同相。</p>
+<h3>电压跟随器</h3>
+<p>输出直接接回 − 端，增益为 1：</p>
+<div class="formula">V<sub>out</sub> = V<sub>in</sub></div>
+<p>看起来「什么都没做」，但极其有用：输入阻抗极高、输出阻抗极低。加在第 3 课的分压器后面，负载就再也拖不垮分压比了。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 3 课说 10 kΩ 分压接 10 kΩ 负载会从 2.5 V 掉到 1.67 V。在分压器后加一个电压跟随器，输出重新稳定在 2.5 V，负载电流由运放提供。</p></blockquote>
+<hr>
+<h2>11.3 输出为什么削顶</h2>
+<p>运放输出不可能超过电源电压。普通运放离电源轨还有 1–2 V 余量，「轨到轨」运放能输出到离轨几十毫伏。</p>
+<p><strong>算例</strong>：LM358 用 5 V 单电源供电，同相放大器增益 10，输入 0.5 V。</p>
+<p>理论输出 5 V，但实际最高大约 3.5 V——波形顶部被削平，这就是<strong>削顶失真</strong>。</p>
+<table><thead><tr><th>解决办法</th><th>说明</th></tr></thead><tbody><tr><td>降低增益或输入幅度</td><td>保证 <span class="math">V<sub>out</sub></span> 在电源轨内</td></tr><tr><td>提高电源电压</td><td>例如改成 ±12 V 双电源</td></tr><tr><td>选轨到轨运放</td><td>如 MCP6002、TLV9002</td></tr><tr><td>给输入加偏置</td><td>单电源时把信号抬到中点</td></tr></tbody></table>
+<blockquote><p><strong>单电源陷阱</strong>：LM358 用 0/5 V 供电时，输入和输出都不能到 0 V 以下。处理交流信号必须先把信号偏置到 2.5 V 附近。</p></blockquote>
+<hr>
+<h2>11.4 选型时看什么</h2>
+<table><thead><tr><th>参数</th><th>意义</th><th>典型值</th></tr></thead><tbody><tr><td>电源电压</td><td>单电源 / 双电源范围</td><td>3–36 V（LM358）</td></tr><tr><td>输入失调电压</td><td>两个输入端不等造成的误差</td><td>1–5 mV，精密型 &lt; 100 µV</td></tr><tr><td>增益带宽积 GBW</td><td>增益越高可用带宽越低</td><td>LM358 约 1 MHz</td></tr><tr><td>压摆率</td><td>输出变化速度</td><td>0.3 V/µs（LM358）</td></tr><tr><td>输入共模范围</td><td>输入电压允许范围</td><td>单电源时通常不含地</td></tr><tr><td>轨到轨</td><td>输出是否能接近电源轨</td><td>是/否</td></tr></tbody></table>
+<p>常用型号：<strong>LM358</strong>（便宜、双运放、慢）、<strong>MCP6002</strong>（轨到轨、低功耗）、<strong>OP07</strong>（精密直流）、<strong>TL081</strong>（通用高速、需双电源）。</p>
+<hr>
+<h2>11.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>输出一直顶在电源电压</td><td>接成了正反馈或开环</td><td>检查反馈是否回到 − 端</td></tr><tr><td>输出波形顶部/底部被削平</td><td>超出输出摆幅</td><td>降低增益、提高电源或换轨到轨</td></tr><tr><td>算出的增益和实际差很多</td><td>电阻精度不够或没算输入偏置</td><td>用 1% 电阻，必要时校准</td></tr><tr><td>单电源运放处理交流信号失真</td><td>信号低于 0 V 被截断</td><td>加 2.5 V 偏置，或用双电源</td></tr><tr><td>运放自激振荡</td><td>电源没去耦或容性负载</td><td>电源脚加 100 nF，输出端串小电阻</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>黄金法则：虚短 <span class="math">V_+ ≈ V_-</span>、虚断 <span class="math">I_+ ≈ I_- ≈ 0</span></strong>，前提是负反馈且未饱和。</li><li><strong>反相增益 −R2/R1，同相增益 1+R2/R1，跟随器增益 1</strong>。</li><li><strong>跟随器隔离负载</strong>，解决分压器被拖垮的问题。</li><li><strong>输出受电源轨限制</strong>，会削顶；单电源要偏置，轨到轨能缓解。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出虚短、虚断的内容和成立条件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出反相、同相放大器的增益并写出公式</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释电压跟随器为什么能隔离负载</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说明削顶失真的原因和两种解决办法</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调大输入，观察到输出削顶</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>你已经能放大信号了。现在把所有学过的东西组装起来：把墙上的交流变成稳定的直流，给整个电路供电。下一课：整流、稳压与开关电源。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://www.analog.com/media/en/training-seminars/tutorials/MT-213.pdf" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Analog Devices</span><b>MT-213: Inverting Amplifier</b>
+  <span class="ref-use">Vout=−(R2/R1)Vin 与虚地的成立条件</span></a><a class="ref-card" href="http://www.hep.upenn.edu/Classes/Phys364_fall19/reading/p364_fall19_reading_06_opamps_2_bill_ashmanskas.pdf" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">University of Pennsylvania</span><b>Opamp Golden Rules and Real-World Behavior</b>
+  <span class="ref-use">两条黄金法则的推导与非理想限制</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html"><span class="dir">← 上一课</span><span class="ttl">第 10 课：MOSFET——电压控制的开关</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="12-%E7%94%B5%E6%BA%90%E6%95%B4%E6%B5%81%E7%A8%B3%E5%8E%8B%E4%B8%8E%E5%BC%80%E5%85%B3%E7%94%B5%E6%BA%90.html"><span class="dir">下一课 →</span><span class="ttl">第 12 课：电源——整流、稳压与开关电源</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "11";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

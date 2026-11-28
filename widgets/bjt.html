@@ -1,0 +1,115 @@
+<!-- 交互组件：三极管开关 · 第 9 课 -->
+<div class="wgt wgt-bjt" id="wg-bjt">
+  <div class="wgt-head"><span>交互实验：三极管开关分析台</span><span class="wgt-badge">调基极电阻，看截止 / 放大 / 饱和</span></div>
+  <div class="wgt-body">
+    <div class="wg-bjt-grid">
+      <div class="wg-bjt-ctrl">
+        <label>驱动电压 = <b id="wg-bjt-vd">3.3</b> V<input type="range" id="wg-bjt-vdin" min="0" max="5" step="0.1" value="3.3"></label>
+        <label>基极电阻 = <b id="wg-bjt-rb">10.0</b> kΩ<input type="range" id="wg-bjt-rbin" min="1" max="100" step="1" value="10"></label>
+        <label>负载电阻 = <b id="wg-bjt-rc">220</b> Ω<input type="range" id="wg-bjt-rcin" min="50" max="2000" step="10" value="220"></label>
+        <label>电流放大系数 β = <b id="wg-bjt-beta">100</b><input type="range" id="wg-bjt-betain" min="20" max="300" step="10" value="100"></label>
+        <div class="wg-bjt-read">
+          <div><span>基极电流 IB</span><b id="wg-bjt-ib">0.26 mA</b></div>
+          <div><span>集电极电流 IC</span><b id="wg-bjt-ic">22.7 mA</b></div>
+          <div><span>VCE</span><b id="wg-bjt-vce">0.20 V</b></div>
+          <div><span>工作状态</span><b id="wg-bjt-state">饱和</b></div>
+        </div>
+        <div id="wg-bjt-note" class="wg-bjt-note">基极电流足够，三极管饱和导通。</div>
+      </div>
+      <div class="wg-bjt-vis">
+        <svg viewBox="0 0 330 180" width="100%" role="img" aria-label="NPN 三极管开关电路">
+          <path d="M40 40h80M190 40h90V145H40V40" fill="none" stroke="#334155" stroke-width="3"/>
+          <rect x="120" y="28" width="70" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="155" y="46" text-anchor="middle" fill="#b45309" font-size="12">RC 负载</text>
+          <path d="M165 64v55" stroke="#173b4b" stroke-width="5"/>
+          <path d="M165 88L105 72M165 88l60-16" stroke="#173b4b" stroke-width="4"/>
+          <path d="M165 112l60 33" stroke="#173b4b" stroke-width="4"/>
+          <path d="M215 137l12-6-2 12z" fill="#0e7490"/>
+          <path d="M105 72H40" stroke="#7c3aed" stroke-width="3"/>
+          <rect x="60" y="60" width="45" height="22" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="82" y="76" text-anchor="middle" fill="#7c3aed" font-size="11">RB</text>
+          <text x="230" y="85" fill="#173b4b" font-size="12">C</text>
+          <text x="230" y="155" fill="#173b4b" font-size="12">E</text>
+          <text x="40" y="28" fill="#0e7490" font-size="12">Vcc 5 V</text>
+          <text x="40" y="175" fill="#64748b" font-size="12">GND</text>
+          <g id="wg-bjt-dots"></g>
+        </svg>
+        <div class="wg-bjt-scale"><span>负载电流</span><div class="wg-bjt-track"><div id="wg-bjt-fill"></div></div><b id="wg-bjt-pct">0%</b></div>
+      </div>
+    </div>
+    <p class="wgt-hint">基极电阻从 100 kΩ 逐渐减到 1 kΩ：你会依次看到截止、放大、饱和三个状态。设计开关电路时用强制 β = 10 选取 RB，保证可靠饱和。</p>
+  </div>
+</div>
+<style>
+.wg-bjt-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-bjt-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-bjt-ctrl input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-bjt-ctrl b { color: #0e7490; }
+.wg-bjt-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.wg-bjt-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-bjt-read span { display: block; color: #66748a; }
+.wg-bjt-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-bjt-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-bjt-note.warn { background: #fff4e5; color: #b45309; }
+.wg-bjt-note.bad { background: #fdecef; color: #be123c; }
+.wg-bjt-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-bjt-scale { display: flex; align-items: center; gap: 8px; font-size: .82em; color: #66748a; margin-top: 10px; }
+.wg-bjt-track { flex: 1; height: 9px; background: #e9eef2; border-radius: 99px; overflow: hidden; }
+.wg-bjt-track div { height: 100%; width: 0; background: linear-gradient(90deg, #0e7490, #ef7c1f); transition: width .2s; }
+@media (max-width: 620px) { .wg-bjt-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-bjt');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vd = document.getElementById('wg-bjt-vdin'), rb = document.getElementById('wg-bjt-rbin'), rc = document.getElementById('wg-bjt-rcin'), be = document.getElementById('wg-bjt-betain');
+  var lvd = document.getElementById('wg-bjt-vd'), lrb = document.getElementById('wg-bjt-rb'), lrc = document.getElementById('wg-bjt-rc'), lbe = document.getElementById('wg-bjt-beta');
+  var ib = document.getElementById('wg-bjt-ib'), ic = document.getElementById('wg-bjt-ic'), vce = document.getElementById('wg-bjt-vce'), st = document.getElementById('wg-bjt-state');
+  var note = document.getElementById('wg-bjt-note'), fill = document.getElementById('wg-bjt-fill'), pct = document.getElementById('wg-bjt-pct');
+  var g = document.getElementById('wg-bjt-dots'), dots = [], phase = 0, last = 0;
+  for (var j = 0; j < 10; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3'); c.setAttribute('fill', '#0284c7'); g.appendChild(c); dots.push(c);
+  }
+  function calc() {
+    var Vd = parseFloat(vd.value), Rb = parseFloat(rb.value) * 1000, Rc = parseFloat(rc.value), beta = parseFloat(be.value);
+    var Ib = Vd > 0.7 ? (Vd - 0.7) / Rb : 0;
+    var Icmax = 5 / Rc;
+    var Ic = Math.min(Ib * beta, Icmax);
+    var Vce = 5 - Ic * Rc;
+    var state = Ib < 0.00001 ? '截止' : (Ic >= Icmax * 0.98 ? '饱和' : '放大');
+    return { Vd: Vd, Rb: Rb, Rc: Rc, beta: beta, Ib: Ib, Ic: Ic, Vce: Vce, state: state, Icmax: Icmax };
+  }
+  function update() {
+    var s = calc();
+    lvd.textContent = s.Vd.toFixed(1); lrb.textContent = (s.Rb / 1000).toFixed(1);
+    lrc.textContent = Math.round(s.Rc); lbe.textContent = s.beta;
+    ib.textContent = (s.Ib * 1000).toFixed(3) + ' mA';
+    ic.textContent = (s.Ic * 1000).toFixed(2) + ' mA';
+    vce.textContent = s.Vce.toFixed(2) + ' V';
+    st.textContent = s.state;
+    fill.style.width = Math.min(s.Ic / s.Icmax * 100, 100) + '%';
+    pct.textContent = Math.round(s.Ic / s.Icmax * 100) + '%';
+    note.className = 'wg-bjt-note';
+    if (s.state === '截止') note.textContent = '基极电压不足以让 VBE 达到 0.7 V，三极管截止，负载无电流。';
+    else if (s.state === '饱和') { note.textContent = '基极电流足够，三极管饱和，VCE 只剩约 0.2 V，负载获得几乎全部电源电压。'; }
+    else { note.classList.add('warn'); note.textContent = '处于放大区：IC = β × IB。做开关时基极电流偏小，应减小 RB 让它饱和。'; }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = calc();
+    phase = (phase + dt * Math.min(s.Ic / 0.02, 1.5)) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1, x = 40 + p * 290;
+      dots[j].setAttribute('cx', x.toFixed(1)); dots[j].setAttribute('cy', '40');
+      dots[j].setAttribute('opacity', s.Ic > 0.0001 ? '0.9' : '0.08');
+    }
+    requestAnimationFrame(frame);
+  }
+  vd.addEventListener('input', update); rb.addEventListener('input', update);
+  rc.addEventListener('input', update); be.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>

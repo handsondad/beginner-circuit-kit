@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<rect width="800" height="300" rx="18" fill="#f4faf8"/>
+<text x="40" y="52" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="26" font-weight="700" fill="#0f766e">D 触发器：在时钟边沿拍一张快照</text>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="60" y="90" width="200" height="130" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+  <text x="160" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#0f766e">D ─▶ Q</text>
+  <text x="160" y="165" text-anchor="middle" font-size="15" fill="#52667a">只在 ↑ 边沿采样</text>
+  <text x="160" y="195" text-anchor="middle" font-size="13" fill="#94a3b8">其余时间保持</text>
+  <path d="M300 155h100" stroke="#334155" stroke-width="3"/>
+  <path d="M320 100h60v55" stroke="#334155" stroke-width="3" fill="none"/>
+  <path d="M370 100l10 10-10 10" stroke="#334155" stroke-width="3" fill="none"/>
+  <text x="350" y="92" text-anchor="middle" font-size="14" fill="#b45309">CLK</text>
+  <rect x="440" y="78" width="320" height="170" rx="12" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+  <path d="M470 110v12h18v-12h18v12h18v-12h18v12h18v-12h18v12h18v-12" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <path d="M470 160h36v-22h36v22h36v-22h36" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <path d="M470 210h72v-22h72v22h72" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="750" y="115" font-size="12" fill="#334155">CLK</text>
+  <text x="750" y="165" font-size="12" fill="#7c3aed">D</text>
+  <text x="750" y="215" font-size="12" fill="#0f766e">Q</text>
+</g>
+<text x="400" y="280" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" fill="#64748b">建立时间 + 保持时间，是不可逾越的时序窗口</text>
+</svg>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 课：三极管——小电流控制大电流 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 9 / 25 课</span>
+  <span class="quick-jump"><a href="08-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8ELED%E7%94%B5%E6%B5%81%E7%9A%84%E5%8D%95%E5%90%91%E9%98%80.html">‹ 上一课</a><a href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html">下一课 ›</a></span>
+</nav>
+<h1>第 9 课：三极管——小电流控制大电流</h1>
+<blockquote><p><strong>阶段三 · 半导体与模拟电路</strong> ｜ 难度：★★★☆☆ ｜ 预计用时：35–45 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson09-hero.svg" alt="NPN 三极管示意"></p>
+<blockquote><p>学完这课，你能用单片机 3.3 V 的引脚驱动 12 V 的继电器，也能解释「三极管放大」到底放大了什么。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 认识 NPN / PNP 三极管的三个极和导通条件</li><li>✅ 区分截止、放大、饱和三个工作状态</li><li>✅ 会算基极电阻，让三极管可靠饱和导电</li><li>✅ 知道放大区与开关区的不同用途</li></ol>
+<hr>
+<h2>9.1 三极管是什么：一个小阀门控制大水管</h2>
+<p><strong>双极型三极管（BJT）</strong>有三条腿：</p>
+<table><thead><tr><th>极</th><th>符号</th><th>作用</th><th>类比</th></tr></thead><tbody><tr><td><strong>基极</strong></td><td>B（Base）</td><td>控制端</td><td>阀门手柄</td></tr><tr><td><strong>集电极</strong></td><td>C（Collector）</td><td>接负载和较高电压</td><td>进水管</td></tr><tr><td><strong>发射极</strong></td><td>E（Emitter）</td><td>接低电位</td><td>出水管</td></tr></tbody></table>
+<p><strong>NPN</strong> 的导通条件：基极电压比发射极高约 0.7 V，且基极有电流流入。箭头在发射极上<strong>朝外</strong>（「NPN 不外流」的反向记忆：箭头指向 N 方向）。<strong>PNP</strong> 正好相反：基极比发射极低 0.7 V，电流从发射极流向集电极。</p>
+<blockquote><p><strong>快速记忆</strong>：NPN 做低边开关（负载接在 C 侧，E 接地），最常用；PNP 做高边开关（E 接正电源，负载接在 C 侧）。</p></blockquote>
+<p>核心关系：</p>
+<div class="formula">I<sub>C</sub> = β × I<sub>B</sub>,  I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub></div>
+<p>β（hFE）是电流放大倍数，典型值 50–300。注意 β 随温度、电流和器件离散性大幅变化，<strong>设计不能依赖精确 β 值</strong>——这是新手常犯的错。</p>
+<!-- 交互组件：三极管开关 · 第 9 课 -->
+<div class="wgt wgt-bjt" id="wg-bjt">
+  <div class="wgt-head"><span>交互实验：三极管开关分析台</span><span class="wgt-badge">调基极电阻，看截止 / 放大 / 饱和</span></div>
+  <div class="wgt-body">
+    <div class="wg-bjt-grid">
+      <div class="wg-bjt-ctrl">
+        <label>驱动电压 = <b id="wg-bjt-vd">3.3</b> V<input type="range" id="wg-bjt-vdin" min="0" max="5" step="0.1" value="3.3"></label>
+        <label>基极电阻 = <b id="wg-bjt-rb">10.0</b> kΩ<input type="range" id="wg-bjt-rbin" min="1" max="100" step="1" value="10"></label>
+        <label>负载电阻 = <b id="wg-bjt-rc">220</b> Ω<input type="range" id="wg-bjt-rcin" min="50" max="2000" step="10" value="220"></label>
+        <label>电流放大系数 β = <b id="wg-bjt-beta">100</b><input type="range" id="wg-bjt-betain" min="20" max="300" step="10" value="100"></label>
+        <div class="wg-bjt-read">
+          <div><span>基极电流 IB</span><b id="wg-bjt-ib">0.26 mA</b></div>
+          <div><span>集电极电流 IC</span><b id="wg-bjt-ic">22.7 mA</b></div>
+          <div><span>VCE</span><b id="wg-bjt-vce">0.20 V</b></div>
+          <div><span>工作状态</span><b id="wg-bjt-state">饱和</b></div>
+        </div>
+        <div id="wg-bjt-note" class="wg-bjt-note">基极电流足够，三极管饱和导通。</div>
+      </div>
+      <div class="wg-bjt-vis">
+        <svg viewBox="0 0 330 180" width="100%" role="img" aria-label="NPN 三极管开关电路">
+          <path d="M40 40h80M190 40h90V145H40V40" fill="none" stroke="#334155" stroke-width="3"/>
+          <rect x="120" y="28" width="70" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="155" y="46" text-anchor="middle" fill="#b45309" font-size="12">RC 负载</text>
+          <path d="M165 64v55" stroke="#173b4b" stroke-width="5"/>
+          <path d="M165 88L105 72M165 88l60-16" stroke="#173b4b" stroke-width="4"/>
+          <path d="M165 112l60 33" stroke="#173b4b" stroke-width="4"/>
+          <path d="M215 137l12-6-2 12z" fill="#0e7490"/>
+          <path d="M105 72H40" stroke="#7c3aed" stroke-width="3"/>
+          <rect x="60" y="60" width="45" height="22" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="82" y="76" text-anchor="middle" fill="#7c3aed" font-size="11">RB</text>
+          <text x="230" y="85" fill="#173b4b" font-size="12">C</text>
+          <text x="230" y="155" fill="#173b4b" font-size="12">E</text>
+          <text x="40" y="28" fill="#0e7490" font-size="12">Vcc 5 V</text>
+          <text x="40" y="175" fill="#64748b" font-size="12">GND</text>
+          <g id="wg-bjt-dots"></g>
+        </svg>
+        <div class="wg-bjt-scale"><span>负载电流</span><div class="wg-bjt-track"><div id="wg-bjt-fill"></div></div><b id="wg-bjt-pct">0%</b></div>
+      </div>
+    </div>
+    <p class="wgt-hint">基极电阻从 100 kΩ 逐渐减到 1 kΩ：你会依次看到截止、放大、饱和三个状态。设计开关电路时用强制 β = 10 选取 RB，保证可靠饱和。</p>
+  </div>
+</div>
+<style>
+.wg-bjt-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-bjt-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-bjt-ctrl input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-bjt-ctrl b { color: #0e7490; }
+.wg-bjt-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.wg-bjt-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-bjt-read span { display: block; color: #66748a; }
+.wg-bjt-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-bjt-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-bjt-note.warn { background: #fff4e5; color: #b45309; }
+.wg-bjt-note.bad { background: #fdecef; color: #be123c; }
+.wg-bjt-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-bjt-scale { display: flex; align-items: center; gap: 8px; font-size: .82em; color: #66748a; margin-top: 10px; }
+.wg-bjt-track { flex: 1; height: 9px; background: #e9eef2; border-radius: 99px; overflow: hidden; }
+.wg-bjt-track div { height: 100%; width: 0; background: linear-gradient(90deg, #0e7490, #ef7c1f); transition: width .2s; }
+@media (max-width: 620px) { .wg-bjt-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-bjt');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vd = document.getElementById('wg-bjt-vdin'), rb = document.getElementById('wg-bjt-rbin'), rc = document.getElementById('wg-bjt-rcin'), be = document.getElementById('wg-bjt-betain');
+  var lvd = document.getElementById('wg-bjt-vd'), lrb = document.getElementById('wg-bjt-rb'), lrc = document.getElementById('wg-bjt-rc'), lbe = document.getElementById('wg-bjt-beta');
+  var ib = document.getElementById('wg-bjt-ib'), ic = document.getElementById('wg-bjt-ic'), vce = document.getElementById('wg-bjt-vce'), st = document.getElementById('wg-bjt-state');
+  var note = document.getElementById('wg-bjt-note'), fill = document.getElementById('wg-bjt-fill'), pct = document.getElementById('wg-bjt-pct');
+  var g = document.getElementById('wg-bjt-dots'), dots = [], phase = 0, last = 0;
+  for (var j = 0; j < 10; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3'); c.setAttribute('fill', '#0284c7'); g.appendChild(c); dots.push(c);
+  }
+  function calc() {
+    var Vd = parseFloat(vd.value), Rb = parseFloat(rb.value) * 1000, Rc = parseFloat(rc.value), beta = parseFloat(be.value);
+    var Ib = Vd > 0.7 ? (Vd - 0.7) / Rb : 0;
+    var Icmax = 5 / Rc;
+    var Ic = Math.min(Ib * beta, Icmax);
+    var Vce = 5 - Ic * Rc;
+    var state = Ib < 0.00001 ? '截止' : (Ic >= Icmax * 0.98 ? '饱和' : '放大');
+    return { Vd: Vd, Rb: Rb, Rc: Rc, beta: beta, Ib: Ib, Ic: Ic, Vce: Vce, state: state, Icmax: Icmax };
+  }
+  function update() {
+    var s = calc();
+    lvd.textContent = s.Vd.toFixed(1); lrb.textContent = (s.Rb / 1000).toFixed(1);
+    lrc.textContent = Math.round(s.Rc); lbe.textContent = s.beta;
+    ib.textContent = (s.Ib * 1000).toFixed(3) + ' mA';
+    ic.textContent = (s.Ic * 1000).toFixed(2) + ' mA';
+    vce.textContent = s.Vce.toFixed(2) + ' V';
+    st.textContent = s.state;
+    fill.style.width = Math.min(s.Ic / s.Icmax * 100, 100) + '%';
+    pct.textContent = Math.round(s.Ic / s.Icmax * 100) + '%';
+    note.className = 'wg-bjt-note';
+    if (s.state === '截止') note.textContent = '基极电压不足以让 VBE 达到 0.7 V，三极管截止，负载无电流。';
+    else if (s.state === '饱和') { note.textContent = '基极电流足够，三极管饱和，VCE 只剩约 0.2 V，负载获得几乎全部电源电压。'; }
+    else { note.classList.add('warn'); note.textContent = '处于放大区：IC = β × IB。做开关时基极电流偏小，应减小 RB 让它饱和。'; }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = calc();
+    phase = (phase + dt * Math.min(s.Ic / 0.02, 1.5)) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1, x = 40 + p * 290;
+      dots[j].setAttribute('cx', x.toFixed(1)); dots[j].setAttribute('cy', '40');
+      dots[j].setAttribute('opacity', s.Ic > 0.0001 ? '0.9' : '0.08');
+    }
+    requestAnimationFrame(frame);
+  }
+  vd.addEventListener('input', update); rb.addEventListener('input', update);
+  rc.addEventListener('input', update); be.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>
+
+<hr>
+<h2>9.2 三个工作状态，用途完全不同</h2>
+<table><thead><tr><th>状态</th><th>条件</th><th>CE 间表现</th><th>用途</th></tr></thead><tbody><tr><td><strong>截止</strong></td><td><span class="math">V<sub>BE</sub> < 0.7 V</span>，<span class="math">I<sub>B</sub> ≈ 0</span></td><td>近似开路</td><td>开关「关」</td></tr><tr><td><strong>放大</strong></td><td><span class="math">V<sub>BE</sub> ≈ 0.7 V</span>，β 关系成立</td><td>电流受 IB 控制</td><td>模拟放大（第 11 课前后）</td></tr><tr><td><strong>饱和</strong></td><td>IB 足够大，IC 不再随 IB 增长</td><td>近似短路，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span></td><td>开关「开」</td></tr></tbody></table>
+<p>判断是不是饱和的方法：<strong>假设处于放大区算出 IC，再算 RC 上的压降；如果 <span class="math">V<sub>CE</sub></span> 降到 0.2 V 以下，说明实际已经饱和</strong>。</p>
+<p><strong>算例</strong>：5 V 电源，集电极接 220 Ω 负载，β = 100，基极串 1 kΩ 接 5 V。</p>
+<div class="formula">I<sub>B</sub> ≈ <span class="frac"><span>5 - 0.7</span><span>1000</span></span> = 4.3 mA Rightarrow I<sub>C</sub> = 100 × 4.3 = 430 mA</div>
+<p>但负载最多只能提供 <span class="math">5 / 220 ≈ 23 mA</span>。显然三极管进入饱和，实际 IC 约 22 mA，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span>。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>三极管用作开关时，我们希望它工作在哪个状态？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 放大区</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 饱和区和截止区</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 击穿区</button></div>
+  <div class="quiz-exp">开关只需要「全开」和「全关」两个状态，对应饱和与截止；放大区用于模拟信号。</div>
+</div>
+<hr>
+<h2>9.3 基极电阻怎么算：强制 β 法</h2>
+<p>设计开关电路时，不要让三极管「勉强饱和」。工程做法是取一个<strong>保守的强制 β</strong>（ROHM 的设计指南给出 βforced = 10–20，约为数据手册 hFE(min) 的 1/5～1/10），确保即使器件离散、温度变化也能可靠导通。<strong>不要直接拿手册里的 hFE(min) 当强制 β 用</strong>，那是放大区的参数：</p>
+<div class="formula">R<sub>B</sub> = <span class="frac"><span>V<sub>驱动</sub> - 0.7</span><span>I<sub>B,needed</sub></span></span>,  I<sub>B,needed</sub> = <span class="frac"><span>I<sub>C,max</sub></span><span>β<sub>强制</sub></span></span></div>
+<p><strong>算例</strong>：3.3 V 单片机引脚驱动 12 V 继电器，线圈 100 mA。</p>
+<div class="formula">I<sub>B,needed</sub> = <span class="frac"><span>100 mA</span><span>10</span></span> = 10 mA,  R<sub>B</sub> = <span class="frac"><span>3.3 - 0.7</span><span>0.01</span></span> = 260 Ω Rightarrow 选  220 Ω</div>
+<p>不过 10 mA 对很多单片机引脚偏重。更好的方案是换 <strong>MOSFET</strong>（第 10 课），它几乎不消耗驱动电流。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 6 课讲的续流二极管现在有用了——继电器线圈必须由三极管驱动，线圈两端必须反并二极管，否则断电高压会击穿三极管。</p></blockquote>
+<hr>
+<h2>9.4 放大区：模拟电路的基础</h2>
+<p>三极管工作在放大区时，IC 与 IB 成比例，这是放大器的本质：输入一个小电流变化，输出一个成比例的大电流变化。</p>
+<p>经典的<strong>共射放大电路</strong>还需要：</p>
+<ol><li><strong>偏置电路</strong>：把静态工作点（Q 点）设在放大区中部，否则波形会削顶</li><li><strong>集电极电阻</strong>：把电流变化转换成电压变化</li><li><strong>耦合电容</strong>：只让交流信号进入，不影响直流偏置</li></ol>
+<blockquote><p><strong>埋伏笔</strong>：第 11 课讲运放时，你会发现运放内部就是把一堆三极管组合成一个「理想的放大器」。第 16 课传感器调理也会用到三极管和运放构成的前级。</p></blockquote>
+<hr>
+<h2>9.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>三极管一直不导通</td><td>基极电压不到 0.7 V 或没共地</td><td>测 VBE，确认两端接到同一个 GND</td></tr><tr><td>三极管发烫但负载不工作</td><td>工作在放大区而非饱和区</td><td>减小基极电阻，按强制 β = 10 设计</td></tr><tr><td>继电器动作但单片机复位</td><td>线圈反向高压窜入</td><td>加续流二极管，电源加去耦</td></tr><tr><td>β 换一颗三极管就不一样</td><td>β 离散性极大</td><td>开关电路按强制 β 设计，不依赖具体 β</td></tr><tr><td>PNP 接法总是接反</td><td>发射极必须接高电位侧</td><td>画电路时先标 E 极，再连负载</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>NPN</strong> 基极比发射极高约 0.7 V 且有电流时导通；<strong>PNP</strong> 相反。</li><li>三个状态：<strong>截止 = 关，饱和 = 开，放大 = 线性控制</strong>。</li><li><strong>β 不可靠</strong>，开关设计用强制 β = 10–20 算基极电阻，不直接用 hFE(min)。</li><li>感性负载必须配<strong>续流二极管</strong>；大电流负载优先考虑 MOSFET。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 NPN/PNP 的导通条件和典型接法</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 β 和强制 β 分别计算基极电流，并解释差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 能判断三极管处于截止、放大还是饱和</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出三极管驱动继电器的完整电路（含续流二极管）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调小基极电阻，观察进入饱和</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>三极管是<strong>电流控制</strong>的器件，基极要持续吃电流。有没有一种开关，栅极几乎不吃电流就能控制大电流？下一课：MOSFET。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://techweb.rohm.com.tw/?p=26705" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">ROHM</span><b>低侧开关的设计｜NPN 晶体管的电路设计</b>
+  <span class="ref-use">强制 β=10–20 的饱和裕量设计法；本节已按此修正</span></a><a class="ref-card" href="https://en.wikipedia.org/wiki/Bipolar_junction_transistor" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Bipolar junction transistor</b>
+  <span class="ref-use">截止/放大/饱和三种工作区定义</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="08-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8ELED%E7%94%B5%E6%B5%81%E7%9A%84%E5%8D%95%E5%90%91%E9%98%80.html"><span class="dir">← 上一课</span><span class="ttl">第 8 课：二极管与 LED——电流的单向阀</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html"><span class="dir">下一课 →</span><span class="ttl">第 10 课：MOSFET——电压控制的开关</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "09";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

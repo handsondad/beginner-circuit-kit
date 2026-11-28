@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<rect width="800" height="300" rx="18" fill="#f5f9fa"/>
+<text x="40" y="55" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="26" font-weight="700" fill="#164e63">四种风险，四道防线</text>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
+  <g><rect x="40" y="90" width="165" height="150" rx="12" fill="#fff" stroke="#b45309" stroke-width="2"/>
+    <text x="122" y="125" font-size="18" fill="#b45309">过流 / 短路</text>
+    <path d="M75 160h95" stroke="#334155" stroke-width="4"/>
+    <rect x="108" y="148" width="28" height="24" fill="#fff" stroke="#b45309" stroke-width="3"/>
+    <text x="122" y="210" font-size="15" fill="#52667a">保险丝 / PTC</text>
+    <text x="122" y="230" font-size="12" fill="#94a3b8">串联在电源路径</text></g>
+  <g><rect x="225" y="90" width="165" height="150" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+    <text x="307" y="125" font-size="18" fill="#0f766e">过压 / 浪涌</text>
+    <path d="M260 185h95" stroke="#334155" stroke-width="4"/>
+    <path d="M300 185v-35M314 185v-35" stroke="#0f766e" stroke-width="4"/>
+    <path d="M295 150h24" stroke="#0f766e" stroke-width="4"/>
+    <text x="307" y="210" font-size="15" fill="#52667a">TVS / MOV</text>
+    <text x="307" y="230" font-size="12" fill="#94a3b8">并联到地，钳位</text></g>
+  <g><rect x="410" y="90" width="165" height="150" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="492" y="125" font-size="18" fill="#7c3aed">电源反接</text>
+    <path d="M445 185h95" stroke="#334155" stroke-width="4"/>
+    <path d="M480 185l20-14v28z" fill="#7c3aed"/>
+    <text x="492" y="210" font-size="15" fill="#52667a">二极管 / PMOS</text>
+    <text x="492" y="230" font-size="12" fill="#94a3b8">入口处单向导通</text></g>
+  <g><rect x="595" y="90" width="165" height="150" rx="12" fill="#fff" stroke="#be123c" stroke-width="2"/>
+    <text x="677" y="125" font-size="18" fill="#be123c">按键抖动</text>
+    <path d="M630 190l10-25 10 25 10-25 10 25 10-25 10 25" fill="none" stroke="#be123c" stroke-width="3"/>
+    <text x="677" y="210" font-size="15" fill="#52667a">RC + 施密特</text>
+    <text x="677" y="230" font-size="12" fill="#94a3b8">或软件状态机</text></g>
+</g>
+<text x="400" y="278" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" fill="#64748b">保护器件必须最先动作，或者把危险能量引走</text>
+</svg>

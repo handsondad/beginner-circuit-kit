@@ -1,0 +1,117 @@
+<!-- 交互组件：二极管与 LED 伏安特性 · 第 8 课 -->
+<div class="wgt wgt-diode" id="wg-diode">
+  <div class="wgt-head"><span>交互实验：二极管伏安特性与限流电阻</span><span class="wgt-badge">换颜色、改电阻，看工作点怎么移动</span></div>
+  <div class="wgt-body">
+    <div class="wg-diode-bar">
+      <button type="button" data-k="si" class="active">硅二极管 0.7 V</button>
+      <button type="button" data-k="schottky">肖特基 0.3 V</button>
+      <button type="button" data-k="red">红光 LED 2.0 V</button>
+      <button type="button" data-k="white">白光 LED 3.0 V</button>
+    </div>
+    <div class="wg-diode-grid">
+      <div class="wg-diode-ctrl">
+        <label>电源电压 = <b id="wg-diode-v">5.0</b> V<input type="range" id="wg-diode-vin" min="0" max="12" step="0.1" value="5"></label>
+        <label>限流电阻 = <b id="wg-diode-r">330</b> Ω<input type="range" id="wg-diode-rin" min="10" max="2000" step="10" value="330"></label>
+        <div class="wg-diode-read">
+          <div><span>器件压降 Vf</span><b id="wg-diode-vf">2.0 V</b></div>
+          <div><span>回路电流 I</span><b id="wg-diode-i">9.1 mA</b></div>
+          <div><span>电阻上的电压</span><b id="wg-diode-vr">3.0 V</b></div>
+          <div><span>电阻功率</span><b id="wg-diode-p">27 mW</b></div>
+        </div>
+        <div id="wg-diode-note" class="wg-diode-note">电流在安全区，LED 正常发光。</div>
+      </div>
+      <div class="wg-diode-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="二极管伏安特性曲线">
+          <path d="M45 130V20M45 130H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-diode-curve" d="M45 130" fill="none" stroke="#b45309" stroke-width="3"/>
+          <path id="wg-diode-load" d="M45 30L315 130" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="2"/>
+          <circle id="wg-diode-dot" cx="120" cy="80" r="5.5" fill="#7c3aed"/>
+          <text x="318" y="25" fill="#64748b" font-size="11">I</text>
+          <text x="285" y="146" fill="#64748b" font-size="11">V</text>
+          <text x="46" y="34" fill="#64748b" font-size="10">mA</text>
+        </svg>
+        <div class="wg-diode-lamp"><span id="wg-diode-lamp" class="bulb"></span><span id="wg-diode-lamptxt">LED 亮度</span></div>
+      </div>
+    </div>
+    <p class="wgt-hint">红色虚线是「负载线」：电源与电阻决定了这条线，它与伏安曲线的交点就是真实工作点。把电阻拖到很小的位置，看电流如何冲过 20 mA 上限。</p>
+  </div>
+</div>
+<style>
+.wg-diode-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.wg-diode-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-diode-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-diode-ctrl input { width: 100%; margin-top: 4px; accent-color: #b45309; }
+.wg-diode-ctrl b { color: #b45309; }
+.wg-diode-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-diode-read div { background: #fdf9f2; border: 1px solid #f0e2cc; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-diode-read span { display: block; color: #7a6a55; }
+.wg-diode-read b { font-family: Consolas, monospace; font-size: 1.08em; color: #b45309; }
+.wg-diode-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-diode-note.bad { background: #fdecef; color: #be123c; }
+.wg-diode-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-diode-lamp { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: .85em; color: #66748a; }
+.bulb { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: #e2e8f0; border: 3px solid #94a3b8; transition: .2s; }
+@media (max-width: 620px) { .wg-diode-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-diode');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-diode-bar button');
+  var vin = document.getElementById('wg-diode-vin'), rin = document.getElementById('wg-diode-rin');
+  var lv = document.getElementById('wg-diode-v'), lr = document.getElementById('wg-diode-r');
+  var lvf = document.getElementById('wg-diode-vf'), li = document.getElementById('wg-diode-i');
+  var lvr = document.getElementById('wg-diode-vr'), lp = document.getElementById('wg-diode-p');
+  var note = document.getElementById('wg-diode-note'), lamp = document.getElementById('wg-diode-lamp');
+  var lamptxt = document.getElementById('wg-diode-lamptxt');
+  var curve = document.getElementById('wg-diode-curve'), load = document.getElementById('wg-diode-load'), dot = document.getElementById('wg-diode-dot');
+  var kinds = { si: { vf: 0.7, label: '硅二极管' }, schottky: { vf: 0.3, label: '肖特基' }, red: { vf: 2.0, label: '红光 LED' }, white: { vf: 3.0, label: '白光 LED' } };
+  var kind = 'red';
+  function calc() {
+    var V = parseFloat(vin.value), R = parseFloat(rin.value), vf = kinds[kind].vf;
+    var I = V > vf ? (V - vf) / R * 1000 : 0;
+    return { V: V, R: R, vf: vf, I: I, vr: V > vf ? V - vf : V, p: V > vf ? (V - vf) * (V - vf) / R * 1000 : 0 };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.V.toFixed(1); lr.textContent = Math.round(s.R);
+    lvf.textContent = s.vf.toFixed(1) + ' V'; li.textContent = s.I.toFixed(1) + ' mA';
+    lvr.textContent = s.vr.toFixed(1) + ' V'; lp.textContent = s.p.toFixed(0) + ' mW';
+    note.className = 'wg-diode-note';
+    if (s.V <= s.vf) note.textContent = '电源电压未超过门槛电压，二极管截止，电流为零。';
+    else if (s.I > 20 && (kind === 'red' || kind === 'white')) {
+      note.classList.add('bad'); note.textContent = '电流 ' + s.I.toFixed(1) + ' mA 超过 LED 的 20 mA 上限，会烧毁！';
+    } else note.textContent = '电流 ' + s.I.toFixed(1) + ' mA，工作点安全。压降几乎不随电流变化，这正是串电阻的原因。';
+    var d = 'M45 130';
+    for (var j = 1; j <= 60; j++) {
+      var v = s.vf + j / 60 * (12 - s.vf) * 0.35;
+      var cur = 0.5 * (Math.exp((v - s.vf) * 8) - 1);
+      d += ' L' + (45 + v / 12 * 270).toFixed(1) + ' ' + Math.max(15, 130 - Math.min(cur, 120) / 120 * 110).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    var iMax = 120, iAtZero = s.V / s.R * 1000;
+    load.setAttribute('d', 'M45 ' + Math.max(15, 130 - Math.min(iAtZero, iMax) / iMax * 110).toFixed(1) + ' L' + (45 + s.V / 12 * 270).toFixed(1) + ' 130');
+    dot.setAttribute('cx', (45 + s.vf / 12 * 270).toFixed(1));
+    dot.setAttribute('cy', Math.max(15, 130 - Math.min(s.I, iMax) / iMax * 110).toFixed(1));
+    var bright = Math.min(s.I / 20, 1);
+    if (kind === 'red' || kind === 'white') {
+      var col = kind === 'red' ? '255,90,90' : '235,245,255';
+      lamp.style.background = s.I > 0.2 ? 'radial-gradient(circle at 35% 35%, #fff, rgb(' + col + '))' : '#e2e8f0';
+      lamp.style.boxShadow = s.I > 0.2 ? '0 0 ' + Math.round(6 + 26 * bright) + 'px rgba(' + col + ',' + (0.3 + 0.6 * bright) + ')' : 'none';
+      lamptxt.textContent = kinds[kind].label + ' · 亮度 ' + Math.round(bright * 100) + '%';
+    } else {
+      lamp.style.background = '#e2e8f0'; lamp.style.boxShadow = 'none';
+      lamptxt.textContent = kinds[kind].label + ' · 无发光';
+    }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.className = ''; });
+      b.className = 'active'; kind = b.getAttribute('data-k'); update();
+    });
+  });
+  vin.addEventListener('input', update); rin.addEventListener('input', update);
+  update();
+})();
+</script>

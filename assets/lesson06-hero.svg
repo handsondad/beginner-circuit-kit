@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="电感线圈与续流回路">
+  <defs><linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f6"/><stop offset="1" stop-color="#faf8f2"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg6)"/>
+  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">电感：电流不能突变</text>
+  <g transform="translate(60 100)">
+    <rect width="320" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <path d="M30 80h50M220 80h60M30 150h280M30 80v70M310 80v70" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <path d="M80 80c0-26 20-26 20 0s20 26 20 0 20-26 20 0 20 26 20 0 20-26 20 0 20 26 20 0" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+    <path d="M190 80v70" stroke="#b45309" stroke-width="3"/>
+    <text x="140" y="52" text-anchor="middle" fill="#0f766e" font-size="15">L 10 mH</text>
+    <text x="205" y="130" fill="#b45309" font-size="13">开关</text>
+    <text x="160" y="182" text-anchor="middle" fill="#52667a" font-size="14">断开瞬间产生反向高压 → 需续流二极管</text>
+  </g>
+  <g transform="translate(420 100)">
+    <rect width="330" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="165" y="34" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">开关前后的电感电流</text>
+    <path d="M40 175V50M40 175H300" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M40 165C90 165 100 75 160 75H205C225 75 225 165 265 165H295" fill="none" stroke="#0f766e" stroke-width="4"/>
+    <path d="M205 75v100" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+    <text x="205" y="192" text-anchor="middle" fill="#b45309" font-size="14">断开</text>
+    <text x="306" y="54" fill="#52667a" font-size="13">iL</text>
+  </g>
+</svg>

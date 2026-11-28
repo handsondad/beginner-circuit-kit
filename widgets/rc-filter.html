@@ -1,0 +1,119 @@
+<!-- 交互组件：RC 滤波器 · 第 7 课 -->
+<div class="wgt wgt-filt" id="wg-filt">
+  <div class="wgt-head"><span>交互实验：RC 滤波器扫频仪</span><span class="wgt-badge">改频率、改 R/C，看输出幅度与波特图</span></div>
+  <div class="wgt-body">
+    <div class="wg-filt-bar">
+      <button type="button" id="wg-filt-low" class="active">低通</button>
+      <button type="button" id="wg-filt-high">高通</button>
+      <span id="wg-filt-fc" class="wg-filt-fc">fc ≈ 1592 Hz</span>
+    </div>
+    <div class="wg-filt-grid">
+      <div class="wg-filt-ctrl">
+        <label>输入频率 = <b id="wg-filt-f">1000</b> Hz<input type="range" id="wg-filt-fin" min="0" max="1000" step="1" value="500"></label>
+        <label>电阻 R = <b id="wg-filt-r">1.0</b> kΩ<input type="range" id="wg-filt-rin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-filt-c">100</b> nF<input type="range" id="wg-filt-cin" min="1" max="470" step="1" value="100"></label>
+        <div class="wg-filt-read">
+          <div><span>增益</span><b id="wg-filt-gain">0.85 ×</b></div>
+          <div><span>增益（dB）</span><b id="wg-filt-db">−1.4 dB</b></div>
+          <div><span>输出幅度</span><b id="wg-filt-out">0.85 V</b></div>
+          <div><span>相位</span><b id="wg-filt-phase">−32°</b></div>
+        </div>
+        <div id="wg-filt-note" class="wg-filt-note">频率低于截止点，信号基本通过。</div>
+      </div>
+      <div class="wg-filt-vis">
+        <svg viewBox="0 0 330 130" width="100%" role="img" aria-label="输入与输出波形">
+          <path d="M30 65V15M30 65H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-filt-win" d="" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <path id="wg-filt-wout" d="" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="300" y="22" fill="#7c3aed" font-size="11">输入</text>
+          <text x="300" y="38" fill="#0e7490" font-size="11">输出</text>
+        </svg>
+        <svg viewBox="0 0 330 140" width="100%" role="img" aria-label="滤波器波特图">
+          <path d="M35 12V115M35 115H315" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M35 40H315M35 78H315" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          <path id="wg-filt-bode" d="" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <path id="wg-filt-mark" d="M35 12V115" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-filt-point" cx="35" cy="60" r="4.5" fill="#b45309"/>
+          <text x="40" y="38" fill="#94a3b8" font-size="10">0 dB</text>
+          <text x="40" y="76" fill="#94a3b8" font-size="10">−3 dB</text>
+          <text x="285" y="132" fill="#64748b" font-size="11">频率 (对数)</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">拖动频率滑块扫过截止点：一阶滤波器的增益按每十倍频 20 dB 变化，波形幅度也跟着改变。</p>
+  </div>
+</div>
+<style>
+.wg-filt-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.wg-filt-fc { margin-left: auto; font-family: Consolas, monospace; color: #0e7490; background: #e3f4f7; border-radius: 7px; padding: .3em .7em; }
+.wg-filt-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-filt-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-filt-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wg-filt-ctrl b { color: #0e7490; }
+.wg-filt-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-filt-read div { background: #f2fafb; border: 1px solid #dbe9ee; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-filt-read span { display: block; color: #66748a; }
+.wg-filt-read b { font-family: Consolas, monospace; font-size: 1.08em; color: #b45309; }
+.wg-filt-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-filt-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-filt-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-filt');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var blo = document.getElementById('wg-filt-low'), bhi = document.getElementById('wg-filt-high');
+  var fin = document.getElementById('wg-filt-fin'), rin = document.getElementById('wg-filt-rin'), cin = document.getElementById('wg-filt-cin');
+  var lf = document.getElementById('wg-filt-f'), lr = document.getElementById('wg-filt-r'), lc = document.getElementById('wg-filt-c');
+  var lfc = document.getElementById('wg-filt-fc'), lg = document.getElementById('wg-filt-gain'), ldb = document.getElementById('wg-filt-db');
+  var lout = document.getElementById('wg-filt-out'), lph = document.getElementById('wg-filt-phase'), note = document.getElementById('wg-filt-note');
+  var win = document.getElementById('wg-filt-win'), wout = document.getElementById('wg-filt-wout');
+  var bode = document.getElementById('wg-filt-bode'), mark = document.getElementById('wg-filt-mark'), point = document.getElementById('wg-filt-point');
+  var mode = 'low';
+  function freq() { return Math.round(10 * Math.pow(10000, parseFloat(fin.value) / 1000)); }
+  function params() {
+    var R = parseFloat(rin.value) * 1000, C = parseFloat(cin.value) / 1e9;
+    return { R: R, C: C, fc: 1 / (2 * Math.PI * R * C), f: freq() };
+  }
+  function gain(f, fc) { return mode === 'low' ? 1 / Math.sqrt(1 + Math.pow(f / fc, 2)) : (f / fc) / Math.sqrt(1 + Math.pow(f / fc, 2)); }
+  function update() {
+    var p = params(), g = gain(p.f, p.fc), db = 20 * Math.log10(Math.max(g, 0.0001));
+    var phase = mode === 'low' ? -Math.atan(p.f / p.fc) * 180 / Math.PI : 90 - Math.atan(p.f / p.fc) * 180 / Math.PI;
+    lf.textContent = p.f.toLocaleString('en-US'); lr.textContent = parseFloat(rin.value).toFixed(1);
+    lc.textContent = Math.round(parseFloat(cin.value));
+    lfc.textContent = 'fc ≈ ' + Math.round(p.fc).toLocaleString('en-US') + ' Hz';
+    lg.textContent = g.toFixed(2) + ' ×'; ldb.textContent = db.toFixed(1) + ' dB';
+    lout.textContent = g.toFixed(2) + ' V'; lph.textContent = Math.round(phase) + '°';
+    blo.className = mode === 'low' ? 'active' : ''; bhi.className = mode === 'high' ? 'active' : '';
+    note.textContent = Math.abs(db) < 3.5 ? '接近截止点：增益约 −3 dB，输出幅度是输入的 70.7%。'
+      : ((mode === 'low' ? p.f < p.fc : p.f > p.fc) ? '频率在通带内：信号基本无衰减地通过。' : '频率在阻带内：信号被明显衰减，一阶斜率 −20 dB/十倍频。');
+    var pathIn = 'M30 65', pathOut = 'M30 65';
+    var cycles = Math.max(1, Math.min(10, Math.round(p.f / 200)));
+    for (var j = 1; j <= 180; j++) {
+      var x = 30 + j / 180 * 285, a = j / 180 * cycles * Math.PI * 2;
+      pathIn += ' L' + x.toFixed(1) + ' ' + (65 - Math.sin(a) * 32).toFixed(1);
+      pathOut += ' L' + x.toFixed(1) + ' ' + (65 - Math.sin(a - phase * Math.PI / 180) * 32 * g).toFixed(1);
+    }
+    win.setAttribute('d', pathIn); wout.setAttribute('d', pathOut);
+    var xmin = 1, xmax = 1e6;
+    function fx(f) { return 35 + (Math.log10(Math.max(f, xmin)) / 6) * 280; }
+    function fy(dbv) { return 40 + (-Math.min(Math.max(dbv, -60), 0)) / 60 * 75; }
+    var bp = '';
+    for (var k = 0; k <= 80; k++) {
+      var ff = xmin * Math.pow(xmax / xmin, k / 80);
+      var gg = gain(ff, p.fc), v = 20 * Math.log10(Math.max(gg, 0.001));
+      bp += (k ? ' L' : 'M') + fx(ff).toFixed(1) + ' ' + fy(v).toFixed(1);
+    }
+    bode.setAttribute('d', bp);
+    var fmx = fx(p.fc).toFixed(1);
+    mark.setAttribute('d', 'M' + fmx + ' 12V115');
+    point.setAttribute('cx', fx(p.f).toFixed(1));
+    point.setAttribute('cy', fy(db).toFixed(1));
+  }
+  blo.addEventListener('click', function () { mode = 'low'; update(); });
+  bhi.addEventListener('click', function () { mode = 'high'; update(); });
+  fin.addEventListener('input', update); rin.addEventListener('input', update); cin.addEventListener('input', update);
+  update();
+})();
+</script>

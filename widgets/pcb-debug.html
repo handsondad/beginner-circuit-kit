@@ -1,0 +1,138 @@
+<!-- 交互组件：PCB 线宽与调试 · 第 18 课 -->
+<div class="wgt wgt-pcb" id="wg-pcb">
+  <div class="wgt-head"><span>交互实验：PCB 线宽与故障排查</span><span class="wgt-badge">左边算线宽，右边走调试流程</span></div>
+  <div class="wgt-body">
+    <div class="wg-pcb-bar">
+      <button type="button" id="wg-pcb-tab-w" class="active">线宽计算</button>
+      <button type="button" id="wg-pcb-tab-d">故障排查</button>
+    </div>
+    <div id="wg-pcb-panel-w">
+      <div class="wg-pcb-grid">
+        <div class="wg-pcb-ctrl">
+          <label>走线电流 = <b id="wg-pcb-i">1.0</b> A<input type="range" id="wg-pcb-iin" min="0.1" max="5" step="0.1" value="1"></label>
+          <label>铜厚 = <b id="wg-pcb-oz">1</b> oz<input type="range" id="wg-pcb-ozin" min="0.5" max="2" step="0.5" value="1"></label>
+          <div class="wg-pcb-bar2">
+            <button type="button" id="wg-pcb-plane" class="active">地平面：完整</button>
+            <button type="button" id="wg-pcb-layer">显示层：顶层</button>
+          </div>
+          <div class="wg-pcb-read">
+            <div><span>建议最小线宽</span><b id="wg-pcb-width">0.50 mm</b></div>
+            <div><span>走线电阻（50 mm）</span><b id="wg-pcb-res">0.025 Ω</b></div>
+            <div><span>压降</span><b id="wg-pcb-drop">0.025 V</b></div>
+            <div><span>发热功率</span><b id="wg-pcb-heat">25 mW</b></div>
+          </div>
+          <div id="wg-pcb-note" class="wg-pcb-note">线宽合适，温升在 10 ℃ 以内。</div>
+        </div>
+        <div class="wg-pcb-vis">
+          <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="PCB 走线示意">
+            <rect x="15" y="15" width="300" height="140" rx="8" id="wg-pcb-board" fill="#0b6b52" stroke="#065f46" stroke-width="3"/>
+            <g id="wg-pcb-plane-g"><rect x="20" y="20" width="290" height="130" rx="5" fill="#0f766e" opacity=".35"/></g>
+            <rect id="wg-pcb-trace" x="25" y="74" width="280" height="9" rx="3" fill="#fbbf24"/>
+            <g fill="#e2e8f0" stroke="#94a3b8" stroke-width="2">
+              <circle cx="45" cy="79" r="9"/><circle cx="285" cy="79" r="9"/>
+            </g>
+            <text x="45" y="112" text-anchor="middle" fill="#d1fae5" font-size="11">VIN</text>
+            <text x="285" y="112" text-anchor="middle" fill="#d1fae5" font-size="11">LOAD</text>
+          </svg>
+          <div class="wg-pcb-hint2">电流从焊盘流出，必须沿地平面回到电源——回流路径越短，干扰越小。</div>
+        </div>
+      </div>
+    </div>
+    <div id="wg-pcb-panel-d" style="display:none">
+      <div class="wg-pcb-symptoms">
+        <button type="button" data-s="hot">芯片上电发烫</button>
+        <button type="button" data-s="dead">电源正常但不工作</button>
+        <button type="button" data-s="noisy">传感器读数抖动</button>
+        <button type="button" data-s="comm">通信失败 / 乱码</button>
+      </div>
+      <div id="wg-pcb-steps" class="wg-pcb-steps"></div>
+    </div>
+  </div>
+</div>
+<style>
+.wg-pcb-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.wg-pcb-bar2 { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.wg-pcb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.wg-pcb-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-pcb-ctrl input { width: 100%; margin-top: 3px; accent-color: #0f766e; }
+.wg-pcb-ctrl b { color: #0f766e; }
+.wg-pcb-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-pcb-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-pcb-read span { display: block; color: #66748a; }
+.wg-pcb-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-pcb-note { margin-top: 10px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-pcb-note.warn { background: #fff4e5; color: #b45309; }
+.wg-pcb-note.bad { background: #fdecef; color: #be123c; }
+.wg-pcb-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-pcb-hint2 { font-size: .82em; color: #66748a; margin-top: 8px; line-height: 1.6; }
+.wg-pcb-symptoms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.wg-pcb-steps { background: #f8fafc; border: 1px solid #e1e7ee; border-radius: 9px; padding: .8em 1em; min-height: 160px; }
+.wg-pcb-steps h4 { margin: 0 0 .5em; color: #0f766e; }
+.wg-pcb-steps ol { margin: 0; padding-left: 1.4em; font-size: .9em; line-height: 1.8; }
+@media (max-width: 620px) { .wg-pcb-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-pcb');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var tw = document.getElementById('wg-pcb-tab-w'), td = document.getElementById('wg-pcb-tab-d');
+  var pw = document.getElementById('wg-pcb-panel-w'), pd = document.getElementById('wg-pcb-panel-d');
+  var iin = document.getElementById('wg-pcb-iin'), oz = document.getElementById('wg-pcb-ozin');
+  var li = document.getElementById('wg-pcb-i'), lo = document.getElementById('wg-pcb-oz');
+  var wi = document.getElementById('wg-pcb-width'), re = document.getElementById('wg-pcb-res');
+  var dr = document.getElementById('wg-pcb-drop'), he = document.getElementById('wg-pcb-heat'), note = document.getElementById('wg-pcb-note');
+  var trace = document.getElementById('wg-pcb-trace'), plane = document.getElementById('wg-pcb-plane-g');
+  var bp = document.getElementById('wg-pcb-plane'), bl = document.getElementById('wg-pcb-layer'), board = document.getElementById('wg-pcb-board');
+  var steps = document.getElementById('wg-pcb-steps');
+  var syndromes = {
+    hot: ['芯片上电发烫 · 排查顺序', '立刻断电，不要再试', '万用表测电源对地电阻，接近 0 Ω 说明短路', '目检焊点桥接、极性元件方向', '检查电源引脚是否接反', '分段断开负载，定位短路模块', '确认限流电源后再上电'],
+    dead: ['电源正常但系统不工作 · 排查顺序', '确认各电源轨电压在芯片允许范围', '测复位引脚电平是否正确', '示波器看晶振是否有波形', '查 UART 是否有启动日志', '测 GPIO 能否翻转', '用分块法断开外设，逐个恢复'],
+    noisy: ['传感器读数抖动 · 排查顺序', '加 RC 低通，截止频率按信号带宽选', '检查去耦电容是否紧贴电源脚', '模拟地与数字地单点连接', '缩短传感器走线，必要时用屏蔽线', '软件多次平均或中值滤波', '做零点和比例校准'],
+    comm: ['通信失败 / 乱码 · 排查顺序', '确认双方波特率 / 地址 / 模式一致', '检查 TX-RX 是否交叉接、是否共地', 'I²C 查上拉电阻和地址扫描', 'SPI 查 CPOL/CPHA 与片选', '示波器看波形边沿是否陡峭', '降低速率或缩短走线再试']
+  };
+  function update() {
+    var I = parseFloat(iin.value), ozv = parseFloat(oz.value);
+    var width = 0.5 * I / ozv;
+    var r = 0.0172 * 0.05 / (width * 0.035 * ozv);
+    var vdrop = I * r, p = I * I * r;
+    li.textContent = I.toFixed(1); lo.textContent = ozv.toFixed(1);
+    wi.textContent = width.toFixed(2) + ' mm';
+    re.textContent = r.toFixed(3) + ' Ω';
+    dr.textContent = vdrop.toFixed(3) + ' V';
+    he.textContent = p >= 1 ? p.toFixed(2) + ' W' : Math.round(p * 1000) + ' mW';
+    trace.setAttribute('height', Math.max(3, Math.min(30, width * 14)).toFixed(1));
+    trace.setAttribute('y', (79 - Math.max(3, Math.min(30, width * 14)) / 2).toFixed(1));
+    note.className = 'wg-pcb-note';
+    if (width > 2.5) { note.classList.add('warn'); note.textContent = '电流很大：优先铺铜或加厚铜箔，多个过孔并联载流。'; }
+    else if (p > 0.3) { note.classList.add('warn'); note.textContent = '走线发热偏大，请加宽走线或缩短路径。'; }
+    else note.textContent = '线宽合适，温升在 10 ℃ 以内，压降也可接受。';
+  }
+  function show(s) {
+    var d = syndromes[s];
+    steps.innerHTML = '<h4>' + d[0] + '</h4><ol>' + d.slice(1).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+  }
+  tw.addEventListener('click', function () { pw.style.display = ''; pd.style.display = 'none'; tw.className = 'active'; td.className = ''; });
+  td.addEventListener('click', function () { pw.style.display = 'none'; pd.style.display = ''; td.className = 'active'; tw.className = ''; show('hot'); });
+  iin.addEventListener('input', update); oz.addEventListener('input', update);
+  bp.addEventListener('click', function () {
+    var on = bp.textContent.indexOf('完整') !== -1;
+    bp.textContent = '地平面：' + (on ? '被割裂' : '完整');
+    bp.className = on ? '' : 'active';
+    plane.style.opacity = on ? '.08' : '.35';
+  });
+  bl.addEventListener('click', function () {
+    var top = bl.textContent.indexOf('顶层') !== -1;
+    bl.textContent = '显示层：' + (top ? '底层' : '顶层');
+    board.setAttribute('fill', top ? '#0b6b52' : '#134e4a');
+    trace.setAttribute('fill', top ? '#fbbf24' : '#67e8f9');
+  });
+  root.querySelectorAll('.wg-pcb-symptoms button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.querySelectorAll('.wg-pcb-symptoms button').forEach(function (x) { x.className = ''; });
+      b.className = 'active'; show(b.getAttribute('data-s'));
+    });
+  });
+  update();
+})();
+</script>

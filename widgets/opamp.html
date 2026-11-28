@@ -1,0 +1,101 @@
+<!-- 交互组件：运放放大器 · 第 11 课 -->
+<div class="wgt wgt-op" id="wg-op">
+  <div class="wgt-head"><span>交互实验：运放放大器虚拟实验台</span><span class="wgt-badge">切换电路，看增益与削顶</span></div>
+  <div class="wgt-body">
+    <div class="wg-op-bar">
+      <button type="button" data-m="inv" class="active">反相放大</button>
+      <button type="button" data-m="non">同相放大</button>
+      <button type="button" data-m="follow">电压跟随</button>
+    </div>
+    <div class="wg-op-grid">
+      <div class="wg-op-ctrl">
+        <label>输入电压 Vin = <b id="wg-op-vin">0.50</b> V<input type="range" id="wg-op-vinin" min="0" max="3" step="0.05" value="0.5"></label>
+        <label>输入电阻 R1 = <b id="wg-op-r1">10.0</b> kΩ<input type="range" id="wg-op-r1in" min="1" max="50" step="1" value="10"></label>
+        <label>反馈电阻 R2 = <b id="wg-op-r2">100</b> kΩ<input type="range" id="wg-op-r2in" min="1" max="200" step="1" value="100"></label>
+        <label>电源上限 = <b id="wg-op-vcc">5.0</b> V<input type="range" id="wg-op-vccin" min="3" max="12" step="0.5" value="5"></label>
+        <div class="wg-op-read">
+          <div><span>理论增益</span><b id="wg-op-gain">−10.0 ×</b></div>
+          <div><span>理论输出</span><b id="wg-op-theo">−5.00 V</b></div>
+          <div><span>实际输出</span><b id="wg-op-actual">−3.50 V</b></div>
+          <div><span>状态</span><b id="wg-op-state">削顶</b></div>
+        </div>
+        <div id="wg-op-note" class="wg-op-note">输出被电源轨限制，波形顶部被削平。</div>
+      </div>
+      <div class="wg-op-vis">
+        <svg viewBox="0 0 330 145" width="100%" role="img" aria-label="输入与输出波形">
+          <path d="M35 70V12M35 70H315" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M35 25H315" stroke="#be123c" stroke-dasharray="4 3" stroke-width="1"/>
+          <path d="M35 115H315" stroke="#be123c" stroke-dasharray="4 3" stroke-width="1"/>
+          <path id="wg-op-win" d="" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <path id="wg-op-wout" d="" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="300" y="20" fill="#7c3aed" font-size="11">输入</text>
+          <text x="300" y="36" fill="#0e7490" font-size="11">输出</text>
+          <text x="38" y="22" fill="#be123c" font-size="9">电源轨</text>
+        </svg>
+        <div class="wg-op-eq" id="wg-op-eq">Vout = −(R2/R1) × Vin</div>
+      </div>
+    </div>
+    <p class="wgt-hint">反相放大器的负号表示输出与输入反相。切换成同相放大器，增益变成 1 + R2/R1；切换成跟随器，增益恒为 1，但能隔离负载。</p>
+  </div>
+</div>
+<style>
+.wg-op-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.wg-op-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-op-ctrl label { display: block; font-size: .9em; margin-bottom: 8px; }
+.wg-op-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-op-ctrl b { color: #7c3aed; }
+.wg-op-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-op-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-op-read span { display: block; color: #66748a; }
+.wg-op-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-op-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-op-note.warn { background: #fff4e5; color: #b45309; }
+.wg-op-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-op-eq { margin-top: 9px; text-align: center; font-family: Consolas, monospace; color: #5b21b6; background: #f4f1fd; border-radius: 8px; padding: .45em; font-size: .95em; }
+@media (max-width: 620px) { .wg-op-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-op');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-op-bar button');
+  var vin = document.getElementById('wg-op-vinin'), r1 = document.getElementById('wg-op-r1in'), r2 = document.getElementById('wg-op-r2in'), vcc = document.getElementById('wg-op-vccin');
+  var lv = document.getElementById('wg-op-vin'), lr1 = document.getElementById('wg-op-r1'), lr2 = document.getElementById('wg-op-r2'), lc = document.getElementById('wg-op-vcc');
+  var gain = document.getElementById('wg-op-gain'), theo = document.getElementById('wg-op-theo'), actual = document.getElementById('wg-op-actual');
+  var st = document.getElementById('wg-op-state'), note = document.getElementById('wg-op-note');
+  var win = document.getElementById('wg-op-win'), wout = document.getElementById('wg-op-wout'), eq = document.getElementById('wg-op-eq');
+  var mode = 'inv';
+  function calc() {
+    var V = parseFloat(vin.value), a = parseFloat(r1.value), b = parseFloat(r2.value), Vc = parseFloat(vcc.value);
+    var g = mode === 'inv' ? -b / a : (mode === 'non' ? 1 + b / a : 1);
+    var ideal = g * V, hi = Vc - 1.5, lo = 0.1;
+    var out = Math.max(lo, Math.min(hi, ideal));
+    return { V: V, a: a, b: b, Vc: Vc, g: g, ideal: ideal, out: out, clip: Math.abs(out - ideal) > 0.01 };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.V.toFixed(2); lr1.textContent = s.a.toFixed(1); lr2.textContent = s.b.toFixed(1); lc.textContent = s.Vc.toFixed(1);
+    gain.textContent = (s.g > 0 ? '+' : '') + s.g.toFixed(1) + ' ×';
+    theo.textContent = s.ideal.toFixed(2) + ' V';
+    actual.textContent = s.out.toFixed(2) + ' V';
+    st.textContent = s.clip ? '削顶' : '正常放大';
+    note.className = 'wg-op-note' + (s.clip ? ' warn' : '');
+    note.textContent = s.clip ? '输出被电源轨限制，波形被削平：降低增益、提高电源或换轨到轨运放。' : '负反馈成立，虚短虚断可用，输出与理论值一致。';
+    eq.textContent = mode === 'inv' ? 'Vout = −(R2/R1) × Vin' : (mode === 'non' ? 'Vout = (1 + R2/R1) × Vin' : 'Vout = Vin（增益 1，隔离负载）');
+    btns.forEach(function (b) { b.className = b.getAttribute('data-m') === mode ? 'active' : ''; });
+    var pi = '', po = '';
+    for (var j = 0; j <= 100; j++) {
+      var x = 35 + j / 100 * 280;
+      var v = s.V * (0.5 + 0.5 * Math.sin(j / 100 * Math.PI * 4));
+      var o = Math.max(0.1, Math.min(s.Vc - 1.5, s.g * v));
+      pi += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (70 - v * 15).toFixed(1);
+      po += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (70 - o * 10).toFixed(1);
+    }
+    win.setAttribute('d', pi); wout.setAttribute('d', po);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-m'); update(); }); });
+  vin.addEventListener('input', update); r1.addEventListener('input', update); r2.addEventListener('input', update); vcc.addEventListener('input', update);
+  update();
+})();
+</script>

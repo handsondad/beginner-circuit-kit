@@ -1,0 +1,97 @@
+<!-- 交互组件：三种总线时序 · 第 15 课 -->
+<div class="wgt wgt-bus" id="wg-bus">
+  <div class="wgt-head"><span>交互实验：UART / I²C / SPI 时序对比</span><span class="wgt-badge">切换总线，看线和帧怎么变</span></div>
+  <div class="wgt-body">
+    <div class="wg-bus-bar">
+      <button type="button" data-b="uart" class="active">UART</button>
+      <button type="button" data-b="i2c">I²C</button>
+      <button type="button" data-b="spi">SPI</button>
+      <button type="button" id="wg-bus-play">▶ 播放时序</button>
+    </div>
+    <div class="wg-bus-info">
+      <div><span>线数</span><b id="wg-bus-wires">2 根（TX / RX）</b></div>
+      <div><span>速率</span><b id="wg-bus-speed">9600 – 115200</b></div>
+      <div><span>寻址</span><b id="wg-bus-addr">无，点对点</b></div>
+      <div><span>当前帧</span><b id="wg-bus-frame">起始位 + 8 数据位 + 停止位</b></div>
+    </div>
+    <svg id="wg-bus-svg" viewBox="0 0 720 260" width="100%" role="img" aria-label="总线时序图">
+      <g id="wg-bus-grid"></g>
+      <g id="wg-bus-signals"></g>
+      <path id="wg-bus-cursor" d="M45 20V230" stroke="#be123c" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <div id="wg-bus-note" class="wg-bus-note">UART 没有时钟线，双方必须约定同样的波特率；两根信号线要交叉接，并且必须共地。</div>
+  </div>
+</div>
+<style>
+.wg-bus-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.wg-bus-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.wg-bus-info div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .65em; font-size: .82em; }
+.wg-bus-info span { display: block; color: #66748a; }
+.wg-bus-info b { color: #0f766e; font-size: 1em; }
+#wg-bus-svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-bus-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-bus');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-bus-bar button[data-b]');
+  var play = document.getElementById('wg-bus-play');
+  var wv = document.getElementById('wg-bus-wires'), sp = document.getElementById('wg-bus-speed');
+  var ad = document.getElementById('wg-bus-addr'), fr = document.getElementById('wg-bus-frame'), note = document.getElementById('wg-bus-note');
+  var grid = document.getElementById('wg-bus-grid'), sig = document.getElementById('wg-bus-signals'), cursor = document.getElementById('wg-bus-cursor');
+  var sigs = {
+    uart: { names: ['TX', 'RX'], rows: [[1,1,0,0,0,1,0,1,1,0,1,1],[1,1,1,1,0,1,1,0,1,0,1,1]] },
+    i2c: { names: ['SCL', 'SDA'], rows: [[1,1,0,1,0,1,0,1,1,0,1,1],[1,0,0,1,1,0,0,1,0,0,1,1]] },
+    spi: { names: ['SCK', 'MOSI', 'MISO', 'CS'], rows: [[0,1,0,1,0,1,0,1,0,1,0,1],[1,0,1,1,0,0,1,0,1,1,0,0],[0,1,0,0,1,1,0,1,0,0,1,1],[1,0,0,0,0,0,0,0,0,0,0,1]] }
+  };
+  var info = {
+    uart: ['2 根（TX / RX）', '9600 – 115200', '无，点对点', '起始位 + 8 数据位 + 停止位', 'UART 没有时钟线，双方必须约定同样的波特率；两根信号线要交叉接，并且必须共地。'],
+    i2c: ['2 根（SDA / SCL）', '100 kHz / 400 kHz', '7 位地址，多设备', '起始 + 地址 + ACK + 数据', 'I²C 设备是开漏输出，必须外接 4.7 kΩ 上拉电阻；每个设备有独立地址，两根线可挂多个芯片。'],
+    spi: ['4 根 + N 条片选', '1 – 几十 MHz', '片选 CS 选中', '时钟沿逐位收发', 'SPI 全双工高速，靠 CS 选中从机；主从设备的 CPOL/CPHA 模式必须一致。']
+  };
+  var mode = 'uart', pos = 0, playing = false;
+  function draw() {
+    var s = sigs[mode], n = s.names.length, rowH = 200 / n;
+    var g = '';
+    for (var k = 0; k <= 12; k++) {
+      var x = 45 + k * 55;
+      g += '<path d="M' + x + ' 20V' + (20 + n * rowH) + '" stroke="#eef2f5" stroke-width="1"/>';
+    }
+    grid.innerHTML = g;
+    var html = '';
+    for (var r = 0; r < n; r++) {
+      var yb = 25 + r * rowH, yh = yb - 26, yl = yb + 2, vals = s.rows[r];
+      html += '<text x="8" y="' + (yb - 10) + '" fill="#475569" font-size="14" font-family="monospace">' + s.names[r] + '</text>';
+      var d = 'M45 ' + (vals[0] ? yh : yl);
+      for (var j = 1; j < 12; j++) {
+        var x0 = 45 + (j - 1) * 55, x1 = 45 + j * 55;
+        d += ' L' + x1 + ' ' + (vals[j - 1] ? yh : yl);
+        if (vals[j] !== vals[j - 1]) d += ' L' + x1 + ' ' + (vals[j] ? yh : yl);
+      }
+      d += ' L705 ' + (vals[11] ? yh : yl);
+      html += '<path d="' + d + '" fill="none" stroke="' + (r === 0 ? '#0e7490' : r === 1 ? '#b45309' : r === 2 ? '#7c3aed' : '#64748b') + '" stroke-width="2.5"/>';
+    }
+    sig.innerHTML = html;
+  }
+  function update() {
+    var i = info[mode];
+    wv.textContent = i[0]; sp.textContent = i[1]; ad.textContent = i[2]; fr.textContent = i[3]; note.textContent = i[4];
+    btns.forEach(function (b) { b.className = b.getAttribute('data-b') === mode ? 'active' : ''; });
+    draw();
+  }
+  function tick() {
+    if (!playing) return;
+    pos = pos >= 11 ? 0 : pos + 0.18;
+    cursor.setAttribute('d', 'M' + (45 + pos * 55).toFixed(1) + ' 20V230');
+    requestAnimationFrame(tick);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-b'); update(); }); });
+  play.addEventListener('click', function () {
+    playing = !playing; play.textContent = playing ? '❚❚ 暂停' : '▶ 播放时序';
+    if (playing) requestAnimationFrame(tick);
+  });
+  update();
+})();
+</script>

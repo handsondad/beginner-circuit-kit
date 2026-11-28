@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 课：串联、并联与分压 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 3 / 25 课</span>
+  <span class="quick-jump"><a href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html">‹ 上一课</a><a href="04-%E5%8A%9F%E7%8E%87%E4%B8%8E%E8%83%BD%E9%87%8F%E7%AE%97%E5%8F%91%E7%83%AD%E4%B9%9F%E7%AE%97%E7%BB%AD%E8%88%AA.html">下一课 ›</a></span>
+</nav>
+<h1>第 3 课：串联、并联与分压</h1>
+<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★★☆☆☆ ｜ 预计用时：30–40 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson03-hero.svg" alt="串联与并联电阻示意图"></p>
+<blockquote><p>学完这课，你能把一堆电阻合并成一个等效电阻，也能回答那个经典问题：为什么两个电阻串起来，电压会按比例分配。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 会算串联、并联的等效电阻，并解释为什么公式长这样</li><li>✅ 用分压公式算出任意电阻上的电压</li><li>✅ 知道并联为什么能「分流」，以及家里的灯为什么是并联</li><li>✅ 理解负载效应：分压器接上负载后电压为什么会变</li></ol>
+<hr>
+<h2>3.1 串联：同一股电流，按电阻分压</h2>
+<p>首尾相接、电流只有一条路可走，就是<strong>串联</strong>。两个电阻串起来，等效电阻是两者之和：</p>
+<div class="formula">R<sub>总</sub> = R<sub>1</sub> + R<sub>2</sub> + ⋯ + R<sub>n</sub></div>
+<p>为什么是相加？可以这样想：电流依次穿过每一个电阻，每个电阻都在「拦」它，阻碍自然累加。</p>
+<p>由于串联电流处处相同（<span class="math">I = V<sub>总</sub> / R<sub>总</sub></span>），每个电阻上的电压就是：</p>
+<div class="formula">V<sub>1</sub> = I × R<sub>1</sub> = V<sub>总</sub> × <span class="frac"><span>R<sub>1</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span></div>
+<p>这就是<strong>分压公式</strong>。电阻越大，分到的电压越多。</p>
+<p><strong>算例</strong>：9 V 电源串 1 kΩ 和 2 kΩ。</p>
+<div class="formula">I = <span class="frac"><span>9</span><span>1000 + 2000</span></span> = 3 mA,  V<sub>1</sub> = 3 mA × 1 kΩ = 3 V,  V<sub>2</sub> = 6 V</div>
+<p>两个电压加起来正好 9 V——这不是巧合，是基尔霍夫电压定律（KVL）：绕回路一圈，电压升等于电压降。</p>
+<!-- 交互组件：串联与并联 · 第 3 课 -->
+<div class="wgt wgt-sp" id="wg-sp">
+  <div class="wgt-head"><span>交互实验：串联分压 / 并联分流</span><span class="wgt-badge">切换接法，看电压与电流怎么重新分配</span></div>
+  <div class="wgt-body">
+    <div class="wg-sp-bar">
+      <div class="wg-sp-modes"><button type="button" id="wg-sp-series" class="active">串联</button><button type="button" id="wg-sp-parallel">并联</button></div>
+      <span id="wg-sp-formula" class="wg-sp-formula">R总 = R1 + R2</span>
+    </div>
+    <div class="wg-sp-grid">
+      <div class="wg-sp-ctrl">
+        <label>电源电压 = <b id="wg-sp-v">9.0</b> V<input type="range" id="wg-sp-vin" min="0" max="12" step="0.5" value="9"></label>
+        <label>R1 = <b id="wg-sp-r1">1000</b> Ω<input type="range" id="wg-sp-r1in" min="100" max="10000" step="100" value="1000"></label>
+        <label>R2 = <b id="wg-sp-r2">2000</b> Ω<input type="range" id="wg-sp-r2in" min="100" max="10000" step="100" value="2000"></label>
+        <div class="wg-sp-read">
+          <div><span>等效电阻</span><b id="wg-sp-req">3000 Ω</b></div>
+          <div><span>总电流</span><b id="wg-sp-it">3.00 mA</b></div>
+          <div><span id="wg-sp-l1">R1 电压</span><b id="wg-sp-a1">3.00 V</b></div>
+          <div><span id="wg-sp-l2">R2 电压</span><b id="wg-sp-a2">6.00 V</b></div>
+        </div>
+        <div id="wg-sp-note" class="wg-sp-note">串联时电流相同，电压按电阻比例分配。</div>
+      </div>
+      <div class="wg-sp-vis">
+        <svg viewBox="0 0 330 200" width="100%" role="img" aria-label="串并联电路示意图">
+          <g id="wg-sp-series-g">
+            <path d="M30 60h60M180 60h100V165H30V60" fill="none" stroke="#334155" stroke-width="3"/>
+            <rect x="90" y="48" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+            <rect x="200" y="48" width="60" height="24" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+            <text x="135" y="66" text-anchor="middle" fill="#b45309" font-size="12">R1</text>
+            <text x="230" y="66" text-anchor="middle" fill="#7c3aed" font-size="12">R2</text>
+          </g>
+          <g id="wg-sp-parallel-g" style="display:none">
+            <path d="M30 55h70M190 55h90M30 155h70M190 155h90M30 55v100M280 55v100M100 55v100M190 55v100" fill="none" stroke="#334155" stroke-width="3"/>
+            <rect x="100" y="85" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+            <rect x="100" y="125" width="90" height="24" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+            <text x="145" y="103" text-anchor="middle" fill="#b45309" font-size="12">R1</text>
+            <text x="145" y="143" text-anchor="middle" fill="#7c3aed" font-size="12">R2</text>
+          </g>
+          <g id="wg-sp-dots"></g>
+          <text x="30" y="40" fill="#0e7490" font-size="12">+ <tspan id="wg-sp-sv">9.0</tspan> V</text>
+          <text x="30" y="190" fill="#64748b" font-size="12">GND</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">试试把 R1 和 R2 调成一样：串联时各分一半电压，并联时各分一半电流。这就是两种接法最直观的区别。</p>
+  </div>
+</div>
+<style>
+.wg-sp-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-sp-modes button { margin-right: 6px; }
+.wg-sp-formula { font-family: Consolas, monospace; color: #0e7490; background: #f1f7f9; padding: .3em .7em; border-radius: 7px; font-size: .92em; }
+.wg-sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.wg-sp-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-sp-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wg-sp-ctrl b { color: #0e7490; }
+.wg-sp-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+.wg-sp-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .6em; font-size: .84em; }
+.wg-sp-read span { display: block; color: #66748a; }
+.wg-sp-read b { font-family: Consolas, monospace; font-size: 1.12em; color: #b45309; }
+.wg-sp-note { font-size: .86em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-sp-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-sp-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-sp');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var bs = document.getElementById('wg-sp-series'), bp = document.getElementById('wg-sp-parallel');
+  var vin = document.getElementById('wg-sp-vin'), r1in = document.getElementById('wg-sp-r1in'), r2in = document.getElementById('wg-sp-r2in');
+  var lv = document.getElementById('wg-sp-v'), lr1 = document.getElementById('wg-sp-r1'), lr2 = document.getElementById('wg-sp-r2');
+  var sv = document.getElementById('wg-sp-sv');
+  var req = document.getElementById('wg-sp-req'), it = document.getElementById('wg-sp-it');
+  var l1 = document.getElementById('wg-sp-l1'), l2 = document.getElementById('wg-sp-l2');
+  var a1 = document.getElementById('wg-sp-a1'), a2 = document.getElementById('wg-sp-a2');
+  var note = document.getElementById('wg-sp-note'), formula = document.getElementById('wg-sp-formula');
+  var gs = document.getElementById('wg-sp-series-g'), gp = document.getElementById('wg-sp-parallel-g');
+  var g = document.getElementById('wg-sp-dots'), dots = [], phase = 0, last = 0, mode = 'series';
+  for (var j = 0; j < 14; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3.5'); c.setAttribute('fill', '#0284c7'); g.appendChild(c); dots.push(c);
+  }
+  function calc() {
+    var V = parseFloat(vin.value), r1 = parseFloat(r1in.value), r2 = parseFloat(r2in.value);
+    var re = mode === 'series' ? r1 + r2 : (r1 * r2) / (r1 + r2);
+    var total = V / re * 1000;
+    var v1 = mode === 'series' ? total * r1 / 1000 : V;
+    var v2 = mode === 'series' ? total * r2 / 1000 : V;
+    var i1 = mode === 'series' ? total : V / r1 * 1000;
+    var i2 = mode === 'series' ? total : V / r2 * 1000;
+    return { V: V, r1: r1, r2: r2, re: re, total: total, v1: v1, v2: v2, i1: i1, i2: i2 };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.V.toFixed(1); sv.textContent = s.V.toFixed(1);
+    lr1.textContent = Math.round(s.r1); lr2.textContent = Math.round(s.r2);
+    req.textContent = Math.round(s.re) + ' Ω';
+    it.textContent = s.total.toFixed(2) + ' mA';
+    if (mode === 'series') {
+      l1.textContent = 'R1 电压'; l2.textContent = 'R2 电压';
+      a1.textContent = s.v1.toFixed(2) + ' V'; a2.textContent = s.v2.toFixed(2) + ' V';
+      formula.textContent = 'R总 = R1 + R2 · V1 : V2 = R1 : R2';
+      note.textContent = '串联：同一股电流 ' + s.total.toFixed(2) + ' mA 流过两个电阻，电压按阻值比例分配。';
+      gs.style.display = ''; gp.style.display = 'none';
+    } else {
+      l1.textContent = 'R1 支路电流'; l2.textContent = 'R2 支路电流';
+      a1.textContent = s.i1.toFixed(2) + ' mA'; a2.textContent = s.i2.toFixed(2) + ' mA';
+      formula.textContent = '1/R总 = 1/R1 + 1/R2 · I1 : I2 = R2 : R1';
+      note.textContent = '并联：两支路电压都是 ' + s.V.toFixed(1) + ' V，电流按电导分配，小的电阻分到更多电流。';
+      gs.style.display = 'none'; gp.style.display = '';
+    }
+    bs.className = mode === 'series' ? 'active' : '';
+    bp.className = mode === 'parallel' ? 'active' : '';
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = calc(), speed = Math.min(s.total / 400, 1.2);
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1, x, y;
+      if (mode === 'series') {
+        if (p < 0.28) { x = 30 + p / 0.28 * 60; y = 60; }
+        else if (p < 0.67) { x = 90 + (p - 0.28) / 0.39 * 190; y = 60; }
+        else if (p < 0.8) { x = 280 + (p - 0.67) / 0.13 * 20; y = 60 + (p - 0.67) / 0.13 * 105; }
+        else { x = 300 - (p - 0.8) / 0.2 * 270; y = 165; }
+      } else {
+        if (p < 0.15) { x = 30 + p / 0.15 * 70; y = 55; }
+        else if (p < 0.5) { x = 100 + (p - 0.15) / 0.35 * 180; y = 55; }
+        else { x = 280 - (p - 0.5) / 0.5 * 250; y = 155; }
+      }
+      dots[j].setAttribute('cx', x.toFixed(1)); dots[j].setAttribute('cy', y.toFixed(1));
+      dots[j].setAttribute('opacity', s.V > 0 ? '0.9' : '0.1');
+    }
+    requestAnimationFrame(frame);
+  }
+  bs.addEventListener('click', function () { mode = 'series'; update(); });
+  bp.addEventListener('click', function () { mode = 'parallel'; update(); });
+  vin.addEventListener('input', update); r1in.addEventListener('input', update); r2in.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>
+
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>9 V 电源串 1 kΩ 和 2 kΩ，1 kΩ 电阻上的电压是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 6 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 3 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 4.5 V</button></div>
+  <div class="quiz-exp">电流 I = 9 ÷ 3000 = 3 mA，V₁ = 3 mA × 1 kΩ = 3 V。电阻越大分压越多。</div>
+</div>
+<hr>
+<h2>3.2 并联：同一份电压，按电导分流</h2>
+<p>两个电阻的两端分别接在同一对节点上，就是<strong>并联</strong>。并联等效电阻的倒数等于各支路倒数之和：</p>
+<div class="formula"><span class="frac"><span>1</span><span>R<sub>总</sub></span></span> = <span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>2</sub></span></span></div>
+<p>两个电阻时有个方便的写法：</p>
+<div class="formula">R<sub>总</sub> = <span class="frac"><span>R<sub>1</sub> × R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span></div>
+<p>为什么并联电阻会变小？因为多开了一条路，电流更容易通过。两个相等的电阻并联，等效值正好减半。</p>
+<p>并联时各支路电压相同，电流按电导分配：</p>
+<div class="formula">I<sub>1</sub> = I<sub>总</sub> × <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span></div>
+<p>注意分子是 <strong>R₂</strong> 不是 R₁：电流偏爱阻值小的那条路。这叫<strong>分流公式</strong>，是基尔霍夫电流定律（KCL）的直接结果：流进节点的电流等于流出节点的电流之和。</p>
+<p><strong>算例</strong>：1 kΩ 与 2 kΩ 并联在 9 V 上。</p>
+<div class="formula">R<sub>总</sub> = <span class="frac"><span>1000 × 2000</span><span>3000</span></span> ≈ 667 Ω,  I<sub>1</sub> = 9 mA,  I<sub>2</sub> = 4.5 mA,  I<sub>总</sub> = 13.5 mA</div>
+<blockquote><p><strong>生活里的并联</strong>：家里的灯全是并联在同一对电线上。如果串联，关掉一盏灯全家都黑；并联才能各管各的，而且每盏灯都拿到完整的 220 V。</p></blockquote>
+<hr>
+<h2>3.3 基尔霍夫两条定律：复杂电路的通用武器</h2>
+<p>欧姆定律只能处理单个电阻。遇到复杂网络，用这两条：</p>
+<table><thead><tr><th>定律</th><th>缩写</th><th>内容</th><th>使用场景</th></tr></thead><tbody><tr><td><strong>电流定律</strong></td><td>KCL</td><td>流入节点的电流 = 流出节点的电流</td><td>并联分流、分析节点</td></tr><tr><td><strong>电压定律</strong></td><td>KVL</td><td>回路中电压升之和 = 电压降之和</td><td>串联分压、分析环路</td></tr></tbody></table>
+<p>这两条定律加上欧姆定律，理论上能解任何线性电阻网络。后面学运放（第 11 课）和电桥（第 16 课）时，我们还会反复用它们。</p>
+<hr>
+<h2>3.4 负载效应：分压器不是万能的</h2>
+<p>这一节是「听起来懂了，实际一接就错」的重灾区。</p>
+<p>用两个 10 kΩ 电阻做分压，理论上中点输出 2.5 V。现在把中点接到一个输入电阻只有 10 kΩ 的电路上，会发生什么？</p>
+<p>这个 10 kΩ 输入电阻相当于<strong>并联</strong>在下臂电阻上，下臂从 10 kΩ 变成 <span class="math">10 parallel 10 = 5 kΩ</span>，中点电压变成：</p>
+<div class="formula">V<sub>out</sub> = 5 × <span class="frac"><span>5</span><span>10 + 5</span></span> = 1.67 V</div>
+<p>从 2.5 V 掉到 1.67 V，分压器被「压垮」了。这就是<strong>负载效应</strong>。</p>
+<table><thead><tr><th>解决办法</th><th>怎么做</th><th>代价</th></tr></thead><tbody><tr><td>让分压电阻远小于负载</td><td>用两个 1 kΩ 代替 10 kΩ</td><td>分压器自己耗电变大</td></tr><tr><td>加缓冲器</td><td>中点接电压跟随器（第 11 课）</td><td>多一颗运放</td></tr><tr><td>改用专门基准源</td><td>TL431、REF3030 等</td><td>成本略高</td></tr></tbody></table>
+<blockquote><p><strong>埋伏笔</strong>：第 11 课讲运放跟随器时，你会看到它是怎么「隔离」负载、让分压器恢复准确电压的。</p></blockquote>
+<hr>
+<h2>3.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>串并联公式记反</td><td>把「并联」当成「阻值相加」</td><td>记：串联只有一条路，阻碍累加；并联多条路，阻碍变小</td></tr><tr><td>分压结果加起来不等于电源</td><td>中间抽头接了负载</td><td>检查负载，或加大分压电流（减小电阻）</td></tr><tr><td>并联后电阻比最小的还小</td><td>这是正常现象</td><td>两个 1 kΩ 并联就是 500 Ω，不是 2 kΩ</td></tr><tr><td>多个 LED 直接并联到一颗电阻</td><td>电流分配不均，可能有的过亮烧毁</td><td>每颗 LED 各自串限流电阻</td></tr><tr><td>分压电阻选得太小</td><td>一直有电流流过，电池飞快耗电</td><td>在负载允许下尽量选大阻值，或加跟随器</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>串联相加、并联倒数相加</strong>；串联分压、并联分流。</li><li><strong>分压公式</strong> <span class="math">V<sub>1</sub> = V<sub>总</sub> × R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>)</span>，<strong>分流公式</strong> <span class="math">I<sub>1</sub> = I<sub>总</sub> × R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</span>。</li><li><strong>KCL 管节点电流，KVL 管回路电压</strong>，是解决复杂网络的通用工具。</li><li><strong>负载会改变分压比</strong>：分压器电阻要远小于负载，或用运放跟随器隔离。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 3 个电阻串联、并联的等效阻值</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用分压公式算出两个电阻各自的电压，并用 KVL 校验</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释为什么并联总电阻比最小的支路还小</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说清「负载效应」是什么，以及两种解决办法</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里切换串并联，观察到电流分配的差别</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>到目前为止，我们把电当成「会流动但看不见」的东西。下一课开始算账：电路每秒消耗多少能量？电阻为什么会烫？电池的 2000 mAh 到底能用多久？</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">All About Circuits</span><b>Voltage Divider Circuits</b>
+  <span class="ref-use">分压公式与 KVL 校验</span></a><a class="ref-card" href="https://www.allaboutcircuits.com/technical-articles/resistance-in-parallel-networks" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">All About Circuits</span><b>Resistance in Parallel Networks</b>
+  <span class="ref-use">并联等效电阻与分流关系</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html"><span class="dir">← 上一课</span><span class="ttl">第 2 课：欧姆定律——知道两个量就够</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="04-%E5%8A%9F%E7%8E%87%E4%B8%8E%E8%83%BD%E9%87%8F%E7%AE%97%E5%8F%91%E7%83%AD%E4%B9%9F%E7%AE%97%E7%BB%AD%E8%88%AA.html"><span class="dir">下一课 →</span><span class="ttl">第 4 课：功率与能量——算发热，也算续航</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "03";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

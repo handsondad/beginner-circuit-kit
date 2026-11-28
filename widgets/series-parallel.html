@@ -1,0 +1,141 @@
+<!-- 交互组件：串联与并联 · 第 3 课 -->
+<div class="wgt wgt-sp" id="wg-sp">
+  <div class="wgt-head"><span>交互实验：串联分压 / 并联分流</span><span class="wgt-badge">切换接法，看电压与电流怎么重新分配</span></div>
+  <div class="wgt-body">
+    <div class="wg-sp-bar">
+      <div class="wg-sp-modes"><button type="button" id="wg-sp-series" class="active">串联</button><button type="button" id="wg-sp-parallel">并联</button></div>
+      <span id="wg-sp-formula" class="wg-sp-formula">R总 = R1 + R2</span>
+    </div>
+    <div class="wg-sp-grid">
+      <div class="wg-sp-ctrl">
+        <label>电源电压 = <b id="wg-sp-v">9.0</b> V<input type="range" id="wg-sp-vin" min="0" max="12" step="0.5" value="9"></label>
+        <label>R1 = <b id="wg-sp-r1">1000</b> Ω<input type="range" id="wg-sp-r1in" min="100" max="10000" step="100" value="1000"></label>
+        <label>R2 = <b id="wg-sp-r2">2000</b> Ω<input type="range" id="wg-sp-r2in" min="100" max="10000" step="100" value="2000"></label>
+        <div class="wg-sp-read">
+          <div><span>等效电阻</span><b id="wg-sp-req">3000 Ω</b></div>
+          <div><span>总电流</span><b id="wg-sp-it">3.00 mA</b></div>
+          <div><span id="wg-sp-l1">R1 电压</span><b id="wg-sp-a1">3.00 V</b></div>
+          <div><span id="wg-sp-l2">R2 电压</span><b id="wg-sp-a2">6.00 V</b></div>
+        </div>
+        <div id="wg-sp-note" class="wg-sp-note">串联时电流相同，电压按电阻比例分配。</div>
+      </div>
+      <div class="wg-sp-vis">
+        <svg viewBox="0 0 330 200" width="100%" role="img" aria-label="串并联电路示意图">
+          <g id="wg-sp-series-g">
+            <path d="M30 60h60M180 60h100V165H30V60" fill="none" stroke="#334155" stroke-width="3"/>
+            <rect x="90" y="48" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+            <rect x="200" y="48" width="60" height="24" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+            <text x="135" y="66" text-anchor="middle" fill="#b45309" font-size="12">R1</text>
+            <text x="230" y="66" text-anchor="middle" fill="#7c3aed" font-size="12">R2</text>
+          </g>
+          <g id="wg-sp-parallel-g" style="display:none">
+            <path d="M30 55h70M190 55h90M30 155h70M190 155h90M30 55v100M280 55v100M100 55v100M190 55v100" fill="none" stroke="#334155" stroke-width="3"/>
+            <rect x="100" y="85" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+            <rect x="100" y="125" width="90" height="24" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+            <text x="145" y="103" text-anchor="middle" fill="#b45309" font-size="12">R1</text>
+            <text x="145" y="143" text-anchor="middle" fill="#7c3aed" font-size="12">R2</text>
+          </g>
+          <g id="wg-sp-dots"></g>
+          <text x="30" y="40" fill="#0e7490" font-size="12">+ <tspan id="wg-sp-sv">9.0</tspan> V</text>
+          <text x="30" y="190" fill="#64748b" font-size="12">GND</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">试试把 R1 和 R2 调成一样：串联时各分一半电压，并联时各分一半电流。这就是两种接法最直观的区别。</p>
+  </div>
+</div>
+<style>
+.wg-sp-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-sp-modes button { margin-right: 6px; }
+.wg-sp-formula { font-family: Consolas, monospace; color: #0e7490; background: #f1f7f9; padding: .3em .7em; border-radius: 7px; font-size: .92em; }
+.wg-sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.wg-sp-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-sp-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wg-sp-ctrl b { color: #0e7490; }
+.wg-sp-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+.wg-sp-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .6em; font-size: .84em; }
+.wg-sp-read span { display: block; color: #66748a; }
+.wg-sp-read b { font-family: Consolas, monospace; font-size: 1.12em; color: #b45309; }
+.wg-sp-note { font-size: .86em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-sp-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-sp-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-sp');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var bs = document.getElementById('wg-sp-series'), bp = document.getElementById('wg-sp-parallel');
+  var vin = document.getElementById('wg-sp-vin'), r1in = document.getElementById('wg-sp-r1in'), r2in = document.getElementById('wg-sp-r2in');
+  var lv = document.getElementById('wg-sp-v'), lr1 = document.getElementById('wg-sp-r1'), lr2 = document.getElementById('wg-sp-r2');
+  var sv = document.getElementById('wg-sp-sv');
+  var req = document.getElementById('wg-sp-req'), it = document.getElementById('wg-sp-it');
+  var l1 = document.getElementById('wg-sp-l1'), l2 = document.getElementById('wg-sp-l2');
+  var a1 = document.getElementById('wg-sp-a1'), a2 = document.getElementById('wg-sp-a2');
+  var note = document.getElementById('wg-sp-note'), formula = document.getElementById('wg-sp-formula');
+  var gs = document.getElementById('wg-sp-series-g'), gp = document.getElementById('wg-sp-parallel-g');
+  var g = document.getElementById('wg-sp-dots'), dots = [], phase = 0, last = 0, mode = 'series';
+  for (var j = 0; j < 14; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3.5'); c.setAttribute('fill', '#0284c7'); g.appendChild(c); dots.push(c);
+  }
+  function calc() {
+    var V = parseFloat(vin.value), r1 = parseFloat(r1in.value), r2 = parseFloat(r2in.value);
+    var re = mode === 'series' ? r1 + r2 : (r1 * r2) / (r1 + r2);
+    var total = V / re * 1000;
+    var v1 = mode === 'series' ? total * r1 / 1000 : V;
+    var v2 = mode === 'series' ? total * r2 / 1000 : V;
+    var i1 = mode === 'series' ? total : V / r1 * 1000;
+    var i2 = mode === 'series' ? total : V / r2 * 1000;
+    return { V: V, r1: r1, r2: r2, re: re, total: total, v1: v1, v2: v2, i1: i1, i2: i2 };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.V.toFixed(1); sv.textContent = s.V.toFixed(1);
+    lr1.textContent = Math.round(s.r1); lr2.textContent = Math.round(s.r2);
+    req.textContent = Math.round(s.re) + ' Ω';
+    it.textContent = s.total.toFixed(2) + ' mA';
+    if (mode === 'series') {
+      l1.textContent = 'R1 电压'; l2.textContent = 'R2 电压';
+      a1.textContent = s.v1.toFixed(2) + ' V'; a2.textContent = s.v2.toFixed(2) + ' V';
+      formula.textContent = 'R总 = R1 + R2 · V1 : V2 = R1 : R2';
+      note.textContent = '串联：同一股电流 ' + s.total.toFixed(2) + ' mA 流过两个电阻，电压按阻值比例分配。';
+      gs.style.display = ''; gp.style.display = 'none';
+    } else {
+      l1.textContent = 'R1 支路电流'; l2.textContent = 'R2 支路电流';
+      a1.textContent = s.i1.toFixed(2) + ' mA'; a2.textContent = s.i2.toFixed(2) + ' mA';
+      formula.textContent = '1/R总 = 1/R1 + 1/R2 · I1 : I2 = R2 : R1';
+      note.textContent = '并联：两支路电压都是 ' + s.V.toFixed(1) + ' V，电流按电导分配，小的电阻分到更多电流。';
+      gs.style.display = 'none'; gp.style.display = '';
+    }
+    bs.className = mode === 'series' ? 'active' : '';
+    bp.className = mode === 'parallel' ? 'active' : '';
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = calc(), speed = Math.min(s.total / 400, 1.2);
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1, x, y;
+      if (mode === 'series') {
+        if (p < 0.28) { x = 30 + p / 0.28 * 60; y = 60; }
+        else if (p < 0.67) { x = 90 + (p - 0.28) / 0.39 * 190; y = 60; }
+        else if (p < 0.8) { x = 280 + (p - 0.67) / 0.13 * 20; y = 60 + (p - 0.67) / 0.13 * 105; }
+        else { x = 300 - (p - 0.8) / 0.2 * 270; y = 165; }
+      } else {
+        if (p < 0.15) { x = 30 + p / 0.15 * 70; y = 55; }
+        else if (p < 0.5) { x = 100 + (p - 0.15) / 0.35 * 180; y = 55; }
+        else { x = 280 - (p - 0.5) / 0.5 * 250; y = 155; }
+      }
+      dots[j].setAttribute('cx', x.toFixed(1)); dots[j].setAttribute('cy', y.toFixed(1));
+      dots[j].setAttribute('opacity', s.V > 0 ? '0.9' : '0.1');
+    }
+    requestAnimationFrame(frame);
+  }
+  bs.addEventListener('click', function () { mode = 'series'; update(); });
+  bp.addEventListener('click', function () { mode = 'parallel'; update(); });
+  vin.addEventListener('input', update); r1in.addEventListener('input', update); r2in.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>

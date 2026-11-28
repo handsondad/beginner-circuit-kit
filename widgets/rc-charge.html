@@ -1,0 +1,127 @@
+<!-- 交互组件：RC 充放电 · 第 5 课 -->
+<div class="wgt wgt-rc" id="wg-rc">
+  <div class="wgt-head"><span>交互实验：电容充放电实验台</span><span class="wgt-badge">拨开关，看指数曲线和电流怎么变</span></div>
+  <div class="wgt-body">
+    <div class="wg-rc-bar">
+      <button type="button" id="wg-rc-charge" class="active">充电</button>
+      <button type="button" id="wg-rc-discharge">放电</button>
+      <button type="button" id="wg-rc-reset">重新开始</button>
+      <span id="wg-rc-tau" class="wg-rc-tau">τ = 1.00 s</span>
+    </div>
+    <div class="wg-rc-grid">
+      <div class="wg-rc-ctrl">
+        <label>电源电压 = <b id="wg-rc-v">5.0</b> V<input type="range" id="wg-rc-vin" min="1" max="12" step="0.5" value="5"></label>
+        <label>电阻 R = <b id="wg-rc-r">10.0</b> kΩ<input type="range" id="wg-rc-rin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-rc-c">100</b> µF<input type="range" id="wg-rc-cin" min="1" max="470" step="1" value="100"></label>
+        <div class="wg-rc-read">
+          <div><span>电容电压 Vc</span><b id="wg-rc-vc">0.00 V</b></div>
+          <div><span>回路电流 I</span><b id="wg-rc-cur">0.50 mA</b></div>
+          <div><span>已过时间</span><b id="wg-rc-time">0.00 s</b></div>
+          <div><span>进度</span><b id="wg-rc-pct">0 %</b></div>
+        </div>
+        <div id="wg-rc-note" class="wg-rc-note">刚开始充电，电流最大，电容电压从零开始上升。</div>
+      </div>
+      <div class="wg-rc-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="电容充电曲线">
+          <path d="M40 12V135M40 135H305" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-rc-target" d="M40 30H305" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="2"/>
+          <path id="wg-rc-curve" d="M40 135" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+          <circle id="wg-rc-dot" cx="40" cy="135" r="5" fill="#b45309"/>
+          <path d="M40 82H305" stroke="#cbd5e1" stroke-dasharray="3 4" stroke-width="1"/>
+          <text x="44" y="27" fill="#0e7490" font-size="11">电源电压</text>
+          <text x="44" y="79" fill="#94a3b8" font-size="10">63%</text>
+          <text x="310" y="16" fill="#64748b" font-size="11">Vc</text>
+          <text x="285" y="152" fill="#64748b" font-size="11">t</text>
+        </svg>
+        <svg viewBox="0 0 320 80" width="100%" role="img" aria-label="RC 串联电路">
+          <path d="M25 40h90M205 40h90M25 40v25h270V40" fill="none" stroke="#334155" stroke-width="3"/>
+          <rect x="115" y="28" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="160" y="46" text-anchor="middle" fill="#b45309" font-size="12">R</text>
+          <path d="M205 22v36M219 22v36" stroke="#7c3aed" stroke-width="4"/>
+          <text x="240" y="30" fill="#7c3aed" font-size="12">C</text>
+          <rect id="wg-rc-fill" x="206" y="58" width="0" height="7" fill="#7c3aed" opacity=".65"/>
+          <text x="25" y="30" fill="#0e7490" font-size="12">+ V</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">拖动 R 或 C 会改变时间常数。把 R 调大 10 倍，曲线会明显变缓——这就是「时间常数决定快慢」。</p>
+  </div>
+</div>
+<style>
+.wg-rc-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-rc-tau { margin-left: auto; font-family: Consolas, monospace; color: #7c3aed; background: #f4f1fd; border-radius: 7px; padding: .3em .7em; font-size: .92em; }
+.wg-rc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-rc-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-rc-ctrl input { width: 100%; margin-top: 4px; accent-color: #7c3aed; }
+.wg-rc-ctrl b { color: #7c3aed; }
+.wg-rc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-rc-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-rc-read span { display: block; color: #66748a; }
+.wg-rc-read b { font-family: Consolas, monospace; font-size: 1.1em; color: #b45309; }
+.wg-rc-note { margin-top: 10px; font-size: .85em; background: #f4f1fd; color: #5b21b6; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-rc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-rc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-rc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-rc-vin'), rin = document.getElementById('wg-rc-rin'), cin = document.getElementById('wg-rc-cin');
+  var bc = document.getElementById('wg-rc-charge'), bd = document.getElementById('wg-rc-discharge'), br = document.getElementById('wg-rc-reset');
+  var lv = document.getElementById('wg-rc-v'), lr = document.getElementById('wg-rc-r'), lc = document.getElementById('wg-rc-c');
+  var ltau = document.getElementById('wg-rc-tau'), lvc = document.getElementById('wg-rc-vc'), lcur = document.getElementById('wg-rc-cur');
+  var ltime = document.getElementById('wg-rc-time'), lpct = document.getElementById('wg-rc-pct'), note = document.getElementById('wg-rc-note');
+  var target = document.getElementById('wg-rc-target'), curve = document.getElementById('wg-rc-curve');
+  var dot = document.getElementById('wg-rc-dot'), fill = document.getElementById('wg-rc-fill');
+  var t = 0, mode = 'charge', last = 0;
+  function tau() { return parseFloat(rin.value) * 1000 * parseFloat(cin.value) / 1000000; }
+  function reset() { t = 0; }
+  function vc() {
+    var V = parseFloat(vin.value), T = tau();
+    return mode === 'charge' ? V * (1 - Math.exp(-t / T)) : V * Math.exp(-t / T);
+  }
+  function update() {
+    var V = parseFloat(vin.value), T = tau(), v = vc();
+    var i = Math.abs(V - v) / (parseFloat(rin.value) * 1000) * 1000;
+    lv.textContent = V.toFixed(1); lr.textContent = parseFloat(rin.value).toFixed(1);
+    lc.textContent = Math.round(parseFloat(cin.value));
+    ltau.textContent = 'τ = ' + T.toFixed(2) + ' s';
+    lvc.textContent = v.toFixed(2) + ' V';
+    lcur.textContent = i.toFixed(3) + ' mA';
+    ltime.textContent = t.toFixed(2) + ' s';
+    lpct.textContent = Math.round(v / V * 100) + ' %';
+    var yTop = 135 - v / V * 105;
+    target.setAttribute('d', 'M40 ' + (135 - 105).toFixed(1) + 'H305');
+    var d = 'M40 135';
+    for (var j = 1; j <= 40; j++) {
+      var tt = Math.min(t, T * 5) * j / 40;
+      var vv = mode === 'charge' ? V * (1 - Math.exp(-tt / T)) : V * Math.exp(-tt / T);
+      d += ' L' + (40 + j / 40 * 260).toFixed(1) + ' ' + (135 - vv / V * 105).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    var px = 40 + Math.min(t / (T * 5), 1) * 260;
+    dot.setAttribute('cx', px.toFixed(1)); dot.setAttribute('cy', Math.min(yTop, 135).toFixed(1));
+    fill.setAttribute('width', (v / V * 13).toFixed(1));
+    var ratio = t / T;
+    note.textContent = mode === 'charge'
+      ? (ratio < 1 ? '充电中：电流随电压上升而减小，1τ 时达到 63%。' : (ratio < 5 ? '已过 ' + ratio.toFixed(1) + 'τ，曲线越来越平，充电接近完成。' : '已过 5τ，可认为充满，电流接近零。'))
+      : (ratio < 1 ? '放电中：电压按指数下降，1τ 后只剩 37%。' : (ratio < 5 ? '已过 ' + ratio.toFixed(1) + 'τ，电压继续衰减。' : '已过 5τ，电容基本放空。'));
+    bc.className = mode === 'charge' ? 'active' : '';
+    bd.className = mode === 'discharge' ? 'active' : '';
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    if (t < tau() * 5) { t += dt; update(); }
+    requestAnimationFrame(frame);
+  }
+  bc.addEventListener('click', function () { mode = 'charge'; reset(); update(); });
+  bd.addEventListener('click', function () { mode = 'discharge'; t = 0; update(); });
+  br.addEventListener('click', function () { reset(); update(); });
+  vin.addEventListener('input', function () { reset(); update(); });
+  rin.addEventListener('input', function () { reset(); update(); });
+  cin.addEventListener('input', function () { reset(); update(); });
+  update(); requestAnimationFrame(frame);
+})();
+</script>

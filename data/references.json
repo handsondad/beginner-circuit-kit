@@ -1,0 +1,121 @@
+{
+  "verified": "2026-11-29",
+  "note": "本文件是全站引用的唯一数据源。构建时由 tools/render.js 自动注入每课页尾，并生成独立的《权威参考与校验说明》页。",
+  "global": [
+    { "org": "All About Circuits", "title": "Lessons in Electric Circuits（免费电路教材，六卷）", "url": "https://www.allaboutcircuits.com/textbook/", "use": "直流、交流、半导体、数字电路基础概念与公式的交叉核对" },
+    { "org": "Analog Devices", "title": "EngineerZone / Mini Tutorials", "url": "https://www.analog.com/en/resources/tutorials.html", "use": "运放、ADC/DAC、电源与信号链的工程实践资料" },
+    { "org": "Texas Instruments", "title": "Precision Labs / 应用报告库", "url": "https://www.ti.com/video/series/precision-labs.html", "use": "电源拓扑、放大器与数据转换的权威设计方法" },
+    { "org": "NXP", "title": "UM10204 · I²C-bus specification and user manual (Rev.7)", "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf", "use": "I²C 物理层、地址、模式与上拉电阻计算的原始规范" },
+    { "org": "National Instruments", "title": "Sensor Fundamentals", "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/", "use": "传感器类型、电桥测量与信号调理" },
+    { "org": "清华大学出版社", "title": "《数字电子技术基础》样章（第 5 章）", "url": "http://www.tup.tsinghua.edu.cn/upload/books/yz/103160-01.pdf", "use": "LED 限流电阻公式 R=(Vs−Vf)/If 的中文教材依据" },
+    { "org": "ROHM", "title": "低侧开关的设计｜NPN 晶体管的电路设计", "url": "https://techweb.rohm.com.tw/?p=26705", "use": "三极管强制 β（βforced = 10–20）确保饱和的厂商设计指南" },
+    { "org": "维基百科", "title": "Electrical engineering 词条入口", "url": "https://en.wikipedia.org/wiki/Electrical_engineering", "use": "术语、公式与数值的快速交叉核对（不作为唯一依据）" }
+  ],
+  "lessons": {
+    "01": [
+      { "org": "All About Circuits", "title": "直流电路教材 · 第 1 章 基本概念", "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-1/electric-potential/", "use": "电位、电压、电流与接地的定义" },
+      { "org": "Wikipedia", "title": "Electric current", "url": "https://en.wikipedia.org/wiki/Electric_current", "use": "电流方向与闭合回路的通用表述" }
+    ],
+    "02": [
+      { "org": "All About Circuits", "title": "Ohm's Law", "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/ohms-law/", "use": "V=IR 及功率变形式的教材推导" },
+      { "org": "清华大学出版社", "title": "《数字电子技术基础》样章 5.1", "url": "http://www.tup.tsinghua.edu.cn/upload/books/yz/103160-01.pdf", "use": "R=(Vs−Vf)/If 与 20 mA 典型工作电流" }
+    ],
+    "03": [
+      { "org": "All About Circuits", "title": "Voltage Divider Circuits", "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/", "use": "分压公式与 KVL 校验" },
+      { "org": "All About Circuits", "title": "Resistance in Parallel Networks", "url": "https://www.allaboutcircuits.com/technical-articles/resistance-in-parallel-networks", "use": "并联等效电阻与分流关系" }
+    ],
+    "04": [
+      { "org": "All About Circuits", "title": "Power and Circuit Power", "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-4/power-circuit-power/", "use": "P=VI、P=I²R 与能量守恒" },
+      { "org": "Wikipedia", "title": "Battery capacity", "url": "https://en.wikipedia.org/wiki/Battery_capacity", "use": "mAh 与 Wh 的换算及续航估算口径" }
+    ],
+    "05": [
+      { "org": "Wikipedia", "title": "RC time constant", "url": "https://en.wikipedia.org/wiki/RC_time_constant", "use": "τ=RC、1τ=63.2%、5τ=99.3% 的阈值表" },
+      { "org": "Analog Devices", "title": "ADALM1000 SMU 培训主题 4：RC 电路的瞬态响应", "url": "https://ez.analog.com/cn/a/articlecollection/AR3385/adalm1000-smu-4-rc", "use": "4τ≈98%、5τ 进入稳态的厂商实验说明" }
+    ],
+    "06": [
+      { "org": "Wikipedia", "title": "Inductor / Flyback diode", "url": "https://en.wikipedia.org/wiki/Flyback_diode", "use": "V=L·di/dt 与续流二极管的钳位原理" },
+      { "org": "Diotec", "title": "Free-Wheeling Diodes for Inductive-Load Switches", "url": "https://diotec.com/cn/application-notes/details/free-wheeling-diodes-for-inductive-load-switches-in-motors-and-relays-31-dc24105f.html", "use": "继电器/电机线圈必须使用续流二极管的厂商应用笔记" }
+    ],
+    "07": [
+      { "org": "Wikipedia", "title": "Root mean square", "url": "https://en.wikipedia.org/wiki/Root_mean_square", "use": "有效值定义及正弦波 Vrms=Vp/√2" },
+      { "org": "Wikipedia", "title": "RC circuit", "url": "https://en.wikipedia.org/wiki/RC_circuit", "use": "容抗、截止频率与 −3 dB 点" },
+      { "org": "All About Circuits", "title": "Alternating Current waveforms", "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-1/ac-waveforms/", "use": "周期、频率、相位与波形参数" }
+    ],
+    "08": [
+      { "org": "Wikipedia", "title": "LED / Diode", "url": "https://en.wikipedia.org/wiki/Light-emitting_diode", "use": "LED 伏安特性与颜色对应的正向压降范围" },
+      { "org": "清华大学出版社", "title": "《数字电子技术基础》样章 5.1", "url": "http://www.tup.tsinghua.edu.cn/upload/books/yz/103160-01.pdf", "use": "限流电阻公式与极性识别" }
+    ],
+    "09": [
+      { "org": "ROHM", "title": "低侧开关的设计｜NPN 晶体管的电路设计", "url": "https://techweb.rohm.com.tw/?p=26705", "use": "强制 β=10–20 的饱和裕量设计法；本节已按此修正" },
+      { "org": "Wikipedia", "title": "Bipolar junction transistor", "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor", "use": "截止/放大/饱和三种工作区定义" }
+    ],
+    "10": [
+      { "org": "Infineon", "title": "IRLZ44N Logic Level N-Channel Power MOSFET Datasheet", "url": "https://www.infineon.com/dgdl/Infineon-IRLZ44N-DataSheet-v01_01-EN.pdf", "use": "逻辑电平 MOSFET 的 Vgs(th) 与 Rds(on) 测试条件" },
+      { "org": "Wikipedia", "title": "MOSFET", "url": "https://en.wikipedia.org/wiki/MOSFET", "use": "栅极绝缘、增强型沟道与寄生电容" }
+    ],
+    "11": [
+      { "org": "Analog Devices", "title": "MT-213: Inverting Amplifier", "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-213.pdf", "use": "Vout=−(R2/R1)Vin 与虚地的成立条件" },
+      { "org": "University of Pennsylvania", "title": "Opamp Golden Rules and Real-World Behavior", "url": "http://www.hep.upenn.edu/Classes/Phys364_fall19/reading/p364_fall19_reading_06_opamps_2_bill_ashmanskas.pdf", "use": "两条黄金法则的推导与非理想限制" }
+    ],
+    "12": [
+      { "org": "Texas Instruments", "title": "SLVA477: Basic Calculation of a Buck Converter's Power Stage", "url": "https://www.ti.com/lit/an/slva477/slva477.pdf", "use": "D=Vout/Vin（理想 CCM）及非理想占空比修正；本节已按此补充" },
+      { "org": "Texas Instruments", "title": "Buck Converters (SLVAFJ5)", "url": "https://ti.com/lit/pdf/SLVAFJ5", "use": "非同步 Buck 的能量传递与续流过程" }
+    ],
+    "13": [
+      { "org": "All About Circuits", "title": "Digital Circuits textbook", "url": "https://www.allaboutcircuits.com/textbook/digital/", "use": "逻辑门、真值表与数字电平" },
+      { "org": "Wikipedia", "title": "Logic gate", "url": "https://en.wikipedia.org/wiki/Logic_gate", "use": "NAND 的逻辑完备性" }
+    ],
+    "14": [
+      { "org": "Wikipedia", "title": "Nyquist–Shannon sampling theorem", "url": "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem", "use": "采样率 > 2×带宽 与混叠" },
+      { "org": "Wikipedia", "title": "Pulse-width modulation", "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation", "use": "占空比与平均电压的关系" }
+    ],
+    "15": [
+      { "org": "NXP", "title": "UM10204 · I²C-bus specification and user manual", "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf", "use": "开漏、7 位地址、100/400 kHz 与 Rp(min)/Rp(max) 计算；本节已按此补充" },
+      { "org": "Wikipedia", "title": "Serial Peripheral Interface", "url": "https://en.wikipedia.org/wiki/Serial_Peripheral_Interface", "use": "SPI 四线、CPOL/CPHA 四种模式" },
+      { "org": "Wikipedia", "title": "UART", "url": "https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter", "use": "起始位/数据位/校验位/停止位帧结构" }
+    ],
+    "16": [
+      { "org": "National Instruments", "title": "使用应变计进行应变测量", "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html", "use": "惠斯通电桥平衡条件与 1/4、半桥、全桥配置" },
+      { "org": "Texas Instruments", "title": "INA128 仪用放大器数据手册", "url": "https://www.ti.com/lit/ds/symlink/ina128.pdf", "use": "G=1+50k/RG、高输入阻抗与高 CMRR" }
+    ],
+    "17": [
+      { "org": "All About Circuits", "title": "Schematic Symbols", "url": "https://www.allaboutcircuits.com/textbook/reference/chpt-2/schematic-symbols/", "use": "IEEE/ANSI 原理图符号与命名" },
+      { "org": "Texas Instruments", "title": "LM358 数据手册", "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf", "use": "绝对最大额定值、推荐工作条件与典型应用" }
+    ],
+    "18": [
+      { "org": "IPC", "title": "PCB Design Standards (IPC-2221 / IPC-7351)", "url": "https://www.ipc.org/", "use": "线宽/温升、封装与可制造性标准入口" },
+      { "org": "Wikipedia", "title": "Printed circuit board", "url": "https://en.wikipedia.org/wiki/Printed_circuit_board", "use": "层、焊盘、过孔与阻焊的定义" }
+    ],
+    "19": [
+      { "org": "Littelfuse", "title": "Circuit Protection Resources", "url": "https://www.littelfuse.com/", "use": "保险丝、PTC、TVS 与 ESD 防护选型" },
+      { "org": "Wikipedia", "title": "Transient-voltage-suppression diode", "url": "https://en.wikipedia.org/wiki/Transient-voltage-suppression_diode", "use": "TVS 雪崩钳位与浪涌吸收原理" }
+    ],
+    "20": [
+      { "org": "Wikipedia", "title": "LC circuit", "url": "https://en.wikipedia.org/wiki/LC_circuit", "use": "f0=1/(2π√LC) 与能量交换" },
+      { "org": "Wikipedia", "title": "Q factor", "url": "https://en.wikipedia.org/wiki/Q_factor", "use": "品质因数、带宽与谐振峰的关系" }
+    ],
+    "21": [
+      { "org": "Wikipedia", "title": "Fourier transform", "url": "https://en.wikipedia.org/wiki/Fourier_transform", "use": "时域/频域变换与频谱概念" },
+      { "org": "Wikipedia", "title": "Decibel", "url": "https://en.wikipedia.org/wiki/Decibel", "use": "dB=20log10(V2/V1) 与 −3 dB 的含义" },
+      { "org": "Keysight", "title": "Oscilloscope Fundamentals", "url": "https://www.keysight.com/", "use": "示波器带宽、探头与触发的工程资料入口" }
+    ],
+    "22": [
+      { "org": "Wikipedia", "title": "Flip-flop (electronics)", "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)", "use": "RS/D/JK 触发器与时序逻辑基础" },
+      { "org": "Wikipedia", "title": "Adder (electronics)", "url": "https://en.wikipedia.org/wiki/Adder_(electronics)", "use": "半加器/全加器与进位链" }
+    ],
+    "23": [
+      { "org": "Texas Instruments", "title": "NE555 Precision Timer Datasheet", "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf", "use": "无稳态/单稳态接法与定时公式" },
+      { "org": "Wikipedia", "title": "555 timer IC", "url": "https://en.wikipedia.org/wiki/555_timer_IC", "use": "555 内部结构与典型应用" }
+    ],
+    "24": [
+      { "org": "Wikipedia", "title": "CAN bus", "url": "https://en.wikipedia.org/wiki/CAN_bus", "use": "差分信号、仲裁与终端电阻" },
+      { "org": "Wikipedia", "title": "RS-485", "url": "https://en.wikipedia.org/wiki/RS-485", "use": "多点差分总线与长距离通信" },
+      { "org": "USB Implementers Forum", "title": "USB 2.0 Specification", "url": "https://www.usb.org/document-library/usb-20-specification", "use": "USB 分层协议与电气规范的原始出处" }
+    ],
+    "25": [
+      { "org": "Wikipedia", "title": "Antenna (radio)", "url": "https://en.wikipedia.org/wiki/Antenna_(radio)", "use": "增益、极化、λ/4 天线与谐振长度" },
+      { "org": "Wikipedia", "title": "Transmission line", "url": "https://en.wikipedia.org/wiki/Transmission_line", "use": "特性阻抗、反射与驻波比" },
+      { "org": "Wikipedia", "title": "Radio frequency modulation", "url": "https://en.wikipedia.org/wiki/Frequency_modulation", "use": "调制方式与频谱占用" }
+    ]
+  }
+}

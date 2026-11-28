@@ -1,0 +1,126 @@
+<!-- 交互组件：电感与续流 · 第 6 课 -->
+<div class="wgt wgt-ind" id="wg-ind">
+  <div class="wgt-head"><span>交互实验：电感断电时会发生什么</span><span class="wgt-badge">拨开关，看反向电压尖峰</span></div>
+  <div class="wgt-body">
+    <div class="wg-ind-bar">
+      <button type="button" id="wg-ind-on">闭合开关</button>
+      <button type="button" id="wg-ind-off" class="active">断开开关</button>
+      <button type="button" id="wg-ind-diode">续流二极管：开</button>
+    </div>
+    <div class="wg-ind-grid">
+      <div class="wg-ind-ctrl">
+        <label>电感 L = <b id="wg-ind-l">10</b> mH<input type="range" id="wg-ind-lin" min="1" max="100" step="1" value="10"></label>
+        <label>线圈电阻 R = <b id="wg-ind-r">50</b> Ω<input type="range" id="wg-ind-rin" min="10" max="200" step="5" value="50"></label>
+        <label>供电电压 = <b id="wg-ind-v">12</b> V<input type="range" id="wg-ind-vin" min="3" max="24" step="1" value="12"></label>
+        <div class="wg-ind-read">
+          <div><span>稳态电流</span><b id="wg-ind-i">240 mA</b></div>
+          <div><span>储存能量</span><b id="wg-ind-e">0.29 mJ</b></div>
+          <div><span>当前电感电流</span><b id="wg-ind-ci">0 mA</b></div>
+          <div><span>线圈电压</span><b id="wg-ind-cv">0 V</b></div>
+        </div>
+        <div id="wg-ind-note" class="wg-ind-note">开关断开，电流为零。</div>
+      </div>
+      <div class="wg-ind-vis">
+        <svg viewBox="0 0 330 155" width="100%" role="img" aria-label="继电器线圈与续流二极管">
+          <path d="M30 55h80M190 55h80M30 55v70h270V55" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M110 55c0-18 14-18 14 0s14 18 14 0 14-18 14 0 14 18 14 0 14-18 14 0 14 18 14 0" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path d="M250 45v20M265 45v20" stroke="#b45309" stroke-width="4"/>
+          <path id="wg-ind-diode-path" d="M280 95v30M292 95v30" stroke="#7c3aed" stroke-width="3" fill="none"/>
+          <path d="M280 118l12-8v16z" fill="#7c3aed" opacity=".25"/>
+          <text x="150" y="35" text-anchor="middle" fill="#0f766e" font-size="13">线圈 L</text>
+          <text x="255" y="35" text-anchor="middle" fill="#b45309" font-size="13">开关</text>
+          <text x="286" y="140" text-anchor="middle" fill="#7c3aed" font-size="12">D</text>
+          <text x="30" y="45" fill="#0e7490" font-size="12">+ <tspan id="wg-ind-sv">12</tspan> V</text>
+        </svg>
+        <svg viewBox="0 0 330 120" width="100%" role="img" aria-label="电感电流与反向电压波形">
+          <path d="M35 10V95M35 95H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ind-curve" d="M35 95H310" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="wg-ind-spike" d="M35 90H310" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <text x="315" y="16" fill="#64748b" font-size="11">V</text>
+          <text x="40" y="24" fill="#0f766e" font-size="11">电流 iL</text>
+          <text x="40" y="42" fill="#be123c" font-size="11">电压 vL</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">续流二极管关闭时，开关断开会让电流在极短时间内趋近零，产生高压尖峰；打开后电流沿二极管回路慢慢衰减，尖峰被钳位在约 0.7 V。</p>
+  </div>
+</div>
+<style>
+.wg-ind-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.wg-ind-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-ind-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-ind-ctrl input { width: 100%; margin-top: 4px; accent-color: #0f766e; }
+.wg-ind-ctrl b { color: #0f766e; }
+.wg-ind-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-ind-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-ind-read span { display: block; color: #66748a; }
+.wg-ind-read b { font-family: Consolas, monospace; font-size: 1.08em; color: #b45309; }
+.wg-ind-note { margin-top: 10px; font-size: .85em; background: #fff4e5; color: #b45309; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-ind-note.safe { background: #e8f5f2; color: #0f766e; }
+.wg-ind-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-ind-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ind');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var bon = document.getElementById('wg-ind-on'), boff = document.getElementById('wg-ind-off'), bdiag = document.getElementById('wg-ind-diode');
+  var lin = document.getElementById('wg-ind-lin'), rin = document.getElementById('wg-ind-rin'), vin = document.getElementById('wg-ind-vin');
+  var ll = document.getElementById('wg-ind-l'), lr = document.getElementById('wg-ind-r'), lv = document.getElementById('wg-ind-v');
+  var sv = document.getElementById('wg-ind-sv');
+  var i0 = document.getElementById('wg-ind-i'), ie = document.getElementById('wg-ind-e');
+  var ci = document.getElementById('wg-ind-ci'), cv = document.getElementById('wg-ind-cv'), note = document.getElementById('wg-ind-note');
+  var curve = document.getElementById('wg-ind-curve'), spike = document.getElementById('wg-ind-spike');
+  var diode = document.getElementById('wg-ind-diode-path');
+  var closed = false, withDiode = true, cur = 0, peak = 0, last = 0;
+  function params() {
+    return { L: parseFloat(lin.value) / 1000, R: parseFloat(rin.value), V: parseFloat(vin.value) };
+  }
+  function update() {
+    var p = params(), steady = p.V / p.R;
+    ll.textContent = Math.round(p.L * 1000); lr.textContent = p.R; lv.textContent = p.V;
+    sv.textContent = p.V;
+    i0.textContent = Math.round(steady * 1000) + ' mA';
+    ie.textContent = (0.5 * p.L * steady * steady * 1000).toFixed(2) + ' mJ';
+    ci.textContent = Math.round(cur * 1000) + ' mA';
+    cv.textContent = Math.round(peak) + ' V';
+    bon.className = closed ? 'active' : '';
+    boff.className = closed ? '' : 'active';
+    bdiag.textContent = '续流二极管：' + (withDiode ? '开' : '关');
+    diode.setAttribute('opacity', withDiode ? '1' : '.2');
+    note.className = 'wg-ind-note';
+    if (closed) { note.classList.add('safe'); note.textContent = '开关闭合：电流稳定在线圈电阻决定的数值上。'; }
+    else if (withDiode) { note.classList.add('safe'); note.textContent = '开关断开：电流经二极管缓慢衰减，电压被钳位在约 0.7 V。'; }
+    else { note.textContent = '开关断开且无续流：电流被迫瞬间归零，产生几百伏反向尖峰！'; }
+    var pts = '', sp = '';
+    for (var j = 0; j <= 60; j++) {
+      var x = 35 + j / 60 * 275, u = j / 60;
+      var v = closed ? steady * (1 - Math.exp(-u * 4)) : (withDiode ? cur * Math.exp(-u * 3) : cur * Math.exp(-u * 14));
+      pts += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (95 - Math.min(v / (p.V / p.R), 1) * 75).toFixed(1);
+      var volt = closed ? 0 : (withDiode ? 0.7 : Math.min(p.V * 18 * Math.exp(-u * 8), 330));
+      sp += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (90 - volt / 330 * 70).toFixed(1);
+    }
+    curve.setAttribute('d', pts); spike.setAttribute('d', sp);
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var p = params(), steady = p.V / p.R;
+    if (closed) {
+      cur += (steady - cur) * Math.min(dt * 8, 1);
+      peak = 0;
+    } else {
+      var decay = withDiode ? Math.min(dt * 3, 1) : Math.min(dt * 14, 1);
+      peak = withDiode ? 0.7 : Math.max(0, p.V * 18 * Math.exp(-(1 - cur / Math.max(steady, 0.0001)) * 8));
+      cur *= (1 - decay);
+    }
+    update(); requestAnimationFrame(frame);
+  }
+  bon.addEventListener('click', function () { closed = true; update(); });
+  boff.addEventListener('click', function () { closed = false; update(); });
+  bdiag.addEventListener('click', function () { withDiode = !withDiode; update(); });
+  lin.addEventListener('input', update); rin.addEventListener('input', update); vin.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>

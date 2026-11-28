@@ -1,0 +1,114 @@
+<!-- 交互组件：保护器件 · 第 19 课 -->
+<div class="wgt wgt-prot" id="wg-prot">
+  <div class="wgt-head"><span>交互实验：浪涌、钳位与消抖</span><span class="wgt-badge">切换场景，看保护器件如何动作</span></div>
+  <div class="wgt-body">
+    <div class="wg-prot-bar">
+      <button type="button" data-p="tvs" class="active">TVS 钳位</button>
+      <button type="button" data-p="fuse">保险丝 / PTC</button>
+      <button type="button" data-p="debounce">按键消抖</button>
+    </div>
+    <div class="wg-prot-grid">
+      <div class="wg-prot-ctrl">
+        <label><span id="wg-prot-l1">浪涌峰值</span> = <b id="wg-prot-a">60</b> V<input type="range" id="wg-prot-ain" min="5" max="120" step="1" value="60"></label>
+        <label><span id="wg-prot-l2">TVS 钳位电压</span> = <b id="wg-prot-b">9</b> V<input type="range" id="wg-prot-bin" min="3" max="30" step="1" value="9"></label>
+        <div class="wg-prot-read">
+          <div><span>芯片耐受电压</span><b>6.0 V</b></div>
+          <div><span>保护后残压</span><b id="wg-prot-res">9 V</b></div>
+          <div><span>状态</span><b id="wg-prot-state">钳位失败</b></div>
+          <div><span>浪涌能量</span><b id="wg-prot-energy">18 mJ</b></div>
+        </div>
+        <div id="wg-prot-note" class="wg-prot-note">钳位电压高于芯片耐受值，芯片仍会损坏。</div>
+      </div>
+      <div class="wg-prot-vis">
+        <svg viewBox="0 0 330 145" width="100%" role="img" aria-label="浪涌波形与钳位">
+          <path d="M35 120V15M35 120H315" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M35 100H315" stroke="#b45309" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <path id="wg-prot-raw" d="" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path id="wg-prot-clamp" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <text x="300" y="25" fill="#64748b" font-size="11">V</text>
+          <text x="38" y="94" fill="#b45309" font-size="10">耐受上限</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wg-prot-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-prot-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-prot-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-prot-ctrl input { width: 100%; margin-top: 4px; accent-color: #0f766e; }
+.wg-prot-ctrl b { color: #0f766e; }
+.wg-prot-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-prot-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-prot-read span { display: block; color: #66748a; }
+.wg-prot-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-prot-note { margin-top: 10px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-prot-note.bad { background: #fdecef; color: #be123c; }
+.wg-prot-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-prot-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-prot');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-prot-bar button');
+  var ain = document.getElementById('wg-prot-ain'), bin = document.getElementById('wg-prot-bin');
+  var la = document.getElementById('wg-prot-a'), lb = document.getElementById('wg-prot-b');
+  var l1 = document.getElementById('wg-prot-l1'), l2 = document.getElementById('wg-prot-l2');
+  var res = document.getElementById('wg-prot-res'), st = document.getElementById('wg-prot-state');
+  var en = document.getElementById('wg-prot-energy'), note = document.getElementById('wg-prot-note');
+  var raw = document.getElementById('wg-prot-raw'), clamp = document.getElementById('wg-prot-clamp');
+  var mode = 'tvs';
+  function update() {
+    var A = parseFloat(ain.value), B = parseFloat(bin.value);
+    if (mode === 'tvs') {
+      l1.textContent = '浪涌峰值'; l2.textContent = 'TVS 钳位电压';
+      la.textContent = A; lb.textContent = B;
+      var ok = B <= 6;
+      res.textContent = B + ' V'; st.textContent = ok ? '钳位成功' : '钳位失败';
+      en.textContent = Math.round(A * B * 0.01) + ' mJ';
+      note.className = 'wg-prot-note' + (ok ? '' : ' bad');
+      note.textContent = ok ? '钳位电压 ' + B + ' V 低于芯片耐受 6 V，安全。' : '钳位电压 ' + B + ' V 高于芯片耐受 6 V，芯片仍会损坏。';
+      var d1 = 'M35 100', d2 = 'M35 100';
+      for (var j = 1; j <= 100; j++) {
+        var x = 35 + j / 100 * 280, u = j / 100;
+        var pulse = A * Math.exp(-Math.pow((u - 0.45) / 0.12, 2));
+        d1 += ' L' + x.toFixed(1) + ' ' + Math.max(15, 100 - pulse / 120 * 90).toFixed(1);
+        d2 += ' L' + x.toFixed(1) + ' ' + Math.max(15, 100 - Math.min(pulse, B) / 120 * 90).toFixed(1);
+      }
+      raw.setAttribute('d', d1); clamp.setAttribute('d', d2);
+    } else if (mode === 'fuse') {
+      l1.textContent = '正常工作电流'; l2.textContent = '保险丝额定电流';
+      la.textContent = A / 10; lb.textContent = (B / 3).toFixed(0);
+      var rated = B / 3, normal = A / 10;
+      var good = rated >= normal * 1.25 && rated <= normal * 3;
+      res.textContent = rated.toFixed(0) + ' mA'; st.textContent = good ? '选型合适' : '选型偏差';
+      en.textContent = Math.round(normal * rated / 1000) + ' mW';
+      note.className = 'wg-prot-note' + (good ? '' : ' bad');
+      note.textContent = good ? '额定电流约为工作电流的 1.25–3 倍，能避开浪涌又能在短路时熔断。' : '额定电流与工作电流比例不合适，容易误熔断或保护不足。';
+      raw.setAttribute('d', 'M35 100L315 100'); clamp.setAttribute('d', 'M35 100L315 100');
+    } else {
+      l1.textContent = '抖动时长'; l2.textContent = '滤波/采样窗口';
+      la.textContent = A; lb.textContent = B;
+      var ok2 = B <= A / 2;
+      res.textContent = ok2 ? '1 次' : '多次';
+      st.textContent = ok2 ? '消抖成功' : '仍会误触发';
+      en.textContent = Math.round(A / Math.max(B, 1)) + ' 次边沿';
+      note.className = 'wg-prot-note' + (ok2 ? '' : ' bad');
+      note.textContent = ok2 ? '采样窗口小于抖动周期的一半，可以过滤弹跳。' : '窗口太长，抖动会被当成多次按键。';
+      var d3 = 'M35 110', d4 = 'M35 70';
+      for (var k = 1; k <= 100; k++) {
+        var xx = 35 + k / 100 * 280, bounce = (k % 7 < 3) ? 0 : 1;
+        d3 += ' L' + xx.toFixed(1) + ' ' + (110 - bounce * 30);
+        d4 += ' L' + xx.toFixed(1) + ' ' + 70;
+      }
+      raw.setAttribute('d', d3); clamp.setAttribute('d', d4);
+    }
+    btns.forEach(function (b) { b.className = b.getAttribute('data-p') === mode ? 'active' : ''; });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-p'); update(); }); });
+  ain.addEventListener('input', update); bin.addEventListener('input', update);
+  update();
+})();
+</script>

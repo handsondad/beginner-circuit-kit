@@ -1,0 +1,102 @@
+<!-- 交互组件：逻辑门真值表 · 第 13 课 -->
+<div class="wgt wgt-lg" id="wg-lg">
+  <div class="wgt-head"><span>交互实验：逻辑门实验台</span><span class="wgt-badge">点输入看输出，真值表同步高亮</span></div>
+  <div class="wgt-body">
+    <div class="wg-lg-bar">
+      <button type="button" data-g="and" class="active">AND</button>
+      <button type="button" data-g="or">OR</button>
+      <button type="button" data-g="not">NOT</button>
+      <button type="button" data-g="nand">NAND</button>
+      <button type="button" data-g="nor">NOR</button>
+      <button type="button" data-g="xor">XOR</button>
+    </div>
+    <div class="wg-lg-grid">
+      <div class="wg-lg-ctrl">
+        <div class="wg-lg-inputs">
+          <button type="button" id="wg-lg-a" class="lg-in">A = <b>1</b></button>
+          <button type="button" id="wg-lg-b" class="lg-in">B = <b>1</b></button>
+        </div>
+        <div class="wg-lg-expr" id="wg-lg-expr">Y = A · B</div>
+        <div class="wg-lg-result"><span>输出 Y</span><b id="wg-lg-y">1</b></div>
+        <div id="wg-lg-note" class="wg-lg-note">两个输入都为 1，与门输出 1。</div>
+      </div>
+      <div class="wg-lg-vis">
+        <svg viewBox="0 0 300 130" width="100%" role="img" aria-label="逻辑门符号">
+          <path id="wg-lg-shape" d="M100 30Q150 30 180 65Q150 100 100 100Z" fill="#e0f2f5" stroke="#0e7490" stroke-width="3"/>
+          <path d="M30 50h70M30 85h70M180 65h80" stroke="#334155" stroke-width="3"/>
+          <circle id="wg-lg-a-dot" cx="40" cy="50" r="8" fill="#0e7490"/>
+          <circle id="wg-lg-b-dot" cx="40" cy="85" r="8" fill="#0e7490"/>
+          <circle id="wg-lg-y-dot" cx="250" cy="65" r="9" fill="#0e7490"/>
+          <text id="wg-lg-txt" x="135" y="72" text-anchor="middle" fill="#0e7490" font-size="20">&amp;</text>
+          <text x="25" y="35" fill="#64748b" font-size="12">A</text>
+          <text x="25" y="115" fill="#64748b" font-size="12">B</text>
+          <text x="255" y="45" fill="#64748b" font-size="12">Y</text>
+        </svg>
+      </div>
+    </div>
+    <table class="wg-lg-table">
+      <thead><tr><th>A</th><th>B</th><th id="wg-lg-th">Y = A·B</th></tr></thead>
+      <tbody id="wg-lg-tbody"></tbody>
+    </table>
+  </div>
+</div>
+<style>
+.wg-lg-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.wg-lg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+.wg-lg-inputs { display: flex; gap: 10px; }
+.wg-lg-inputs button { font-family: Consolas, monospace; min-width: 82px; }
+.wg-lg-inputs b { font-size: 1.2em; }
+.wg-lg-expr { margin: 12px 0; font-family: Consolas, monospace; background: #f1f7f9; border-radius: 8px; padding: .5em; text-align: center; color: #0e7490; }
+.wg-lg-result { display: flex; align-items: center; gap: 12px; font-size: .9em; color: #52667a; }
+.wg-lg-result b { font-family: Consolas, monospace; font-size: 1.8em; color: #b45309; }
+.wg-lg-note { margin-top: 10px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-lg-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-lg-table { margin-top: 14px; font-size: .9em; }
+.wg-lg-table tr.active td { background: #fff3d6 !important; font-weight: 600; }
+@media (max-width: 620px) { .wg-lg-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-lg');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var btns = root.querySelectorAll('.wg-lg-bar button');
+  var ba = document.getElementById('wg-lg-a'), bb = document.getElementById('wg-lg-b');
+  var expr = document.getElementById('wg-lg-expr'), yout = document.getElementById('wg-lg-y'), note = document.getElementById('wg-lg-note');
+  var shape = document.getElementById('wg-lg-shape'), txt = document.getElementById('wg-lg-txt');
+  var da = document.getElementById('wg-lg-a-dot'), db = document.getElementById('wg-lg-b-dot'), dy = document.getElementById('wg-lg-y-dot');
+  var th = document.getElementById('wg-lg-th'), tbody = document.getElementById('wg-lg-tbody');
+  var gates = {
+    and: { fn: function (a, b) { return a & b; }, ex: 'Y = A · B', label: 'Y = A·B', txt: '&' },
+    or: { fn: function (a, b) { return a | b; }, ex: 'Y = A + B', label: 'Y = A+B', txt: '≥1' },
+    not: { fn: function (a, b) { return a ? 0 : 1; }, ex: 'Y = ¬A', label: 'Y = ¬A', txt: '1' },
+    nand: { fn: function (a, b) { return (a & b) ? 0 : 1; }, ex: 'Y = ¬(A · B)', label: 'Y = ¬(A·B)', txt: '&°' },
+    nor: { fn: function (a, b) { return (a | b) ? 0 : 1; }, ex: 'Y = ¬(A + B)', label: 'Y = ¬(A+B)', txt: '≥1°' },
+    xor: { fn: function (a, b) { return a ^ b; }, ex: 'Y = A ⊕ B', label: 'Y = A⊕B', txt: '=1' }
+  };
+  var A = 1, B = 1, mode = 'and';
+  function update() {
+    var g = gates[mode], y = g.fn(A, B);
+    ba.innerHTML = 'A = <b>' + A + '</b>'; bb.innerHTML = 'B = <b>' + B + '</b>';
+    ba.className = 'lg-in' + (A ? ' active' : ''); bb.className = 'lg-in' + (B ? ' active' : '');
+    expr.textContent = g.ex; yout.textContent = y; th.textContent = g.label;
+    dy.setAttribute('fill', y ? '#0e7490' : '#cbd5e1');
+    da.setAttribute('fill', A ? '#0e7490' : '#cbd5e1'); db.setAttribute('fill', B ? '#0e7490' : '#cbd5e1');
+    txt.textContent = g.txt;
+    var rows = [[0, 0], [0, 1], [1, 0], [1, 1]];
+    tbody.innerHTML = rows.map(function (r) {
+      var val = g.fn(r[0], r[1]);
+      var active = (r[0] === A && (mode === 'not' ? true : r[1] === B)) ? ' class="active"' : '';
+      return '<tr' + active + '><td>' + r[0] + '</td><td>' + (mode === 'not' ? '—' : r[1]) + '</td><td>' + val + '</td></tr>';
+    }).join('');
+    note.textContent = '当前：A=' + A + (mode === 'not' ? '' : '，B=' + B) + ' → Y=' + y + '。' +
+      (mode === 'and' ? '全 1 才 1。' : mode === 'or' ? '有 1 就 1。' : mode === 'not' ? '输出取反。' :
+       mode === 'nand' ? '与的结果取反。' : mode === 'nor' ? '或的结果取反。' : '输入不同为 1。');
+    btns.forEach(function (b) { b.className = b.getAttribute('data-g') === mode ? 'active' : ''; });
+  }
+  ba.addEventListener('click', function () { A = A ? 0 : 1; update(); });
+  bb.addEventListener('click', function () { B = B ? 0 : 1; update(); });
+  btns.forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-g'); update(); }); });
+  update();
+})();
+</script>

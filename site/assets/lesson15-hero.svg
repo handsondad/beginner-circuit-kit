@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="UART I2C SPI 三种总线时序">
+  <defs><linearGradient id="bg15" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f8"/><stop offset="1" stop-color="#f7f8fc"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg15)"/>
+  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">芯片之间怎么说话：三种总线</text>
+  <g transform="translate(45 95)" font-family="monospace">
+    <rect width="225" height="215" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="112" y="34" text-anchor="middle" fill="#173b4b" font-size="17">UART · 2 根线</text>
+    <text x="25" y="72" fill="#52667a" font-size="14">TX</text>
+    <path d="M70 70h70v14h25v14h20v14H70" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <text x="25" y="140" fill="#52667a" font-size="14">RX</text>
+    <path d="M70 138h25v14h20v14h70v14H70" fill="none" stroke="#b45309" stroke-width="3"/>
+    <text x="112" y="192" text-anchor="middle" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">约定波特率，交叉接线</text>
+  </g>
+  <g transform="translate(290 95)" font-family="monospace">
+    <rect width="225" height="215" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="112" y="34" text-anchor="middle" fill="#173b4b" font-size="17">I²C · 2 根线</text>
+    <text x="25" y="72" fill="#52667a" font-size="14">SCL</text>
+    <path d="M70 70h20v28h20v28h20V70h20v28h20v28h20" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <text x="25" y="140" fill="#52667a" font-size="14">SDA</text>
+    <path d="M70 138v28h20v-28h40v28h20" fill="none" stroke="#b45309" stroke-width="3"/>
+    <text x="112" y="192" text-anchor="middle" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">地址寻址，需上拉电阻</text>
+  </g>
+  <g transform="translate(535 95)" font-family="monospace">
+    <rect width="225" height="215" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="112" y="34" text-anchor="middle" fill="#173b4b" font-size="17">SPI · 4 根线</text>
+    <text x="25" y="72" fill="#52667a" font-size="14">SCK</text>
+    <path d="M70 70h20v28h20V70h20v28h20V70h20v28h20" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <text x="25" y="140" fill="#52667a" font-size="14">MOSI</text>
+    <path d="M70 138v28h40v-28h40v28h40" fill="none" stroke="#b45309" stroke-width="3"/>
+    <text x="112" y="192" text-anchor="middle" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">全双工高速，片选寻址</text>
+  </g>
+</svg>

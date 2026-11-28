@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="原理图阅读示意">
+  <defs><linearGradient id="bg17" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5f7"/><stop offset="1" stop-color="#f6fafc"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg17)"/>
+  <text x="36" y="52" fill="#be123c" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">原理图是按信号流读的地图</text>
+  <g transform="translate(45 95)">
+    <rect width="710" height="210" rx="10" fill="#fff" stroke="#f1d2da" stroke-width="2"/>
+    <g stroke="#173b4b" stroke-width="3" fill="none">
+      <path d="M40 60h60M170 60h60M290 60h60M410 60h60M530 60h80"/>
+    </g>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+      <rect x="100" y="38" width="70" height="44" rx="4" fill="#fff7ec" stroke="#b45309" stroke-width="3"/>
+      <text x="135" y="66" fill="#b45309" font-size="14">U1 电源</text>
+      <rect x="230" y="38" width="60" height="44" rx="4" fill="#e0f2f5" stroke="#0e7490" stroke-width="3"/>
+      <text x="260" y="66" fill="#0e7490" font-size="14">MCU</text>
+      <rect x="350" y="38" width="60" height="44" rx="4" fill="#eef2ff" stroke="#7c3aed" stroke-width="3"/>
+      <text x="380" y="66" fill="#7c3aed" font-size="14">运放</text>
+      <rect x="470" y="38" width="60" height="44" rx="4" fill="#f4f1fd" stroke="#4338ca" stroke-width="3"/>
+      <text x="500" y="66" fill="#4338ca" font-size="14">ADC</text>
+    </g>
+    <g fill="#be123c" font-family="monospace" font-size="14">
+      <text x="45" y="48">+3V3</text><text x="185" y="48">VCC</text><text x="305" y="48">SIG</text><text x="425" y="48">AIN</text><text x="605" y="48">DOUT</text>
+    </g>
+    <text x="40" y="145" fill="#173b4b" font-size="16" font-weight="600">读图顺序</text>
+    <g fill="#52667a" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <text x="40" y="175">① 看电源与地 → ② 找主芯片 → ③ 沿信号流走 → ④ 查网络标号 → ⑤ 看单元电路</text>
+    </g>
+  </g>
+</svg>

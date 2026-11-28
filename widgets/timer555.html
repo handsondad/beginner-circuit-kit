@@ -1,0 +1,81 @@
+<!-- 交互组件：555 无稳态 · 第 23 课 -->
+<div class="wgt wgt-555" id="wg-555">
+  <div class="wgt-head"><span>交互实验：555 无稳态振荡器</span><span class="wgt-badge">调 RA、RB、C，看频率和占空比</span></div>
+  <div class="wgt-body">
+    <div class="wg-555-grid">
+      <div class="wg-555-ctrl">
+        <label>RA = <b id="wg-555-ra">1.0</b> kΩ<input type="range" id="wg-555-rain" min="1" max="100" step="1" value="10"></label>
+        <label>RB = <b id="wg-555-rb">10.0</b> kΩ<input type="range" id="wg-555-rbin" min="1" max="100" step="1" value="100"></label>
+        <label>C = <b id="wg-555-c">10</b> µF<input type="range" id="wg-555-cin" min="1" max="100" step="1" value="10"></label>
+        <div class="wg-555-read">
+          <div><span>高电平时间</span><b id="wg-555-th">76 ms</b></div>
+          <div><span>低电平时间</span><b id="wg-555-tl">69 ms</b></div>
+          <div><span>频率</span><b id="wg-555-f">6.86 Hz</b></div>
+          <div><span>占空比</span><b id="wg-555-d">52%</b></div>
+        </div>
+        <div id="wg-555-note" class="wg-555-note">占空比恒大于 50%，这是基本无稳态接法的固有特性。</div>
+      </div>
+      <div class="wg-555-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="555 输出波形">
+          <path d="M35 12V130M35 130H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-555-wave" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path id="wg-555-cap" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <text x="305" y="25" fill="#64748b" font-size="11">OUT</text>
+          <text x="305" y="55" fill="#b45309" font-size="10">Vc</text>
+        </svg>
+        <svg viewBox="0 0 330 70" width="100%" role="img" aria-label="555 引脚示意">
+          <rect x="110" y="12" width="110" height="46" rx="8" fill="#faf9ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="165" y="42" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="700">555</text>
+          <text x="80" y="30" fill="#64748b" font-size="11">RA ─┐</text>
+          <text x="80" y="48" fill="#64748b" font-size="11">RB ─┤</text>
+          <text x="235" y="42" fill="#64748b" font-size="11">├─ OUT</text>
+          <text x="235" y="60" fill="#64748b" font-size="11">├─ C</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">想让占空比接近 50%，可在 RB 两端并一个二极管（充电时旁路 RB），或让 RA 远小于 RB。</p>
+  </div>
+</div>
+<style>
+.wg-555-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-555-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-555-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-555-ctrl b { color: #7c3aed; }
+.wg-555-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-555-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-555-read span { display: block; color: #66748a; }
+.wg-555-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-555-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-555-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-555-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-555');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var rain = document.getElementById('wg-555-rain'), rbin = document.getElementById('wg-555-rbin'), cin = document.getElementById('wg-555-cin');
+  var la = document.getElementById('wg-555-ra'), lb = document.getElementById('wg-555-rb'), lc = document.getElementById('wg-555-c');
+  var th = document.getElementById('wg-555-th'), tl = document.getElementById('wg-555-tl'), ff = document.getElementById('wg-555-f'), dd = document.getElementById('wg-555-d');
+  var note = document.getElementById('wg-555-note'), wave = document.getElementById('wg-555-wave'), cap = document.getElementById('wg-555-cap');
+  function update() {
+    var RA = parseFloat(rain.value) * 1000, RB = parseFloat(rbin.value) * 1000, C = parseFloat(cin.value) / 1e6;
+    var tH = 0.693 * (RA + RB) * C, tL = 0.693 * RB * C, f = 1.44 / ((RA + 2 * RB) * C), duty = (RA + RB) / (RA + 2 * RB);
+    la.textContent = (RA / 1000).toFixed(1); lb.textContent = (RB / 1000).toFixed(1); lc.textContent = Math.round(C * 1e6);
+    th.textContent = tH >= 1 ? tH.toFixed(1) + ' s' : (tH * 1000).toFixed(0) + ' ms';
+    tl.textContent = tL >= 1 ? tL.toFixed(1) + ' s' : (tL * 1000).toFixed(0) + ' ms';
+    ff.textContent = f >= 1000 ? (f / 1000).toFixed(2) + ' kHz' : f.toFixed(2) + ' Hz';
+    dd.textContent = Math.round(duty * 100) + '%';
+    note.textContent = duty > 0.55 ? '占空比 ' + Math.round(duty * 100) + '% 明显大于 50%：充放电路径不同所致。' : '占空比接近 50%：RA 相对 RB 很小，接近理想方波。';
+    var d = 'M35 40', c = 'M35 110', cycles = 3, total = tH + tL, px = 280 / cycles;
+    for (var k = 0; k < cycles; k++) {
+      var x0 = 35 + k * px, xh = x0 + px * duty;
+      d += ' L' + x0 + ' 40 L' + x0 + ' 25 L' + xh.toFixed(1) + ' 25 L' + xh.toFixed(1) + ' 40 L' + (x0 + px).toFixed(1) + ' 40';
+      c += ' L' + x0.toFixed(1) + ' 110 Q' + ((x0 + xh) / 2).toFixed(1) + ' 78 ' + xh.toFixed(1) + ' 110 Q' + ((xh + x0 + px) / 2).toFixed(1) + ' 138 ' + (x0 + px).toFixed(1) + ' 110';
+    }
+    wave.setAttribute('d', d); cap.setAttribute('d', c);
+  }
+  rain.addEventListener('input', update); rbin.addEventListener('input', update); cin.addEventListener('input', update);
+  update();
+})();
+</script>

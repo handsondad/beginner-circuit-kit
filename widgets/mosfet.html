@@ -1,0 +1,105 @@
+<!-- 交互组件：MOSFET 开关 · 第 10 课 -->
+<div class="wgt wgt-mos" id="wg-mos">
+  <div class="wgt-head"><span>交互实验：MOSFET 转移特性与开关损耗</span><span class="wgt-badge">调栅压，看它从关断走到完全导通</span></div>
+  <div class="wgt-body">
+    <div class="wg-mos-grid">
+      <div class="wg-mos-ctrl">
+        <label>栅极电压 Vgs = <b id="wg-mos-vgs">3.3</b> V<input type="range" id="wg-mos-vin" min="0" max="10" step="0.1" value="3.3"></label>
+        <label>负载电流目标 = <b id="wg-mos-iload">2.0</b> A<input type="range" id="wg-mos-iin" min="0.1" max="8" step="0.1" value="2"></label>
+        <label>Rds(on) 规格 = <b id="wg-mos-rd">30</b> mΩ<input type="range" id="wg-mos-rin" min="10" max="200" step="5" value="30"></label>
+        <div class="wg-mos-read">
+          <div><span>当前状态</span><b id="wg-mos-state">完全导通</b></div>
+          <div><span>实际导通电阻</span><b id="wg-mos-rnow">30 mΩ</b></div>
+          <div><span>导通损耗</span><b id="wg-mos-p">120 mW</b></div>
+          <div><span>负载端电压</span><b id="wg-mos-vout">4.94 V</b></div>
+        </div>
+        <div id="wg-mos-note" class="wg-mos-note">栅压足够，MOSFET 完全导通，损耗很小。</div>
+      </div>
+      <div class="wg-mos-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="MOSFET 转移特性曲线">
+          <path d="M42 12V120M42 120H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-mos-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="wg-mos-th" d="M120 12V120" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-mos-dot" cx="150" cy="40" r="5" fill="#7c3aed"/>
+          <text x="118" y="137" text-anchor="middle" fill="#b45309" font-size="11">Vgs(th)</text>
+          <text x="316" y="18" fill="#64748b" font-size="11">Id</text>
+          <text x="283" y="136" fill="#64748b" font-size="11">Vgs</text>
+        </svg>
+        <svg viewBox="0 0 330 80" width="100%" role="img" aria-label="MOSFET 低边开关电路">
+          <path d="M30 30h90M210 30h80M30 30v40h270V30" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M120 30v40M160 30v40M140 70v-40" stroke="#0f766e" stroke-width="4"/>
+          <path d="M140 30H30" stroke="#7c3aed" stroke-width="3"/>
+          <text x="70" y="24" fill="#7c3aed" font-size="12">Vgs</text>
+          <text x="155" y="84" fill="#64748b" font-size="12">GND</text>
+          <text x="240" y="24" fill="#0e7490" font-size="12">负载 →</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">阈值 Vgs(th) 只表示「刚开始导通」，此时电阻还很大。要完全导通需要更高的栅压——这正是 3.3 V 系统要选逻辑电平 MOSFET 的原因。</p>
+  </div>
+</div>
+<style>
+.wg-mos-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-mos-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-mos-ctrl input { width: 100%; margin-top: 4px; accent-color: #0f766e; }
+.wg-mos-ctrl b { color: #0f766e; }
+.wg-mos-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-mos-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-mos-read span { display: block; color: #66748a; }
+.wg-mos-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-mos-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-mos-note.warn { background: #fff4e5; color: #b45309; }
+.wg-mos-note.bad { background: #fdecef; color: #be123c; }
+.wg-mos-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-mos-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-mos');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-mos-vin'), iin = document.getElementById('wg-mos-iin'), rin = document.getElementById('wg-mos-rin');
+  var lv = document.getElementById('wg-mos-vgs'), li = document.getElementById('wg-mos-iload'), lr = document.getElementById('wg-mos-rd');
+  var st = document.getElementById('wg-mos-state'), rn = document.getElementById('wg-mos-rnow');
+  var pw = document.getElementById('wg-mos-p'), vo = document.getElementById('wg-mos-vout'), note = document.getElementById('wg-mos-note');
+  var curve = document.getElementById('wg-mos-curve'), dot = document.getElementById('wg-mos-dot');
+  var Vth = 1.5;
+  function calc() {
+    var Vgs = parseFloat(vin.value), Iload = parseFloat(iin.value), rd = parseFloat(rin.value) / 1000;
+    var over = Math.max(0, Vgs - Vth);
+    var factor = Math.min(over / 1.8, 1);
+    var rnow = rd / Math.max(factor, 0.02);
+    var Iact = Math.min(Iload, 5 / rnow);
+    var P = Iact * Iact * rnow;
+    var Vout = 5 - Iact * rnow;
+    var state = Vgs <= Vth ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
+    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.Vgs.toFixed(1); li.textContent = s.Iload.toFixed(1); lr.textContent = Math.round(s.rd * 1000);
+    st.textContent = s.state;
+    rn.textContent = s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ';
+    pw.textContent = s.P >= 1 ? s.P.toFixed(2) + ' W' : Math.round(s.P * 1000) + ' mW';
+    vo.textContent = s.Vout.toFixed(2) + ' V';
+    note.className = 'wg-mos-note';
+    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，MOSFET 关断。';
+    else if (s.state === '线性区') { note.classList.add('warn'); note.textContent = '刚过阈值：沟道电阻很大，MOSFET 处于线性区，会严重发热。'; }
+    else if (s.P > 0.7) { note.classList.add('bad'); note.textContent = '导通损耗 ' + s.P.toFixed(2) + ' W 偏大，需换更低 Rds(on) 或更大封装。'; }
+    else note.textContent = '栅压足够，MOSFET 完全导通，导通损耗很小。';
+    var d = 'M42 120', thx = 42 + Vth / 10 * 273;
+    for (var j = 0; j <= 60; j++) {
+      var v = j / 60 * 10;
+      var f = Math.min(Math.max(v - Vth, 0) / 1.8, 1);
+      var y = 120 - f * 100;
+      d += ' L' + (42 + v / 10 * 273).toFixed(1) + ' ' + y.toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    document.getElementById('wg-mos-th').setAttribute('d', 'M' + thx.toFixed(1) + ' 12V120');
+    dot.setAttribute('cx', (42 + s.Vgs / 10 * 273).toFixed(1));
+    dot.setAttribute('cy', (120 - s.factor * 100).toFixed(1));
+  }
+  vin.addEventListener('input', update); iin.addEventListener('input', update); rin.addEventListener('input', update);
+  update();
+})();
+</script>

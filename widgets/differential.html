@@ -1,0 +1,81 @@
+<!-- 交互组件：差分信号 · 第 24 课 -->
+<div class="wgt wgt-diff" id="wg-diff">
+  <div class="wgt-head"><span>交互实验：差分信号的共模抑制</span><span class="wgt-badge">加大噪声，看单端与差分谁先出错</span></div>
+  <div class="wgt-body">
+    <div class="wg-diff-grid">
+      <div class="wg-diff-ctrl">
+        <label>噪声幅度 = <b id="wg-diff-n">0.4</b> V<input type="range" id="wg-diff-nin" min="0" max="20" step="1" value="4"></label>
+        <label>信号幅度 = <b id="wg-diff-s">1.0</b> V<input type="range" id="wg-diff-sin" min="2" max="20" step="1" value="10"></label>
+        <label>接收阈值 = <b id="wg-diff-t">0.5</b> V<input type="range" id="wg-diff-tin" min="1" max="15" step="1" value="5"></label>
+        <div class="wg-diff-read">
+          <div><span>单端接收判断</span><b id="wg-diff-se">正确</b></div>
+          <div><span>差分接收判断</span><b id="wg-diff-de">正确</b></div>
+          <div><span>A 线电压</span><b id="wg-diff-va">1.40 V</b></div>
+          <div><span>B 线电压</span><b id="wg-diff-vb">−0.40 V</b></div>
+        </div>
+        <div id="wg-diff-note" class="wg-diff-note">噪声同时叠加在两根线上，相减后被抵消。</div>
+      </div>
+      <div class="wg-diff-vis">
+        <svg viewBox="0 0 340 175" width="100%" role="img" aria-label="差分信号与共模噪声">
+          <path d="M35 12V145M35 145H320" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-diff-linea" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <path id="wg-diff-lineb" d="" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <path id="wg-diff-diff" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <text x="315" y="25" fill="#b45309" font-size="11">A</text>
+          <text x="315" y="40" fill="#7c3aed" font-size="11">B</text>
+          <text x="315" y="58" fill="#0f766e" font-size="11">A−B</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">噪声越大，单端信号越容易越过接收阈值；而差分接收只看 A−B，只要两线受到相同干扰，结果就不变。这就是长距离通信用双绞线+差分的原因。</p>
+  </div>
+</div>
+<style>
+.wg-diff-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.wg-diff-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-diff-ctrl input { width: 100%; margin-top: 3px; accent-color: #0f766e; }
+.wg-diff-ctrl b { color: #0f766e; }
+.wg-diff-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-diff-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-diff-read span { display: block; color: #66748a; }
+.wg-diff-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-diff-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-diff-note.warn { background: #fff4e5; color: #b45309; }
+.wg-diff-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-diff-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-diff');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var nin = document.getElementById('wg-diff-nin'), sin = document.getElementById('wg-diff-sin'), tin = document.getElementById('wg-diff-tin');
+  var ln = document.getElementById('wg-diff-n'), ls = document.getElementById('wg-diff-s'), lt = document.getElementById('wg-diff-t');
+  var se = document.getElementById('wg-diff-se'), de = document.getElementById('wg-diff-de');
+  var va = document.getElementById('wg-diff-va'), vb = document.getElementById('wg-diff-vb'), note = document.getElementById('wg-diff-note');
+  var la = document.getElementById('wg-diff-linea'), lb = document.getElementById('wg-diff-lineb'), ld = document.getElementById('wg-diff-diff');
+  function update() {
+    var N = parseFloat(nin.value) / 10, S = parseFloat(sin.value) / 10, T = parseFloat(tin.value) / 10;
+    ln.textContent = N.toFixed(1); ls.textContent = S.toFixed(1); lt.textContent = T.toFixed(1);
+    var seOk = N < T, deOk = true;
+    se.textContent = seOk ? '正确' : '误判';
+    de.textContent = deOk ? '正确' : '误判';
+    se.style.color = seOk ? '#0f766e' : '#be123c'; de.style.color = '#0f766e';
+    va.textContent = (S + N).toFixed(2) + ' V'; vb.textContent = (-S + N).toFixed(2) + ' V';
+    note.className = 'wg-diff-note' + (seOk ? '' : ' warn');
+    note.textContent = seOk ? '噪声低于阈值，两种接收都正确；加大噪声看单端先出错。' : '单端已误判：噪声 ' + N.toFixed(1) + ' V 超过阈值 ' + T.toFixed(1) + ' V；差分仍正确。';
+    var da = 'M35 80', db = 'M35 80', dd = 'M35 80';
+    for (var j = 1; j <= 100; j++) {
+      var x = 35 + j / 100 * 280, u = j / 100;
+      var bit = Math.floor(u * 6) % 2 ? 1 : -1;
+      var noise = N * Math.sin(u * 40);
+      da += ' L' + x.toFixed(1) + ' ' + (80 - (bit * S + noise) * 28).toFixed(1);
+      db += ' L' + x.toFixed(1) + ' ' + (80 - (-bit * S + noise) * 28).toFixed(1);
+      dd += ' L' + x.toFixed(1) + ' ' + (80 - (bit * 2 * S) * 20).toFixed(1);
+    }
+    la.setAttribute('d', da); lb.setAttribute('d', db); ld.setAttribute('d', dd);
+  }
+  nin.addEventListener('input', update); sin.addEventListener('input', update); tin.addEventListener('input', update);
+  update();
+})();
+</script>

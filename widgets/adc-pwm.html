@@ -1,0 +1,111 @@
+<!-- 交互组件：ADC 与 PWM · 第 14 课 -->
+<div class="wgt wgt-ap" id="wg-ap">
+  <div class="wgt-head"><span>交互实验：ADC 量化与 PWM 占空比</span><span class="wgt-badge">改位数看台阶，改占空比看平均电压</span></div>
+  <div class="wgt-body">
+    <div class="wg-ap-grid">
+      <div class="wg-ap-block">
+        <h4>ADC 量化</h4>
+        <label>输入电压 = <b id="wg-ap-vin">1.65</b> V<input type="range" id="wg-ap-vinin" min="0" max="3.3" step="0.01" value="1.65"></label>
+        <label>分辨率 = <b id="wg-ap-bits">12</b> 位<input type="range" id="wg-ap-bitsin" min="4" max="12" step="1" value="12"></label>
+        <div class="wg-ap-read">
+          <div><span>量化码值</span><b id="wg-ap-code">2048</b></div>
+          <div><span>量化后电压</span><b id="wg-ap-qv">1.650 V</b></div>
+          <div><span>量化误差</span><b id="wg-ap-err">0.0 mV</b></div>
+          <div><span>LSB 台阶</span><b id="wg-ap-lsb">0.81 mV</b></div>
+        </div>
+        <svg viewBox="0 0 330 110" width="100%" role="img" aria-label="ADC 量化台阶">
+          <path d="M35 95V15M35 95H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ap-stairs" d="" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <path id="wg-ap-ideal" d="M35 95L310 25" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-ap-dot" cx="172" cy="60" r="5" fill="#b45309"/>
+          <text x="300" y="20" fill="#64748b" font-size="11">V</text>
+          <text x="36" y="14" fill="#64748b" font-size="10">码值</text>
+        </svg>
+      </div>
+      <div class="wg-ap-block">
+        <h4>PWM 调光</h4>
+        <label>占空比 = <b id="wg-ap-duty">25</b> %<input type="range" id="wg-ap-dutyin" min="0" max="100" step="1" value="25"></label>
+        <label>频率 = <b id="wg-ap-freq">1000</b> Hz<input type="range" id="wg-ap-freqin" min="50" max="20000" step="50" value="1000"></label>
+        <div class="wg-ap-read">
+          <div><span>高电平时间</span><b id="wg-ap-ton">0.25 ms</b></div>
+          <div><span>周期 T</span><b id="wg-ap-t">1.00 ms</b></div>
+          <div><span>平均电压</span><b id="wg-ap-avg">1.25 V</b></div>
+          <div><span>LED 视觉亮度</span><b id="wg-ap-br">25 %</b></div>
+        </div>
+        <svg viewBox="0 0 330 110" width="100%" role="img" aria-label="PWM 波形">
+          <path d="M35 95V15M35 95H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ap-pwm" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <path id="wg-ap-avgline" d="M35 70H310" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="2"/>
+          <text x="300" y="20" fill="#64748b" font-size="11">V</text>
+          <text x="295" y="66" fill="#0e7490" font-size="10">平均值</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">把分辨率从 12 位拖到 4 位，量化台阶会明显变粗。PWM 频率保持不变时，改变占空比只改变高电平时间，不改变周期。</p>
+  </div>
+</div>
+<style>
+.wg-ap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.wg-ap-block h4 { margin: 0 0 .6em; color: #0e7490; font-size: 1.05em; }
+.wg-ap-block label { display: block; font-size: .9em; margin-bottom: 9px; }
+.wg-ap-block input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-ap-block b { color: #0e7490; }
+.wg-ap-read { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 9px 0; }
+.wg-ap-read div { background: #f2fafb; border: 1px solid #dbe9ee; border-radius: 8px; padding: .35em .55em; font-size: .8em; }
+.wg-ap-read span { display: block; color: #66748a; }
+.wg-ap-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-ap-block svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-ap-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ap');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-ap-vinin'), bits = document.getElementById('wg-ap-bitsin');
+  var duty = document.getElementById('wg-ap-dutyin'), freq = document.getElementById('wg-ap-freqin');
+  var lv = document.getElementById('wg-ap-vin'), lb = document.getElementById('wg-ap-bits');
+  var ld = document.getElementById('wg-ap-duty'), lf = document.getElementById('wg-ap-freq');
+  var code = document.getElementById('wg-ap-code'), qv = document.getElementById('wg-ap-qv');
+  var err = document.getElementById('wg-ap-err'), lsb = document.getElementById('wg-ap-lsb');
+  var ton = document.getElementById('wg-ap-ton'), per = document.getElementById('wg-ap-t');
+  var avg = document.getElementById('wg-ap-avg'), br = document.getElementById('wg-ap-br');
+  var stairs = document.getElementById('wg-ap-stairs'), dot = document.getElementById('wg-ap-dot');
+  var pwm = document.getElementById('wg-ap-pwm'), avgl = document.getElementById('wg-ap-avgline');
+  function updateAdc() {
+    var V = parseFloat(vin.value), N = parseInt(bits.value, 10), levels = Math.pow(2, N) - 1;
+    var lsbv = 3.3 / levels, c = Math.round(V / lsbv), q = c * lsbv;
+    lv.textContent = V.toFixed(2); lb.textContent = N;
+    code.textContent = c; qv.textContent = q.toFixed(3) + ' V';
+    err.textContent = Math.abs(q - V) * 1000 > 999 ? (Math.abs(q - V)).toFixed(3) + ' V' : (Math.abs(q - V) * 1000).toFixed(1) + ' mV';
+    lsb.textContent = lsbv < 0.01 ? (lsbv * 1000).toFixed(2) + ' mV' : lsbv.toFixed(3) + ' V';
+    var steps = Math.min(levels, 32), d = 'M35 95';
+    for (var j = 0; j <= steps; j++) {
+      var x = 35 + j / steps * 275, y = 95 - (j / steps) * 70;
+      d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    stairs.setAttribute('d', d);
+    dot.setAttribute('cx', (35 + V / 3.3 * 275).toFixed(1));
+    dot.setAttribute('cy', (95 - q / 3.3 * 70).toFixed(1));
+  }
+  function updatePwm() {
+    var D = parseFloat(duty.value) / 100, f = parseFloat(freq.value);
+    var T = 1 / f, th = T * D, Vavg = 3.3 * D;
+    ld.textContent = Math.round(D * 100); lf.textContent = f.toLocaleString('en-US');
+    ton.textContent = (th * 1000).toFixed(th < 0.001 ? 4 : 3) + ' ms';
+    per.textContent = (T * 1000).toFixed(T < 0.001 ? 4 : 3) + ' ms';
+    avg.textContent = Vavg.toFixed(2) + ' V'; br.textContent = Math.round(D * 100) + ' %';
+    var d = 'M35 95', cycles = 4, periodPx = 275 / cycles;
+    for (var k = 0; k < cycles; k++) {
+      var x0 = 35 + k * periodPx, x1 = x0 + periodPx * D;
+      d += ' L' + x1.toFixed(1) + ' 25 L' + (x0 + periodPx).toFixed(1) + ' 25 L' + (x0 + periodPx).toFixed(1) + ' 95';
+      if (k < cycles - 1) d += ' L' + (x0 + periodPx).toFixed(1) + ' 95';
+    }
+    pwm.setAttribute('d', d);
+    avgl.setAttribute('d', 'M35 ' + (95 - D * 70).toFixed(1) + 'H310');
+  }
+  vin.addEventListener('input', updateAdc); bits.addEventListener('input', updateAdc);
+  duty.addEventListener('input', updatePwm); freq.addEventListener('input', updatePwm);
+  updateAdc(); updatePwm();
+})();
+</script>

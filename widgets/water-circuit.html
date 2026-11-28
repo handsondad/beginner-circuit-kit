@@ -1,0 +1,113 @@
+<!-- 交互组件：水流类比 · 第 1 课 -->
+<div class="wgt wgt-water" id="wg-water">
+  <div class="wgt-head"><span>交互实验：把电路想成水管</span><span class="wgt-badge">拖动滑块，看蓝点流速怎么变</span></div>
+  <div class="wgt-body">
+    <div class="wg-water-grid">
+      <div class="wg-water-ctrl">
+        <label>水压（电压 V）= <b id="wg-water-v">6.0</b> V
+          <input type="range" id="wg-water-vin" min="0" max="12" step="0.5" value="6"></label>
+        <label>阀门开度 = <b id="wg-water-open">50</b>%
+          <input type="range" id="wg-water-kin" min="0" max="100" step="1" value="50"></label>
+        <div class="wg-water-read">
+          <div><span>等效电阻</span><b id="wg-water-r">200 Ω</b></div>
+          <div><span>水流量（电流）</span><b id="wg-water-i">30.0 mA</b></div>
+        </div>
+        <div id="wg-water-note" class="wg-water-note">阀门半开，水流稳定。</div>
+      </div>
+      <div class="wg-water-visual">
+        <svg viewBox="0 0 320 200" width="100%" height="170" role="img" aria-label="水管中的水流粒子">
+          <defs><linearGradient id="wg-water-pipe" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
+          <rect x="15" y="65" width="290" height="70" rx="35" fill="url(#wg-water-pipe)" stroke="#94a3b8" stroke-width="3"/>
+          <rect id="wg-water-valve" x="150" y="65" width="26" height="70" rx="4" fill="#f59e0b" opacity=".85"/>
+          <g id="wg-water-dots"></g>
+          <text x="20" y="48" fill="#0e7490" font-size="13">水泵（电池）</text>
+          <text x="150" y="48" fill="#b45309" font-size="13">阀门（电阻）</text>
+          <text x="245" y="48" fill="#0e7490" font-size="13">负载（灯）</text>
+          <circle cx="30" cy="100" r="12" fill="#0e7490"/><text x="30" y="105" text-anchor="middle" fill="#fff" font-size="13">+</text>
+          <circle cx="290" cy="100" r="12" fill="#64748b"/><text x="290" y="105" text-anchor="middle" fill="#fff" font-size="13">−</text>
+        </svg>
+        <div class="wg-water-legend"><span class="d"></span> 蓝点 = 电荷，移动速度 ∝ 电流</div>
+      </div>
+    </div>
+    <p class="wgt-hint">阀门关到 0% 就是断路：再高的水压也没有水流。开度很大而水压很高时，电流会冲到危险值——第 2 课用欧姆定律算给你看。</p>
+  </div>
+</div>
+<style>
+.wg-water-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; }
+.wg-water-ctrl label { display: block; font-size: .94em; margin-bottom: 12px; }
+.wg-water-ctrl input { width: 100%; margin-top: 5px; accent-color: #0e7490; }
+.wg-water-ctrl b { color: #0e7490; font-size: 1.08em; }
+.wg-water-read { display: flex; gap: 10px; margin: 12px 0; }
+.wg-water-read div { flex: 1; background: #f1f7f9; border-radius: 8px; padding: .45em .7em; font-size: .86em; }
+.wg-water-read span { display: block; color: #66748a; }
+.wg-water-read b { font-family: Consolas, monospace; font-size: 1.15em; }
+.wg-water-note { font-size: .88em; border-radius: 8px; padding: .5em .7em; background: #e8f5f2; color: #0f766e; line-height: 1.5; }
+.wg-water-note.warn { background: #fff4e5; color: #b45309; }
+.wg-water-note.bad { background: #fdecef; color: #be123c; }
+.wg-water-visual svg { display: block; background: #fbfdfe; border-radius: 9px; border: 1px solid #e1e7ee; }
+.wg-water-legend { font-size: .78em; color: #66748a; margin-top: 6px; }
+.wg-water-legend .d { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0284c7; margin-right: 3px; }
+@media (max-width: 600px) { .wg-water-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-water');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-water-vin');
+  var kin = document.getElementById('wg-water-kin');
+  var lv = document.getElementById('wg-water-v');
+  var lk = document.getElementById('wg-water-open');
+  var lr = document.getElementById('wg-water-r');
+  var li = document.getElementById('wg-water-i');
+  var note = document.getElementById('wg-water-note');
+  var dotsG = document.getElementById('wg-water-dots');
+  var valve = document.getElementById('wg-water-valve');
+  var N = 14, dots = [], phase = 0, last = 0;
+  for (var j = 0; j < N; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '5'); c.setAttribute('fill', '#0284c7');
+    dotsG.appendChild(c); dots.push(c);
+  }
+  function state() {
+    var V = parseFloat(vin.value), open = parseFloat(kin.value);
+    var R = 20 + (100 - open) * 8;
+    var I = R > 0 ? V / R * 1000 : 0;
+    return { V: V, open: open, R: R, I: I };
+  }
+  function update() {
+    var s = state();
+    lv.textContent = s.V.toFixed(1);
+    lk.textContent = s.open.toFixed(0);
+    lr.textContent = Math.round(s.R) + ' Ω';
+    li.textContent = s.I.toFixed(1) + ' mA';
+    valve.setAttribute('width', String(4 + s.open * 0.24));
+    note.className = 'wg-water-note';
+    if (s.open === 0 || s.V === 0) {
+      note.classList.add('bad'); note.textContent = s.open === 0 ? '阀门全关 = 断路：水压再大也没有水流。' : '水压为零 = 没有电压差：同样没有电流。';
+    } else if (s.I > 100) {
+      note.classList.add('bad'); note.textContent = '电流过大！细水管（导线）会剧烈发热，实际电路可能冒烟。';
+    } else if (s.I > 40) {
+      note.classList.add('warn'); note.textContent = '水流偏大：负载和导线开始明显发热，要注意额定值。';
+    } else {
+      note.textContent = '阀门半开，水流稳定；电压越大或电阻越小，蓝点跑得越快。';
+    }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = state();
+    var speed = s.I / 1000 * 2.4;
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < N; j++) {
+      var p = (j / N + phase) % 1;
+      dots[j].setAttribute('cx', String(28 + p * 264));
+      dots[j].setAttribute('cy', String(100 + Math.sin(p * Math.PI * 2 + j) * 8));
+      dots[j].setAttribute('opacity', s.I > 0.2 ? '0.95' : '0.12');
+    }
+    requestAnimationFrame(frame);
+  }
+  vin.addEventListener('input', update); kin.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>

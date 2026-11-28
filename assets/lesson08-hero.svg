@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="二极管伏安特性与 LED">
+  <defs><linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6e9"/><stop offset="1" stop-color="#f8fbfd"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg8)"/>
+  <text x="36" y="52" fill="#b45309" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">二极管：电流的单向阀</text>
+  <g transform="translate(60 100)">
+    <rect width="300" height="200" rx="10" fill="#fff" stroke="#eddcc2" stroke-width="2"/>
+    <text x="150" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">符号与导通方向</text>
+    <path d="M45 110h55M200 110h55" stroke="#173b4b" stroke-width="3"/>
+    <path d="M100 70v80l70-40z" fill="#b45309"/>
+    <path d="M170 70v80" stroke="#173b4b" stroke-width="4"/>
+    <text x="82" y="100" fill="#b45309" font-size="14">A</text>
+    <text x="215" y="100" fill="#173b4b" font-size="14">K</text>
+    <text x="150" y="180" text-anchor="middle" fill="#52667a" font-size="15">正向导通 ≈ 0.7 V（硅）</text>
+  </g>
+  <g transform="translate(395 100)">
+    <rect width="355" height="200" rx="10" fill="#fff" stroke="#eddcc2" stroke-width="2"/>
+    <text x="175" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">伏安特性：过了门槛电流猛增</text>
+    <path d="M40 165V50M40 165H320" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M40 160C100 158 140 150 175 100S240 45 315 38" fill="none" stroke="#b45309" stroke-width="4"/>
+    <path d="M175 165V100" stroke="#0e7490" stroke-dasharray="4 4" stroke-width="2"/>
+    <text x="175" y="188" text-anchor="middle" fill="#0e7490" font-size="14">Vf ≈ 0.7 V</text>
+  </g>
+  <g transform="translate(690 150)">
+    <circle cx="0" cy="0" r="22" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+    <path d="M-30 -30l-12 -12M30 -30l12 -12M-30 30l-12 12M30 30l12 12" stroke="#fbbf24" stroke-width="3"/>
+    <text x="0" y="66" text-anchor="middle" fill="#b45309" font-size="14">LED ≈ 2 V</text>
+  </g>
+</svg>

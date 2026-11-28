@@ -1,0 +1,88 @@
+<!-- 交互组件：无线链路预算 · 第 25 课 -->
+<div class="wgt wgt-rf" id="wg-rf">
+  <div class="wgt-head"><span>交互实验：无线链路预算计算器</span><span class="wgt-badge">调距离和功率，看链路余量够不够</span></div>
+  <div class="wgt-body">
+    <div class="wg-rf-grid">
+      <div class="wg-rf-ctrl">
+        <label>发射功率 = <b id="wg-rf-p">0</b> dBm<input type="range" id="wg-rf-pin" min="-10" max="30" step="1" value="0"></label>
+        <label>通信距离 = <b id="wg-rf-d">100</b> m<input type="range" id="wg-rf-din" min="1" max="1000" step="1" value="100"></label>
+        <label>频率 = <b id="wg-rf-f">2400</b> MHz<input type="range" id="wg-rf-fin" min="433" max="5800" step="1" value="2400"></label>
+        <label>接收灵敏度 = <b id="wg-rf-s">-90</b> dBm<input type="range" id="wg-rf-sin" min="-140" max="-70" step="1" value="-90"></label>
+        <div class="wg-rf-read">
+          <div><span>自由空间损耗</span><b id="wg-rf-loss">140 dB</b></div>
+          <div><span>接收功率</span><b id="wg-rf-rx">-136 dBm</b></div>
+          <div><span>链路余量</span><b id="wg-rf-margin">-46 dB</b></div>
+          <div><span>波长 λ</span><b id="wg-rf-lambda">12.5 cm</b></div>
+        </div>
+        <div id="wg-rf-note" class="wg-rf-note">余量不足，链路无法建立。</div>
+      </div>
+      <div class="wg-rf-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="无线链路预算条形图">
+          <path d="M100 55h70M230 55h40" stroke="#334155" stroke-width="3"/>
+          <circle cx="100" cy="55" r="12" fill="#e0f2f5" stroke="#0e7490" stroke-width="3"/>
+          <circle cx="270" cy="55" r="12" fill="#fff4e5" stroke="#b45309" stroke-width="3"/>
+          <path id="wg-rf-waves" d="" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <text x="100" y="90" text-anchor="middle" fill="#0e7490" font-size="12">TX</text>
+          <text x="270" y="90" text-anchor="middle" fill="#b45309" font-size="12">RX</text>
+          <text x="185" y="32" text-anchor="middle" fill="#64748b" font-size="11" id="wg-rf-label">100 m</text>
+          <g transform="translate(30 115)">
+            <rect width="270" height="12" rx="6" fill="#e9eef2"/>
+            <rect id="wg-rf-bar" width="40" height="12" rx="6" fill="#be123c"/>
+            <text x="0" y="32" fill="#64748b" font-size="11">链路余量</text>
+            <text x="270" y="32" text-anchor="end" fill="#64748b" font-size="11">0 dB 为临界</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">路径损耗按 L = 32.4 + 20log₁₀d(m) + 20log₁₀f(MHz) 估算。频率翻倍损耗约增加 6 dB，距离翻倍也约增加 6 dB。</p>
+  </div>
+</div>
+<style>
+.wg-rf-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-rf-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-rf-ctrl input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-rf-ctrl b { color: #0e7490; }
+.wg-rf-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-rf-read div { background: #f2fafb; border: 1px solid #dbe9ee; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-rf-read span { display: block; color: #66748a; }
+.wg-rf-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-rf-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-rf-note.warn { background: #fff4e5; color: #b45309; }
+.wg-rf-note.bad { background: #fdecef; color: #be123c; }
+.wg-rf-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-rf-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-rf');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var pin = document.getElementById('wg-rf-pin'), din = document.getElementById('wg-rf-din'), fin = document.getElementById('wg-rf-fin'), sin = document.getElementById('wg-rf-sin');
+  var lp = document.getElementById('wg-rf-p'), ld = document.getElementById('wg-rf-d'), lf = document.getElementById('wg-rf-f'), ls = document.getElementById('wg-rf-s');
+  var loss = document.getElementById('wg-rf-loss'), rx = document.getElementById('wg-rf-rx'), margin = document.getElementById('wg-rf-margin'), lambda = document.getElementById('wg-rf-lambda');
+  var note = document.getElementById('wg-rf-note'), waves = document.getElementById('wg-rf-waves'), bar = document.getElementById('wg-rf-bar'), label = document.getElementById('wg-rf-label');
+  function update() {
+    var P = parseFloat(pin.value), d = parseFloat(din.value), f = parseFloat(fin.value), S = parseFloat(sin.value);
+    var L = 32.4 + 20 * Math.log10(d) + 20 * Math.log10(f);
+    var Pr = P + 2 + 2 - L, M = Pr - S;
+    var lam = 300 / f;
+    lp.textContent = P; ld.textContent = d; lf.textContent = f; ls.textContent = S;
+    loss.textContent = L.toFixed(1) + ' dB'; rx.textContent = Pr.toFixed(1) + ' dBm';
+    margin.textContent = M.toFixed(1) + ' dB'; lambda.textContent = (lam * 100).toFixed(1) + ' cm';
+    note.className = 'wg-rf-note' + (M < 0 ? ' bad' : (M < 10 ? ' warn' : ''));
+    note.textContent = M < 0 ? '余量为负：接收功率低于灵敏度，链路不通。' : (M < 10 ? '余量偏小：环境变化或多径衰落可能导致断链。' : '余量充足：链路可可靠建立。');
+    label.textContent = d + ' m · ' + (f / 1000).toFixed(2) + ' GHz';
+    var w = '';
+    for (var j = 0; j < 5; j++) {
+      var x = 118 + j * 24;
+      w += 'M' + x + ' 42q6 -12 12 0t12 0';
+    }
+    waves.setAttribute('d', w);
+    bar.setAttribute('width', Math.max(2, Math.min(270, (M + 40) / 80 * 270)).toFixed(1));
+    bar.setAttribute('fill', M < 0 ? '#be123c' : (M < 10 ? '#ef7c1f' : '#0f766e'));
+  }
+  pin.addEventListener('input', update); din.addEventListener('input', update);
+  fin.addEventListener('input', update); sin.addEventListener('input', update);
+  update();
+})();
+</script>

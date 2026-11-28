@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 20 课：相量、阻抗与 LC 谐振 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段六 · 专家进阶 · 第 20 / 25 课</span>
+  <span class="quick-jump"><a href="19-%E4%BF%9D%E6%8A%A4%E5%99%A8%E4%BB%B6%E5%BC%80%E5%85%B3%E4%B8%8E%E6%8C%89%E9%94%AE%E6%B6%88%E6%8A%96.html">‹ 上一课</a><a href="21-%E9%A2%91%E8%B0%B1%E5%88%86%E8%B4%9D%E4%B8%8E%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.html">下一课 ›</a></span>
+</nav>
+<h1>第 20 课：相量、阻抗与 LC 谐振</h1>
+<blockquote><p><strong>阶段六 · 专家进阶</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson20-hero.svg" alt="LC 谐振曲线"></p>
+<blockquote><p>学完这课，你能把电阻、电容、电感统一放进「阻抗」框架，也能算出收音机调谐回路为什么只对某一个频率敏感。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 用相量表示正弦量，理解相位与复数阻抗</li><li>✅ 用 <span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>、<span class="math">Z<sub>L</sub>=jomega L</span> 统一描述三种元件</li><li>✅ 会算串并联谐振频率与品质因数 Q</li><li>✅ 理解 Q 与带宽的关系，知道谐振在选频与振荡中的应用</li></ol>
+<hr>
+<h2>20.1 相量：把正弦波当成一个旋转的箭头</h2>
+<p>一个正弦电压 <span class="math">v(t)=V<sub>p</sub>sin(omega t+phi)</span> 有三个要素：幅度 <span class="math">V<sub>p</sub></span>、角频率 <span class="math">omega=2π f</span>、初相 <span class="math">phi</span>。当频率固定时，只需记录<strong>幅度和相位</strong>，这就是<strong>相量</strong>。</p>
+<p>相量把微分方程变成代数运算：</p>
+<table><thead><tr><th>元件</th><th>电压与电流相位关系</th><th>阻抗</th></tr></thead><tbody><tr><td>电阻 R</td><td>同相</td><td><span class="math">Z<sub>R</sub> = R</span></td></tr><tr><td>电感 L</td><td>电压超前电流 90°</td><td><span class="math">Z<sub>L</sub> = jomega L</span></td></tr><tr><td>电容 C</td><td>电流超前电压 90°</td><td><span class="math">Z<sub>C</sub> = dfrac{1}{jomega C}</span></td></tr></tbody></table>
+<p>虚数单位 <span class="math">j</span> 表示「旋转 90°」。串联时阻抗直接相加，再整体用欧姆定律：</p>
+<div class="formula">tilde{V} = tilde{I} × Z<sub>总</sub>,  Z<sub>总</sub>=R + jomega L + <span class="frac"><span>1</span><span>jomega C</span></span></div>
+<blockquote><p><strong>回收伏笔</strong>：第 7 课说「电容阻低通高、电感通低阻高」，现在你看到了完整原因：<span class="math">1/(jomega C)</span> 随频率增大而变小，<span class="math">jomega L</span> 随频率增大而变大。</p></blockquote>
+<hr>
+<h2>20.2 谐振：感抗等于容抗的那一刻</h2>
+<p>在串联 RLC 电路中，当 <span class="math">X<sub>L</sub> = X<sub>C</sub></span> 时，两者的虚部互相抵消：</p>
+<div class="formula">omega<sub>0</sub> L = <span class="frac"><span>1</span><span>omega<sub>0</sub> C</span></span> Longrightarrow  f<sub>0</sub> = <span class="frac"><span>1</span><span>2π√{LC}</span></span></div>
+<p>此时总阻抗最小（只剩 R），电流最大；并联谐振则总阻抗最大。</p>
+<p><strong>算例</strong>：L = 10 µH，C = 100 pF。</p>
+<div class="formula">f<sub>0</sub> = <span class="frac"><span>1</span><span>2π√{10^{-5}× 10^{-10}}</span></span> ≈ 5.03 MHz</div>
+<p>这正是短波收音机常用的频率范围。</p>
+<!-- 交互组件：LC 谐振 · 第 20 课 -->
+<div class="wgt wgt-lc" id="wg-lc">
+  <div class="wgt-head"><span>交互实验：LC 谐振扫频仪</span><span class="wgt-badge">调 L、C、R，看谐振峰移动与变尖</span></div>
+  <div class="wgt-body">
+    <div class="wg-lc-grid">
+      <div class="wg-lc-ctrl">
+        <label>电感 L = <b id="wg-lc-l">10</b> µH<input type="range" id="wg-lc-lin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-lc-c">100</b> pF<input type="range" id="wg-lc-cin" min="10" max="1000" step="10" value="100"></label>
+        <label>回路电阻 R = <b id="wg-lc-r">1.0</b> Ω<input type="range" id="wg-lc-rin" min="1" max="50" step="1" value="1"></label>
+        <label>扫描频率 = <b id="wg-lc-f">5.0</b> MHz<input type="range" id="wg-lc-fin" min="1" max="200" step="1" value="100"></label>
+        <div class="wg-lc-read">
+          <div><span>谐振频率 f0</span><b id="wg-lc-f0">5.03 MHz</b></div>
+          <div><span>品质因数 Q</span><b id="wg-lc-q">316</b></div>
+          <div><span>带宽 BW</span><b id="wg-lc-bw">15.9 kHz</b></div>
+          <div><span>当前电流</span><b id="wg-lc-i">2 mA</b></div>
+        </div>
+        <div id="wg-lc-note" class="wg-lc-note">接近谐振点，电流达到峰值。</div>
+      </div>
+      <div class="wg-lc-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="LC 谐振曲线">
+          <path d="M40 12V120M40 120H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-lc-curve" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path id="wg-lc-mark" d="M100 12V120" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-lc-dot" cx="100" cy="40" r="5" fill="#0e7490"/>
+          <text x="310" y="18" fill="#64748b" font-size="11">I</text>
+          <text x="285" y="138" fill="#64748b" font-size="11">f</text>
+          <text x="40" y="145" fill="#64748b" font-size="10">0</text>
+        </svg>
+        <div class="wg-lc-warn" id="wg-lc-warn">谐振时电感/电容电压可达输入的 Q 倍</div>
+      </div>
+    </div>
+    <p class="wgt-hint">提高 R 会让谐振峰变矮变宽（Q 降低）；减小 R 会让峰变尖。高频时元件寄生参数会改变实际谐振点，实测更可靠。</p>
+  </div>
+</div>
+<style>
+.wg-lc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-lc-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-lc-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-lc-ctrl b { color: #7c3aed; }
+.wg-lc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-lc-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-lc-read span { display: block; color: #66748a; }
+.wg-lc-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-lc-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-lc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-lc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-lc-warn { margin-top: 8px; font-size: .82em; background: #fff4e5; color: #b45309; border-radius: 8px; padding: .5em .7em; text-align: center; }
+@media (max-width: 620px) { .wg-lc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-lc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var lin = document.getElementById('wg-lc-lin'), cin = document.getElementById('wg-lc-cin'), rin = document.getElementById('wg-lc-rin'), fin = document.getElementById('wg-lc-fin');
+  var ll = document.getElementById('wg-lc-l'), lc = document.getElementById('wg-lc-c'), lr = document.getElementById('wg-lc-r'), lf = document.getElementById('wg-lc-f');
+  var f0 = document.getElementById('wg-lc-f0'), q = document.getElementById('wg-lc-q'), bw = document.getElementById('wg-lc-bw'), cur = document.getElementById('wg-lc-i');
+  var note = document.getElementById('wg-lc-note'), curve = document.getElementById('wg-lc-curve'), mark = document.getElementById('wg-lc-mark'), dot = document.getElementById('wg-lc-dot');
+  var warn = document.getElementById('wg-lc-warn');
+  function calc() {
+    var L = parseFloat(lin.value) * 1e-6, C = parseFloat(cin.value) * 1e-12, R = parseFloat(rin.value);
+    var f0hz = 1 / (2 * Math.PI * Math.sqrt(L * C));
+    var Q = (1 / R) * Math.sqrt(L / C);
+    var f = parseFloat(fin.value) / 200 * 50e6;
+    return { L: L, C: C, R: R, f0: f0hz, Q: Q, f: f, BW: f0hz / Q };
+  }
+  function resp(s) {
+    var x = s.f / s.f0;
+    return 1 / Math.sqrt(Math.pow(s.R, 2) + Math.pow(2 * Math.PI * s.f * s.L - 1 / (2 * Math.PI * s.f * s.C), 2)) * s.R;
+  }
+  function update() {
+    var s = calc(), g = resp(s);
+    ll.textContent = Math.round(s.L * 1e6); lc.textContent = Math.round(s.C * 1e12);
+    lr.textContent = s.R.toFixed(1); lf.textContent = (s.f / 1e6).toFixed(1);
+    f0.textContent = (s.f0 / 1e6).toFixed(2) + ' MHz';
+    q.textContent = s.Q.toFixed(0); bw.textContent = (s.BW / 1000).toFixed(1) + ' kHz';
+    cur.textContent = g.toFixed(3) + ' A';
+    note.className = 'wg-lc-note' + (Math.abs(s.f / s.f0 - 1) < 0.08 ? '' : ' warn');
+    note.textContent = Math.abs(s.f / s.f0 - 1) < 0.08 ? '接近谐振点：感抗与容抗相消，电流达到峰值。' : '远离谐振点：阻抗较大，电流下降。拖动频率滑块扫过 f0。';
+    warn.textContent = '谐振时电感/电容电压 ≈ 输入的 ' + s.Q.toFixed(0) + ' 倍';
+    var d = '';
+    for (var j = 0; j <= 120; j++) {
+      var fr = 0.2e6 + j / 120 * 49.8e6;
+      var xx = s.f0, tmp = s.f; s.f = fr;
+      var gg = Math.min(resp(s), 1);
+      s.f = tmp;
+      d += (j ? ' L' : 'M') + (40 + j / 120 * 275).toFixed(1) + ' ' + (120 - gg * 100).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    var mx = 40 + (s.f0 - 0.2e6) / 49.8e6 * 275;
+    mark.setAttribute('d', 'M' + Math.max(40, Math.min(315, mx)).toFixed(1) + ' 12V120');
+    dot.setAttribute('cx', (40 + (s.f - 0.2e6) / 49.8e6 * 275).toFixed(1));
+    dot.setAttribute('cy', (120 - Math.min(g, 1) * 100).toFixed(1));
+  }
+  lin.addEventListener('input', update); cin.addEventListener('input', update);
+  rin.addEventListener('input', update); fin.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<hr>
+<h2>20.3 品质因数 Q：谐振有多「尖」</h2>
+<p>品质因数描述储能与损耗之比：</p>
+<div class="formula">Q = <span class="frac"><span>1</span><span>R</span></span>√{<span class="frac"><span>L</span><span>C</span></span>} (串联),  BW = <span class="frac"><span>f<sub>0</sub></span><span>Q</span></span></div>
+<table><thead><tr><th>Q 值</th><th>谐振曲线</th><th>应用</th></tr></thead><tbody><tr><td>低 Q（&lt; 10）</td><td>宽而平</td><td>宽带滤波、阻尼电路</td></tr><tr><td>中 Q（10–100）</td><td>较陡</td><td>选频网络</td></tr><tr><td>高 Q（&gt; 100）</td><td>极尖</td><td>精密滤波、振荡器、射频调谐</td></tr></tbody></table>
+<p><strong>算例</strong>：上面 5.03 MHz 的回路，若 R = 1 Ω，则 <span class="math">Q = <span class="frac"><span>1</span><span>1</span></span>√{10^{-5}/10^{-10}} ≈ 316</span>，带宽约 <span class="math">5.03 MHz/316 ≈ 16 kHz</span>。</p>
+<blockquote><p><strong>重要副作用</strong>：串联谐振时电感和电容上的电压都可以达到电源电压的 <strong>Q 倍</strong>。高 Q 回路里，即使输入只有几伏，元件两端也可能有几百伏——设计耐压时必须考虑。</p></blockquote>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>串联 RLC 电路谐振时，电感与电容两端的电压可能达到电源电压的多少倍？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> Q 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1/Q 倍</button></div>
+  <div class="quiz-exp">串联谐振时感抗与容抗抵消，但各自电压可达电源电压的 Q 倍（电压谐振），这是高 Q 回路的重要风险。</div>
+</div>
+<hr>
+<h2>20.4 谐振用在哪里</h2>
+<table><thead><tr><th>应用</th><th>原理</th><th>例子</th></tr></thead><tbody><tr><td><strong>调谐选台</strong></td><td>改变 C 改变 f0，只让目标电台频率产生大电流</td><td>收音机 LC 调谐回路</td></tr><tr><td><strong>带通/带阻滤波</strong></td><td>利用谐振点阻抗的极值</td><td>射频前端、陷波器</td></tr><tr><td><strong>振荡器</strong></td><td>LC 回路储能交换 + 放大器补充损耗</td><td>第 23 课的振荡器</td></tr><tr><td><strong>感应加热 / 无线充电</strong></td><td>谐振耦合提高效率</td><td>电磁炉、Qi 充电</td></tr><tr><td><strong>阻抗匹配</strong></td><td>利用 L/π 网络变换阻抗</td><td>射频功放输出匹配</td></tr></tbody></table>
+<hr>
+<h2>20.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>谐振频率算出来对不上</td><td>忽略元件寄生参数、分布电容</td><td>高频时用网络分析仪实测</td></tr><tr><td>谐振峰太宽</td><td>Q 太低（串联电阻太大）</td><td>减小损耗、提高 Q</td></tr><tr><td>电容或电感被击穿</td><td>忽略 Q 倍电压</td><td>按 <span class="math">Q × V<sub>in</sub></span> 选耐压</td></tr><tr><td>电路自激振荡</td><td>高 Q 回路拾取噪声并正反馈</td><td>加阻尼电阻，检查布局</td></tr><tr><td>谐振时电源电流过大</td><td>串联谐振阻抗最小</td><td>限流或提高回路 R</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>相量</strong>把正弦电路变成复数代数：<span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>L</sub>=jomega L</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>。</li><li><strong>谐振频率</strong> <span class="math">f<sub>0</sub>=1/(2π√{LC})</span>，串联谐振阻抗最小、并联谐振阻抗最大。</li><li><strong>Q = f0 / BW</strong>；高 Q 选择性好，但元件电压可达输入电压的 Q 倍。</li><li>谐振是调谐、滤波、振荡和无线充电的共同基础。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出三种元件电压与电流的相位关系</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定 L、C 的谐振频率</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Q 与带宽的关系，以及 Q 倍电压风险</li><li class="task-item"><input type="checkbox" class="task-cb"> 能举出两个谐振的实际应用</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里扫频，找到谐振峰并观察 Q 的影响</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>谐振让我们能「挑出某个频率」。下一课把视野拉到整个频谱：方波为什么有那么多谐波？分贝到底怎么算？示波器带宽又会怎样改变你看到的波形？</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://en.wikipedia.org/wiki/LC_circuit" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>LC circuit</b>
+  <span class="ref-use">f0=1/(2π√LC) 与能量交换</span></a><a class="ref-card" href="https://en.wikipedia.org/wiki/Q_factor" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Q factor</b>
+  <span class="ref-use">品质因数、带宽与谐振峰的关系</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="19-%E4%BF%9D%E6%8A%A4%E5%99%A8%E4%BB%B6%E5%BC%80%E5%85%B3%E4%B8%8E%E6%8C%89%E9%94%AE%E6%B6%88%E6%8A%96.html"><span class="dir">← 上一课</span><span class="ttl">第 19 课：保护器件、开关与按键消抖</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="21-%E9%A2%91%E8%B0%B1%E5%88%86%E8%B4%9D%E4%B8%8E%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.html"><span class="dir">下一课 →</span><span class="ttl">第 21 课：频谱、分贝与测量仪器</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "20";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

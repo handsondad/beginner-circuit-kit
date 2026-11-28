@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="RC 充放电指数曲线">
+  <defs><linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f1fc"/><stop offset="1" stop-color="#f8fbfd"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg5)"/>
+  <text x="36" y="52" fill="#7c3aed" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">电容充放电：一个 τ 接一个 τ</text>
+  <g transform="translate(60 100)">
+    <rect width="250" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <path d="M40 90h60M160 90h50M40 150h170M40 90v60M210 90v60" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <rect x="100" y="78" width="60" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+    <path d="M170 90v-22M190 90v-22M170 112v22M190 112v22" stroke="#7c3aed" stroke-width="3"/>
+    <text x="125" y="65" text-anchor="middle" fill="#b45309" font-size="14">R</text>
+    <text x="180" y="150" text-anchor="middle" fill="#7c3aed" font-size="14">C</text>
+    <text x="125" y="188" text-anchor="middle" fill="#52667a" font-size="15">τ = R × C</text>
+  </g>
+  <g transform="translate(350 100)">
+    <rect width="390" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <path d="M45 165V30M45 165H370" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M45 165C110 165 120 55 200 50S300 45 360 45" fill="none" stroke="#7c3aed" stroke-width="4"/>
+    <path d="M45 45H360" stroke="#0e7490" stroke-dasharray="6 5" stroke-width="2"/>
+    <path d="M130 165V45" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+    <text x="130" y="188" text-anchor="middle" fill="#b45309" font-size="14">τ</text>
+    <text x="248" y="188" text-anchor="middle" fill="#b45309" font-size="14">5τ ≈ 充满</text>
+    <text x="378" y="42" fill="#52667a" font-size="13">V</text>
+    <text x="352" y="185" fill="#52667a" font-size="13">t</text>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<!-- 交互组件：傅里叶合成 · 第 21 课 -->
+<div class="wgt wgt-spec" id="wg-spec">
+  <div class="wgt-head"><span>交互实验：用谐波合成方波</span><span class="wgt-badge">加的谐波越多，边沿越陡</span></div>
+  <div class="wgt-body">
+    <div class="wg-spec-grid">
+      <div class="wg-spec-ctrl">
+        <label>谐波数量 = <b id="wg-spec-n">1</b> 项<input type="range" id="wg-spec-nin" min="1" max="21" step="2" value="1"></label>
+        <label>信号频率 = <b id="wg-spec-f">1.0</b> kHz<input type="range" id="wg-spec-fin" min="1" max="20" step="1" value="10"></label>
+        <label>示波器带宽 = <b id="wg-spec-bw">3.0</b> × f<input type="range" id="wg-spec-bwin" min="1" max="21" step="1" value="3"></label>
+        <div class="wg-spec-read">
+          <div><span>最高谐波次数</span><b id="wg-spec-max">1 次</b></div>
+          <div><span>可见谐波数</span><b id="wg-spec-visible">1 项</b></div>
+          <div><span>上升时间估计</span><b id="wg-spec-tr">350 µs</b></div>
+          <div><span>波形判断</span><b id="wg-spec-shape">正弦</b></div>
+        </div>
+        <div id="wg-spec-note" class="wg-spec-note">只有基波时，波形就是一条正弦曲线。</div>
+      </div>
+      <div class="wg-spec-vis">
+        <svg viewBox="0 0 330 130" width="100%" role="img" aria-label="合成波形">
+          <path d="M30 65V12M30 65H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-spec-wave" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <text x="300" y="20" fill="#64748b" font-size="11">V</text>
+        </svg>
+        <svg viewBox="0 0 330 130" width="100%" role="img" aria-label="谐波频谱">
+          <path d="M30 115V15M30 115H315" stroke="#94a3b8" stroke-width="2"/>
+          <g id="wg-spec-bars"></g>
+          <path id="wg-spec-bwline" d="M100 15V115" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <text x="300" y="25" fill="#64748b" font-size="11">幅值</text>
+          <text x="285" y="129" fill="#64748b" font-size="10">谐波次数</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">方波由奇次谐波按 1/n 幅度叠加而成。示波器带宽不够时高频谐波被滤掉，边沿就会变圆——这就是「带宽不足看不到真实波形」的原因。</p>
+  </div>
+</div>
+<style>
+.wg-spec-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-spec-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-spec-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-spec-ctrl b { color: #7c3aed; }
+.wg-spec-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-spec-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-spec-read span { display: block; color: #66748a; }
+.wg-spec-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-spec-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-spec-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-spec-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-spec');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var nin = document.getElementById('wg-spec-nin'), fin = document.getElementById('wg-spec-fin'), bwin = document.getElementById('wg-spec-bwin');
+  var ln = document.getElementById('wg-spec-n'), lf = document.getElementById('wg-spec-f'), lb = document.getElementById('wg-spec-bw');
+  var mx = document.getElementById('wg-spec-max'), vis = document.getElementById('wg-spec-visible');
+  var tr = document.getElementById('wg-spec-tr'), shape = document.getElementById('wg-spec-shape'), note = document.getElementById('wg-spec-note');
+  var wave = document.getElementById('wg-spec-wave'), bars = document.getElementById('wg-spec-bars'), bwline = document.getElementById('wg-spec-bwline');
+  function update() {
+    var N = parseInt(nin.value, 10), f = parseFloat(fin.value) / 10, BW = parseFloat(bwin.value);
+    var visible = 0;
+    for (var h = 1; h <= N; h += 2) if (h <= BW) visible++;
+    var trv = 0.35 / Math.max(visible, 1);
+    ln.textContent = (N + 1) / 2; lf.textContent = f.toFixed(1); lb.textContent = BW.toFixed(1);
+    mx.textContent = N + ' 次'; vis.textContent = visible + ' 项';
+    tr.textContent = (trv < 1 ? (trv * 1000).toFixed(0) + ' µs' : trv.toFixed(2) + ' ms');
+    shape.textContent = visible <= 1 ? '正弦' : (visible <= 3 ? '圆角方波' : '方波');
+    note.textContent = visible < (N + 1) / 2
+      ? '带宽只保留 ' + visible + ' 项谐波，高次谐波被滤除，边沿变圆。'
+      : '带宽足够，所有谐波都保留，方波边沿陡峭。';
+    var d = 'M30 65';
+    for (var j = 1; j <= 200; j++) {
+      var t = j / 200 * Math.PI * 4, v = 0;
+      for (var k = 1; k <= N; k += 2) if (k <= BW) v += Math.sin(k * t) / k;
+      d += ' L' + (30 + j / 200 * 285).toFixed(1) + ' ' + (65 - v * 30).toFixed(1);
+    }
+    wave.setAttribute('d', d);
+    var html = '';
+    for (var h2 = 1; h2 <= 21; h2 += 2) {
+      var x = 35 + (h2 - 1) / 20 * 275, amp = 90 / h2, active = h2 <= N;
+      var oh = h2 <= BW && active;
+      html += '<rect x="' + (x - 4) + '" y="' + (115 - amp).toFixed(1) + '" width="8" height="' + amp.toFixed(1) + '" rx="2" fill="' + (oh ? '#7c3aed' : (active ? '#cbd5e1' : '#f1f5f9')) + '"/>';
+    }
+    bars.innerHTML = html;
+    bwline.setAttribute('d', 'M' + (35 + (BW - 1) / 20 * 275).toFixed(1) + ' 15V115');
+  }
+  nin.addEventListener('input', update); fin.addEventListener('input', update); bwin.addEventListener('input', update);
+  update();
+})();
+</script>

@@ -1,0 +1,110 @@
+<!-- 交互组件：传感器信号链 · 第 16 课 -->
+<div class="wgt wgt-sc" id="wg-sc">
+  <div class="wgt-head"><span>交互实验：从应变片到数字读数</span><span class="wgt-badge">调增益、滤波和校准，看读数误差怎么变</span></div>
+  <div class="wgt-body">
+    <div class="wg-sc-grid">
+      <div class="wg-sc-ctrl">
+        <label>真实重量 = <b id="wg-sc-true">500</b> g<input type="range" id="wg-sc-truein" min="0" max="1000" step="10" value="500"></label>
+        <label>放大增益 = <b id="wg-sc-gain">100</b> ×<input type="range" id="wg-sc-gainin" min="1" max="300" step="1" value="100"></label>
+        <label>滤波截止 = <b id="wg-sc-fc">5</b> Hz<input type="range" id="wg-sc-fcin" min="1" max="100" step="1" value="5"></label>
+        <label>校准 Offset = <b id="wg-sc-off">0.0</b> g<input type="range" id="wg-sc-offin" min="-20" max="20" step="0.5" value="0"></label>
+        <div class="wg-sc-read">
+          <div><span>电桥输出</span><b id="wg-sc-bridge">1.25 mV</b></div>
+          <div><span>放大后</span><b id="wg-sc-amp">125 mV</b></div>
+          <div><span>ADC 码值</span><b id="wg-sc-code">156</b></div>
+          <div><span>显示读数</span><b id="wg-sc-show">500 g</b></div>
+        </div>
+        <div id="wg-sc-note" class="wg-sc-note">信号链工作正常，读数接近真实值。</div>
+      </div>
+      <div class="wg-sc-vis">
+        <svg viewBox="0 0 330 130" width="100%" role="img" aria-label="传感器信号链">
+          <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+            <rect x="8" y="40" width="72" height="52" rx="7" fill="#fff7ec" stroke="#b45309" stroke-width="2"/>
+            <text x="44" y="62" fill="#b45309" font-size="12">电桥</text><text x="44" y="82" fill="#52667a" font-size="10">mV 级</text>
+            <text x="90" y="70" fill="#0f766e" font-size="16">→</text>
+            <rect x="108" y="40" width="72" height="52" rx="7" fill="#eef2ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="144" y="62" fill="#7c3aed" font-size="12">仪用运放</text><text x="144" y="82" fill="#52667a" font-size="10" id="wg-sc-amp2">×100</text>
+            <text x="190" y="70" fill="#0f766e" font-size="16">→</text>
+            <rect x="208" y="40" width="72" height="52" rx="7" fill="#e0f2f5" stroke="#0e7490" stroke-width="2"/>
+            <text x="244" y="62" fill="#0e7490" font-size="12">RC + ADC</text><text x="244" y="82" fill="#52667a" font-size="10" id="wg-sc-fc2">5 Hz</text>
+            <text x="290" y="70" fill="#0f766e" font-size="16">→</text>
+            <text x="318" y="66" fill="#b45309" font-size="12">g</text>
+          </g>
+        </svg>
+        <svg viewBox="0 0 330 120" width="100%" role="img" aria-label="传感器输出与滤波曲线">
+          <path d="M35 100V15M35 100H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-sc-raw" d="" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path id="wg-sc-filtered" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <text x="300" y="20" fill="#64748b" font-size="11">电压</text>
+          <text x="38" y="17" fill="#cbd5e1" font-size="10">原始</text>
+          <text x="38" y="31" fill="#7c3aed" font-size="10">滤波后</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">灵敏度设为 2.5 µV/g，满量程 1000 g 时电桥输出仅 2.5 mV。增益太低 ADC 分辨不出，增益太高会削顶；滤波太强则响应变慢。</p>
+  </div>
+</div>
+<style>
+.wg-sc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-sc-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-sc-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-sc-ctrl b { color: #7c3aed; }
+.wg-sc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-sc-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-sc-read span { display: block; color: #66748a; }
+.wg-sc-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-sc-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-sc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-sc-note.bad { background: #fdecef; color: #be123c; }
+.wg-sc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-sc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-sc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var tin = document.getElementById('wg-sc-truein'), gin = document.getElementById('wg-sc-gainin'), fin = document.getElementById('wg-sc-fcin'), oin = document.getElementById('wg-sc-offin');
+  var lt = document.getElementById('wg-sc-true'), lg = document.getElementById('wg-sc-gain'), lf = document.getElementById('wg-sc-fc'), lo = document.getElementById('wg-sc-off');
+  var br = document.getElementById('wg-sc-bridge'), amp = document.getElementById('wg-sc-amp'), code = document.getElementById('wg-sc-code');
+  var show = document.getElementById('wg-sc-show'), note = document.getElementById('wg-sc-note');
+  var amp2 = document.getElementById('wg-sc-amp2'), fc2 = document.getElementById('wg-sc-fc2');
+  var raw = document.getElementById('wg-sc-raw'), filtered = document.getElementById('wg-sc-filtered');
+  function calc() {
+    var W = parseFloat(tin.value), G = parseFloat(gin.value), fc = parseFloat(fin.value), off = parseFloat(oin.value);
+    var bridge = W * 0.0025;
+    var amplified = bridge * G;
+    var clipped = Math.min(amplified, 3300);
+    var adc = Math.round(clipped / 3300 * 4095);
+    var reconstructed = adc / 4095 * 3300;
+    var displayed = reconstructed / G / 0.0025 + off;
+    return { W: W, G: G, fc: fc, off: off, bridge: bridge, amplified: amplified, adc: adc, displayed: displayed, clipped: amplified > 3300 };
+  }
+  function update() {
+    var s = calc();
+    lt.textContent = s.W; lg.textContent = s.G; lf.textContent = s.fc; lo.textContent = s.off.toFixed(1);
+    br.textContent = s.bridge.toFixed(2) + ' mV';
+    amp.textContent = s.amplified >= 1000 ? (s.amplified / 1000).toFixed(2) + ' V' : s.amplified.toFixed(1) + ' mV';
+    code.textContent = s.adc;
+    show.textContent = s.displayed.toFixed(1) + ' g';
+    amp2.textContent = '×' + s.G; fc2.textContent = s.fc + ' Hz';
+    note.className = 'wg-sc-note';
+    var err = Math.abs(s.displayed - s.W);
+    if (s.clipped) { note.classList.add('bad'); note.textContent = '放大后超出 ADC 满量程，波形削顶，读数严重失真。请降低增益。'; }
+    else if (err > 20) { note.classList.add('warn'); note.textContent = '误差 ' + err.toFixed(1) + ' g 偏大：增益太低时量化误差明显，或校准偏移需要调整。'; }
+    else note.textContent = '误差 ' + err.toFixed(1) + ' g，信号链工作正常。滤波截止频率越低越稳但响应越慢。';
+    var noiseAmp = Math.max(1, 30 / s.fc);
+    var dRaw = 'M35 60', dFil = 'M35 60';
+    for (var j = 1; j <= 120; j++) {
+      var x = 35 + j / 120 * 275;
+      var wave = Math.sin(j * 0.9) * noiseAmp * 0.6 + Math.sin(j * 0.21) * noiseAmp * 0.4;
+      dRaw += ' L' + x.toFixed(1) + ' ' + (60 - wave).toFixed(1);
+      dFil += ' L' + x.toFixed(1) + ' ' + (60 - wave * Math.min(1, s.fc / 40)).toFixed(1);
+    }
+    raw.setAttribute('d', dRaw); filtered.setAttribute('d', dFil);
+  }
+  tin.addEventListener('input', update); gin.addEventListener('input', update);
+  fin.addEventListener('input', update); oin.addEventListener('input', update);
+  update();
+})();
+</script>

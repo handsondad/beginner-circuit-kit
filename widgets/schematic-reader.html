@@ -1,0 +1,104 @@
+<!-- 交互组件：原理图阅读 · 第 17 课 -->
+<div class="wgt wgt-sch" id="wg-sch">
+  <div class="wgt-head"><span>交互实验：点击原理图里的单元电路</span><span class="wgt-badge">点任意元件，看它属于哪个功能块</span></div>
+  <div class="wgt-body">
+    <div class="wg-sch-grid">
+      <div class="wg-sch-vis">
+        <svg viewBox="0 0 460 290" width="100%" role="img" aria-label="可点击的单片机最小系统原理图">
+          <g class="wg-sch-hit" data-k="power">
+            <rect x="15" y="20" width="120" height="80" rx="8" fill="#fff7ec" stroke="#e8d5b5" stroke-width="2"/>
+            <text x="75" y="42" text-anchor="middle" fill="#b45309" font-size="13">电源单元</text>
+            <rect x="35" y="55" width="50" height="26" rx="3" fill="#fff" stroke="#b45309" stroke-width="2"/>
+            <text x="60" y="73" text-anchor="middle" fill="#b45309" font-size="11">LDO</text>
+            <path d="M85 68h35" stroke="#334155" stroke-width="2"/>
+            <text x="122" y="63" fill="#0e7490" font-size="11">+3V3</text>
+          </g>
+          <g class="wg-sch-hit" data-k="decouple">
+            <rect x="150" y="20" width="120" height="80" rx="8" fill="#eef2ff" stroke="#d6d6f5" stroke-width="2"/>
+            <text x="210" y="42" text-anchor="middle" fill="#7c3aed" font-size="13">去耦单元</text>
+            <path d="M180 72v-18M194 72v-18" stroke="#7c3aed" stroke-width="3"/>
+            <path d="M175 52h24" stroke="#7c3aed" stroke-width="3"/>
+            <text x="210" y="88" text-anchor="middle" fill="#52667a" font-size="11">100 nF ×2</text>
+          </g>
+          <g class="wg-sch-hit" data-k="reset">
+            <rect x="285" y="20" width="160" height="80" rx="8" fill="#f2faf8" stroke="#cfe4de" stroke-width="2"/>
+            <text x="365" y="42" text-anchor="middle" fill="#0f766e" font-size="13">复位单元</text>
+            <path d="M320 72v-18M334 72v-18" stroke="#0f766e" stroke-width="3"/>
+            <path d="M315 54h24" stroke="#0f766e" stroke-width="3"/>
+            <circle cx="360" cy="62" r="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+            <text x="385" y="67" fill="#52667a" font-size="11">10 kΩ</text>
+          </g>
+          <g class="wg-sch-hit" data-k="mcu">
+            <rect x="140" y="120" width="180" height="90" rx="8" fill="#e0f2f5" stroke="#9ecbd4" stroke-width="3"/>
+            <text x="230" y="155" text-anchor="middle" fill="#0e7490" font-size="17" font-weight="600">U1 MCU</text>
+            <text x="230" y="181" text-anchor="middle" fill="#52667a" font-size="12">32 位 · 48 MHz</text>
+            <text x="230" y="200" text-anchor="middle" fill="#52667a" font-size="11">VDD / GND / GPIO / ADC</text>
+          </g>
+          <g class="wg-sch-hit" data-k="clock">
+            <rect x="15" y="120" width="110" height="90" rx="8" fill="#f4f1fd" stroke="#d9d3f5" stroke-width="2"/>
+            <text x="70" y="143" text-anchor="middle" fill="#7c3aed" font-size="13">时钟单元</text>
+            <path d="M45 180v-20M55 180v-20M45 170h10" stroke="#7c3aed" stroke-width="3"/>
+            <text x="70" y="195" text-anchor="middle" fill="#52667a" font-size="11">8 MHz 晶振</text>
+          </g>
+          <g class="wg-sch-hit" data-k="led">
+            <rect x="335" y="120" width="110" height="90" rx="8" fill="#fff7ec" stroke="#e8d5b5" stroke-width="2"/>
+            <text x="390" y="143" text-anchor="middle" fill="#b45309" font-size="13">指示单元</text>
+            <path d="M370 195v-20l24-14v38l-24-14z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <path d="M394 181l12-10M394 199l12 10" stroke="#b45309" stroke-width="2"/>
+            <text x="390" y="215" text-anchor="middle" fill="#52667a" font-size="11">LED + 330 Ω</text>
+          </g>
+          <g class="wg-sch-hit" data-k="nets">
+            <rect x="140" y="230" width="305" height="46" rx="8" fill="#f8fafc" stroke="#d9e2e9" stroke-width="2"/>
+            <text x="292" y="249" text-anchor="middle" fill="#334155" font-size="12">网络标号：+3V3 · GND · TXD · RXD · SWDIO</text>
+            <text x="292" y="266" text-anchor="middle" fill="#64748b" font-size="11">同名标号视为相连，不必画线</text>
+          </g>
+          <path d="M135 60H145M270 60H290M125 165H135M320 165H335M230 210V230" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+      <div class="wg-sch-info">
+        <div class="wg-sch-tag">当前选中</div>
+        <h4 id="wg-sch-title">点击左侧任意单元</h4>
+        <p id="wg-sch-body">这块原理图由电源、去耦、复位、主控、时钟、指示和网络标号组成。点一个方块，看它属于哪个功能块。</p>
+        <div class="wg-sch-tip">读图顺序：电源 → 主芯片 → 信号流 → 网络标号 → 单元电路</div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wg-sch-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+.wg-sch-hit { cursor: pointer; transition: opacity .15s; }
+.wg-sch-hit:hover { opacity: .78; }
+.wg-sch-hit.sel rect { stroke-width: 3; stroke: #0e7490; }
+.wg-sch-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-sch-info { background: #f2fafb; border: 1px solid #dbe9ee; border-radius: 10px; padding: 1em; min-height: 230px; }
+.wg-sch-tag { display: inline-block; font-size: .75em; color: #fff; background: #0e7490; border-radius: 5px; padding: .1em .5em; }
+.wg-sch-info h4 { margin: .6em 0 .4em; color: #0e7490; }
+.wg-sch-info p { font-size: .9em; line-height: 1.7; color: #334155; margin: 0; }
+.wg-sch-tip { margin-top: 1em; font-size: .82em; color: #52667a; border-top: 1px dashed #cbd5e1; padding-top: .7em; }
+@media (max-width: 700px) { .wg-sch-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-sch');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var title = document.getElementById('wg-sch-title'), body = document.getElementById('wg-sch-body');
+  var info = {
+    power: ['电源单元', '把外部 5 V 降到 3.3 V 给系统供电。读图第一步永远是找电源：有几种电压、从哪来、经过哪些稳压器。'],
+    decouple: ['去耦单元', '每个电源脚旁放 100 nF，再并联 1 µF 应对低频波动。位置必须紧贴芯片电源脚，走线越短越好（第 5 课）。'],
+    reset: ['复位单元', '10 kΩ 上拉加按键和 100 nF 消抖电容。看复位电路要先确认芯片是高电平复位还是低电平复位。'],
+    mcu: ['主控芯片', '系统的核心。先查数据手册引脚表，确认电源、时钟、复位和 GPIO 复用功能，再看外围电路是否合理。'],
+    clock: ['时钟单元', '晶振加两个负载电容构成外部时钟基准。负载电容值要按晶振规格和寄生电容计算，通常是十几 pF。'],
+    led: ['指示单元', 'GPIO 串联 330 Ω 电阻驱动 LED。用第 8 课的公式核对：3.3 V 减 2 V 压降再除以 330 Ω，约 4 mA。'],
+    nets: ['网络标号', '同名标号视为同一网络，即使图上没有连线。跨页连接全靠它；命名不一致会导致实际断开。']
+  };
+  root.querySelectorAll('.wg-sch-hit').forEach(function (g) {
+    g.addEventListener('click', function () {
+      root.querySelectorAll('.wg-sch-hit').forEach(function (x) { x.classList.remove('sel'); });
+      g.classList.add('sel');
+      var d = info[g.getAttribute('data-k')];
+      title.textContent = d[0]; body.textContent = d[1];
+    });
+  });
+})();
+</script>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 课：电是什么？电压、电流与闭合回路 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 1 / 25 课</span>
+  <span class="quick-jump"><a href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html">下一课 ›</a></span>
+</nav>
+<h1>第 1 课：电是什么？电压、电流与闭合回路</h1>
+<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★☆☆☆☆ ｜ 预计用时：25–35 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson01-hero.svg" alt="电压、电流与闭合回路"></p>
+<blockquote><p>学完这课，你能看懂一张最简单的电路图：为什么电池、导线和灯泡连成一圈灯才亮，为什么断开一根线全电路停工，为什么两根导线直接碰在一起会打火。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 用「水压与水流量」说清电压、电流、电阻三者的关系</li><li>✅ 判断一个电路是通路、断路还是短路</li><li>✅ 说出电流的方向约定，并知道电子实际往哪走</li><li>✅ 知道万用表测电压、电流、电阻时分别怎么接</li></ol>
+<hr>
+<h2>1.1 电最像水：一个够用一辈子的类比</h2>
+<p>把导线想成水管，把电池想成水泵。水泵把水从低处抽到高处，制造了<strong>压力差</strong>；水管接成闭环，水才会持续流动；水管里塞一团棉花，水流就变小。</p>
+<table><thead><tr><th>电路里的量</th><th>符号 / 单位</th><th>水管类比</th><th>一句话</th></tr></thead><tbody><tr><td><strong>电压</strong> Voltage</td><td>V / 伏特（V）</td><td>水压差</td><td>推动电荷流动的「压力差」，没有差值就没有电流</td></tr><tr><td><strong>电流</strong> Current</td><td>I / 安培（A）</td><td>水流量</td><td>每秒通过某个截面的电荷量，灯亮不亮、马达有力没力看它</td></tr><tr><td><strong>电阻</strong> Resistance</td><td>R / 欧姆（Ω）</td><td>细水管、阀门</td><td>阻碍电流的程度，故意加电阻是为了把电流限制在安全范围</td></tr></tbody></table>
+<p>这里有个特别容易被忽略的点：<strong>电压永远是「两点之间」的差</strong>。说「某点有 5 V」其实是省略说法，完整意思是「这点相对地（GND）有 5 V」。没有参考点，电压就没有意义。</p>
+<!-- 交互组件：水流类比 · 第 1 课 -->
+<div class="wgt wgt-water" id="wg-water">
+  <div class="wgt-head"><span>交互实验：把电路想成水管</span><span class="wgt-badge">拖动滑块，看蓝点流速怎么变</span></div>
+  <div class="wgt-body">
+    <div class="wg-water-grid">
+      <div class="wg-water-ctrl">
+        <label>水压（电压 V）= <b id="wg-water-v">6.0</b> V
+          <input type="range" id="wg-water-vin" min="0" max="12" step="0.5" value="6"></label>
+        <label>阀门开度 = <b id="wg-water-open">50</b>%
+          <input type="range" id="wg-water-kin" min="0" max="100" step="1" value="50"></label>
+        <div class="wg-water-read">
+          <div><span>等效电阻</span><b id="wg-water-r">200 Ω</b></div>
+          <div><span>水流量（电流）</span><b id="wg-water-i">30.0 mA</b></div>
+        </div>
+        <div id="wg-water-note" class="wg-water-note">阀门半开，水流稳定。</div>
+      </div>
+      <div class="wg-water-visual">
+        <svg viewBox="0 0 320 200" width="100%" height="170" role="img" aria-label="水管中的水流粒子">
+          <defs><linearGradient id="wg-water-pipe" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
+          <rect x="15" y="65" width="290" height="70" rx="35" fill="url(#wg-water-pipe)" stroke="#94a3b8" stroke-width="3"/>
+          <rect id="wg-water-valve" x="150" y="65" width="26" height="70" rx="4" fill="#f59e0b" opacity=".85"/>
+          <g id="wg-water-dots"></g>
+          <text x="20" y="48" fill="#0e7490" font-size="13">水泵（电池）</text>
+          <text x="150" y="48" fill="#b45309" font-size="13">阀门（电阻）</text>
+          <text x="245" y="48" fill="#0e7490" font-size="13">负载（灯）</text>
+          <circle cx="30" cy="100" r="12" fill="#0e7490"/><text x="30" y="105" text-anchor="middle" fill="#fff" font-size="13">+</text>
+          <circle cx="290" cy="100" r="12" fill="#64748b"/><text x="290" y="105" text-anchor="middle" fill="#fff" font-size="13">−</text>
+        </svg>
+        <div class="wg-water-legend"><span class="d"></span> 蓝点 = 电荷，移动速度 ∝ 电流</div>
+      </div>
+    </div>
+    <p class="wgt-hint">阀门关到 0% 就是断路：再高的水压也没有水流。开度很大而水压很高时，电流会冲到危险值——第 2 课用欧姆定律算给你看。</p>
+  </div>
+</div>
+<style>
+.wg-water-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; }
+.wg-water-ctrl label { display: block; font-size: .94em; margin-bottom: 12px; }
+.wg-water-ctrl input { width: 100%; margin-top: 5px; accent-color: #0e7490; }
+.wg-water-ctrl b { color: #0e7490; font-size: 1.08em; }
+.wg-water-read { display: flex; gap: 10px; margin: 12px 0; }
+.wg-water-read div { flex: 1; background: #f1f7f9; border-radius: 8px; padding: .45em .7em; font-size: .86em; }
+.wg-water-read span { display: block; color: #66748a; }
+.wg-water-read b { font-family: Consolas, monospace; font-size: 1.15em; }
+.wg-water-note { font-size: .88em; border-radius: 8px; padding: .5em .7em; background: #e8f5f2; color: #0f766e; line-height: 1.5; }
+.wg-water-note.warn { background: #fff4e5; color: #b45309; }
+.wg-water-note.bad { background: #fdecef; color: #be123c; }
+.wg-water-visual svg { display: block; background: #fbfdfe; border-radius: 9px; border: 1px solid #e1e7ee; }
+.wg-water-legend { font-size: .78em; color: #66748a; margin-top: 6px; }
+.wg-water-legend .d { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0284c7; margin-right: 3px; }
+@media (max-width: 600px) { .wg-water-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-water');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-water-vin');
+  var kin = document.getElementById('wg-water-kin');
+  var lv = document.getElementById('wg-water-v');
+  var lk = document.getElementById('wg-water-open');
+  var lr = document.getElementById('wg-water-r');
+  var li = document.getElementById('wg-water-i');
+  var note = document.getElementById('wg-water-note');
+  var dotsG = document.getElementById('wg-water-dots');
+  var valve = document.getElementById('wg-water-valve');
+  var N = 14, dots = [], phase = 0, last = 0;
+  for (var j = 0; j < N; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '5'); c.setAttribute('fill', '#0284c7');
+    dotsG.appendChild(c); dots.push(c);
+  }
+  function state() {
+    var V = parseFloat(vin.value), open = parseFloat(kin.value);
+    var R = 20 + (100 - open) * 8;
+    var I = R > 0 ? V / R * 1000 : 0;
+    return { V: V, open: open, R: R, I: I };
+  }
+  function update() {
+    var s = state();
+    lv.textContent = s.V.toFixed(1);
+    lk.textContent = s.open.toFixed(0);
+    lr.textContent = Math.round(s.R) + ' Ω';
+    li.textContent = s.I.toFixed(1) + ' mA';
+    valve.setAttribute('width', String(4 + s.open * 0.24));
+    note.className = 'wg-water-note';
+    if (s.open === 0 || s.V === 0) {
+      note.classList.add('bad'); note.textContent = s.open === 0 ? '阀门全关 = 断路：水压再大也没有水流。' : '水压为零 = 没有电压差：同样没有电流。';
+    } else if (s.I > 100) {
+      note.classList.add('bad'); note.textContent = '电流过大！细水管（导线）会剧烈发热，实际电路可能冒烟。';
+    } else if (s.I > 40) {
+      note.classList.add('warn'); note.textContent = '水流偏大：负载和导线开始明显发热，要注意额定值。';
+    } else {
+      note.textContent = '阀门半开，水流稳定；电压越大或电阻越小，蓝点跑得越快。';
+    }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = state();
+    var speed = s.I / 1000 * 2.4;
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < N; j++) {
+      var p = (j / N + phase) % 1;
+      dots[j].setAttribute('cx', String(28 + p * 264));
+      dots[j].setAttribute('cy', String(100 + Math.sin(p * Math.PI * 2 + j) * 8));
+      dots[j].setAttribute('opacity', s.I > 0.2 ? '0.95' : '0.12');
+    }
+    requestAnimationFrame(frame);
+  }
+  vin.addEventListener('input', update); kin.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>
+
+<p>刚才拖动滑块时你应该看到：水压（电压）越大，水里的蓝点跑得越快；阀门越关小（电阻越大），蓝点越稀疏。这就是下一课要写成公式的东西。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>把一节电池接在灯泡两端，灯泡亮了。如果把电池两根线中的一根剪断，会发生什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 灯泡变暗但还亮着</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电流立刻归零，灯灭</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电压变大，灯更亮</button></div>
+  <div class="quiz-exp">电路必须闭合才有持续电流。断开任何一处就是断路，电流为零。</div>
+</div>
+<hr>
+<h2>1.2 回路：电流必须「有去有回」</h2>
+<p>电流不像水会从管口漏掉，它必须绕一圈回到起点。一个能工作的电路至少包含四样东西：</p>
+<ol><li><strong>电源</strong>：提供电压差，比如电池、USB 口、稳压电源</li><li><strong>负载</strong>：真正消耗电能的器件，比如灯泡、电阻、芯片</li><li><strong>导线</strong>：连接各部分的路径，通常是铜线或 PCB 走线</li><li><strong>闭合路径</strong>：从电源正极出发，经过负载，回到电源负极</li></ol>
+<h3>三种状态，必须分清</h3>
+<table><thead><tr><th>状态</th><th>长什么样</th><th>电流</th><th>后果</th></tr></thead><tbody><tr><td><strong>通路</strong></td><td>正负极经过负载连成一圈</td><td>由负载决定</td><td>正常工作</td></tr><tr><td><strong>断路</strong></td><td>回路某处断开，或开关没合上</td><td>0</td><td>灯灭、设备不工作，通常不损坏元件</td></tr><tr><td><strong>短路</strong></td><td>正负极几乎不经过负载直接相连</td><td>极大</td><td>导线发热、电池发烫、冒烟甚至起火</td></tr></tbody></table>
+<p>短路之所以危险，是因为回路里只剩导线那点小小的电阻（常常小于 0.1 Ω）。下一课你会用欧姆定律亲手算出来：5 V 加在 0.1 Ω 上，电流是 50 A——足够把细导线烧红。</p>
+<blockquote><p><strong>动手前的安全底线</strong>：第一次搭电路时先断开电源接线，检查正负极和极性元件（LED、电解电容、芯片）没接反，再上电。电源两端绝对不要用导线直接相连。</p></blockquote>
+<hr>
+<h2>1.3 电流方向：约定和真实，不一样</h2>
+<p>这节只需记住两句话，不要在这里纠结：</p>
+<ul><li><strong>约定电流方向</strong>：从电源正极流出，经过负载，流回负极。所有电路图和公式都用这个方向。</li><li><strong>电子实际运动方向</strong>：金属导体里真正移动的是电子，它们带负电，所以实际是<strong>从负极往正极跑</strong>，和约定方向相反。</li></ul>
+<p>这个「历史遗留问题」不影响计算：只要全篇都用约定方向，欧姆定律、基尔霍夫定律都成立。只有在讨论二极管、三极管内部载流子时才会切回物理视角，到时候课程会明确说明。</p>
+<hr>
+<h2>1.4 万用表：三个档位，三种接法</h2>
+<p>新手手里最有用的工具是一块几十块钱的数字万用表。它测电压、电流、电阻的方式完全不同，接错轻则读数乱跳，重则烧表里的保险丝。</p>
+<table><thead><tr><th>测量</th><th>档位符号</th><th>表笔怎么接</th><th>关键提醒</th></tr></thead><tbody><tr><td><strong>电压</strong></td><td>V（直流 V⎓）</td><td>表笔<strong>并联</strong>在被测两点之间</td><td>红表笔接高电位，黑表笔接低电位；接反只显示负号</td></tr><tr><td><strong>电流</strong></td><td>A（毫安 mA）</td><td>表笔<strong>串联</strong>进回路，断开一处把表接进去</td><td>必须先断开电路再接入；量程从大到小试，超过保险丝会烧</td></tr><tr><td><strong>电阻</strong></td><td>Ω</td><td>表笔接元件两端，<strong>元件必须断电</strong></td><td>带电测电阻读数无效，还可能损坏万用表</td></tr><tr><td><strong>通断</strong></td><td>蜂鸣档</td><td>表笔接导线两端</td><td>响 = 导通，不响 = 断路，查线最快的方法</td></tr></tbody></table>
+<blockquote><p><strong>测电压时表笔并联、测电流时表笔串联</strong>——这是最常考也最容易忘的一条。原因是电压表内阻极大（兆欧级），并联进去几乎不分流；电流表内阻极小（毫欧级），串联进去几乎不降压。</p></blockquote>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>想测一颗电阻的阻值，下面哪种做法是对的？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电路通着电，把表笔搭在电阻两端</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 断电后把表笔搭在电阻两端</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把万用表串联进回路</button></div>
+  <div class="quiz-exp">测电阻必须断电，且用电阻档并联在元件两端。带电测量读数无效。</div>
+</div>
+<hr>
+<h2>1.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>灯一直不亮，线路看着没问题</td><td>某处接触不良，面包板插错行</td><td>用蜂鸣档逐段测通断</td></tr><tr><td>一接上电源电池就发烫</td><td>正负极被导线直接连上了</td><td>立刻断电，检查短路点</td></tr><tr><td>测电压读数为负数</td><td>红黑表笔接反</td><td>调换表笔，或接受负号</td></tr><tr><td>测电流时万用表显示「OL」</td><td>超量程或没串联进回路</td><td>换更大量程，确认接法</td></tr><tr><td>测电阻读数一直跳</td><td>手捏住了电阻两端，人体电阻并联进去</td><td>只捏一侧，或用夹子固定</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>电压是压力差，电流是流量，电阻是阻碍</strong>；三者构成几乎所有电路分析的基础。</li><li><strong>回路必须闭合</strong>，断路电流为零；短路电流极大，是安全第一大忌。</li><li><strong>约定电流从正到负</strong>，电子实际反向运动，计算统一用约定方向。</li><li><strong>测电压并联、测电流串联、测电阻断电</strong>，这三条能解决新手 90% 的测量问题。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能用自己的话解释「为什么断开一根线灯就灭」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能指出一张简单电路图里的电源、负载、导线和回路</li><li class="task-item"><input type="checkbox" class="task-cb"> 能分辨通路、断路、短路，并说出短路为什么危险</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说清测电压、电流、电阻时表笔分别怎么接</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里把水阀门关到最小，观察到电流归零</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>这一课我们把「电压越大、电流越大」当成直觉用了，但<strong>大到多少</strong>？下一课给你一个公式，从此任何简单电路你都能算出准确数字——同时你会第一次明白，为什么 LED 必须串一颗电阻。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-1/electric-potential/" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">All About Circuits</span><b>直流电路教材 · 第 1 章 基本概念</b>
+  <span class="ref-use">电位、电压、电流与接地的定义</span></a><a class="ref-card" href="https://en.wikipedia.org/wiki/Electric_current" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Electric current</b>
+  <span class="ref-use">电流方向与闭合回路的通用表述</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <div class="pager-empty">已经是第一课啦</div>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html"><span class="dir">下一课 →</span><span class="ttl">第 2 课：欧姆定律——知道两个量就够</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "01";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="传感器信号链">
+  <defs><linearGradient id="bg16" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf8f6"/><stop offset="1" stop-color="#f4f1fd"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg16)"/>
+  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">把物理世界变成数字</text>
+  <g transform="translate(40 105)">
+    <rect width="720" height="195" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+      <rect x="25" y="60" width="120" height="70" rx="8" fill="#fff7ec" stroke="#b45309" stroke-width="3"/>
+      <text x="85" y="90" fill="#b45309" font-size="16" font-weight="600">传感器</text>
+      <text x="85" y="114" fill="#52667a" font-size="13">温度 / 压力</text>
+      <text x="165" y="102" fill="#0f766e" font-size="24">→</text>
+      <rect x="195" y="60" width="120" height="70" rx="8" fill="#eef2ff" stroke="#7c3aed" stroke-width="3"/>
+      <text x="255" y="90" fill="#7c3aed" font-size="16" font-weight="600">电桥</text>
+      <text x="255" y="114" fill="#52667a" font-size="13">微小差分信号</text>
+      <text x="335" y="102" fill="#0f766e" font-size="24">→</text>
+      <rect x="365" y="60" width="120" height="70" rx="8" fill="#e0f2f5" stroke="#0e7490" stroke-width="3"/>
+      <text x="425" y="90" fill="#0e7490" font-size="16" font-weight="600">仪用运放</text>
+      <text x="425" y="114" fill="#52667a" font-size="13">放大 ×100</text>
+      <text x="505" y="102" fill="#0f766e" font-size="24">→</text>
+      <rect x="535" y="60" width="120" height="70" rx="8" fill="#f4f1fd" stroke="#4338ca" stroke-width="3"/>
+      <text x="595" y="90" fill="#4338ca" font-size="16" font-weight="600">滤波 + ADC</text>
+      <text x="595" y="114" fill="#52667a" font-size="13">去噪、量化</text>
+      <text x="675" y="102" fill="#0f766e" font-size="24">→</text>
+      <rect x="620" y="145" width="95" height="32" rx="16" fill="#0f766e"/>
+      <text x="667" y="167" fill="#fff" font-size="14">读数 25.3 ℃</text>
+    </g>
+    <text x="360" y="180" text-anchor="middle" fill="#52667a" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">灵敏度 · 量程 · 精度 · 校准，每一步都要算清楚</text>
+  </g>
+</svg>

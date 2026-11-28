@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="逻辑门与真值表">
+  <defs><linearGradient id="bg13" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf8f6"/><stop offset="1" stop-color="#f7f9fd"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg13)"/>
+  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">逻辑门：用电压说「是」与「否」</text>
+  <g transform="translate(55 105)">
+    <rect width="340" height="195" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <path d="M40 55Q80 55 110 100Q80 145 40 145Z" fill="#e0f2f1" stroke="#0f766e" stroke-width="3"/>
+    <path d="M15 75h25M15 125h25M110 100h40" stroke="#173b4b" stroke-width="3"/>
+    <text x="75" y="108" text-anchor="middle" fill="#0f766e" font-size="18">&amp;</text>
+    <text x="170" y="70" fill="#173b4b" font-size="16">与门 AND</text>
+    <text x="170" y="105" fill="#52667a" font-size="14">两个输入都为 1，输出才为 1</text>
+    <text x="170" y="140" fill="#0f766e" font-size="15" font-family="monospace">Y = A · B</text>
+    <text x="170" y="175" fill="#52667a" font-size="14">还有 OR / NOT / NAND / XOR</text>
+  </g>
+  <g transform="translate(430 105)">
+    <rect width="325" height="195" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="162" y="34" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">与门真值表</text>
+    <g font-family="monospace" font-size="16" fill="#334155">
+      <text x="45" y="70">A   B   Y</text>
+      <path d="M35 80h255" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="45" y="108">0   0   0</text>
+      <text x="45" y="136">0   1   0</text>
+      <text x="45" y="164">1   0   0</text>
+      <text x="45" y="192" fill="#0f766e" font-weight="700">1   1   1</text>
+    </g>
+  </g>
+</svg>

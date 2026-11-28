@@ -1,0 +1,117 @@
+<!-- 交互组件：欧姆定律实验台 · 第 2 课 -->
+<div class="wgt wgt-ohm" id="wg-ohm">
+  <div class="wgt-head"><span>交互实验：欧姆定律实验台</span><span class="wgt-badge">拖 V 和 R，看电流、曲线、LED 一起变</span></div>
+  <div class="wgt-body">
+    <div class="wg-ohm-grid">
+      <div class="wg-ohm-left">
+        <label>电压 V = <b id="wg-ohm-v">6.0</b> V
+          <input type="range" id="wg-ohm-vin" min="0" max="12" step="0.1" value="6"></label>
+        <label>电阻 R = <b id="wg-ohm-r">220</b> Ω
+          <input type="range" id="wg-ohm-rin" min="10" max="1000" step="10" value="220"></label>
+        <div class="wg-ohm-formula">I = V ÷ R = <span id="wg-ohm-vf">6.0</span> ÷ <span id="wg-ohm-rf">220</span> = <b id="wg-ohm-i">27.3</b> mA</div>
+        <div class="wg-ohm-stats"><span>电阻功率 P = V × I<br><b id="wg-ohm-p">164</b> mW</span><span>LED 状态<br><b id="wg-ohm-ledtxt">过亮</b></span></div>
+        <div id="wg-ohm-note" class="wg-ohm-note">电流超过 LED 的 20 mA 上限，会烧毁。</div>
+      </div>
+      <div class="wg-ohm-right">
+        <svg viewBox="0 0 300 155" width="100%" role="img" aria-label="电池电阻 LED 串联电路">
+          <path d="M20 50h60M190 50h80V125H20V50" fill="none" stroke="#334155" stroke-width="3"/>
+          <rect x="80" y="38" width="110" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="135" y="56" text-anchor="middle" fill="#b45309" font-size="13">R = <tspan id="wg-ohm-sr">220</tspan> Ω</text>
+          <g id="wg-ohm-dots"></g>
+          <circle id="wg-ohm-lamp" cx="250" cy="125" r="13" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+          <text x="250" y="150" text-anchor="middle" fill="#64748b" font-size="12">LED</text>
+          <text x="20" y="40" fill="#0e7490" font-size="12">+ <tspan id="wg-ohm-sv">6.0</tspan> V</text>
+          <text x="20" y="145" fill="#64748b" font-size="12">GND</text>
+        </svg>
+        <svg viewBox="0 0 300 135" width="100%" role="img" aria-label="电阻的伏安特性曲线">
+          <path d="M40 12V112M40 112H285" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ohm-line" d="M40 112L280 20" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wg-ohm-dot" cx="160" cy="66" r="5" fill="#b45309"/>
+          <text x="288" y="16" fill="#64748b" font-size="11">I</text>
+          <text x="260" y="128" fill="#64748b" font-size="11">V</text>
+          <text x="45" y="130" fill="#64748b" font-size="10">0</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">这里按<b>纯电阻回路</b>计算。真实 LED 有约 2 V 固定压降，应按 <code>R = (V − 2) / I</code> 算限流电阻；第 8 课会解释原因。</p>
+  </div>
+</div>
+<style>
+.wg-ohm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.wg-ohm-left label { display: block; font-size: .94em; margin-bottom: 11px; }
+.wg-ohm-left input { width: 100%; margin-top: 5px; accent-color: #0e7490; }
+.wg-ohm-left b { color: #0e7490; font-size: 1.08em; }
+.wg-ohm-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: 1em; text-align: center; }
+.wg-ohm-formula b { color: #b45309; }
+.wg-ohm-stats { display: flex; gap: 10px; margin: 10px 0; }
+.wg-ohm-stats span { flex: 1; font-size: .82em; color: #52667a; background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .6em; }
+.wg-ohm-stats b { font-size: 1.15em; color: #0e7490; }
+.wg-ohm-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.5; background: #e8f5f2; color: #0f766e; }
+.wg-ohm-note.warn { background: #fff4e5; color: #b45309; }
+.wg-ohm-note.bad { background: #fdecef; color: #be123c; }
+.wg-ohm-right svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-ohm-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ohm');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-ohm-vin'), rin = document.getElementById('wg-ohm-rin');
+  var lv = document.getElementById('wg-ohm-v'), lr = document.getElementById('wg-ohm-r');
+  var vf = document.getElementById('wg-ohm-vf'), rf = document.getElementById('wg-ohm-rf');
+  var li = document.getElementById('wg-ohm-i'), lp = document.getElementById('wg-ohm-p');
+  var lt = document.getElementById('wg-ohm-ledtxt'), note = document.getElementById('wg-ohm-note');
+  var lamp = document.getElementById('wg-ohm-lamp'), line = document.getElementById('wg-ohm-line');
+  var dot = document.getElementById('wg-ohm-dot'), sv = document.getElementById('wg-ohm-sv'), sr = document.getElementById('wg-ohm-sr');
+  var g = document.getElementById('wg-ohm-dots'), dots = [], phase = 0, last = 0;
+  for (var j = 0; j < 12; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3.5'); c.setAttribute('fill', '#0284c7'); g.appendChild(c); dots.push(c);
+  }
+  function update() {
+    var V = parseFloat(vin.value), R = parseFloat(rin.value);
+    var I = V / R * 1000, P = V * I;
+    lv.textContent = V.toFixed(1); lr.textContent = Math.round(R);
+    vf.textContent = V.toFixed(1); rf.textContent = Math.round(R);
+    li.textContent = I.toFixed(1); lp.textContent = Math.round(P);
+    sv.textContent = V.toFixed(1); sr.textContent = Math.round(R);
+    lt.textContent = I < 0.5 ? '熄灭' : (I <= 20 ? '正常发光' : '严重过流');
+    note.className = 'wg-ohm-note';
+    if (I < 0.5) note.textContent = '电流太小，LED 几乎不亮。';
+    else if (I <= 20) {
+      note.textContent = '安全区：电流 ' + I.toFixed(1) + ' mA，LED 可正常发光。';
+      lamp.setAttribute('fill', '#fbbf24'); lamp.setAttribute('stroke', '#d97706');
+      lamp.setAttribute('opacity', String(0.45 + Math.min(I / 20, 1) * 0.55));
+    } else {
+      note.classList.add('bad');
+      note.textContent = '电流 ' + I.toFixed(1) + ' mA 超过 LED 的 20 mA 上限，实际会烧毁。';
+      lamp.setAttribute('fill', '#ef4444'); lamp.setAttribute('stroke', '#991b1b'); lamp.setAttribute('opacity', '1');
+    }
+    if (I < 0.5) { lamp.setAttribute('fill', '#e2e8f0'); lamp.setAttribute('stroke', '#94a3b8'); lamp.setAttribute('opacity', '1'); }
+    var y = 112 - Math.min(I / 1200, 1) * 100;
+    line.setAttribute('d', 'M40 112L280 ' + (112 - Math.min(12 / R * 1000 / 1200, 1) * 100).toFixed(1));
+    dot.setAttribute('cx', (40 + V / 12 * 240).toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var V = parseFloat(vin.value), R = parseFloat(rin.value);
+    var speed = Math.min(V / R * 0.06, 0.8);
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1;
+      var x, y;
+      if (p < 0.2) { x = 20 + p / 0.2 * 60; y = 50; }
+      else if (p < 0.8) { x = 80 + (p - 0.2) / 0.6 * 110; y = 50; }
+      else if (p < 0.9) { x = 190 + (p - 0.8) / 0.1 * 80; y = 50 + (p - 0.8) / 0.1 * 75; }
+      else { x = 270 - (p - 0.9) / 0.1 * 250; y = 125; }
+      dots[j].setAttribute('cx', x.toFixed(1)); dots[j].setAttribute('cy', y.toFixed(1));
+      dots[j].setAttribute('opacity', V > 0 ? '0.9' : '0.1');
+    }
+    requestAnimationFrame(frame);
+  }
+  vin.addEventListener('input', update); rin.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>

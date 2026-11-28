@@ -1,0 +1,96 @@
+<!-- 交互组件：D 触发器时序 · 第 22 课 -->
+<div class="wgt wgt-ff" id="wg-ff">
+  <div class="wgt-head"><span>交互实验：D 触发器的建立/保持窗口</span><span class="wgt-badge">改数据跳变时刻，看采样成功还是失败</span></div>
+  <div class="wgt-body">
+    <div class="wg-ff-bar"><button type="button" id="wg-ff-play">▶ 运行时序</button><button type="button" id="wg-ff-step">单步触发</button></div>
+    <div class="wg-ff-grid">
+      <div class="wg-ff-ctrl">
+        <label>建立时间 tsu = <b id="wg-ff-tsu">5</b> ns<input type="range" id="wg-ff-tsuin" min="0" max="20" step="1" value="5"></label>
+        <label>保持时间 th = <b id="wg-ff-thin-v">2</b> ns<input type="range" id="wg-ff-thin" min="0" max="20" step="1" value="2"></label>
+        <label>数据跳变相对时钟 = <b id="wg-ff-d">-3</b> ns<input type="range" id="wg-ff-din" min="-20" max="20" step="1" value="-3"></label>
+        <div class="wg-ff-read">
+          <div><span>采样结果</span><b id="wg-ff-q">1</b></div>
+          <div><span>状态</span><b id="wg-ff-state">违例 · 亚稳态</b></div>
+          <div><span>最高时钟频率</span><b id="wg-ff-fmax">50 MHz</b></div>
+          <div><span>累计正确采样</span><b id="wg-ff-ok">0</b></div>
+        </div>
+        <div id="wg-ff-note" class="wg-ff-note">数据在建立窗口内跳变，触发器可能采样到不确定的值。</div>
+      </div>
+      <div class="wg-ff-vis">
+        <svg viewBox="0 0 340 165" width="100%" role="img" aria-label="时钟与数据时序图">
+          <path d="M35 12V140M35 140H320" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ff-clk" d="" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <path id="wg-ff-data" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path id="wg-ff-qwave" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <rect id="wg-ff-window" x="170" y="12" width="8" height="128" fill="#be123c" opacity=".14"/>
+          <text x="316" y="26" fill="#64748b" font-size="11">CLK</text>
+          <text x="316" y="60" fill="#7c3aed" font-size="11">D</text>
+          <text x="316" y="100" fill="#0f766e" font-size="11">Q</text>
+          <text x="38" y="22" fill="#be123c" font-size="10">建立/保持窗口</text>
+        </svg>
+        <div class="wg-ff-tip">红色区域是「禁区」：数据跳变必须避开它。</div>
+      </div>
+    </div>
+    <p class="wgt-hint">把数据跳变拖到离时钟边沿足够远的位置，采样稳定；拖进红色窗口，输出可能进入亚稳态。跨时钟域信号必须用两级同步器。</p>
+  </div>
+</div>
+<style>
+.wg-ff-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.wg-ff-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.wg-ff-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-ff-ctrl input { width: 100%; margin-top: 3px; accent-color: #0f766e; }
+.wg-ff-ctrl b { color: #0f766e; }
+.wg-ff-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-ff-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-ff-read span { display: block; color: #66748a; }
+.wg-ff-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-ff-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-ff-note.bad { background: #fdecef; color: #be123c; }
+.wg-ff-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-ff-tip { font-size: .82em; color: #66748a; margin-top: 8px; }
+@media (max-width: 620px) { .wg-ff-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ff');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var tsu = document.getElementById('wg-ff-tsuin'), th = document.getElementById('wg-ff-thin'), din = document.getElementById('wg-ff-din');
+  var play = document.getElementById('wg-ff-play'), step = document.getElementById('wg-ff-step');
+  var ltsu = document.getElementById('wg-ff-tsu'), lth = document.getElementById('wg-ff-thin-v'), ld = document.getElementById('wg-ff-d');
+  var q = document.getElementById('wg-ff-q'), st = document.getElementById('wg-ff-state'), fmax = document.getElementById('wg-ff-fmax'), ok = document.getElementById('wg-ff-ok');
+  var note = document.getElementById('wg-ff-note'), clk = document.getElementById('wg-ff-clk'), data = document.getElementById('wg-ff-data');
+  var qwave = document.getElementById('wg-ff-qwave'), win = document.getElementById('wg-ff-window');
+  var goodCount = 0, running = false, tickCount = 0;
+  function update() {
+    var A = parseInt(tsu.value, 10), B = parseInt(th.value, 10), D = parseInt(din.value, 10);
+    var safe = D <= -A || D >= B + 2;
+    ltsu.textContent = A; lth.textContent = B; ld.textContent = D;
+    q.textContent = safe ? (D > 0 ? '1' : '0') : 'X';
+    st.textContent = safe ? '采样稳定' : '违例 · 亚稳态';
+    fmax.textContent = Math.round(1000 / (8 + 12 + A)) + ' MHz';
+    ok.textContent = goodCount;
+    note.className = 'wg-ff-note' + (safe ? '' : ' bad');
+    note.textContent = safe ? '数据在建立/保持窗口之外变化，触发器能可靠采样。' : '数据跳变落在建立/保持窗口内，输出可能进入亚稳态。';
+    var edgeX = 190, scale = 4;
+    win.setAttribute('x', (edgeX - A * scale).toFixed(1));
+    win.setAttribute('width', ((A + B) * scale).toFixed(1));
+    var c = 'M35 130';
+    for (var j = 0; j <= 5; j++) {
+      var x = 45 + j * 55;
+      c += ' L' + x + ' 130 L' + x + ' 45 L' + (x + 27) + ' 45 L' + (x + 27) + ' 130';
+    }
+    clk.setAttribute('d', c);
+    var dx = edgeX + D * scale;
+    data.setAttribute('d', 'M35 ' + (D > 0 ? 115 : 75) + ' L' + dx.toFixed(1) + ' ' + (D > 0 ? 115 : 75) + ' L' + dx.toFixed(1) + ' ' + (D > 0 ? 75 : 115) + ' L320 ' + (D > 0 ? 75 : 115));
+    qwave.setAttribute('d', 'M35 100 L' + edgeX + ' 100 L' + edgeX + ' ' + (safe ? (D > 0 ? 70 : 130) : 100) + ' L320 ' + (safe ? (D > 0 ? 70 : 130) : 100));
+  }
+  step.addEventListener('click', function () { tickCount++; if (parseInt(din.value, 10) <= -parseInt(tsu.value, 10) || parseInt(din.value, 10) >= parseInt(th.value, 10) + 2) goodCount++; update(); });
+  play.addEventListener('click', function () {
+    running = !running; play.textContent = running ? '❚❚ 暂停' : '▶ 运行时序';
+    if (running) { var timer = setInterval(function () { if (!running) { clearInterval(timer); return; } step.click(); }, 600); }
+  });
+  tsu.addEventListener('input', update); th.addEventListener('input', update); din.addEventListener('input', update);
+  update();
+})();
+</script>

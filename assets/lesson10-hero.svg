@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="MOSFET 低边开关示意">
+  <defs><linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f5"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg10)"/>
+  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">MOSFET：电压控制的开关</text>
+  <g transform="translate(60 100)">
+    <rect width="320" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="160" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">低边开关电路</text>
+    <path d="M50 75h90M200 75h80M50 160h80M200 160h80M50 75v85M310 75v85" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <rect x="140" y="63" width="60" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+    <path d="M140 105v55M200 105v55M170 105v30" stroke="#0f766e" stroke-width="4"/>
+    <path d="M150 135h40" stroke="#0f766e" stroke-width="4"/>
+    <text x="170" y="188" text-anchor="middle" fill="#0f766e" font-size="14">NMOS · Rds(on) 毫欧级</text>
+  </g>
+  <g transform="translate(415 100)">
+    <rect width="340" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+    <text x="170" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">栅极电压决定导通程度</text>
+    <path d="M45 165V55M45 165H310" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M45 160C120 158 140 145 170 75S230 58 305 55" fill="none" stroke="#0f766e" stroke-width="4"/>
+    <path d="M170 165V75" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+    <text x="170" y="188" text-anchor="middle" fill="#b45309" font-size="15">Vgs(th) 阈值</text>
+  </g>
+</svg>

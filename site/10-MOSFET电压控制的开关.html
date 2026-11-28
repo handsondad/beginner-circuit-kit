@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 课：MOSFET——电压控制的开关 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 10 / 25 课</span>
+  <span class="quick-jump"><a href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html">‹ 上一课</a><a href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html">下一课 ›</a></span>
+</nav>
+<h1>第 10 课：MOSFET——电压控制的开关</h1>
+<blockquote><p><strong>阶段三 · 半导体与模拟电路</strong> ｜ 难度：★★★☆☆ ｜ 预计用时：30–40 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson10-hero.svg" alt="MOSFET 低边开关"></p>
+<blockquote><p>学完这课，你能用单片机引脚直接驱动几安培的电机和灯带，也能解释为什么栅极要串一颗小电阻。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 理解 MOSFET 的电压控制原理与 Vgs(th) 的含义</li><li>✅ 知道 Rds(on)、Vgs 和饱和区的关系，会选逻辑电平 MOSFET</li><li>✅ 能画出低边/高边开关电路，知道栅极电阻和下拉电阻的作用</li><li>✅ 了解 MOSFET 的寄生参数与静电防护</li></ol>
+<hr>
+<h2>10.1 MOSFET 与三极管的本质差别</h2>
+<p>三极管是<strong>电流控制</strong>器件：基极必须持续流入电流才能保持导通。MOSFET 是<strong>电压控制</strong>器件：栅极和沟道之间隔着一层绝缘氧化层，几乎不流过直流电流。</p>
+<table><thead><tr><th>对比</th><th>三极管 BJT</th><th>MOSFET</th></tr></thead><tbody><tr><td>控制量</td><td>基极电流 IB</td><td>栅源电压 Vgs</td></tr><tr><td>静态驱动功耗</td><td>较大</td><td>几乎为零</td></tr><tr><td>导通损耗</td><td>VCE(sat) × IC</td><td>Rds(on) × I²</td></tr><tr><td>开关速度</td><td>中等</td><td>快</td></tr><tr><td>抗静电</td><td>较好</td><td><strong>差，栅极怕静电</strong></td></tr><tr><td>典型型号</td><td>S8050、2N2222</td><td>AO3400、IRLZ44N、2N7002</td></tr></tbody></table>
+<p><strong>NMOS 的导通条件</strong>：<span class="math">V<sub>GS</sub> > V<sub>GS(th)</sub></span>。阈值电压典型 1–3 V，但<strong>刚过阈值时导通电阻仍然很大</strong>。要让 MOSFET 真正导通，栅极电压通常要到 4.5 V 或 10 V。</p>
+<blockquote><p><strong>关键概念：逻辑电平 MOSFET</strong>。用 3.3 V 单片机驱动时，必须选「3.3 V 逻辑电平」型号，数据手册里会明确标注 <span class="math">R<sub>ds(on)</sub></span> 在 Vgs = 2.5 V 或 3.3 V 下的数值。用普通 10 V 驱动的型号在 3.3 V 下可能根本导不通。</p>
+<p><strong>容易踩的坑</strong>：许多标称「逻辑电平」的器件其实只在 <strong>Vgs = 4.5 V</strong> 下标注 Rds(on)。在 3.3 V 下它的导通电阻可能是标称值的 2–4 倍。选型时必须查数据手册里 <strong>你实际使用的栅压</strong>对应的 Rds(on) 或转移特性曲线，不能只看标题。</p></blockquote>
+<!-- 交互组件：MOSFET 开关 · 第 10 课 -->
+<div class="wgt wgt-mos" id="wg-mos">
+  <div class="wgt-head"><span>交互实验：MOSFET 转移特性与开关损耗</span><span class="wgt-badge">调栅压，看它从关断走到完全导通</span></div>
+  <div class="wgt-body">
+    <div class="wg-mos-grid">
+      <div class="wg-mos-ctrl">
+        <label>栅极电压 Vgs = <b id="wg-mos-vgs">3.3</b> V<input type="range" id="wg-mos-vin" min="0" max="10" step="0.1" value="3.3"></label>
+        <label>负载电流目标 = <b id="wg-mos-iload">2.0</b> A<input type="range" id="wg-mos-iin" min="0.1" max="8" step="0.1" value="2"></label>
+        <label>Rds(on) 规格 = <b id="wg-mos-rd">30</b> mΩ<input type="range" id="wg-mos-rin" min="10" max="200" step="5" value="30"></label>
+        <div class="wg-mos-read">
+          <div><span>当前状态</span><b id="wg-mos-state">完全导通</b></div>
+          <div><span>实际导通电阻</span><b id="wg-mos-rnow">30 mΩ</b></div>
+          <div><span>导通损耗</span><b id="wg-mos-p">120 mW</b></div>
+          <div><span>负载端电压</span><b id="wg-mos-vout">4.94 V</b></div>
+        </div>
+        <div id="wg-mos-note" class="wg-mos-note">栅压足够，MOSFET 完全导通，损耗很小。</div>
+      </div>
+      <div class="wg-mos-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="MOSFET 转移特性曲线">
+          <path d="M42 12V120M42 120H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-mos-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="wg-mos-th" d="M120 12V120" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-mos-dot" cx="150" cy="40" r="5" fill="#7c3aed"/>
+          <text x="118" y="137" text-anchor="middle" fill="#b45309" font-size="11">Vgs(th)</text>
+          <text x="316" y="18" fill="#64748b" font-size="11">Id</text>
+          <text x="283" y="136" fill="#64748b" font-size="11">Vgs</text>
+        </svg>
+        <svg viewBox="0 0 330 80" width="100%" role="img" aria-label="MOSFET 低边开关电路">
+          <path d="M30 30h90M210 30h80M30 30v40h270V30" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M120 30v40M160 30v40M140 70v-40" stroke="#0f766e" stroke-width="4"/>
+          <path d="M140 30H30" stroke="#7c3aed" stroke-width="3"/>
+          <text x="70" y="24" fill="#7c3aed" font-size="12">Vgs</text>
+          <text x="155" y="84" fill="#64748b" font-size="12">GND</text>
+          <text x="240" y="24" fill="#0e7490" font-size="12">负载 →</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">阈值 Vgs(th) 只表示「刚开始导通」，此时电阻还很大。要完全导通需要更高的栅压——这正是 3.3 V 系统要选逻辑电平 MOSFET 的原因。</p>
+  </div>
+</div>
+<style>
+.wg-mos-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-mos-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-mos-ctrl input { width: 100%; margin-top: 4px; accent-color: #0f766e; }
+.wg-mos-ctrl b { color: #0f766e; }
+.wg-mos-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-mos-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-mos-read span { display: block; color: #66748a; }
+.wg-mos-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-mos-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-mos-note.warn { background: #fff4e5; color: #b45309; }
+.wg-mos-note.bad { background: #fdecef; color: #be123c; }
+.wg-mos-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-mos-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-mos');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-mos-vin'), iin = document.getElementById('wg-mos-iin'), rin = document.getElementById('wg-mos-rin');
+  var lv = document.getElementById('wg-mos-vgs'), li = document.getElementById('wg-mos-iload'), lr = document.getElementById('wg-mos-rd');
+  var st = document.getElementById('wg-mos-state'), rn = document.getElementById('wg-mos-rnow');
+  var pw = document.getElementById('wg-mos-p'), vo = document.getElementById('wg-mos-vout'), note = document.getElementById('wg-mos-note');
+  var curve = document.getElementById('wg-mos-curve'), dot = document.getElementById('wg-mos-dot');
+  var Vth = 1.5;
+  function calc() {
+    var Vgs = parseFloat(vin.value), Iload = parseFloat(iin.value), rd = parseFloat(rin.value) / 1000;
+    var over = Math.max(0, Vgs - Vth);
+    var factor = Math.min(over / 1.8, 1);
+    var rnow = rd / Math.max(factor, 0.02);
+    var Iact = Math.min(Iload, 5 / rnow);
+    var P = Iact * Iact * rnow;
+    var Vout = 5 - Iact * rnow;
+    var state = Vgs <= Vth ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
+    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.Vgs.toFixed(1); li.textContent = s.Iload.toFixed(1); lr.textContent = Math.round(s.rd * 1000);
+    st.textContent = s.state;
+    rn.textContent = s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ';
+    pw.textContent = s.P >= 1 ? s.P.toFixed(2) + ' W' : Math.round(s.P * 1000) + ' mW';
+    vo.textContent = s.Vout.toFixed(2) + ' V';
+    note.className = 'wg-mos-note';
+    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，MOSFET 关断。';
+    else if (s.state === '线性区') { note.classList.add('warn'); note.textContent = '刚过阈值：沟道电阻很大，MOSFET 处于线性区，会严重发热。'; }
+    else if (s.P > 0.7) { note.classList.add('bad'); note.textContent = '导通损耗 ' + s.P.toFixed(2) + ' W 偏大，需换更低 Rds(on) 或更大封装。'; }
+    else note.textContent = '栅压足够，MOSFET 完全导通，导通损耗很小。';
+    var d = 'M42 120', thx = 42 + Vth / 10 * 273;
+    for (var j = 0; j <= 60; j++) {
+      var v = j / 60 * 10;
+      var f = Math.min(Math.max(v - Vth, 0) / 1.8, 1);
+      var y = 120 - f * 100;
+      d += ' L' + (42 + v / 10 * 273).toFixed(1) + ' ' + y.toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    document.getElementById('wg-mos-th').setAttribute('d', 'M' + thx.toFixed(1) + ' 12V120');
+    dot.setAttribute('cx', (42 + s.Vgs / 10 * 273).toFixed(1));
+    dot.setAttribute('cy', (120 - s.factor * 100).toFixed(1));
+  }
+  vin.addEventListener('input', update); iin.addEventListener('input', update); rin.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>用 3.3 V 单片机驱动 NMOS 做开关，选型时最该关注数据手册里的哪个参数？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 最大漏源电压 Vds</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> Vgs=3.3V 时的 Rds(on)</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 封装尺寸</button></div>
+  <div class="quiz-exp">逻辑电平 MOSFET 必须保证在 3.3 V 栅压下就有足够低的导通电阻。</div>
+</div>
+<hr>
+<h2>10.2 导通电阻：损耗来自这里</h2>
+<p>MOSFET 完全导通后，漏源之间等效为一个小电阻 <span class="math">R<sub>ds(on)</sub></span>，常见几十毫欧。损耗为：</p>
+<div class="formula">P = I<sup>2</sup> × R<sub>ds(on)</sub></div>
+<p><strong>算例</strong>：AO3400 在 Vgs = 3.3 V 时 Rds(on) 约 30 mΩ，通过 2 A 电流：</p>
+<div class="formula">P = 4 × 0.03 = 0.12 W</div>
+<p>SOT-23 封装能承受约 0.3–0.5 W，所以这个应用没问题。如果电流增到 5 A，损耗变成 0.75 W，就必须换更大封装或更低 Rds(on) 的型号。</p>
+<p><strong>注意 Rds(on) 随温度升高而增大</strong>（约每升高 100 ℃ 增加 50%），高温下要留更多余量。</p>
+<hr>
+<h2>10.3 低边开关与高边开关</h2>
+<table><thead><tr><th>接法</th><th>电路</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td><strong>低边开关</strong></td><td>负载接 V+，NMOS 接在负载与 GND 之间</td><td>驱动简单，NMOS 便宜性能好</td><td>负载一端不接地</td></tr><tr><td><strong>高边开关</strong></td><td>PMOS 或 NMOS 接在 V+ 与负载之间</td><td>负载共地，安全</td><td>驱动复杂，PMOS 性能较差</td></tr></tbody></table>
+<p>绝大多数简单应用用<strong>低边开关</strong>：单片机 GPIO → 栅极电阻 → NMOS 栅极，源极接 GND，漏极接负载。</p>
+<h3>三颗电阻/元件的分工</h3>
+<table><thead><tr><th>元件</th><th>典型值</th><th>作用</th></tr></thead><tbody><tr><td><strong>栅极串联电阻</strong></td><td>10–100 Ω</td><td>抑制栅极振铃，限制浪涌电流</td></tr><tr><td><strong>栅源下拉电阻</strong></td><td>10–100 kΩ</td><td>单片机未初始化时把栅极拉到 GND，防止误导通</td></tr><tr><td><strong>续流二极管</strong></td><td>1N5819 等</td><td>感性负载断电时提供电流回路</td></tr></tbody></table>
+<blockquote><p><strong>回收伏笔</strong>：第 6 课的续流二极管、第 9 课的驱动思路，在这里组合成了完整的电机/继电器驱动电路。</p></blockquote>
+<hr>
+<h2>10.4 寄生电容、米勒效应与静电</h2>
+<p>MOSFET 栅极是一块金属板，和沟道之间天然有电容。每次开关都要给这个电容充放电，所以：</p>
+<ul><li>栅极驱动能力弱 → 开关变慢 → 开关损耗变大、发热</li><li>栅极走线长、阻抗高 → 容易振铃甚至误导通</li><li>漏极电压突变会通过米勒电容耦合到栅极 → 可能把 MOSFET 重新打开</li></ul>
+<p><strong>静电是 MOSFET 的头号杀手</strong>：栅氧化层只有几十纳米厚，人体静电就能击穿。</p>
+<ul><li>存放和运输用防静电袋</li><li>焊接时烙铁接地，避免触摸栅极</li><li>电路上栅极加下拉电阻，必要时串稳压管钳位 Vgs</li></ul>
+<hr>
+<h2>10.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>MOSFET 一直半导通发热</td><td>Vgs 没到足够高，或选了非逻辑电平型号</td><td>换 Vgs=3.3 V 规格的型号</td></tr><tr><td>上电瞬间灯闪一下</td><td>栅极浮空，GPIO 未初始化</td><td>加 10 kΩ 栅源下拉</td></tr><tr><td>MOSFET 无故烧毁</td><td>静电击穿或 Vgs 超过绝对值上限</td><td>防静电操作，栅极加钳位</td></tr><tr><td>电机转动时单片机复位</td><td>电机噪声窜入电源和地</td><td>独立供电、共地一点、加续流与去耦</td></tr><tr><td>高边开关怎么也导不通</td><td>NMOS 栅极电压不够高于电源</td><td>改用 PMOS 或专用高边驱动芯片</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>MOSFET 是电压控制开关</strong>，静态驱动几乎不耗电。</li><li><strong>3.3 V 系统必须选逻辑电平型号</strong>，看 Vgs=3.3 V 时的 Rds(on)。</li><li><strong>低边开关最常用</strong>；栅极串电阻、栅源下拉、感性负载续流二极管缺一不可。</li><li><strong>栅极怕静电、怕浮空</strong>，布局和焊接都要特别小心。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 MOSFET 与三极管的控制方式差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释为什么 3.3 V 系统要选逻辑电平 MOSFET</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 Rds(on) 与电流决定的导通损耗</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出低边开关电路并标出三个关键元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调低 Vgs，观察 MOSFET 进入线性区</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>现在你能用开关控制大电流了。如果要让信号<strong>按输入成比例放大</strong>而不是简单开关，需要运放。下一课用两条黄金法则，看懂大部分运放电路。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://www.infineon.com/dgdl/Infineon-IRLZ44N-DataSheet-v01_01-EN.pdf" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Infineon</span><b>IRLZ44N Logic Level N-Channel Power MOSFET Datasheet</b>
+  <span class="ref-use">逻辑电平 MOSFET 的 Vgs(th) 与 Rds(on) 测试条件</span></a><a class="ref-card" href="https://en.wikipedia.org/wiki/MOSFET" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>MOSFET</b>
+  <span class="ref-use">栅极绝缘、增强型沟道与寄生电容</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html"><span class="dir">← 上一课</span><span class="ttl">第 9 课：三极管——小电流控制大电流</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html"><span class="dir">下一课 →</span><span class="ttl">第 11 课：运算放大器——两条黄金法则</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "10";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

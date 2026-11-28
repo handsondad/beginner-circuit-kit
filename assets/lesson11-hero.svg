@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="运算放大器虚短虚断示意">
+  <defs><linearGradient id="bg11" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f1fc"/><stop offset="1" stop-color="#f8fafc"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg11)"/>
+  <text x="36" y="52" fill="#7c3aed" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">运放：虚短与虚断</text>
+  <g transform="translate(70 100)">
+    <rect width="330" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <path d="M110 55L110 165L260 110Z" fill="#eef2ff" stroke="#7c3aed" stroke-width="3"/>
+    <text x="145" y="98" fill="#7c3aed" font-size="18">−</text>
+    <text x="145" y="145" fill="#7c3aed" font-size="18">+</text>
+    <path d="M40 80h70M40 140h70M260 110h50" stroke="#173b4b" stroke-width="3"/>
+    <text x="30" y="72" fill="#52667a" font-size="13">Vin−</text>
+    <text x="30" y="162" fill="#52667a" font-size="13">Vin+</text>
+    <text x="285" y="102" fill="#52667a" font-size="13">Vout</text>
+  </g>
+  <g transform="translate(435 100)">
+    <rect width="325" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <text x="160" y="38" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">负反馈成立时</text>
+    <g font-size="16" fill="#52667a" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <text x="30" y="84">虚短：V− ≈ V+</text>
+      <text x="30" y="126">虚断：I− = I+ ≈ 0</text>
+      <text x="30" y="168">增益由两只电阻决定</text>
+    </g>
+    <text x="30" y="192" fill="#7c3aed" font-size="15" font-family="monospace">反相：Vout = −(R2/R1)·Vin</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<rect width="800" height="300" rx="18" fill="#f5faf9"/>
+<text x="40" y="52" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="26" font-weight="700" fill="#0f766e">差分：两根线，同一个干扰，相减抵消</text>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="40" y="82" width="340" height="185" rx="12" fill="#fff" stroke="#dbe5ee" stroke-width="2"/>
+  <text x="210" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">单端：干扰直接叠加</text>
+  <path d="M70 200V130M70 200H360" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M75 175 C120 175 140 120 180 175 C220 230 260 120 350 175" fill="none" stroke="#b45309" stroke-width="3"/>
+  <path d="M70 220H350" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="210" y="250" text-anchor="middle" font-size="14" fill="#52667a">幅度变了 → 可能误判</text>
+  <rect x="420" y="82" width="340" height="185" rx="12" fill="#fff" stroke="#cfe4de" stroke-width="2"/>
+  <text x="590" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">差分：共模干扰被抵消</text>
+  <path d="M450 200V130M450 200H740" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M455 160 C500 160 520 105 560 160 C600 215 640 105 730 160" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M455 190 C500 190 520 135 560 190 C600 245 640 135 730 190" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <path d="M455 175 C500 175 520 120 560 175 C600 230 640 120 730 175" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <text x="590" y="250" text-anchor="middle" font-size="14" fill="#52667a">A − B 保持不变 → 判断正确</text>
+</g>
+<text x="400" y="290" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" fill="#64748b">RS-485 / CAN / USB 都靠这一招实现远距离高速通信</text>
+</svg>

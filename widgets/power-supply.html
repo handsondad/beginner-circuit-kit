@@ -1,0 +1,111 @@
+<!-- 交互组件：LDO 与 Buck 对比 · 第 12 课 -->
+<div class="wgt wgt-psu" id="wg-psu">
+  <div class="wgt-head"><span>交互实验：LDO 与 Buck 电源对比</span><span class="wgt-badge">同样降压，看看效率和发热差多少</span></div>
+  <div class="wgt-body">
+    <div class="wg-psu-bar">
+      <button type="button" id="wg-psu-ldo" class="active">LDO 线性稳压</button>
+      <button type="button" id="wg-psu-buck">Buck 开关电源</button>
+    </div>
+    <div class="wg-psu-grid">
+      <div class="wg-psu-ctrl">
+        <label>输入电压 Vin = <b id="wg-psu-vin">12.0</b> V<input type="range" id="wg-psu-vinin" min="3" max="24" step="0.5" value="12"></label>
+        <label>输出电压 Vout = <b id="wg-psu-vout">5.0</b> V<input type="range" id="wg-psu-voutin" min="1.8" max="12" step="0.1" value="5"></label>
+        <label>负载电流 = <b id="wg-psu-i">500</b> mA<input type="range" id="wg-psu-iin" min="50" max="3000" step="50" value="500"></label>
+        <div class="wg-psu-read">
+          <div><span>转换效率</span><b id="wg-psu-eff">42%</b></div>
+          <div><span>芯片损耗发热</span><b id="wg-psu-loss">3.50 W</b></div>
+          <div><span>Buck 占空比</span><b id="wg-psu-duty">—</b></div>
+          <div><span>输出纹波</span><b id="wg-psu-ripple">5 mV</b></div>
+        </div>
+        <div id="wg-psu-note" class="wg-psu-note">压差大、电流大，LDO 把 3.5 W 变成热，必须换 Buck。</div>
+      </div>
+      <div class="wg-psu-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="输入与输出波形">
+          <path d="M35 75V15M35 75H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-psu-wave" d="" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="296" y="25" fill="#64748b" font-size="11">Vout</text>
+          <text x="40" y="145" fill="#64748b" font-size="11" id="wg-psu-caption">LDO 输出：平滑直流</text>
+        </svg>
+        <div class="wg-psu-bars">
+          <div><span>输入功率</span><div><i id="wg-psu-pin"></i></div><b id="wg-psu-pin-t">6.0 W</b></div>
+          <div><span>输出功率</span><div><i id="wg-psu-pout"></i></div><b id="wg-psu-pout-t">2.5 W</b></div>
+          <div><span>损耗发热</span><div><i id="wg-psu-ploss"></i></div><b id="wg-psu-ploss-t">3.5 W</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="wgt-hint">LDO 的效率近似等于 Vout/Vin，多余电压全变成热。Buck 靠开关和电感把能量搬运过去，效率可达 90% 以上，但输出纹波更大。</p>
+  </div>
+</div>
+<style>
+.wg-psu-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.wg-psu-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-psu-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-psu-ctrl input { width: 100%; margin-top: 4px; accent-color: #b45309; }
+.wg-psu-ctrl b { color: #b45309; }
+.wg-psu-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-psu-read div { background: #fffbf5; border: 1px solid #f0e2cc; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-psu-read span { display: block; color: #7a6a55; }
+.wg-psu-read b { font-family: Consolas, monospace; font-size: 1.08em; color: #b45309; }
+.wg-psu-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-psu-note.warn { background: #fff4e5; color: #b45309; }
+.wg-psu-note.bad { background: #fdecef; color: #be123c; }
+.wg-psu-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-psu-bars { margin-top: 10px; font-size: .82em; }
+.wg-psu-bars > div { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.wg-psu-bars span { width: 74px; color: #66748a; }
+.wg-psu-bars > div > div { flex: 1; height: 9px; background: #e9eef2; border-radius: 99px; overflow: hidden; }
+.wg-psu-bars i { display: block; height: 100%; width: 0; border-radius: 99px; background: #0e7490; transition: width .2s; }
+.wg-psu-bars b { width: 56px; text-align: right; font-family: Consolas, monospace; color: #b45309; }
+@media (max-width: 620px) { .wg-psu-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-psu');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var bl = document.getElementById('wg-psu-ldo'), bb = document.getElementById('wg-psu-buck');
+  var vin = document.getElementById('wg-psu-vinin'), vout = document.getElementById('wg-psu-voutin'), iin = document.getElementById('wg-psu-iin');
+  var lv = document.getElementById('wg-psu-vin'), lo = document.getElementById('wg-psu-vout'), li = document.getElementById('wg-psu-i');
+  var eff = document.getElementById('wg-psu-eff'), loss = document.getElementById('wg-psu-loss'), duty = document.getElementById('wg-psu-duty');
+  var ripple = document.getElementById('wg-psu-ripple'), note = document.getElementById('wg-psu-note');
+  var wave = document.getElementById('wg-psu-wave'), cap = document.getElementById('wg-psu-caption');
+  var pin = document.getElementById('wg-psu-pin'), pout = document.getElementById('wg-psu-pout'), ploss = document.getElementById('wg-psu-ploss');
+  var pinT = document.getElementById('wg-psu-pin-t'), poutT = document.getElementById('wg-psu-pout-t'), plossT = document.getElementById('wg-psu-ploss-t');
+  var mode = 'ldo';
+  function calc() {
+    var Vi = parseFloat(vin.value), Vo = Math.min(parseFloat(vout.value), Vi - 0.3), I = parseFloat(iin.value) / 1000;
+    var Po = Vo * I, eta = mode === 'ldo' ? Vo / Vi : 0.92, Pi = Po / eta, Pl = Pi - Po;
+    return { Vi: Vi, Vo: Vo, I: I, Po: Po, Pi: Pi, Pl: Pl, eta: eta, D: Vo / Vi };
+  }
+  function update() {
+    var s = calc();
+    lv.textContent = s.Vi.toFixed(1); lo.textContent = s.Vo.toFixed(1); li.textContent = Math.round(s.I * 1000);
+    eff.textContent = Math.round(s.eta * 100) + '%';
+    loss.textContent = s.Pl.toFixed(2) + ' W';
+    duty.textContent = mode === 'buck' ? Math.round(s.D * 100) + '%' : '—';
+    ripple.textContent = mode === 'buck' ? Math.round(s.Vo * 0.02 * 1000) + ' mV' : '5 mV';
+    pinT.textContent = s.Pi.toFixed(1) + ' W'; poutT.textContent = s.Po.toFixed(1) + ' W'; plossT.textContent = s.Pl.toFixed(2) + ' W';
+    var mx = Math.max(s.Pi, 0.1);
+    pin.style.width = '100%'; pout.style.width = Math.min(s.Po / mx * 100, 100) + '%'; ploss.style.width = Math.min(s.Pl / mx * 100, 100) + '%';
+    ploss.style.background = s.Pl > 1 ? '#be123c' : '#ef7c1f';
+    bl.className = mode === 'ldo' ? 'active' : ''; bb.className = mode === 'buck' ? 'active' : '';
+    note.className = 'wg-psu-note';
+    if (mode === 'ldo' && s.Pl > 1) { note.classList.add('bad'); note.textContent = 'LDO 损耗 ' + s.Pl.toFixed(2) + ' W 变成热，会严重发烫。请换 Buck 或降低输入电压。'; }
+    else if (mode === 'ldo') { note.textContent = '小压差、小电流时 LDO 很合适：电路简单、噪声低，损耗只有 ' + s.Pl.toFixed(2) + ' W。'; }
+    else { note.textContent = 'Buck 通过占空比 ' + Math.round(s.D * 100) + '% 降压，效率约 92%，代价是更大的输出纹波和 EMI。'; }
+    cap.textContent = mode === 'buck' ? 'Buck 输出：带开关纹波' : 'LDO 输出：平滑直流';
+    var d = 'M35 ' + (75 - s.Vo / 12 * 40).toFixed(1);
+    for (var j = 1; j <= 120; j++) {
+      var x = 35 + j / 120 * 280;
+      var y = 75 - s.Vo / 12 * 40;
+      if (mode === 'buck') y += Math.sin(j * 0.7) * Math.min(s.Vo * 0.02 / 12 * 40, 6);
+      d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    wave.setAttribute('d', d);
+  }
+  bl.addEventListener('click', function () { mode = 'ldo'; update(); });
+  bb.addEventListener('click', function () { mode = 'buck'; update(); });
+  vin.addEventListener('input', update); vout.addEventListener('input', update); iin.addEventListener('input', update);
+  update();
+})();
+</script>

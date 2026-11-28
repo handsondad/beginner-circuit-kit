@@ -1,0 +1,99 @@
+<!-- 交互组件：LC 谐振 · 第 20 课 -->
+<div class="wgt wgt-lc" id="wg-lc">
+  <div class="wgt-head"><span>交互实验：LC 谐振扫频仪</span><span class="wgt-badge">调 L、C、R，看谐振峰移动与变尖</span></div>
+  <div class="wgt-body">
+    <div class="wg-lc-grid">
+      <div class="wg-lc-ctrl">
+        <label>电感 L = <b id="wg-lc-l">10</b> µH<input type="range" id="wg-lc-lin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-lc-c">100</b> pF<input type="range" id="wg-lc-cin" min="10" max="1000" step="10" value="100"></label>
+        <label>回路电阻 R = <b id="wg-lc-r">1.0</b> Ω<input type="range" id="wg-lc-rin" min="1" max="50" step="1" value="1"></label>
+        <label>扫描频率 = <b id="wg-lc-f">5.0</b> MHz<input type="range" id="wg-lc-fin" min="1" max="200" step="1" value="100"></label>
+        <div class="wg-lc-read">
+          <div><span>谐振频率 f0</span><b id="wg-lc-f0">5.03 MHz</b></div>
+          <div><span>品质因数 Q</span><b id="wg-lc-q">316</b></div>
+          <div><span>带宽 BW</span><b id="wg-lc-bw">15.9 kHz</b></div>
+          <div><span>当前电流</span><b id="wg-lc-i">2 mA</b></div>
+        </div>
+        <div id="wg-lc-note" class="wg-lc-note">接近谐振点，电流达到峰值。</div>
+      </div>
+      <div class="wg-lc-vis">
+        <svg viewBox="0 0 330 150" width="100%" role="img" aria-label="LC 谐振曲线">
+          <path d="M40 12V120M40 120H315" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-lc-curve" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path id="wg-lc-mark" d="M100 12V120" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="wg-lc-dot" cx="100" cy="40" r="5" fill="#0e7490"/>
+          <text x="310" y="18" fill="#64748b" font-size="11">I</text>
+          <text x="285" y="138" fill="#64748b" font-size="11">f</text>
+          <text x="40" y="145" fill="#64748b" font-size="10">0</text>
+        </svg>
+        <div class="wg-lc-warn" id="wg-lc-warn">谐振时电感/电容电压可达输入的 Q 倍</div>
+      </div>
+    </div>
+    <p class="wgt-hint">提高 R 会让谐振峰变矮变宽（Q 降低）；减小 R 会让峰变尖。高频时元件寄生参数会改变实际谐振点，实测更可靠。</p>
+  </div>
+</div>
+<style>
+.wg-lc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-lc-ctrl label { display: block; font-size: .92em; margin-bottom: 9px; }
+.wg-lc-ctrl input { width: 100%; margin-top: 3px; accent-color: #7c3aed; }
+.wg-lc-ctrl b { color: #7c3aed; }
+.wg-lc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+.wg-lc-read div { background: #faf9ff; border: 1px solid #e2ddf5; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-lc-read span { display: block; color: #66748a; }
+.wg-lc-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-lc-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-lc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-lc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-lc-warn { margin-top: 8px; font-size: .82em; background: #fff4e5; color: #b45309; border-radius: 8px; padding: .5em .7em; text-align: center; }
+@media (max-width: 620px) { .wg-lc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-lc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var lin = document.getElementById('wg-lc-lin'), cin = document.getElementById('wg-lc-cin'), rin = document.getElementById('wg-lc-rin'), fin = document.getElementById('wg-lc-fin');
+  var ll = document.getElementById('wg-lc-l'), lc = document.getElementById('wg-lc-c'), lr = document.getElementById('wg-lc-r'), lf = document.getElementById('wg-lc-f');
+  var f0 = document.getElementById('wg-lc-f0'), q = document.getElementById('wg-lc-q'), bw = document.getElementById('wg-lc-bw'), cur = document.getElementById('wg-lc-i');
+  var note = document.getElementById('wg-lc-note'), curve = document.getElementById('wg-lc-curve'), mark = document.getElementById('wg-lc-mark'), dot = document.getElementById('wg-lc-dot');
+  var warn = document.getElementById('wg-lc-warn');
+  function calc() {
+    var L = parseFloat(lin.value) * 1e-6, C = parseFloat(cin.value) * 1e-12, R = parseFloat(rin.value);
+    var f0hz = 1 / (2 * Math.PI * Math.sqrt(L * C));
+    var Q = (1 / R) * Math.sqrt(L / C);
+    var f = parseFloat(fin.value) / 200 * 50e6;
+    return { L: L, C: C, R: R, f0: f0hz, Q: Q, f: f, BW: f0hz / Q };
+  }
+  function resp(s) {
+    var x = s.f / s.f0;
+    return 1 / Math.sqrt(Math.pow(s.R, 2) + Math.pow(2 * Math.PI * s.f * s.L - 1 / (2 * Math.PI * s.f * s.C), 2)) * s.R;
+  }
+  function update() {
+    var s = calc(), g = resp(s);
+    ll.textContent = Math.round(s.L * 1e6); lc.textContent = Math.round(s.C * 1e12);
+    lr.textContent = s.R.toFixed(1); lf.textContent = (s.f / 1e6).toFixed(1);
+    f0.textContent = (s.f0 / 1e6).toFixed(2) + ' MHz';
+    q.textContent = s.Q.toFixed(0); bw.textContent = (s.BW / 1000).toFixed(1) + ' kHz';
+    cur.textContent = g.toFixed(3) + ' A';
+    note.className = 'wg-lc-note' + (Math.abs(s.f / s.f0 - 1) < 0.08 ? '' : ' warn');
+    note.textContent = Math.abs(s.f / s.f0 - 1) < 0.08 ? '接近谐振点：感抗与容抗相消，电流达到峰值。' : '远离谐振点：阻抗较大，电流下降。拖动频率滑块扫过 f0。';
+    warn.textContent = '谐振时电感/电容电压 ≈ 输入的 ' + s.Q.toFixed(0) + ' 倍';
+    var d = '';
+    for (var j = 0; j <= 120; j++) {
+      var fr = 0.2e6 + j / 120 * 49.8e6;
+      var xx = s.f0, tmp = s.f; s.f = fr;
+      var gg = Math.min(resp(s), 1);
+      s.f = tmp;
+      d += (j ? ' L' : 'M') + (40 + j / 120 * 275).toFixed(1) + ' ' + (120 - gg * 100).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    var mx = 40 + (s.f0 - 0.2e6) / 49.8e6 * 275;
+    mark.setAttribute('d', 'M' + Math.max(40, Math.min(315, mx)).toFixed(1) + ' 12V120');
+    dot.setAttribute('cx', (40 + (s.f - 0.2e6) / 49.8e6 * 275).toFixed(1));
+    dot.setAttribute('cy', (120 - Math.min(g, 1) * 100).toFixed(1));
+  }
+  lin.addEventListener('input', update); cin.addEventListener('input', update);
+  rin.addEventListener('input', update); fin.addEventListener('input', update);
+  update();
+})();
+</script>

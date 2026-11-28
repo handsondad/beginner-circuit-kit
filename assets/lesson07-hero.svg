@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="波形与 RC 滤波示意图">
+  <defs><linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f0fd"/><stop offset="1" stop-color="#f6fafc"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg7)"/>
+  <text x="36" y="52" fill="#7c3aed" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">滤波器让不同频率走不同的路</text>
+  <g transform="translate(45 100)">
+    <rect width="330" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <text x="165" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">输入：低频 + 高频叠加</text>
+    <path d="M25 150V60M25 150H305" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M25 110C45 60 65 60 85 110S125 160 145 110 185 60 205 110 245 160 265 110S295 70 305 110" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <text x="165" y="185" text-anchor="middle" fill="#52667a" font-size="14">周期 T = 1 / f</text>
+  </g>
+  <g transform="translate(405 100)">
+    <rect width="350" height="200" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <text x="175" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">低通输出：高频被削掉</text>
+    <path d="M25 150V60M25 150H325" stroke="#8aa0b0" stroke-width="2"/>
+    <path d="M25 110C55 105 75 115 105 110S165 105 195 110 255 115 285 110 310 110 325 110" fill="none" stroke="#0e7490" stroke-width="4"/>
+    <text x="175" y="185" text-anchor="middle" fill="#0e7490" font-size="16" font-family="monospace">fc = 1 / (2πRC)</text>
+  </g>
+</svg>

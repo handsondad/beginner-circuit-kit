@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 课：电感器——电流不能突变 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 6 / 25 课</span>
+  <span class="quick-jump"><a href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html">‹ 上一课</a><a href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html">下一课 ›</a></span>
+</nav>
+<h1>第 6 课：电感器——电流不能突变</h1>
+<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★★☆☆ ｜ 预计用时：30–40 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson06-hero.svg" alt="电感线圈与续流回路"></p>
+<blockquote><p>学完这课，你能解释继电器线圈断电时为什么会产生几百伏高压，也能看懂开关电源里那颗「续流二极管」在保护谁。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 理解电感储存磁场能量、电流不能突变</li><li>✅ 会算电感电压 <span class="math">V = L × di/dt</span>，知道断电高压从哪来</li><li>✅ 知道续流二极管的作用和接法</li><li>✅ 认识电感类型、饱和电流，以及它和电容的对称关系</li></ol>
+<hr>
+<h2>6.1 电感是什么：把能量存进磁场</h2>
+<p>导线绕成线圈，通电后周围产生磁场，能量就存在磁场里。电感量单位是亨利（H），常见 mH、µH。</p>
+<div class="formula">E = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></div>
+<p>和电容对照着记，会清楚很多：</p>
+<table><thead><tr><th></th><th>电容</th><th>电感</th></tr></thead><tbody><tr><td>储存什么</td><td>电荷（电场）</td><td>电流（磁场）</td></tr><tr><td>不能突变的是</td><td><strong>电压</strong></td><td><strong>电流</strong></td></tr><tr><td>时间常数</td><td>τ = RC</td><td>τ = L/R</td></tr><tr><td>直流稳态</td><td>开路（隔直）</td><td>短路（通直）</td></tr><tr><td>典型作用</td><td>平滑电压、去耦</td><td>平滑电流、滤波、储能</td></tr></tbody></table>
+<p><strong>电感电流不能突变</strong>，这一条是理解所有电感电路的钥匙。电流想变快，电感就产生一个反向电压来阻止它。</p>
+<div class="formula">V<sub>L</sub> = L × <span class="frac"><span>di</span><span>dt</span></span></div>
+<p><strong>算例</strong>：一个 10 mH 的继电器线圈，电流 100 mA，开关在 1 µs 内断开。</p>
+<div class="formula">V = 0.01 × <span class="frac"><span>0.1</span><span>1 × 10^{-6}</span></span> = 1000 V</div>
+<p>1000 V！这就是为什么断开感性负载时开关触点会打火，也是为什么必须加续流二极管。实际电压会受寄生电容和开关速度限制，但几十到几百伏很常见。</p>
+<!-- 交互组件：电感与续流 · 第 6 课 -->
+<div class="wgt wgt-ind" id="wg-ind">
+  <div class="wgt-head"><span>交互实验：电感断电时会发生什么</span><span class="wgt-badge">拨开关，看反向电压尖峰</span></div>
+  <div class="wgt-body">
+    <div class="wg-ind-bar">
+      <button type="button" id="wg-ind-on">闭合开关</button>
+      <button type="button" id="wg-ind-off" class="active">断开开关</button>
+      <button type="button" id="wg-ind-diode">续流二极管：开</button>
+    </div>
+    <div class="wg-ind-grid">
+      <div class="wg-ind-ctrl">
+        <label>电感 L = <b id="wg-ind-l">10</b> mH<input type="range" id="wg-ind-lin" min="1" max="100" step="1" value="10"></label>
+        <label>线圈电阻 R = <b id="wg-ind-r">50</b> Ω<input type="range" id="wg-ind-rin" min="10" max="200" step="5" value="50"></label>
+        <label>供电电压 = <b id="wg-ind-v">12</b> V<input type="range" id="wg-ind-vin" min="3" max="24" step="1" value="12"></label>
+        <div class="wg-ind-read">
+          <div><span>稳态电流</span><b id="wg-ind-i">240 mA</b></div>
+          <div><span>储存能量</span><b id="wg-ind-e">0.29 mJ</b></div>
+          <div><span>当前电感电流</span><b id="wg-ind-ci">0 mA</b></div>
+          <div><span>线圈电压</span><b id="wg-ind-cv">0 V</b></div>
+        </div>
+        <div id="wg-ind-note" class="wg-ind-note">开关断开，电流为零。</div>
+      </div>
+      <div class="wg-ind-vis">
+        <svg viewBox="0 0 330 155" width="100%" role="img" aria-label="继电器线圈与续流二极管">
+          <path d="M30 55h80M190 55h80M30 55v70h270V55" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M110 55c0-18 14-18 14 0s14 18 14 0 14-18 14 0 14 18 14 0 14-18 14 0 14 18 14 0" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path d="M250 45v20M265 45v20" stroke="#b45309" stroke-width="4"/>
+          <path id="wg-ind-diode-path" d="M280 95v30M292 95v30" stroke="#7c3aed" stroke-width="3" fill="none"/>
+          <path d="M280 118l12-8v16z" fill="#7c3aed" opacity=".25"/>
+          <text x="150" y="35" text-anchor="middle" fill="#0f766e" font-size="13">线圈 L</text>
+          <text x="255" y="35" text-anchor="middle" fill="#b45309" font-size="13">开关</text>
+          <text x="286" y="140" text-anchor="middle" fill="#7c3aed" font-size="12">D</text>
+          <text x="30" y="45" fill="#0e7490" font-size="12">+ <tspan id="wg-ind-sv">12</tspan> V</text>
+        </svg>
+        <svg viewBox="0 0 330 120" width="100%" role="img" aria-label="电感电流与反向电压波形">
+          <path d="M35 10V95M35 95H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wg-ind-curve" d="M35 95H310" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="wg-ind-spike" d="M35 90H310" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <text x="315" y="16" fill="#64748b" font-size="11">V</text>
+          <text x="40" y="24" fill="#0f766e" font-size="11">电流 iL</text>
+          <text x="40" y="42" fill="#be123c" font-size="11">电压 vL</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">续流二极管关闭时，开关断开会让电流在极短时间内趋近零，产生高压尖峰；打开后电流沿二极管回路慢慢衰减，尖峰被钳位在约 0.7 V。</p>
+  </div>
+</div>
+<style>
+.wg-ind-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.wg-ind-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-ind-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-ind-ctrl input { width: 100%; margin-top: 4px; accent-color: #0f766e; }
+.wg-ind-ctrl b { color: #0f766e; }
+.wg-ind-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-ind-read div { background: #f2faf8; border: 1px solid #d7e8e4; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-ind-read span { display: block; color: #66748a; }
+.wg-ind-read b { font-family: Consolas, monospace; font-size: 1.08em; color: #b45309; }
+.wg-ind-note { margin-top: 10px; font-size: .85em; background: #fff4e5; color: #b45309; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-ind-note.safe { background: #e8f5f2; color: #0f766e; }
+.wg-ind-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wg-ind-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ind');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var bon = document.getElementById('wg-ind-on'), boff = document.getElementById('wg-ind-off'), bdiag = document.getElementById('wg-ind-diode');
+  var lin = document.getElementById('wg-ind-lin'), rin = document.getElementById('wg-ind-rin'), vin = document.getElementById('wg-ind-vin');
+  var ll = document.getElementById('wg-ind-l'), lr = document.getElementById('wg-ind-r'), lv = document.getElementById('wg-ind-v');
+  var sv = document.getElementById('wg-ind-sv');
+  var i0 = document.getElementById('wg-ind-i'), ie = document.getElementById('wg-ind-e');
+  var ci = document.getElementById('wg-ind-ci'), cv = document.getElementById('wg-ind-cv'), note = document.getElementById('wg-ind-note');
+  var curve = document.getElementById('wg-ind-curve'), spike = document.getElementById('wg-ind-spike');
+  var diode = document.getElementById('wg-ind-diode-path');
+  var closed = false, withDiode = true, cur = 0, peak = 0, last = 0;
+  function params() {
+    return { L: parseFloat(lin.value) / 1000, R: parseFloat(rin.value), V: parseFloat(vin.value) };
+  }
+  function update() {
+    var p = params(), steady = p.V / p.R;
+    ll.textContent = Math.round(p.L * 1000); lr.textContent = p.R; lv.textContent = p.V;
+    sv.textContent = p.V;
+    i0.textContent = Math.round(steady * 1000) + ' mA';
+    ie.textContent = (0.5 * p.L * steady * steady * 1000).toFixed(2) + ' mJ';
+    ci.textContent = Math.round(cur * 1000) + ' mA';
+    cv.textContent = Math.round(peak) + ' V';
+    bon.className = closed ? 'active' : '';
+    boff.className = closed ? '' : 'active';
+    bdiag.textContent = '续流二极管：' + (withDiode ? '开' : '关');
+    diode.setAttribute('opacity', withDiode ? '1' : '.2');
+    note.className = 'wg-ind-note';
+    if (closed) { note.classList.add('safe'); note.textContent = '开关闭合：电流稳定在线圈电阻决定的数值上。'; }
+    else if (withDiode) { note.classList.add('safe'); note.textContent = '开关断开：电流经二极管缓慢衰减，电压被钳位在约 0.7 V。'; }
+    else { note.textContent = '开关断开且无续流：电流被迫瞬间归零，产生几百伏反向尖峰！'; }
+    var pts = '', sp = '';
+    for (var j = 0; j <= 60; j++) {
+      var x = 35 + j / 60 * 275, u = j / 60;
+      var v = closed ? steady * (1 - Math.exp(-u * 4)) : (withDiode ? cur * Math.exp(-u * 3) : cur * Math.exp(-u * 14));
+      pts += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (95 - Math.min(v / (p.V / p.R), 1) * 75).toFixed(1);
+      var volt = closed ? 0 : (withDiode ? 0.7 : Math.min(p.V * 18 * Math.exp(-u * 8), 330));
+      sp += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + (90 - volt / 330 * 70).toFixed(1);
+    }
+    curve.setAttribute('d', pts); spike.setAttribute('d', sp);
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var p = params(), steady = p.V / p.R;
+    if (closed) {
+      cur += (steady - cur) * Math.min(dt * 8, 1);
+      peak = 0;
+    } else {
+      var decay = withDiode ? Math.min(dt * 3, 1) : Math.min(dt * 14, 1);
+      peak = withDiode ? 0.7 : Math.max(0, p.V * 18 * Math.exp(-(1 - cur / Math.max(steady, 0.0001)) * 8));
+      cur *= (1 - decay);
+    }
+    update(); requestAnimationFrame(frame);
+  }
+  bon.addEventListener('click', function () { closed = true; update(); });
+  boff.addEventListener('click', function () { closed = false; update(); });
+  bdiag.addEventListener('click', function () { withDiode = !withDiode; update(); });
+  lin.addEventListener('input', update); rin.addEventListener('input', update); vin.addEventListener('input', update);
+  update(); requestAnimationFrame(frame);
+})();
+</script>
+
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>电感线圈断电瞬间产生高压的直接原因是什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 线圈想维持原来的电流，产生反向电动势</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电源电压突然升高</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 线圈电阻变大</button></div>
+  <div class="quiz-exp">电感电流不能突变，断电时它会产生反向电动势维持电流，电压可达电源电压的许多倍。</div>
+</div>
+<hr>
+<h2>6.2 续流二极管：给电流留一条退路</h2>
+<p>在线圈两端<strong>反向并联</strong>一颗二极管（阴极接电源正侧，阳极接负侧）：</p>
+<ul><li>正常通电时，二极管反偏，不影响电路</li><li>断电瞬间，电感产生反向电压，二极管正偏导通</li><li>电流在线圈 → 二极管组成的回路里慢慢衰减，电压被钳位在约 0.7 V</li></ul>
+<table><thead><tr><th>负载</th><th>是否需要续流</th><th>推荐二极管</th></tr></thead><tbody><tr><td>继电器线圈</td><td>必须</td><td>1N4148、1N4007</td></tr><tr><td>直流电机</td><td>强烈建议</td><td>SS14、1N5819（肖特基更快）</td></tr><tr><td>螺线管、电磁阀</td><td>必须</td><td>按线圈电流选型</td></tr><tr><td>小信号变压器</td><td>视情况</td><td>注意分布电容和速度</td></tr></tbody></table>
+<blockquote><p><strong>注意</strong>：续流二极管会拖慢继电器释放时间（电流衰减变慢）。需要快速释放的场合改用 TVS 二极管或电阻+二极管组合。</p></blockquote>
+<hr>
+<h2>6.3 电感的种类与关键参数</h2>
+<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>绕线电感</strong></td><td>电流大、Q 值高、体积大</td><td>功率电源、EMI 滤波</td></tr><tr><td><strong>叠层片式电感</strong></td><td>小、便宜、电流小</td><td>信号线滤波、射频</td></tr><tr><td><strong>磁珠</strong></td><td>高频时呈现电阻性，把干扰变成热</td><td>电源和信号线抑制高频噪声</td></tr><tr><td><strong>共模电感</strong></td><td>两根线同向绕，抑制共模干扰</td><td>USB、网口、电源入口</td></tr></tbody></table>
+<p>选型时最关键是<strong>饱和电流</strong>：超过它磁芯饱和，电感量骤降，电流猛增，开关管可能烧毁。其次是直流电阻（DCR），它决定导通损耗 <span class="math">P = I<sup>2</sup> × DCR</span>。</p>
+<hr>
+<h2>6.4 电感与电容的对称之美</h2>
+<p>这两个元件像镜像，把它俩放在一起记，比单独背要牢得多：</p>
+<table><thead><tr><th>特性</th><th>电容</th><th>电感</th></tr></thead><tbody><tr><td>对抗的变化</td><td>电压变化</td><td>电流变化</td></tr><tr><td>储能公式</td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span>CV<sup>2</sup></span></td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span>LI<sup>2</sup></span></td></tr><tr><td>串联</td><td>等效电容变小</td><td>等效电感相加</td></tr><tr><td>并联</td><td>等效电容相加</td><td>等效电感变小（有互感时更复杂）</td></tr><tr><td>与频率的关系</td><td>频率越高阻抗越小</td><td>频率越高阻抗越大</td></tr></tbody></table>
+<p>两者组合就是 <strong>LC 谐振电路</strong>：能量在电场和磁场之间来回倒腾，在某个特定频率上交换最剧烈。这是第 7 课和射频课程的基础。</p>
+<blockquote><p><strong>埋伏笔</strong>：第 12 课的 Buck 电源，就是靠「开关 + 电感 + 二极管」把输入电压切成脉冲再平滑成更低的直流。那时你会回来重看这一课的续流回路。</p></blockquote>
+<hr>
+<h2>6.5 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>继电器动作时单片机复位</td><td>线圈反向高压窜入电源</td><td>线圈两端反向并续流二极管，电源加去耦</td></tr><tr><td>开关触点很快烧蚀</td><td>感性负载拉弧</td><td>加 RC 吸收或续流二极管</td></tr><tr><td>电感发烫、电流失控</td><td>超过饱和电流</td><td>选饱和电流更大的型号</td></tr><tr><td>磁珠当作普通电感用</td><td>磁珠在高频是电阻，不是储能元件</td><td>按用途选，滤波用磁珠，储能用电感</td></tr><tr><td>电感并联使用均流不均</td><td>互感与参数离散</td><td>除非专门设计，否则不随意并联</td></tr></tbody></table>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>电感存磁场能量，电流不能突变</strong>；电压 <span class="math">V = L · di/dt</span>。</li><li><strong>断电高压</strong>来自电流被迫快速变化；感性负载必须加<strong>续流二极管</strong>。</li><li>选型看<strong>饱和电流和 DCR</strong>；磁珠用于消耗高频噪声，不是储能。</li><li>电感与电容互为镜像：一个对抗电流变化，一个对抗电压变化。</li></ul>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出「电感电流不能突变」的原因和后果</li><li class="task-item"><input type="checkbox" class="task-cb"> 能定性解释断电高压为什么能达到几百伏</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出续流二极管的接法并说明导通时机</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出饱和电流和 DCR 为什么重要</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里断开电感电流，观察到反向电压尖峰</li></ul>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>电阻、电容、电感都认识过了。接下来把时间轴拉出来：什么是频率、周期、有效值？为什么电容能滤掉高频？下一课用波形和波特图把「频率」这件事讲清楚。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://en.wikipedia.org/wiki/Flyback_diode" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Inductor / Flyback diode</b>
+  <span class="ref-use">V=L·di/dt 与续流二极管的钳位原理</span></a><a class="ref-card" href="https://diotec.com/cn/application-notes/details/free-wheeling-diodes-for-inductive-load-switches-in-motors-and-relays-31-dc24105f.html" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Diotec</span><b>Free-Wheeling Diodes for Inductive-Load Switches</b>
+  <span class="ref-use">继电器/电机线圈必须使用续流二极管的厂商应用笔记</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html"><span class="dir">← 上一课</span><span class="ttl">第 5 课：电容器——充放电与时间常数</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html"><span class="dir">下一课 →</span><span class="ttl">第 7 课：波形、频率与 RC 滤波器</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "06";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>
