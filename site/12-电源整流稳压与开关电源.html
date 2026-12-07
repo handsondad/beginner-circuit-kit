@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 12 / 25 课</span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 12 / 31 课</span>
   <span class="quick-jump"><a href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html">‹ 上一课</a><a href="13-%E9%80%BB%E8%BE%91%E9%97%A8%E4%B8%8E%E7%9C%9F%E5%80%BC%E8%A1%A8.html">下一课 ›</a></span>
 </nav>
 <h1>第 12 课：电源——整流、稳压与开关电源</h1>
@@ -161,19 +161,175 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><img src="assets/lesson12-hero.svg" alt="交流转直流电源链路"></p>
 <blockquote><p>学完这课，你能看懂手机充电器里那几颗关键元件，也能回答「LDO 为什么烫、Buck 为什么高效」。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 说清交流转直流的四个环节：降压、整流、滤波、稳压</li><li>✅ 会算桥式整流后的峰值电压与滤波电容耐压</li><li>✅ 理解 LDO 压差与发热，知道什么时候不该用它</li><li>✅ 理解 Buck 的占空比与电感作用，会估算效率</li></ol>
+<ol><li>✅ 说清交流转直流的四个环节：降压、整流、滤波、稳压</li><li>✅ 会算桥式整流后的峰值电压与滤波电容耐压</li><li>✅ 会用纹波公式判断滤波电容够不够大</li><li>✅ 理解 LDO 压差与发热，知道什么时候不该用它</li><li>✅ 理解 Buck 的占空比与电感作用，会估算效率</li></ol>
 <hr>
 <h2>12.1 从插座到直流：四个环节</h2>
-<p>一个典型的线性电源链路：</p>
+<p>上面的 hero 图就是完整的电源链路：左边 <strong>AC 220 V</strong> 正弦波出发，依次经过<strong>整流桥</strong>（四颗二极管）、<strong>滤波电容</strong>、<strong>LDO 线性稳压</strong>，最后输出 <strong>5 V / 3.3 V</strong> 直流，图底那行字预告了本课的主角之争——「LDO 压差全部变成热；要高效就换成 Buck 开关电源」。</p>
 <table><thead><tr><th>环节</th><th>元件</th><th>作用</th></tr></thead><tbody><tr><td>① 降压</td><td>变压器</td><td>把 220 V 交流降到安全的低压交流</td></tr><tr><td>② 整流</td><td>4 颗二极管（桥式）</td><td>把正负交替的交流翻成单一方向的脉动直流</td></tr><tr><td>③ 滤波</td><td>大电解电容</td><td>填平脉动，留下直流加一点纹波</td></tr><tr><td>④ 稳压</td><td>LDO 或 DC-DC</td><td>输出稳定的目标电压</td></tr></tbody></table>
-<p><strong>峰值电压</strong>：220 V 交流的有效值对应峰值 <span class="math">220 × √{2} ≈ 311 V</span>。整流滤波后电容上的电压接近峰值，所以电容耐压必须按峰值算。</p>
-<blockquote><p><strong>安全警告</strong>：市电 220 V 足以致命。没有经验不要直接操作市电侧；学习阶段用 5 V/12 V 适配器或隔离低压交流。</p></blockquote>
+<p><strong>峰值电压</strong>：第 7 课说过交流的<strong>有效值</strong>——220 V 是有效值，对应峰值 <span class="math">220 × √{2} ≈ 311 V</span>。整流滤波后电容上躺的就是接近峰值的直流，所以<strong>电容耐压必须按峰值算</strong>，再乘 1.5 倍余量取标准档（25 V、50 V、63 V……）。</p>
+<h3>桥式整流内部发生了什么</h3>
+<p>四颗二极管接成菱形，<strong>任何时刻都只有两颗导通</strong>：正半周电流走「对角线一颗进、一颗出」，负半周换另一条对角线——<strong>负载上的电流方向始终不变</strong>，这就是「整流」。每条路径上串联两颗二极管，所以压降是 <span class="math">2 × 0.7 = 1.4 V</span>；半波整流只过一颗管，压降 0.7 V，但<strong>负半周整个被扔掉</strong>，纹波频率也只有 50 Hz。</p>
+<p><strong>算例</strong>：12 V 变压器次级（有效值 12 V），全波整流后电容峰值 = <span class="math">12 × 1.414 - 1.4 ≈ 15.6 V</span>——和下面实验台默认档读数一模一样。若换成半波：<span class="math">12 × 1.414 - 0.7 ≈ 16.3 V</span>，峰值反而更高一点，但纹波频率减半、纹波翻倍，得不偿失。</p>
+<blockquote><p><strong>安全警告</strong>：市电 220 V 足以致命。没有经验不要直接操作市电侧；学习阶段用 5 V/12 V 适配器或隔离低压交流。本课实验台最高只到 24 V，就是为了安全。</p></blockquote>
 <h3>纹波怎么估</h3>
-<p>滤波电容在低谷时放电，电压起伏就是纹波。近似：</p>
+<p>滤波电容在低谷时放电，电压起伏就是<strong>纹波</strong>。近似：</p>
 <div class="formula">V<sub>ripple(pp)</sub> ≈ <span class="frac"><span>I<sub>load</sub></span><span>f<sub>ripple</sub> × C</span></span></div>
 <p>50 Hz 全波整流后纹波频率是 100 Hz。1 A 负载配 1000 µF 电容：</p>
 <div class="formula">V<sub>ripple</sub> ≈ <span class="frac"><span>1</span><span>100 × 0.001</span></span> = 10 V<sub>pp</sub></div>
-<p>纹波大得离谱——这就是为什么线性电源要用很大的电容，或者干脆改用开关电源。</p>
+<p>纹波大得离谱——这就是为什么线性电源要用很大的电容，或者干脆改用开关电源。下面这台实验把公式变成滑块：</p>
+<!-- 交互组件：整流纹波与滤波 · 第 12 课 -->
+<div class="wgt wgt-rectifier-ripple" id="wg-rectifierrippl">
+  <div class="wgt-head"><span>交互实验：整流纹波与滤波</span><span class="wgt-badge">拖电压、电容、负载，看纹波与电容耐压</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <div class="wgx-bar">
+          <button type="button" id="xrectifierri-half">半波 50 Hz</button>
+          <button type="button" id="xrectifierri-full" class="active">全波 100 Hz</button>
+        </div>
+        <label>输入电压 Vrms = <b id="xrectifierri-vin">12.0</b> V<input type="range" id="xrectifierri-vinin" min="3" max="24" step="0.5" value="12"></label>
+        <label>滤波电容 C = <b id="xrectifierri-c">1000</b> µF<input type="range" id="xrectifierri-cin" min="100" max="10000" step="100" value="1000"></label>
+        <label>负载电流 I = <b id="xrectifierri-i">500</b> mA<input type="range" id="xrectifierri-iin" min="50" max="2000" step="10" value="500"></label>
+        <div class="wgx-read">
+          <div><span>峰值电压 Vpk</span><b id="xrectifierri-vpk">15.6 V</b></div>
+          <div><span>纹波频率 f</span><b id="xrectifierri-fr">100 Hz</b></div>
+          <div><span>纹波 Vpp</span><b id="xrectifierri-vpp">5.0 V</b></div>
+          <div><span>谷底电压 Vmin</span><b id="xrectifierri-vmin">10.6 V</b></div>
+          <div><span>纹波率 Vpp/Vpk</span><b id="xrectifierri-ratio">32.1%</b></div>
+          <div><span>电容耐压建议</span><b id="xrectifierri-cap">25 V</b></div>
+          <div><span>状态</span><b id="xrectifierri-st">纹波过大</b></div>
+          <div><span>整流方式</span><b id="xrectifierri-mode">全波</b></div>
+        </div>
+        <div id="xrectifierri-note" class="wgx-note bad">纹波 5.0 V 占峰值 32.1%，谷底只剩 10.6 V：电容太小，加大到 3300 µF 以上或改用 Buck。</div>
+        <button type="button" id="xrectifierri-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="整流滤波后的锯齿纹波">
+          <rect width="320" height="160" fill="#f8fbfd"/>
+          <path d="M40 20V130M40 130H300" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xrectifierri-pkline" d="M40 20H300" stroke="#be123c" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <path id="xrectifierri-vline" d="M40 78H300" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <path id="xrectifierri-wave" d="M40 20 L127 78 L127 20 L213 78 L213 20 L300 78" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <path id="xrectifierri-varrow" d="M46 20V78" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="52" y="34" fill="#be123c" font-size="11" font-family="monospace">Vpk</text>
+          <text x="52" y="72" fill="#0e7490" font-size="11" font-family="monospace">Vmin</text>
+          <text x="52" y="100" fill="#7c3aed" font-size="11" font-family="monospace">Vpp</text>
+          <text x="16" y="134" fill="#64748b" font-size="11" font-family="monospace">0 V</text>
+          <text x="288" y="146" fill="#64748b" font-size="11" font-family="monospace">t</text>
+          <text x="150" y="152" fill="#b45309" font-size="11">锯齿纹波 = 电容充放电</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">Vpk = Vrms × √2 − 二极管压降（全波 1.4 V、半波 0.7 V）；纹波 Vpp = I /（f × C）；耐压按 Vpk × 1.5 取标准值。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgx-ctrl b{color:#b45309}
+.wgx-bar{display:flex;gap:7px;margin-bottom:9px}
+.wgx-bar button{flex:1;font-size:.85em;padding:.35em .5em;border:1px solid #d7e4ea;border-radius:8px;background:#f8fbfd;cursor:pointer}
+.wgx-bar button.active{background:#b45309;border-color:#b45309;color:#fff}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wgx-ctrl > button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-rectifierrippl");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vin=document.getElementById("xrectifierri-vinin"),
+      cap=document.getElementById("xrectifierri-cin"),
+      iin=document.getElementById("xrectifierri-iin");
+  var lv=document.getElementById("xrectifierri-vin"),lc=document.getElementById("xrectifierri-c"),li=document.getElementById("xrectifierri-i");
+  var vpk=document.getElementById("xrectifierri-vpk"),fr=document.getElementById("xrectifierri-fr"),
+      vpp=document.getElementById("xrectifierri-vpp"),vmin=document.getElementById("xrectifierri-vmin"),
+      ratio=document.getElementById("xrectifierri-ratio"),capr=document.getElementById("xrectifierri-cap"),
+      st=document.getElementById("xrectifierri-st"),mode=document.getElementById("xrectifierri-mode");
+  var note=document.getElementById("xrectifierri-note");
+  var wave=document.getElementById("xrectifierri-wave"),vline=document.getElementById("xrectifierri-vline"),varrow=document.getElementById("xrectifierri-varrow");
+  var halfBtn=document.getElementById("xrectifierri-half"),fullBtn=document.getElementById("xrectifierri-full"),reset=document.getElementById("xrectifierri-reset");
+  var isFull=true;
+  var STAND=[10,16,25,35,50,63,80,100,160,200,250,400];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function fmt(v,small){var a=Math.abs(v);if(a<1)return v.toFixed(2);return v.toFixed(1);}
+  function calc(){
+    var V=num(vin,12),C=num(cap,1000),I=num(iin,500);
+    var vd=isFull?1.4:0.7, f=isFull?100:50;
+    var pk=Math.max(V*Math.SQRT2-vd,0.1);
+    var pp=(I/1000)/(f*(C/1e6));
+    var mn=pk-pp;
+    var rt=pp/pk*100;
+    var need=pk*1.5, rating=STAND[STAND.length-1];
+    for(var k=0;k<STAND.length;k++){if(STAND[k]>=need){rating=STAND[k];break;}}
+    var sug=Math.ceil((I/1000)/(f*0.10*pk)*1e6/100)*100;
+    return {V:V,C:C,I:I,f:f,pk:pk,pp:pp,mn:mn,rt:rt,rating:rating,sug:sug};
+  }
+  function upd(){
+    var s=calc();
+    lv.textContent=s.V.toFixed(1);lc.textContent=String(Math.round(s.C));li.textContent=String(Math.round(s.I));
+    vpk.textContent=fmt(s.pk)+" V";
+    fr.textContent=s.f+" Hz";
+    vpp.textContent=fmt(s.pp)+" V";
+    vmin.textContent=(s.mn<=0?"0.0":fmt(s.mn))+" V";
+    ratio.textContent=s.rt.toFixed(1)+"%";
+    capr.textContent=s.rating+" V";
+    mode.textContent=isFull?"全波":"半波";
+    // SVG：满量程 = Vpk，谷底线随纹波移动
+    var yv=130-(Math.max(s.mn,0)/s.pk)*110;
+    var d="",n=3,w=260/n;
+    for(var k=0;k<n;k++){
+      var x0=40+k*w,x1=x0+w;
+      d+=(k?" L":"M")+x0.toFixed(1)+" 20 L"+x1.toFixed(1)+" "+yv.toFixed(1)+" L"+x1.toFixed(1)+" 20";
+    }
+    wave.setAttribute("d",d);
+    vline.setAttribute("d","M40 "+yv.toFixed(1)+"H300");
+    varrow.setAttribute("d","M46 20V"+yv.toFixed(1));
+    note.className="wgx-note";
+    if(s.mn<=0){
+      note.className="wgx-note bad";st.textContent="已跌穿";
+      note.textContent="纹波 "+fmt(s.pp)+" V 已超过峰值 "+fmt(s.pk)+" V：电压跌穿 0 V，电路断续——电容至少加大到 "+s.sug+" µF。";
+    }else if(s.rt>30){
+      note.className="wgx-note bad";st.textContent="纹波过大";
+      note.textContent="纹波 "+fmt(s.pp)+" V 占峰值 "+s.rt.toFixed(1)+"%，谷底只剩 "+fmt(s.mn)+" V：电容太小，加大到 "+s.sug+" µF 以上或改用 Buck。";
+    }else if(s.rt>10){
+      note.className="wgx-note warn";st.textContent="纹波偏大";
+      note.textContent="纹波 "+fmt(s.pp)+" V 占峰值 "+s.rt.toFixed(1)+"%：能用但偏大，电容加大一档可压进 10%（约 "+s.sug+" µF）。";
+    }else{
+      st.textContent="正常";
+      note.textContent="纹波 "+fmt(s.pp)+" V 只占峰值 "+s.rt.toFixed(1)+"%：滤波电容选得够大，后级稳压器压力小。";
+    }
+    halfBtn.className=isFull?"":"active";
+    fullBtn.className=isFull?"active":"";
+  }
+  halfBtn.addEventListener("click",function(){isFull=false;upd();});
+  fullBtn.addEventListener("click",function(){isFull=true;upd();});
+  vin.addEventListener("input",upd);cap.addEventListener("input",upd);iin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vin.value="12";cap.value="1000";iin.value="500";isFull=true;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍，读数和课文逐字对得上：</strong></p>
+<ul><li><strong>默认（Vrms 12.0 V、C 1000 µF、I 500 mA、全波）</strong>：峰值 <strong>15.6 V</strong>（= 12 × √2 − 1.4，扣掉两颗二极管 1.4 V）、纹波频率 <strong>100 Hz</strong>、纹波 <strong>5.0 V</strong>、谷底 <strong>10.6 V</strong>、纹波率 <strong>32.1%</strong>、耐压建议 <strong>25 V</strong>、状态「<strong>纹波过大</strong>」，红色提示「纹波 5.0 V 占峰值 32.1%，谷底只剩 10.6 V：电容太小，加大到 3300 µF 以上或改用 Buck。」——<strong>注意组件直接把「该换多大电容」算给你</strong>。</li><li><strong>电容拖到 10000 µF</strong>：纹波掉到 <strong>0.50 V</strong>、谷底 <strong>15.1 V</strong>、纹波率 <strong>3.2%</strong>、状态「<strong>正常</strong>」，提示变绿「纹波 0.50 V 只占峰值 3.2%：滤波电容选得够大，后级稳压器压力小。」——<strong>同负载同电压，电容大十倍，纹波小十倍</strong>，公式里的反比关系眼见为实。</li><li><strong>电容拖到 100 µF</strong>：纹波飙到 <strong>50.0 V</strong>、谷底 <strong>0.0 V</strong>、纹波率 <strong>321.1%</strong>、状态「<strong>已跌穿</strong>」，提示「纹波 50.0 V 已超过峰值 15.6 V：电压跌穿 0 V，电路断续——电容至少加大到 3300 µF。」——<strong>电压跌穿 0 V 意味着后级直接断电重启</strong>，这就是「电容太小会死机」的原理。</li><li><strong>负载拖到 50 mA</strong>：纹波 <strong>0.50 V</strong>、纹波率 <strong>3.2%</strong>、「正常」——<strong>轻载时小电容也够用</strong>，纹波公式里电流在分子。</li><li><strong>负载拖到 2000 mA</strong>：纹波 <strong>20.0 V</strong>、纹波率 <strong>128.4%</strong>、「已跌穿」，提示「……电容至少加大到 12900 µF。」——<strong>重载必须换大电容，方案直接给到 12900 µF</strong>。</li><li><strong>电压拖到 3.0 V</strong>：峰值 <strong>2.8 V</strong>、耐压建议 <strong>10 V</strong>、纹波率 <strong>175.9%</strong>、「已跌穿」——<strong>低压大电流是滤波电容最难受的工况</strong>。</li><li><strong>电压拖到 24.0 V</strong>：峰值 <strong>32.5 V</strong>、谷底 <strong>27.5 V</strong>、纹波率 <strong>15.4%</strong>、耐压 <strong>50 V</strong>、状态「<strong>纹波偏大</strong>」，橙色提示「纹波 5.0 V 占峰值 15.4%：能用但偏大，电容加大一档可压进 10%（约 1600 µF）。」——<strong>同一颗电容换个电压等级，纹波率就变样了</strong>，因为峰值变了。</li><li><strong>点「半波 50 Hz」</strong>：峰值变 <strong>16.3 V</strong>（半波只过一颗管，压降 0.7 V）、频率 <strong>50 Hz</strong>、纹波翻倍到 <strong>10.0 V</strong>、谷底 <strong>6.3 V</strong>、纹波率 <strong>61.5%</strong>——<strong>半波整流纹波频率减半、纹波翻倍，这就是为什么全波是主流</strong>。点「全波 100 Hz」回到 100 Hz。</li><li><strong>极端角落</strong>（3.0 V / 100 µF / 50 mA）：<strong>2.8 V / 5.0 V / 175.9% / 已跌穿</strong>，提示「……至少加大到 1800 µF。」；另一角落（24.0 V / 10000 µF / 2000 mA）：<strong>32.5 V / 2.0 V / 30.5 V / 6.1% / 50 V / 正常</strong>——滑块推到两端没有 NaN、没有 undefined。</li><li><strong>点「重置」</strong>：回到 12.0 V / 1000 µF / 500 mA、全波的默认档。</li></ul>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>220 V 交流电的峰值约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 440 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 220 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 311 V</button></div>
+  <div class="quiz-exp">峰值 = 有效值 × √2 = 220 × 1.414 ≈ 311 V。整流后电容上的电压接近峰值，耐压按它算。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>全波整流 100 Hz、滤波电容 1000 µF、负载 1 A，纹波约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 10 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 100 V</button></div>
+  <div class="quiz-exp">Vpp = I/(f × C) = 1/(100 × 0.001) = 10 V——大得离谱，必须加大电容或改用开关电源。</div>
+</div>
 <hr>
 <h2>12.2 LDO：简单，但把多余电压变成热</h2>
 <p>线性稳压器（LDO）像一个自动调节的可变电阻，把多余的电压「挡掉」：</p>
@@ -181,8 +337,8 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><strong>压差（Dropout）</strong>是它能维持稳压的最小输入输出差。普通 7805 需要约 2 V，现代 LDO（如 AMS1117）约 1 V，低功耗型可以到 100 mV 以下。</p>
 <p><strong>算例</strong>：12 V 输入降到 5 V，负载 500 mA。</p>
 <div class="formula">P = (12 - 5) × 0.5 = 3.5 W</div>
-<p>3.5 W 集中在一颗小芯片里，必然烫手甚至触发过热保护。效率只有 <span class="math">5/12 ≈ 42%</span>。</p>
-<p>LDO 的优点是<strong>电路简单、噪声低、响应快</strong>，适合小电流、压差小的场合（比如 5 V 降 3.3 V，电流 100 mA，损耗只有 170 mW）。</p>
+<p>3.5 W 集中在一颗小芯片里，必然烫手甚至触发过热保护。效率只有 <span class="math">5/12 ≈ 42%</span>。<strong>按 SOT-223 封装热阻 60 °C/W 折算，温升 = 3.5 × 60 = 210 °C</strong>——远超 125 °C 结温上限，芯片第一秒就会进过热保护。这就是「LDO 为什么会发烫」的完整答案，本课末尾的 Buck 对比会给出正解。</p>
+<p>LDO 的优点是<strong>电路简单、噪声低、响应快</strong>，适合小电流、压差小的场合（比如 5 V 降 3.3 V，电流 100 mA，损耗只有 <span class="math">(5-3.3) × 0.1 = 0.17 W</span>）。</p>
 <!-- 交互组件：LDO 与 Buck 对比 · 第 12 课 -->
 <div class="wgt wgt-psu" id="wg-psu">
   <div class="wgt-head"><span>交互实验：LDO 与 Buck 电源对比</span><span class="wgt-badge">同样降压，看看效率和发热差多少</span></div>
@@ -295,6 +451,8 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>先停在「LDO 线性稳压」档，按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（Vin 12.0 V、Vout 5.0 V、I 500 mA）</strong>：效率 <strong>42%</strong>、损耗 <strong>3.50 W</strong>、占空比显示「<strong>—</strong>」、纹波 <strong>5 mV</strong>、输入功率 <strong>6.0 W</strong>、输出功率 <strong>2.5 W</strong>、图注「LDO 输出：平滑直流」，红色提示「LDO 损耗 3.50 W 变成热，会严重发烫。请换 Buck 或降低输入电压。」——<strong>输入 6.0 W 里有 3.50 W 变成了热，只有 2.5 W 到得了负载</strong>。</li><li><strong>输入拖到 24.0 V</strong>：效率掉到 <strong>21%</strong>、损耗 <strong>9.50 W</strong>、输入功率 <strong>12.0 W</strong>——<strong>输出一点没变，多出来的电全烧在 LDO 上</strong>。</li><li><strong>输入拖到 3.0 V</strong>：输出自动跟到 <strong>2.7 V</strong>（本模型给 LDO 留了 0.3 V 压差），效率 <strong>90%</strong>、损耗 <strong>0.15 W</strong>、输入 <strong>1.5 W</strong>、输出 <strong>1.4 W</strong>，提示变绿「小压差、小电流时 LDO 很合适：电路简单、噪声低，损耗只有 0.15 W。」——<strong>输入不够高时 LDO 会掉出稳压区</strong>，这是压差概念的现场演示。</li><li><strong>输出拖到 1.8 V</strong>：损耗 <strong>5.10 W</strong>、效率 <strong>15%</strong>、输出功率 <strong>0.9 W</strong>——<strong>压差越大越亏</strong>，哪怕输出很低。</li><li><strong>输出拖到 11.7 V</strong>（12 V 输入下能设到的最高值）：效率 <strong>98%</strong>、损耗 <strong>0.15 W</strong>、输出功率 <strong>5.8 W</strong>——<strong>压差接近 0 时 LDO 接近理想</strong>，它天生就适合「差一点点」的场合。</li><li><strong>电流拖到 50 mA</strong>：损耗 <strong>0.35 W</strong>、输入 <strong>0.6 W</strong>、输出 <strong>0.3 W</strong>，绿色提示「……损耗只有 0.35 W。」</li><li><strong>电流拖到 3000 mA</strong>：损耗 <strong>21.00 W</strong>、输入 <strong>36.0 W</strong>、输出 <strong>15.0 W</strong>，红色告警——<strong>压差不变，电流翻几倍损耗翻几倍</strong>，3 A 用 LDO 是灾难。</li></ul>
 <div class="quiz" data-answer="0">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>12 V 输入经 LDO 降到 5 V，负载电流 0.5 A，LDO 上消耗的功率是多少？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 3.5 W</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 2.5 W</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 0.5 W</button></div>
@@ -302,30 +460,52 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 </div>
 <hr>
 <h2>12.3 Buck 电源：靠开关和电感高效降压</h2>
+<p>先看对照图，再拆开讲：</p>
+<p><img src="assets/lesson12-ldo-buck.svg" alt="LDO 与 Buck 对照"></p>
+<p>左半边是 LDO：<strong>+12 V 进、LDO 挡、5 V 出</strong>，红色波浪线标着「多余电压变热」，下面两行数字 <strong>损耗 = (12 − 5) × 0.5 A = 3.50 W</strong>、<strong>效率 = 5 / 12 ≈ 42%</strong>；右半边是 Buck：<strong>开关管（紫色叉）→ 电感线圈（紫色波浪）→ 续流二极管 → 输出电容</strong>，标注 <strong>开关 + 电感储能，D = 5 / 12 ≈ 42%</strong>、<strong>效率 85%–95%，代价是纹波与 EMI</strong>。图底那行字把两件事连了起来：「小电流、怕噪声用 LDO；大电流、大压差换 Buck——<strong>电感断电的高压就是第 6 课的续流场景</strong>」。</p>
 <p>开关电源不把多余电压「烧掉」，而是把它<strong>切成脉冲</strong>再平滑：</p>
-<ol><li>开关管高速导通/关断（几十 kHz 到几 MHz）</li><li>导通时，输入电压通过电感给负载供电并储能</li><li>关断时，电感电流不能突变，经续流二极管继续供电（第 6 课）</li><li>电感和电容一起把脉冲平滑成直流</li></ol>
+<ol><li>开关管高速导通/关断（几十 kHz 到几 MHz）——<strong>这颗开关管就是第 9、10 课那只「小电流控制大电流」的管子，只不过现在每秒要切换几万次</strong></li><li>导通时，输入电压通过电感给负载供电并储能</li><li>关断时，电感电流不能突变，经续流二极管继续供电（<strong>第 6 课算过的断电高压，正是靠它泄掉</strong>）</li><li>电感和电容一起把脉冲平滑成直流</li></ol>
 <p>输出电压由<strong>占空比</strong>决定（理想情况）：</p>
 <div class="formula">V<sub>out</sub> = D × V<sub>in</sub>,  D = <span class="frac"><span>t<sub>on</sub></span><span>T</span></span></div>
-<p><strong>算例</strong>：12 V 输入想要 5 V 输出，占空比约 <span class="math">5/12 ≈ 42%</span>。</p>
+<p><strong>算例</strong>：12 V 输入想要 5 V 输出，占空比约 <span class="math">5/12 ≈ 42%</span>——和 LDO 的效率公式长得一样，但<strong>含义完全不同</strong>：LDO 的 42% 意味着 58% 的电变成了热，Buck 的 42% 只是「每周期开 42% 的时间」，损耗另有来源。</p>
 <blockquote><p><strong>成立条件（TI SLVA477）</strong>：上式只在<strong>理想器件 + 连续导通模式（CCM）</strong>下严格成立。考虑续流二极管压降 <span class="math">V<sub>f</sub></span> 时，非同步 Buck 更接近 <span class="math">D ≈ (V<sub>out</sub>+V<sub>f</sub>)/(V<sub>in</sub>+V<sub>f</sub>)</span>；轻载进入断续模式（DCM）或电感 DCR、开关损耗显著时，实际占空比还会偏大。所以控制器会自动调节占空比，而不是固定算出来的值。</p></blockquote>
-<p>开关电源效率通常 85%–95%，因为它只在短暂切换瞬间有损耗。代价是<strong>纹波和开关噪声更大</strong>，布局要求更高。</p>
+<p><strong>点「Buck 开关电源」档，接着拖：</strong></p>
+<ul><li><strong>默认（12.0 V / 5.0 V / 500 mA）</strong>：效率 <strong>92%</strong>、损耗 <strong>0.22 W</strong>、占空比 <strong>42%</strong>、纹波 <strong>100 mV</strong>、输入功率 <strong>2.7 W</strong>、输出 <strong>2.5 W</strong>、图注「Buck 输出：带开关纹波」，提示「Buck 通过占空比 42% 降压，效率约 92%，代价是更大的输出纹波和 EMI。」——<strong>和 LDO 默认档同一组输入输出：损耗从 3.50 W 降到 0.22 W，输入功率从 6.0 W 降到 2.7 W，热少了 16 倍</strong>。</li><li><strong>极端角落</strong>（3.0 V / 1.8 V / 50 mA）：占空比 <strong>60%</strong>、损耗 <strong>0.01 W</strong>、纹波 <strong>36 mV</strong>、输入 <strong>0.1 W</strong>、输出 <strong>0.1 W</strong>——<strong>轻载下 Buck 几乎不发热</strong>。</li><li><strong>另一角落</strong>（24.0 V / 12.0 V / 3000 mA）：占空比 <strong>50%</strong>、损耗 <strong>3.13 W</strong>、纹波 <strong>240 mV</strong>、输入 <strong>39.1 W</strong>、输出 <strong>36.0 W</strong>——<strong>3 A 大电流下 Buck 也才 3.13 W，同样的工况 LDO 是 21.00 W</strong>。</li></ul>
 <table><thead><tr><th>对比</th><th>LDO</th><th>Buck</th></tr></thead><tbody><tr><td>效率</td><td><span class="math">V<sub>out</sub>/V<sub>in</sub></span>，压差大时很低</td><td>85%–95%</td></tr><tr><td>发热</td><td>大</td><td>小</td></tr><tr><td>噪声</td><td>极低</td><td>有开关纹波和 EMI</td></tr><tr><td>外围元件</td><td>2 颗电容</td><td>电感、电容、二极管、控制器</td></tr><tr><td>适合</td><td>小电流、小压差、低噪声</td><td>大电流、大压差、电池供电</td></tr></tbody></table>
-<p><strong>Boost（升压）</strong>则是把电感储能后叠加到输入电压上，可以输出比输入更高的电压。原理同样是「开关 + 电感 + 二极管」，只是拓扑不同。</p>
+<p><strong>Boost（升压）</strong>则是把电感储能后叠加到输入电压上，可以输出比输入更高的电压。原理同样是「开关 + 电感 + 二极管」，只是拓扑不同——<strong>专家轨第 28 课会把升压占空比、电感选型整套展开</strong>。</p>
+<p><strong>选型三问</strong>：① 压差小、电流小、怕噪声（传感器供电、音频前级）→ LDO；② 压差大或电流超过 500 mA → Buck；③ 输出要比输入高（单节锂电升 5 V）→ Boost。定了拓扑再按「最大输入电压 × 1.5」选耐压、按「最大负载电流 × 2」选电感饱和电流，最后留 20% 余量。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>理想 CCM Buck 占空比近似？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> D=Vin/Vout</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> D=Vout/Vin</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> D=1−Vout/Vin</button></div>
+  <div class="quiz-exp">同步理想情况下 D≈Vout/Vin；Boost 才是 1−Vin/Vout 一类关系。</div>
+</div>
 <hr>
 <h2>12.4 电池充电：CC/CV 两步走</h2>
 <p>锂电池充电必须专用芯片（TP4056、BQ2407x），不能直接用电源接上：</p>
 <ol><li><strong>恒流阶段（CC）</strong>：电池电压低于 4.2 V 时，以设定电流充电（常见 0.5C–1C）</li><li><strong>恒压阶段（CV）</strong>：电压到 4.2 V 后保持电压，电流逐渐减小</li><li><strong>截止</strong>：电流降到设定值的 1/10 左右停止</li></ol>
+<p><strong>算例</strong>：2000 mAh 电池用 1 A（0.5C）充电，理想恒流段 2 小时充入 2000 mAh；进入恒压段后电流从 1 A 往下掉，还要再花 30 分钟左右才降到 0.1 A 截止——<strong>标称「1 小时充满」的快充，说的是 1C 恒流段，恒压段省不掉</strong>。</p>
+<p><strong>保护板四道防线</strong>（与充电芯片配合）：</p>
+<table><thead><tr><th>保护</th><th>典型阈值</th><th>触发后动作</th></tr></thead><tbody><tr><td>过充保护</td><td>4.25 V ± 0.05 V</td><td>切断充电回路</td></tr><tr><td>过放保护</td><td>2.5 V ± 0.1 V</td><td>切断放电回路</td></tr><tr><td>过流/短路保护</td><td>1–3 A（按电芯规格）</td><td>断开输出，可自恢复或锁存</td></tr><tr><td>温度保护</td><td>45–60 °C（部分芯片）</td><td>降流或停充</td></tr></tbody></table>
+<p><strong>算例</strong>：一块 3.7 V / 2000 mAh 电池（储能 <span class="math">3.7 × 2 = 7.4 Wh</span>）经 90% 效率的 Buck 充电，从 0 充到满理论上需要 <span class="math">7.4 / 0.9 ≈ 8.2 Wh</span> 的输入能量；用 5 V / 1 A（5 W）充电器，至少 <span class="math">8.2 / 5 ≈ 1.6</span> 小时——<strong>充电时间下限由「电池能量 ÷ 充电功率」决定，快充协议提高电压和电流都是在抬这个上限</strong>。</p>
 <p>锂电池过充、过放、大电流充电都有起火风险，必须配保护板（过压、欠压、过流、短路）。</p>
 <blockquote><p><strong>回收伏笔</strong>：第 4 课算过 2000 mAh 电池的续航；现在你知道充电时间还受充电电流限制，1C 充电理想需 1 小时，恒压段还要多花 20–40 分钟。</p></blockquote>
-<hr>
-<h2>12.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>LDO 烫手甚至保护</td><td>压差 × 电流太大</td><td>换 Buck，或降低输入电压</td></tr><tr><td>输出纹波大、音频有嗡声</td><td>滤波电容不足或布局差</td><td>加大电容、缩短回路、加 LC 滤波</td></tr><tr><td>整流后电容击穿</td><td>按有效值 220 V 选耐压</td><td>按峰值 311 V 并留 1.5 倍余量</td></tr><tr><td>Buck 输出不稳</td><td>电感饱和或布局不好</td><td>选够饱和电流的电感，输入输出电容贴近芯片</td></tr><tr><td>电池充不满或发热</td><td>没有专用充电管理</td><td>用 TP4056 等专用芯片加保护板</td></tr><tr><td>上电烧芯片</td><td>3.3 V 与 5 V 接反</td><td>核对稳压器输出和负载电压</td></tr></tbody></table>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>锂电池电压充到 4.2 V 后，充电进入哪个阶段？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 恒压 CV，电流逐渐减小</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 恒流 CC，电流不变</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 直接截止</button></div>
+  <div class="quiz-exp">到 4.2 V 后改恒压，电流自然衰减到约 1/10 才截止；恒流 CC 是电压未到 4.2 V 时的阶段。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li>交流转直流四步：<strong>变压器降压 → 桥式整流 → 电容滤波 → 稳压</strong>。</li><li><strong>220 V 有效值对应 311 V 峰值</strong>，滤波电容耐压按峰值选。</li><li><strong>LDO 损耗 = (Vin − Vout) × I</strong>，压差大或电流大时会严重发热。</li><li><strong>Buck 靠占空比 <span class="math">V<sub>out</sub> = D × V<sub>in</sub></span></strong> 和电感续流实现高效降压。</li><li>锂电池必须用 <strong>CC/CV 专用充电芯片</strong> 和保护板。</li></ul>
+<ul><li>交流转直流四步：<strong>变压器降压 → 桥式整流 → 电容滤波 → 稳压</strong>。</li><li><strong>220 V 有效值对应 311 V 峰值</strong>，滤波电容耐压按峰值 × 1.5 选。</li><li><strong>纹波 Vpp = I/(f × C)</strong>：电流大、电容小、频率低都会让纹波恶化。</li><li><strong>LDO 损耗 = (Vin − Vout) × I</strong>，压差大或电流大时会严重发热，温升按热阻折算。</li><li><strong>Buck 靠占空比 <span class="math">V<sub>out</sub> = D × V<sub>in</sub></span></strong> 和电感续流实现高效降压，效率 85%–95%，代价是纹波与 EMI。</li><li>锂电池必须用 <strong>CC/CV 专用充电芯片</strong> 和保护板。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在整流纹波实验里固定 12.0 V、500 mA，把电容从 100 µF 拖到 10000 µF，记录五档 Vpp 与纹波率并画出曲线；纹波率第一次压进 10% 是哪一档？组件给的建议值是多少？</li><li><strong>动脑</strong>：电源实验 LDO 档固定 5.0 V、500 mA，输入从 3.0 V 拖到 24.0 V，记录效率 90% / 42% / 21% 三档对应的损耗读数；再按热阻 60 °C/W 算出 3.50 W 的温升，说明为什么「12 V 转 5 V 千万别用 LDO」。</li><li><strong>伏笔</strong>：Buck 的占空比本质就是 PWM——第 14 课 ADC/DAC 与 PWM 会正面相遇；专家轨第 28 课 Boost 会用本课的纹波与损耗模型选电感和二极管。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出交流转直流的四个环节及各环节元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 220 V 交流整流后的峰值，并选滤波电容耐压</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 LDO 的损耗功率并判断是否需要散热</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Buck 的占空比与电感续流的作用</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里比较 LDO 与 Buck 的效率差别</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出交流转直流的四个环节及各环节元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 220 V 交流的峰值，并按峰值 × 1.5 选滤波电容耐压</li><li class="task-item"><input type="checkbox" class="task-cb"> 会用 Vpp = I/(f × C) 估纹波，判断电容是否够大</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 LDO 的损耗功率并判断是否需要换 Buck</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Buck 的占空比与电感续流的作用（第 6 课高压场景）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在电源实验台切换 LDO/Buck，说出 42% 与 92% 效率、3.50 W 与 0.22 W 损耗的读数差别</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>LDO 烫手甚至保护</td><td>压差 × 电流太大</td><td>换 Buck，或降低输入电压</td></tr><tr><td>输出纹波大、音频有嗡声</td><td>滤波电容不足或布局差</td><td>加大电容、缩短回路、加 LC 滤波</td></tr><tr><td>整流后电容击穿</td><td>按有效值 220 V 选耐压</td><td>按峰值 311 V 并留 1.5 倍余量</td></tr><tr><td>输出跌到设定值以下</td><td>输入太接近输出，掉出稳压区</td><td>输入至少高出一个压差（本实验 0.3 V）</td></tr><tr><td>Buck 输出不稳</td><td>电感饱和或布局不好</td><td>选够饱和电流的电感，输入输出电容贴近芯片</td></tr><tr><td>电池充不满或发热</td><td>没有专用充电管理</td><td>用 TP4056 等专用芯片加保护板</td></tr><tr><td>上电烧芯片</td><td>3.3 V 与 5 V 接反</td><td>核对稳压器输出和负载电压</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>从这一课起，我们进入数字世界。前面的电路都是「连续变化」的，接下来只讨论 0 和 1。第 13 课：逻辑门与真值表。</p>

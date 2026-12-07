@@ -1,0 +1,142 @@
+<!-- 交互组件：环路面积、电流与频率对远场辐射的影响 -->
+<div class="wgt wgt-emc-loop" id="wg-emcloop">
+  <div class="wgt-head"><span>交互实验：环路辐射计算器</span><span class="wgt-badge">磁偶极远场 · 3 m 测量距离</span></div>
+  <div class="wgt-body">
+    <div class="wgel-grid">
+      <div class="wgel-ctrl">
+        <label>环路电流 I = <b id="xemcloop-il">0.20</b> A<input type="range" id="xemcloop-iin" min="0.01" max="2" step="0.01" value="0.2"></label>
+        <label>频率 f = <b id="xemcloop-f">30</b> MHz<input type="range" id="xemcloop-fin" min="1" max="1000" step="1" value="30"></label>
+        <label>环路面积 A = <b id="xemcloop-a">1.0</b> cm²<input type="range" id="xemcloop-ain" min="0.1" max="100" step="0.1" value="1"></label>
+        <div class="wgel-read">
+          <div><span>场强 @3m</span><b id="xemcloop-e">—</b></div>
+          <div><span>相对限值</span><b id="xemcloop-margin">—</b></div>
+          <div><span>环路周长/λ</span><b id="xemcloop-kl">—</b></div>
+          <div><span>判定</span><b id="xemcloop-st">—</b></div>
+        </div>
+        <div id="xemcloop-note" class="wgel-note">拖动滑块，看辐射怎么随 I、f、A 变化。</div>
+        <button type="button" id="xemcloop-reset">重置</button>
+      </div>
+      <div class="wgel-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="辐射场强随环路面积变化的曲线">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="42" y1="20" x2="42" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="42" y1="180" x2="320" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line id="xemcloop-limit" x1="42" y1="90" x2="320" y2="90" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="48" y="86" fill="#be123c" font-size="10">30 dBµV/m Class B</text>
+          <path id="xemcloop-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <circle id="xemcloop-dot" cx="0" cy="0" r="5" fill="#b45309"/>
+          <text id="xemcloop-lbdot" x="0" y="0" fill="#b45309" font-size="10">当前</text>
+          <text x="48" y="34" fill="#475569" font-size="11">场强 dBµV/m vs 环路面积（双对数）</text>
+          <text x="48" y="196" fill="#64748b" font-size="10">A：0.1 → 100 cm²（面积每 ×10，场强 −20 dB）</text>
+        </svg>
+        <p class="wgel-hint">小环远场：E = η0·π·I·A·f² /(c²·r)，η0 = 377 Ω，r = 3 m；dBµV/m = 20·log10(E·10⁶)。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgel-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgel-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgel-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgel-ctrl b{color:#173b4b}
+.wgel-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgel-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgel-read span{display:block;color:#66748a}
+.wgel-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgel-note.warn{background:#fff4e5;color:#b45309}
+.wgel-note.bad{background:#fdecef;color:#be123c}
+.wgel-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgel-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgel-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-emcloop");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var iin=document.getElementById("xemcloop-iin"),
+      fin=document.getElementById("xemcloop-fin"),
+      ain=document.getElementById("xemcloop-ain");
+  var lil=document.getElementById("xemcloop-il"),
+      lf=document.getElementById("xemcloop-f"),
+      la=document.getElementById("xemcloop-a");
+  var ee=document.getElementById("xemcloop-e"),
+      em=document.getElementById("xemcloop-margin"),
+      kl=document.getElementById("xemcloop-kl"),
+      st=document.getElementById("xemcloop-st"),
+      note=document.getElementById("xemcloop-note"),
+      curve=document.getElementById("xemcloop-curve"),
+      dot=document.getElementById("xemcloop-dot"),
+      lbdot=document.getElementById("xemcloop-lbdot");
+  var reset=document.getElementById("xemcloop-reset");
+  var ETA=377, C=3e8, R=3, LIMIT=30;
+  function db(E){ return 20*Math.log(E*1e6)/Math.LN10; }
+  function field(I,Acm2,fMHz){
+    var A=Acm2*1e-4, f=fMHz*1e6;
+    return ETA*Math.PI*I*A*f*f/(C*C*R);
+  }
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function draw(Acm2,cur){
+    var d="", i, x, a, e, y;
+    var aMin=0.1, aMax=100;
+    for(i=0;i<=60;i++){
+      a=aMin*Math.pow(aMax/aMin,i/60);
+      e=db(field(cur.I,a,cur.f));
+      x=42+(Math.log(a/aMin)/Math.log(aMax/aMin))*278;
+      y=180-((e+40)/140)*160;
+      if(y<20)y=20; if(y>180)y=180;
+      d+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    curve.setAttribute("d",d);
+    var cx=42+(Math.log(Acm2/aMin)/Math.log(aMax/aMin))*278;
+    var cy=180-((cur.db+40)/140)*160;
+    if(cy<20)cy=20; if(cy>180)cy=180;
+    dot.setAttribute("cx",cx.toFixed(1));
+    dot.setAttribute("cy",cy.toFixed(1));
+    lbdot.setAttribute("x",(cx+8).toFixed(1));
+    lbdot.setAttribute("y",(cy-7).toFixed(1));
+    var ly=180-((LIMIT+40)/140)*160;
+    document.getElementById("xemcloop-limit").setAttribute("y1",ly.toFixed(1));
+    document.getElementById("xemcloop-limit").setAttribute("y2",ly.toFixed(1));
+    lbdot.textContent="当前 "+num(cur.db,1);
+  }
+  function upd(){
+    var I=+iin.value, f=+fin.value, A=+ain.value;
+    if(!isFinite(I)||I<0.01)I=0.01;
+    if(!isFinite(f)||f<1)f=1;
+    if(!isFinite(A)||A<0.1)A=0.1;
+    lil.textContent=num(I,2); lf.textContent=String(f); la.textContent=num(A,1);
+    var E=field(I,A,f);
+    var d=db(E);
+    var margin=LIMIT-d;
+    var perim=4*Math.sqrt(A*1e-4);
+    var lam=C/(f*1e6);
+    ee.textContent=num(d,1)+" dBµV/m";
+    em.textContent=(margin>=0?"+":"-")+num(Math.abs(margin),1)+" dB";
+    kl.textContent=num(perim/lam,3);
+    draw(A,{I:I,f:f,db:d});
+    note.className="wgel-note";
+    if(d>=45){
+      st.textContent="严重超标"; st.style.color="#be123c";
+      note.className="wgel-note bad";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，超 Class B 限值 "+num(d-LIMIT,1)+" dB——先砍环路面积（每 ×10 省 20 dB），再顺电流、压频率沿，最后才考虑屏蔽。";
+    }else if(d>=LIMIT){
+      st.textContent="超标"; st.style.color="#be123c";
+      note.className="wgel-note bad";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，已超过 Class B 限值（30 dBµV/m）"+num(d-LIMIT,1)+" dB——把环路面积从 "+num(A,1)+" cm² 砍到 "+num(Math.max(A/10,0.1),1)+" cm² 就能省 20 dB。";
+    }else if(d>=20){
+      st.textContent="接近限值"; st.style.color="#b45309";
+      note.className="wgel-note warn";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，距限值只剩 "+num(margin,1)+" dB 余量——布局再松一点就翻车，把关键环路收紧些。";
+    }else{
+      st.textContent="达标"; st.style.color="#0f766e";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，距 Class B 限值还有 "+num(margin,1)+" dB 余量——这个环路很乖，注意别在改版时把它放大。";
+    }
+  }
+  iin.addEventListener("input",upd);
+  fin.addEventListener("input",upd);
+  ain.addEventListener("input",upd);
+  reset.addEventListener("click",function(){iin.value=0.2;fin.value=30;ain.value=1;upd();});
+  upd();
+})();
+</script>

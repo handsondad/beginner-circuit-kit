@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="I2C 开漏上拉结构与上拉阻值选型图解">
+  <defs><linearGradient id="glesson15buses" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#glesson15buses)"/>
+  <text x="36" y="46" fill="#0f766e" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">I²C 的两根线为什么必须接上拉</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">开漏输出只能拉低不能推高——高电平全靠电阻「拽」上来</text>
+
+  <!-- 左：开漏结构 -->
+  <rect x="40" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="122" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">开漏 + 上拉：线与逻辑的地基</text>
+  <path d="M110 145v40M110 185h40" stroke="#475569" stroke-width="2"/>
+  <rect x="98" y="130" width="24" height="16" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+  <text x="130" y="143" fill="#475569" font-size="12" font-family="monospace">VDD 3.3 V</text>
+  <path d="M110 152v14" stroke="#475569" stroke-width="2"/>
+  <path d="M96 166h28M100 172h20M104 178h12" stroke="#0f766e" stroke-width="2"/>
+  <text x="132" y="176" fill="#0f766e" font-size="13" font-family="monospace">Rp 4.7 kΩ</text>
+  <path d="M110 178v34M110 212h56" stroke="#475569" stroke-width="2"/>
+  <circle cx="166" cy="212" r="5" fill="#b45309"/>
+  <text x="178" y="216" fill="#b45309" font-size="13" font-family="monospace">SDA 总线</text>
+  <path d="M166 212v34M166 246h-56" stroke="#475569" stroke-width="2"/>
+  <path d="M96 252h28v34H96z" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <path d="M104 258v22M116 258v22" stroke="#475569" stroke-width="2"/>
+  <text x="132" y="272" fill="#475569" font-size="12" font-family="monospace">从机 MOSFET</text>
+  <text x="60" y="300" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">MOSFET 导通 = 拉低；截止 = 由 Rp 拉高</text>
+
+  <!-- 右：阻值选型 -->
+  <rect x="420" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="122" fill="#b45309" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">Rp 选型：两头都不能过线</text>
+  <path d="M462 268V150M462 268H730" stroke="#8aa0b0" stroke-width="2"/>
+  <path d="M462 160q14 0 20 40t24 28q18-6 26-30" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <text x="520" y="168" fill="#be123c" font-size="12" font-family="monospace">Rp 太小：拉低电流 &gt; 3 mA，发热</text>
+  <path d="M462 200h60q30 0 40-14t50-14h118" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="520" y="228" fill="#0f766e" font-size="12" font-family="monospace">Rp 合适：tr &lt; 限值，边沿干净</text>
+  <path d="M462 250h130q40 0 60-6t178-6" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="520" y="262" fill="#b45309" font-size="12" font-family="monospace">Rp 太大：tr 超限，爬不上高电平</text>
+  <text x="462" y="146" fill="#64748b" font-size="12" font-family="monospace">100 kHz 限 1000 ns ｜ 400 kHz 限 300 ns</text>
+  <text x="440" y="300" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">常用起点 4.7 kΩ：兼顾速度与功耗</text>
+
+  <text x="36" y="338" fill="#0f766e" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">tr ≈ 0.8 × Rp × Cb（0.3→0.7 VDD）——挂的设备越多、走线越长，Cb 越大，Rp 要相应减小</text>
+</svg>

@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段五 · 从想法到产品 · 第 17 / 25 课</span>
+  <span class="meta-pill">阶段五 · 从想法到产品 · 第 17 / 31 课</span>
   <span class="quick-jump"><a href="16-%E4%BC%A0%E6%84%9F%E5%99%A8%E4%B8%8E%E4%BF%A1%E5%8F%B7%E8%B0%83%E7%90%86.html">‹ 上一课</a><a href="18-PCB%E7%84%8A%E6%8E%A5%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%B0%83%E8%AF%95.html">下一课 ›</a></span>
 </nav>
 <h1>第 17 课：读懂原理图与数据手册</h1>
@@ -161,12 +161,18 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><img src="assets/lesson17-hero.svg" alt="原理图阅读"></p>
 <blockquote><p>学完这课，你能把一张陌生的原理图拆成几个认识的单元电路，也能在几十页的规格书里快速找到真正重要的参数。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 认得常见原理图符号、位号和网络标号</li><li>✅ 按「电源 → 主芯片 → 信号流 → 单元电路」的顺序读图</li><li>✅ 在数据手册里定位极限参数、典型应用和封装信息</li><li>✅ 认出去耦、复位、晶振、电平转换等常见单元电路</li></ol>
+<ol><li>✅ 认得常见原理图符号、位号和网络标号</li><li>✅ 按「电源 → 主芯片 → 信号流 → 单元电路」的顺序读图</li><li>✅ 在数据手册里定位极限参数、典型应用和封装信息</li><li>✅ 认出去耦、复位、晶振、电平转换等常见单元电路</li><li>✅ 用读图实验台点认八个功能块，用手册速读实验台判断工作区是否越界</li></ol>
+<p>先看 hero 图：标题「<strong>原理图是按信号流读的地图</strong>」下面画了一条从左到右的信号链——<strong>U1 电源 → MCU → 运放 → ADC</strong>，四个方块的引脚上标着 <strong>+3V3、VCC、SIG、AIN、DOUT</strong>，正是「供电 → 处理 → 调理 → 量化」的完整路径。图右侧给出本课的读图口诀「<strong>读图顺序</strong>」：「<strong>① 看电源与地 → ② 找主芯片 → ③ 沿信号流走 → ④ 查网络标号 → ⑤ 看单元电路</strong>」，这五行字就是 17.2 那张五步表的图形版。</p>
 <hr>
 <h2>17.1 原理图的语法：符号、位号、网络标号</h2>
-<p>原理图不是电路实物图，而是一张<strong>连接关系图</strong>。几何位置不重要，连接关系才重要。</p>
-<table><thead><tr><th>元素</th><th>例子</th><th>含义</th></tr></thead><tbody><tr><td><strong>位号</strong></td><td>R12、C7、U1、D3</td><td>元件的唯一编号，R 电阻、C 电容、U 芯片、D 二极管、L 电感</td></tr><tr><td><strong>符号</strong></td><td>电阻 zigzag 或矩形</td><td>国标常用矩形，美标常用锯齿</td></tr><tr><td><strong>网络标号</strong></td><td><code>+3V3</code>、<code>TXD</code>、<code>GND</code></td><td>同名标号视为连在一起，即使图上没画线</td></tr><tr><td><strong>电源符号</strong></td><td>VCC、+5V、GND</td><td>表示电源/地网络</td></tr><tr><td><strong>总线</strong></td><td>粗线加 <code>/8</code></td><td>一组信号线，如 <code>DATA[0..7]</code></td></tr><tr><td><strong>节点圆点</strong></td><td>导线交叉处的小圆</td><td>有圆点=连接，无圆点=交叉但不连接</td></tr></tbody></table>
-<blockquote><p><strong>埋伏笔</strong>：交叉线是否有圆点，第 18 课画 PCB 时直接决定这两条线会不会短接——这是最容易画错的地方之一。</p></blockquote>
+<p>原理图不是电路实物图，而是一张<strong>连接关系图</strong>。几何位置不重要，连接关系才重要。新手最容易犯的错是「按实物摆位去理解图纸」——图上挨着的两个元件，实物可能隔着半块板；图上绕一大圈的两根线，实物可能就是相邻引脚。</p>
+<table><thead><tr><th>元素</th><th>例子</th><th>含义</th></tr></thead><tbody><tr><td><strong>位号</strong></td><td>R12、C7、U1、D3</td><td>元件的唯一编号，R 电阻、C 电容、U 芯片、D 二极管、L 电感</td></tr><tr><td><strong>符号</strong></td><td>电阻 zigzag 或矩形</td><td>国标常用矩形，美标常用锯齿</td></tr><tr><td><strong>网络标号</strong></td><td>+3V3、TXD、GND</td><td>同名标号视为连在一起，即使图上没画线</td></tr><tr><td><strong>电源符号</strong></td><td>VCC、+5V、GND</td><td>表示电源/地网络</td></tr><tr><td><strong>总线</strong></td><td>粗线加 /8</td><td>一组信号线，如 DATA[0..7]</td></tr><tr><td><strong>节点圆点</strong></td><td>导线交叉处的小圆</td><td>有圆点=连接，无圆点=交叉但不连接</td></tr></tbody></table>
+<p><strong>位号是元件的身份证</strong>：一块板上 47 颗电阻全靠 R1–R47 区分，BOM 清单、维修手册、贴片机坐标用的都是它。看到 R12 就知道是第 12 号电阻，看到 U1 就知道是主芯片——<strong>先按前缀归类，再按序号定位</strong>，读图速度立刻上一个台阶。</p>
+<h3>总线与跨页连接</h3>
+<p>一张图画不下时会拆成多页，页与页之间靠<strong>网络标号</strong>和<strong>页连接符（off-page connector）</strong>续上；一组同向信号（8 位数据、4 路控制）则用<strong>总线</strong>捆起来画成一根粗线，标上 DATA[0..7]——<strong>总线本身不导电，它只是「这几根线画在一起」的书写约定</strong>，落到 PCB 上仍是各自独立的走线。</p>
+<p><strong>算例（数一数一根总线几根线）</strong>：DATA[0..7] 是 8 根，ADDR[0..15] 是 16 根，控制总线 CTRL[0..3] 是 4 根——<strong>下标从 0 到 n 共 n+1 根</strong>，这是新手最常少数的地方（以为 [0..7] 是 7 根）。画图时把 8 根线捆成一根，图面干净十倍；查线时又要一根根拆开数——<strong>总线是写给眼睛看的，不是连给电气看的</strong>。</p>
+<blockquote><p><strong>埋伏笔</strong>：交叉线是否有圆点，第 18 课画 PCB 时直接决定这两条线会不会短接——这是最容易画错的地方之一。EDA 工具里甚至有专门的 DRC 规则帮你抓这种错，但前提是你要先看懂图。</p></blockquote>
+<p>下面这台实验台把一张单片机最小系统原理图做成了可点击的八个功能块，点一个方块，右侧就告诉你它属于哪个单元、为什么这么设计：</p>
 <!-- 交互组件：原理图阅读 · 第 17 课 -->
 <div class="wgt wgt-sch" id="wg-sch">
   <div class="wgt-head"><span>交互实验：点击原理图里的单元电路</span><span class="wgt-badge">点任意元件，看它属于哪个功能块</span></div>
@@ -272,38 +278,197 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序点一遍：</strong></p>
+<ul><li><strong>默认（未点击）</strong>：标题「<strong>点击左侧任意单元</strong>」，提示「这块原理图由电源、去耦、复位、主控、时钟、指示和网络标号组成。点一个方块，看它属于哪个功能块。」——<strong>八个方块就是一张最小系统的全部要素</strong>。</li><li><strong>点「电源单元」</strong>：标题「<strong>电源单元</strong>」，说明「把外部 5 V 降到 3.3 V 给系统供电。读图第一步永远是找电源：有几种电压、从哪来、经过哪些稳压器。」——<strong>5 V 进 3.3 V 出，中间必然有 LDO 或 DC-DC</strong>，找到它就找到了全图的电压树根部。</li><li><strong>点「去耦单元」</strong>：标题「<strong>去耦单元</strong>」，说明「每个电源脚旁放 100 nF，再并联 1 µF 应对低频波动。位置必须紧贴芯片电源脚，走线越短越好（第 5 课）」——<strong>100 nF + 1 µF 一高一低搭配</strong>，正是第 5 课去耦电容的原话，图上看到这对组合就该条件反射。</li><li><strong>点「复位单元」</strong>：标题「<strong>复位单元</strong>」，说明「10 kΩ 上拉加按键和 100 nF 消抖电容。看复位电路要先确认芯片是高电平复位还是低电平复位。」——<strong>极性看反，板子永远起不来</strong>，这是读复位电路的第一问。</li><li><strong>点「主控芯片」</strong>：标题「<strong>主控芯片</strong>」，说明「系统的核心。先查数据手册引脚表，确认电源、时钟、复位和 GPIO 复用功能，再看外围电路是否合理。」——<strong>引脚表就是 17.4 要查的那张表</strong>，两个小节在这里握手。</li><li><strong>点「时钟单元」</strong>：标题「<strong>时钟单元</strong>」，说明「晶振加两个负载电容构成外部时钟基准。负载电容值要按晶振规格和寄生电容计算，通常是十几 pF。」——<strong>两个小电容夹一颗晶振</strong>，这个图形见到第三次就能背下来。</li><li><strong>点「指示单元」</strong>：标题「<strong>指示单元</strong>」，说明「GPIO 串联 330 Ω 电阻驱动 LED。用第 8 课的公式核对：3.3 V 减 2 V 压降再除以 330 Ω，约 4 mA。」——<strong>算例就在说明里</strong>：(3.3 − 2) ÷ 330 ≈ 3.9 mA，第 8 课的限流公式到第 17 课还在用。</li><li><strong>点「网络标号」</strong>：标题「<strong>网络标号</strong>」，说明「同名标号视为同一网络，即使图上没有连线。跨页连接全靠它；命名不一致会导致实际断开。」——<strong>TXD 对不上 txd，就是断路</strong>，大小写都是两个网络。</li></ul>
 <hr>
 <h2>17.2 读图顺序：五步走</h2>
 <p>面对一张陌生原理图，不要从左上角一个元件一个元件看。按这个顺序：</p>
 <table><thead><tr><th>步骤</th><th>看什么</th><th>目的</th></tr></thead><tbody><tr><td>① 电源</td><td>找到所有电源轨和稳压器</td><td>搞清系统有几种电压、从哪来</td></tr><tr><td>② 主芯片</td><td>找到 MCU/SoC 和它的最小系统</td><td>确定核心器件和供电/时钟/复位</td></tr><tr><td>③ 信号流</td><td>从输入传感器走到输出执行器</td><td>理解数据在系统中怎么流动</td></tr><tr><td>④ 网络标号</td><td>追踪跨页、跨区域的连接</td><td>补齐图上看不出的连接</td></tr><tr><td>⑤ 单元电路</td><td>一块块认出去耦、晶振、接口</td><td>验证设计是否合理</td></tr></tbody></table>
+<p><strong>为什么电源排第一</strong>：因为电源错了，后面全白搭——3.3 V 芯片喂 5 V，通电即冒烟；而电源树看懂了，全图的「电压域」就划清楚了，后面判断电平兼容、上拉取值都用得上。<strong>信号流排第三</strong>，因为它是这张图的「故事主线」：传感器进来什么、经过谁放大、从哪进 ADC、结果从哪出去，主线讲通了，细节才有挂靠的位置。</p>
+<p><strong>算例（五步法走一遍传感器板）</strong>：拿到一块温湿度板，① 电源：USB 5 V → LDO 3.3 V，就一种电压域；② 主控：一颗 SOP-16 的 MCU；③ 信号流：SHT30 走 I²C（SDA/SCL）进 MCU，MCU 走 UART 出；④ 网络标号：SDA/SCL 在两页图上出现，靠标号跨页；⑤ 单元电路：MCU 旁 100 nF 去耦、晶振挂两个负载电容、UART 加 4.7 kΩ 上拉（第 15 课的老朋友）。<strong>五步走完不到两分钟，板子的骨架已经在脑子里了</strong>。</p>
 <h3>最小系统三件套</h3>
 <p>任何单片机最小系统都离不开：</p>
 <ol><li><strong>供电</strong>：电源脚加 100 nF 去耦，靠近引脚（第 5 课）</li><li><strong>复位</strong>：上拉电阻 + 按键 + 消抖电容，低电平或高电平复位</li><li><strong>时钟</strong>：外部晶振配两个 20 pF 负载电容，或用内部 RC 振荡器</li></ol>
-<p>看到这三样，你就找到了系统的核心。</p>
-<hr>
-<h2>17.3 常见单元电路，见到就认得</h2>
-<table><thead><tr><th>单元</th><th>长什么样</th><th>作用</th></tr></thead><tbody><tr><td><strong>去耦</strong></td><td>芯片电源脚旁 100 nF + 1 µF</td><td>抑制电源纹波（第 5 课）</td></tr><tr><td><strong>复位</strong></td><td>10 kΩ 上拉 + 按键 + 100 nF</td><td>手动/上电复位</td></tr><tr><td><strong>晶振</strong></td><td>晶振 + 两个 20 pF 电容</td><td>提供时钟基准</td></tr><tr><td><strong>电平转换</strong></td><td>两个 MOSFET 或专用芯片</td><td>1.8/3.3/5 V 系统互连</td></tr><tr><td><strong>防反接</strong></td><td>串联二极管或 PMOS</td><td>电源接反不烧板</td></tr><tr><td><strong>LED 指示</strong></td><td>GPIO → 电阻 → LED → GND</td><td>状态指示（第 8 课）</td></tr><tr><td><strong>ESD 保护</strong></td><td>接口处 TVS 二极管</td><td>抗静电和浪涌</td></tr><tr><td><strong>上拉/下拉</strong></td><td>4.7–10 kΩ 电阻</td><td>确定悬空引脚电平（第 13 课）</td></tr></tbody></table>
+<p>看到这三样，你就找到了系统的核心。反过来，<strong>画图时这三样缺一不可</strong>——少了复位，上电状态随机；少了时钟，程序不跑；少了去耦，板子在实验室能用、装进机箱就死机。</p>
+<p><strong>算例（从手册里挑复位参数）</strong>：芯片手册要求复位低电平至少保持 10 µs，你选 10 kΩ 上拉 + 100 nF 电容，时间常数 τ = 10 kΩ × 100 nF = <strong>1 ms</strong>，是要求的 100 倍，上电复位稳稳够用；按键按下时放电回路几乎为零阻，手动复位立即生效。<strong>一个 RC 就同时满足了上电和手动两种复位</strong>——这正是「单元电路」的含义：标准结构解决标准问题，不用重新发明。</p>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>原理图里两个网络标号都写着「+3V3」，但图上没有导线连接，它们是否相连？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 不相连</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 相连</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 要看距离</button></div>
   <div class="quiz-exp">原理图中同名网络标号视为同一网络，无论图上是否画线。</div>
 </div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>读一张陌生原理图，第一步应该先找什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 左上角第一个元件</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电源轨和稳压器</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 最贵的芯片</button></div>
+  <div class="quiz-exp">电源排第一：电压域划错了后面全错，先搞清有几种电压、从哪来。</div>
+</div>
+<hr>
+<h2>17.3 常见单元电路，见到就认得</h2>
+<table><thead><tr><th>单元</th><th>长什么样</th><th>作用</th></tr></thead><tbody><tr><td><strong>去耦</strong></td><td>芯片电源脚旁 100 nF + 1 µF</td><td>抑制电源纹波（第 5 课）</td></tr><tr><td><strong>复位</strong></td><td>10 kΩ 上拉 + 按键 + 100 nF</td><td>手动/上电复位</td></tr><tr><td><strong>晶振</strong></td><td>晶振 + 两个 20 pF 电容</td><td>提供时钟基准</td></tr><tr><td><strong>电平转换</strong></td><td>两个 MOSFET 或专用芯片</td><td>1.8/3.3/5 V 系统互连</td></tr><tr><td><strong>防反接</strong></td><td>串联二极管或 PMOS</td><td>电源接反不烧板</td></tr><tr><td><strong>LED 指示</strong></td><td>GPIO → 电阻 → LED → GND</td><td>状态指示（第 8 课）</td></tr><tr><td><strong>ESD 保护</strong></td><td>接口处 TVS 二极管</td><td>抗静电和浪涌</td></tr><tr><td><strong>上拉/下拉</strong></td><td>4.7–10 kΩ 电阻</td><td>确定悬空引脚电平（第 13 课）</td></tr></tbody></table>
+<p>这八种单元电路是<strong>乐高积木</strong>：复杂原理图无非是它们的拼接与变体。认得越快，读图越快；反过来，<strong>画图时也是照着积木搭</strong>，不要发明新结构。</p>
+<p><strong>算例（电平转换为什么要两个 MOS）</strong>：3.3 V 的 MCU 要接 5 V 的 UART 设备——5 V 的 TXD 高电平 5 V 直灌 3.3 V 引脚，超过绝对最大值（17.4 的红线！）；3.3 V 的 TXD 又够不到 5 V 设备的 VIH ≈ 3.5 V，对方认不出高电平。<strong>双向都不合格，所以要电平转换</strong>：两只 MOSFET 加两个上拉电阻（第 13 课开漏结构的近亲），高电平由各自的上拉「就地生产」，谁也不越界。<strong>判断口诀：电压域不同，先问通不通，再问会不会烧</strong>。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>原理图交叉线要表示相连应？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 画叉即可</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 在交叉点加实心圆点或用网络标号</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把线画粗</button></div>
+  <div class="quiz-exp">交叉默认不连；连接用节点圆点或同名网络标号。</div>
+</div>
 <hr>
 <h2>17.4 数据手册怎么读：不是从头看到尾</h2>
 <p>一份几百页的规格书，工程师也只看需要的部分。按优先级：</p>
 <table><thead><tr><th>优先级</th><th>章节</th><th>看什么</th></tr></thead><tbody><tr><td>①</td><td><strong>Absolute Maximum Ratings</strong>（绝对最大额定值）</td><td>超过就可能永久损坏：电压、电流、温度</td></tr><tr><td>②</td><td><strong>Recommended Operating Conditions</strong>（推荐工作条件）</td><td>正常工作的范围</td></tr><tr><td>③</td><td><strong>Pinout / Pin Description</strong>（引脚说明）</td><td>每个引脚功能、复用关系</td></tr><tr><td>④</td><td><strong>Electrical Characteristics</strong>（电气特性）</td><td>输入输出电平、漏电流、功耗</td></tr><tr><td>⑤</td><td><strong>Typical Application</strong>（典型应用电路）</td><td>官方推荐的外围元件和接法</td></tr><tr><td>⑥</td><td><strong>Package / Footprint</strong>（封装）</td><td>焊盘尺寸、引脚间距</td></tr></tbody></table>
-<p><strong>典型值与极限值要分清</strong>：「工作电压 3.3 V ±10%」是推荐条件，「绝对最大 4.0 V」是超过就坏的界限。设计要留余量。</p>
+<p><strong>典型值与极限值要分清</strong>：「工作电压 3.3 V ±10%」是推荐条件，「绝对最大 4.0 V」是超过就坏的界限。设计要留余量。<strong>绝对最大值是红线，不是工作区</strong>——手册把它单列一页，就是在警告你：这一栏的数字不是「推荐」，是「碰了就可能报废」。</p>
+<p><strong>算例（三条红线一次算清）</strong>：74HC04 手册给的推荐 Vcc 是 2–6 V，绝对最大 7 V，单脚驱动 ±25 mA，SOIC 封装功耗上限 500 mW。按 3.3 V × 8 mA 算，P = 26.4 mW，三项余量充足；若把电流推到 50 mA，P = 165 mW 功耗没事，但<strong>单脚 50 mA 已经超过 ±25 mA 的红线</strong>——功耗达标不等于引脚达标，<strong>每条红线要分别过，不能互相抵消</strong>。</p>
 <h3>快速判断一份数据手册靠不靠谱</h3>
 <ul><li>有没有典型应用电路和推荐 BOM</li><li>电气特性表格是否给出测试条件</li><li>有时序图和封装尺寸图</li><li>有勘误表（Errata）——有的话一定看，里面写着芯片已知的坑</li></ul>
-<hr>
-<h2>17.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>交叉线误连</td><td>没注意有没有节点圆点</td><td>放大看圆点，或改用电网络标号</td></tr><tr><td>电源网络名不一致</td><td><code>3V3</code> 与 <code>+3.3V</code> 被当成两个网络</td><td>统一命名规范</td></tr><tr><td>芯片不工作</td><td>引脚复用配置没看手册</td><td>核对引脚功能表和复用寄存器</td></tr><tr><td>照抄典型电路却不工作</td><td>忽略外围元件参数</td><td>按推荐值选，注意电容 ESR 和耐压</td></tr><tr><td>元件封装画错</td><td>原理图符号对但 PCB 封装选错</td><td>生成 BOM 时逐个核对封装</td></tr><tr><td>忽略绝对最大额定值</td><td>稍超压就损坏</td><td>设计时留 20% 以上余量</td></tr></tbody></table>
+<p><strong>测试条件不写的数据等于没写</strong>：同标「VIH ≥ 2 V」，条件是 Vcc = 4.5 V 还是 3.3 V？驱动 24 mA 还是 4 mA？<strong>数值必须和条件一起读</strong>，这是查手册的纪律。同理，标「低功耗 1 µA」的芯片若测试条件是 25 ℃、待机模式，装到 85 ℃ 的机箱里可能就是 50 µA——<strong>抄参数前先把那一行的条件栏扫一眼</strong>，这一个动作能挡掉大半的选型翻车。</p>
+<p><img src="assets/lesson17-symbols.svg" alt="符号与手册速读"></p>
+<p>先看中插图：整图标题「<strong>读图的语法，查手册的顺序</strong>」，副标题「<strong>左边是「字怎么认」，右边是「书翻哪页」</strong>」。左半边「<strong>符号与网络标号</strong>」是「字怎么认」——锯齿线标着「<strong>R12 10 kΩ（矩形=国标）</strong>」、两片极板标着「<strong>C7 100 nF（去耦）</strong>」，下面两组对比线画出本课最重要的视觉规则：带实心点的十字标「<strong>有圆点 = 相连</strong>」，光秃秃的十字标「<strong>无圆点 = 交叉不连</strong>」；框底两行是语法总结：「<strong>同名标号 +3V3 · TXD 视为一根线</strong>」「<strong>位号：R 电阻 · C 电容 · U 芯片 · D 二极管</strong>」。右半边「<strong>规格书五步速读</strong>」是「书翻哪页」，五行色块从红到青依次是：「<strong>① 绝对最大额定值——红线，超了就坏</strong>」「<strong>② 推荐工作条件——设计要留余量</strong>」「<strong>③ 引脚表 / 复用——接错脚全白搭</strong>」「<strong>④ 电气特性——VIL/VIH、驱动电流</strong>」「<strong>⑤ 典型应用 + 封装——照抄再改</strong>」。图底一行字收束两半：「<strong>读图从电源走到信号流，查手册从红线走到典型电路——顺序对了，效率翻倍</strong>」。</p>
+<p>图右那五步，下面的实验台把它做成了一个可拖的工作区——拖电压和电流，看工作点落在推荐区还是撞上红线：</p>
+<!-- 交互组件：数据手册速读 · 第 17 课 -->
+<div class="wgt wgt-datasheet-skim" id="wg-datasheetskim">
+  <div class="wgt-head"><span>交互实验：数据手册速读三区</span><span class="wgt-badge">推荐区 / 警戒区 / 损坏区</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>供电电压 Vcc = <b id="xdatasheetsk-vcc">3.3</b> V（74HC04）<input type="range" id="xdatasheetsk-vccin" min="1" max="7" step="0.1" value="3.3"></label>
+        <label>单脚输出电流 I = <b id="xdatasheetsk-i">8</b> mA<input type="range" id="xdatasheetsk-iin" min="0" max="50" step="1" value="8"></label>
+        <div class="wgx-read">
+          <div><span>工作区</span><b id="xdatasheetsk-zone">推荐区</b></div>
+          <div><span>封装功耗 P</span><b id="xdatasheetsk-p">26.4 mW</b></div>
+          <div><span>状态</span><b id="xdatasheetsk-st">合格</b></div>
+          <div><span>速读页码</span><b id="xdatasheetsk-page">第 3 页 电气特性</b></div>
+        </div>
+        <div id="xdatasheetsk-note" class="wgx-note">Vcc 3.3 V 在推荐 2–6 V 内，8 mA &lt; 25 mA，P = 26.4 mW &lt; 500 mW——三项都过。</div>
+        <button type="button" id="xdatasheetsk-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 180" width="100%" role="img" aria-label="数据手册三区与工作点">
+          <rect width="330" height="180" fill="#f8fbfd"/>
+          <rect x="30" y="40" width="80" height="34" fill="#fdecef"/>
+          <rect x="110" y="40" width="60" height="34" fill="#fff4e5"/>
+          <rect x="170" y="40" width="90" height="34" fill="#e8f5f2"/>
+          <rect x="260" y="40" width="40" height="34" fill="#fdecef"/>
+          <text x="70" y="61" text-anchor="middle" fill="#be123c" font-size="11">0–2 不保证</text>
+          <text x="140" y="61" text-anchor="middle" fill="#b45309" font-size="11">警戒</text>
+          <text x="215" y="61" text-anchor="middle" fill="#0f766e" font-size="11">2–6 推荐</text>
+          <text x="280" y="61" text-anchor="middle" fill="#be123c" font-size="11">&gt;7</text>
+          <text x="30" y="34" fill="#64748b" font-size="11">Absolute Maximum：0 / 2 / 6 / 7 V</text>
+          <rect id="xdatasheetsk-cursor" x="160" y="30" width="3" height="54" fill="#0e7490"/>
+          <text id="xdatasheetsk-lbv" x="160" y="26" fill="#0e7490" font-size="12" font-family="monospace">3.3 V</text>
+          <!-- 电流条 -->
+          <text x="30" y="108" fill="#64748b" font-size="11">单脚驱动能力（74HC04：±25 mA）</text>
+          <rect x="30" y="116" width="270" height="18" fill="#eef2f5" rx="4"/>
+          <rect id="xdatasheetsk-bari" x="30" y="116" width="130" height="18" fill="#0f766e" rx="4"/>
+          <text id="xdatasheetsk-lbi" x="36" y="130" fill="#fff" font-size="11" font-family="monospace">8 mA</text>
+          <line x1="195" y1="112" x2="195" y2="138" stroke="#be123c" stroke-width="2"/>
+          <text x="199" y="150" fill="#be123c" font-size="11" font-family="monospace">25 mA 上限</text>
+          <text x="30" y="172" fill="#64748b" font-size="11">速读顺序：绝对最大 → 推荐区 → 电气特性 → 应用电路</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">74HC04 手册：推荐 Vcc 2–6 V、绝对最大 7 V、每脚 ±25 mA、SOIC 封装 500 mW。绝对最大值是红线，不是工作区。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#be123c}
+.wgx-ctrl b{color:#be123c}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xdatasheetsk-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-datasheetskim");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vin=document.getElementById("xdatasheetsk-vccin"),iin=document.getElementById("xdatasheetsk-iin");
+  var lv=document.getElementById("xdatasheetsk-vcc"),li=document.getElementById("xdatasheetsk-i");
+  var zone=document.getElementById("xdatasheetsk-zone"),pw=document.getElementById("xdatasheetsk-p");
+  var st=document.getElementById("xdatasheetsk-st"),page=document.getElementById("xdatasheetsk-page");
+  var note=document.getElementById("xdatasheetsk-note"),cur=document.getElementById("xdatasheetsk-cursor");
+  var lbv=document.getElementById("xdatasheetsk-lbv"),bari=document.getElementById("xdatasheetsk-bari"),lbi=document.getElementById("xdatasheetsk-lbi");
+  var reset=document.getElementById("xdatasheetsk-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var v=num(vin,3.3),i=num(iin,8);
+    if(v<0)v=0;if(i<0)i=0;
+    var p=v*i;
+    lv.textContent=v.toFixed(1);
+    li.textContent=String(Math.round(i));
+    pw.textContent=p.toFixed(1)+" mW";
+    // 电压游标：1–7 V 映射到 x 30–300
+    var x=30+(Math.max(1,Math.min(7,v))-1)/6*270;
+    cur.setAttribute("x",x.toFixed(1));
+    lbv.setAttribute("x",Math.max(30,Math.min(250,x-16)).toFixed(1));
+    lbv.textContent=v.toFixed(1)+" V";
+    // 电流条：0–50 mA 映射宽 0–270
+    var w=Math.max(2,Math.min(270,i/50*270));
+    bari.setAttribute("width",String(w));
+    bari.setAttribute("fill",i>25?"#be123c":"#0f766e");
+    lbi.textContent=Math.round(i)+" mA";
+    note.className="wgx-note";
+    if(v>=7){
+      zone.textContent="损坏区";st.textContent="危险";page.textContent="第 2 页 绝对最大值";
+      note.className="wgx-note bad";
+      note.textContent="Vcc "+v.toFixed(1)+" V 达到绝对最大 7 V：器件可能立即损坏——第一页的红线是极限，不是工作区。";
+    }else if(v>6){
+      zone.textContent="警戒区";st.textContent="越界";page.textContent="第 2 页 绝对最大值";
+      note.className="wgx-note warn";
+      note.textContent="Vcc "+v.toFixed(1)+" V 在 6–7 V 之间：超出推荐 2–6 V，参数不保证，量产绝不能用。";
+    }else if(v<2){
+      zone.textContent="不保证区";st.textContent="越界";page.textContent="第 3 页 电气特性";
+      note.className="wgx-note bad";
+      note.textContent="Vcc "+v.toFixed(1)+" V 低于推荐下限 2 V：逻辑电平和时序都不保证，芯片「活着」也不算数。";
+    }else if(i>25){
+      zone.textContent="推荐区";st.textContent="过流";page.textContent="第 4 页 输出驱动";
+      note.className="wgx-note bad";
+      note.textContent="单脚 "+Math.round(i)+" mA 超过 ±25 mA 上限：并联引脚或换 74HC244 缓冲器，别硬扛。";
+    }else if(p>500){
+      zone.textContent="推荐区";st.textContent="过热";page.textContent="第 6 页 封装热阻";
+      note.className="wgx-note bad";
+      note.textContent="P = "+p.toFixed(1)+" mW 超过 SOIC 封装 500 mW 上限：加铺铜、降负载或换封装。";
+    }else{
+      zone.textContent="推荐区";st.textContent="合格";page.textContent="第 3 页 电气特性";
+      note.textContent="Vcc "+v.toFixed(1)+" V 在推荐 2–6 V 内，"+Math.round(i)+" mA < 25 mA，P = "+p.toFixed(1)+" mW < 500 mW——三项都过。";
+    }
+  }
+  vin.addEventListener("input",upd);iin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vin.value="3.3";iin.value="8";upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖/点一遍：</strong></p>
+<ul><li><strong>默认（Vcc 3.3 V、I 8 mA）</strong>：工作区「<strong>推荐区</strong>」、封装功耗 <strong>26.4 mW</strong>、状态「<strong>合格</strong>」、速读页码「<strong>第 3 页 电气特性</strong>」，提示「Vcc 3.3 V 在推荐 2–6 V 内，8 mA &lt; 25 mA，P = 26.4 mW &lt; 500 mW——三项都过。」——<strong>三条红线全有余量，这就是设计该待的地方</strong>。</li><li><strong>Vcc 拖到 1.0</strong>：工作区「<strong>不保证区</strong>」、功耗 <strong>8.0 mW</strong>、状态「<strong>越界</strong>」，红色提示「Vcc 1.0 V 低于推荐下限 2 V：逻辑电平和时序都不保证，芯片「活着」也不算数。」——<strong>低于推荐区和超过绝对最大值一样不能用</strong>，前者是「不承诺」，后者是「可能坏」。</li><li><strong>Vcc 拖到 7.0</strong>：工作区「<strong>损坏区</strong>」、功耗 <strong>56.0 mW</strong>、状态「<strong>危险</strong>」、页码跳到「<strong>第 2 页 绝对最大值</strong>」，红色提示「Vcc 7.0 V 达到绝对最大 7 V：器件可能立即损坏——第一页的红线是极限，不是工作区。」——<strong>滑块推到头正好压在红线上</strong>，这就是手册把绝对最大值排第一节的原因。</li><li><strong>I 拖到 50</strong>：状态「<strong>过流</strong>」、功耗 <strong>165.0 mW</strong>、页码「<strong>第 4 页 输出驱动</strong>」，提示「单脚 50 mA 超过 ±25 mA 上限：并联引脚或换 74HC244 缓冲器，别硬扛。」——<strong>功耗 165 mW 还没到 500 mW 封装上限，但引脚先崩了</strong>：红线各有各的裁判。</li><li><strong>I 拖到 0</strong>：功耗 <strong>0.0 mW</strong>、状态合格——空载当然合格，但要记住这是「没接负载」的合格。</li><li><strong>点「重置」</strong>：回到 3.3 V / 8 mA / 26.4 mW / 合格 / 第 3 页 电气特性。</li><li><strong>极端角落</strong>（1.0 V / 0 mA）：不保证区、0.0 mW、越界；另一角落（7.0 V / 50 mA）：损坏区、<strong>350.0 mW</strong>、危险——两端都没有 NaN、没有 undefined。</li></ul>
+<h3>照抄典型应用的正确姿势</h3>
+<p>第 ⑤ 步「典型应用 + 封装」写着「照抄再改」，但<strong>照抄也有纪律</strong>：</p>
+<ol><li><strong>先整块抄</strong>，把官方电路连同元件值原样搬过来，先让它在你的板子上跑通；</li><li><strong>再逐个改</strong>，每改一个参数就回答「手册哪一页支持我这么改」，答不上来就不改；</li><li><strong>最后核封装</strong>，原理图符号对不等于 PCB 封装对——SOP-8 和 MSOP-8 引脚间距差 0.5 mm，贴上去就是一排虚焊。</li></ol>
+<p><strong>算例（照抄时最常改的两个值）</strong>：典型应用里上拉写 10 kΩ，你的总线挂了 8 个设备、线长 1 米，寄生电容涨到 400 pF——按第 15 课的公式，10 kΩ × 400 pF 给出 4 µs 的上升时间，在 400 kHz 速率下远超 300 ns 限值，<strong>必须照第 15 课的选型表把上拉改到 1 kΩ 附近</strong>；而 LED 限流电阻从 330 Ω 改成 1 kΩ 只是亮度变化，无伤大雅。<strong>改动分「致命」和「口味」两类：影响时序、驱动、保护的是致命项，必须重新算；影响观感的是口味项，随意调</strong>。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>74HC04 手册写着「绝对最大 Vcc = 7 V」，把供电接成 6.5 V 能工作吗？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 能，在推荐区内</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 不能，超出推荐 2–6 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 会烧，绝对最大是 6 V</button></div>
+  <div class="quiz-exp">6.5 V 虽未撞红线，但已超出推荐 2–6 V，参数不保证——推荐区才是工作区。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li>原理图表达的是<strong>连接关系</strong>：位号、符号、网络标号、节点圆点。</li><li>读图五步：<strong>电源 → 主芯片 → 信号流 → 网络标号 → 单元电路</strong>。</li><li>最小系统三件套：<strong>供电去耦、复位、时钟</strong>。</li><li>数据手册先看<strong>绝对最大额定值</strong>，再看推荐条件、引脚和典型应用。</li></ul>
+<ul><li>原理图表达的是<strong>连接关系</strong>：位号、符号、网络标号、节点圆点。</li><li>读图五步：<strong>电源 → 主芯片 → 信号流 → 网络标号 → 单元电路</strong>。</li><li>最小系统三件套：<strong>供电去耦、复位、时钟</strong>；八种单元电路是读图的乐高积木。</li><li>数据手册先看<strong>绝对最大额定值</strong>，再看推荐条件、引脚和典型应用；<strong>数值要和测试条件一起读</strong>。</li><li>红线各有各的裁判：<strong>电压、单脚电流、封装功耗三条要分别过</strong>，不能互相抵消。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>操作</strong>：在读图实验台把八个功能块逐个点一遍，合上页面凭记忆画出最小系统三件套的连接（10 kΩ 上拉 + 按键 + 100 nF、晶振 + 两个负载电容、100 nF 去耦），再对照实验台检查漏了哪块。</li><li><strong>动脑</strong>：在手册速读实验台里找出「功耗合格但状态仍报危险」的组合，解释为什么 350.0 mW 没到 500 mW 上限却仍显示损坏区；再按 P = V × I 算出 6.0 V 时要多大电流才会先撞功耗红线（500 ÷ 6 ≈ 83 mA，而单脚上限只有 25 mA——哪条先到？）。</li><li><strong>伏笔</strong>：图看懂了、手册会查了，下一步是把原理图变成能制造的板子——第 18 课 PCB、焊接与系统调试，教你看走线宽度、地平面怎么铺、板子不亮先查哪三件事。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 R/C/U/D/L 等位号分别代表什么元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释网络标号和节点圆点的作用</li><li class="task-item"><input type="checkbox" class="task-cb"> 能在原理图中找出最小系统三件套</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出数据手册里「绝对最大额定值」和「推荐工作条件」的区别</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里逐个点击单元电路，读出它的作用</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 R/C/U/D/L 等位号分别代表什么元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释网络标号和节点圆点的作用（有圆点=相连，无圆点=交叉不连）</li><li class="task-item"><input type="checkbox" class="task-cb"> 能按五步顺序读一张陌生原理图，并找出最小系统三件套</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出数据手册里「绝对最大额定值」和「推荐工作条件」的区别</li><li class="task-item"><input type="checkbox" class="task-cb"> 在读图实验台逐个点击单元电路，读出它的作用与参数</li><li class="task-item"><input type="checkbox" class="task-cb"> 在手册速读实验台把电压、电流推到红线，判断状态与该翻的页码</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>交叉线误连</td><td>没注意有没有节点圆点</td><td>放大看圆点，或改用电网络标号</td></tr><tr><td>电源网络名不一致</td><td>3V3 与 +3.3V 被当成两个网络</td><td>统一命名规范</td></tr><tr><td>芯片不工作</td><td>引脚复用配置没看手册</td><td>核对引脚功能表和复用寄存器</td></tr><tr><td>照抄典型电路却不工作</td><td>忽略外围元件参数</td><td>按推荐值选，注意电容 ESR 和耐压</td></tr><tr><td>元件封装画错</td><td>原理图符号对但 PCB 封装选错</td><td>生成 BOM 时逐个核对封装</td></tr><tr><td>忽略绝对最大额定值</td><td>稍超压就损坏</td><td>设计时留 20% 以上余量</td></tr><tr><td>数据手册数值用错条件</td><td>只看数字没看测试条件</td><td>数值与条件一起读，标注来源页码</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>图看懂了，最后一步是把它变成一块真正的板子：走线多宽、地怎么接、板子不工作先查什么？最后一课：PCB、焊接与系统调试。</p>

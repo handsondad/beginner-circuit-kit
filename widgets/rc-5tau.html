@@ -1,0 +1,233 @@
+<!-- 交互组件：RC 五 τ 里程碑 · 第 5 课 -->
+<div class="wgt wgt-tau" id="wg-tau">
+  <div class="wgt-head"><span>交互实验：五个时间常数看透充电</span><span class="wgt-badge">拖 R / C，看 1τ · 3τ · 5τ 分别到哪</span></div>
+  <div class="wgt-body">
+    <div class="wg-tau-bar">
+      <button type="button" id="wg-tau-play" class="active">播放</button>
+      <button type="button" id="wg-tau-pause">暂停</button>
+      <button type="button" id="wg-tau-reset">重置</button>
+      <span id="wg-tau-badge" class="wg-tau-badge">τ = 1.000 s</span>
+    </div>
+    <div class="wg-tau-grid">
+      <div class="wg-tau-ctrl">
+        <label>电阻 R = <b id="wg-tau-r">10.0</b> kΩ<input type="range" id="wg-tau-rin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-tau-c">100</b> µF<input type="range" id="wg-tau-cin" min="1" max="100" step="1" value="100"></label>
+        <label>时间 t / 5τ = <b id="wg-tau-scrubv">0%</b><input type="range" id="wg-tau-scrub" min="0" max="100" step="1" value="0"></label>
+        <div class="wg-tau-read">
+          <div><span>时间常数 τ</span><b id="wg-tau-tau">1.000 s</b></div>
+          <div><span>t₆₃ (1τ)</span><b id="wg-tau-t63">1.000 s</b></div>
+          <div><span>t₉₅ (3τ)</span><b id="wg-tau-t95">3.000 s</b></div>
+          <div><span>t₉₉ (5τ)</span><b id="wg-tau-t99">5.000 s</b></div>
+          <div><span>当前时间</span><b id="wg-tau-t">0.000 s</b></div>
+          <div><span>充电完成度</span><b id="wg-tau-pct">0.0%</b></div>
+        </div>
+        <div id="wg-tau-note" class="wg-tau-note">起步阶段：已过 0.00τ，完成度 0.0%。1τ 时到约 63%。</div>
+      </div>
+      <div class="wg-tau-vis">
+        <svg viewBox="0 0 340 200" width="100%" role="img" aria-label="RC 充电曲线与 1τ 3τ 5τ 标记">
+          <rect x="0" y="0" width="340" height="200" fill="#f8fbfd"/>
+          <path d="M40 20V160M40 160H320" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M40 55H320" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="44" y="50" fill="#0e7490" font-size="10">100%</text>
+          <path id="wg-tau-l1" d="M92 160V55" stroke="#b45309" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-l3" d="M196 160V55" stroke="#0e7490" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-l5" d="M300 160V55" stroke="#7c3aed" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-curve" d="M40 160" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wg-tau-d1" cx="92" cy="107" r="5" fill="#b45309"/>
+          <circle id="wg-tau-d3" cx="196" cy="65" r="5" fill="#0e7490"/>
+          <circle id="wg-tau-d5" cx="300" cy="56" r="5" fill="#7c3aed"/>
+          <circle id="wg-tau-dot" cx="40" cy="160" r="6" fill="#b45309"/>
+          <text x="92" y="178" text-anchor="middle" fill="#b45309" font-size="11">1τ · 63%</text>
+          <text x="196" y="178" text-anchor="middle" fill="#0e7490" font-size="11">3τ · 95%</text>
+          <text x="300" y="178" text-anchor="middle" fill="#7c3aed" font-size="11">5τ · 99%</text>
+          <text x="324" y="18" fill="#64748b" font-size="11">Vc</text>
+          <text x="310" y="196" fill="#64748b" font-size="11">t</text>
+        </svg>
+        <div class="wg-tau-bars">
+          <div><span>1τ</span><div><i id="wg-tau-b1"></i></div><b>63%</b></div>
+          <div><span>3τ</span><div><i id="wg-tau-b3"></i></div><b>95%</b></div>
+          <div><span>5τ</span><div><i id="wg-tau-b5"></i></div><b>99%</b></div>
+          <div><span>当前</span><div><i id="wg-tau-bnow"></i></div><b id="wg-tau-bnow-t">0%</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="wgt-hint">工程上把「充满」定在 5τ（约 99%）。把 R 调到 100 kΩ、C 调到 100 µF，τ = 10 s——你会亲眼看到曲线变得很慢。</p>
+  </div>
+</div>
+<style>
+.wg-tau-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-tau-badge { margin-left: auto; font-family: Consolas, monospace; color: #0e7490; background: #e8f5f2; border-radius: 7px; padding: .3em .7em; font-size: .92em; }
+.wg-tau-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+.wg-tau-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-tau-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wg-tau-ctrl b { color: #0e7490; }
+.wg-tau-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-tau-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-tau-read span { display: block; color: #66748a; }
+.wg-tau-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-tau-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-tau-note.warn { background: #fff4e5; color: #b45309; }
+.wg-tau-note.bad { background: #fdecef; color: #be123c; }
+.wg-tau-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-tau-bars { margin-top: 10px; font-size: .82em; }
+.wg-tau-bars > div { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.wg-tau-bars span { width: 36px; color: #66748a; }
+.wg-tau-bars > div > div { flex: 1; height: 9px; background: #e9eef2; border-radius: 99px; overflow: hidden; }
+.wg-tau-bars i { display: block; height: 100%; width: 0; border-radius: 99px; background: #0e7490; transition: width .15s; }
+.wg-tau-bars b { width: 40px; text-align: right; font-family: Consolas, monospace; color: #b45309; }
+@media (max-width: 620px) { .wg-tau-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-tau');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var rin = document.getElementById('wg-tau-rin');
+  var cin = document.getElementById('wg-tau-cin');
+  var scrub = document.getElementById('wg-tau-scrub');
+  var playBtn = document.getElementById('wg-tau-play');
+  var pauseBtn = document.getElementById('wg-tau-pause');
+  var resetBtn = document.getElementById('wg-tau-reset');
+  var lr = document.getElementById('wg-tau-r');
+  var lc = document.getElementById('wg-tau-c');
+  var lscrub = document.getElementById('wg-tau-scrubv');
+  var badge = document.getElementById('wg-tau-badge');
+  var ltau = document.getElementById('wg-tau-tau');
+  var lt63 = document.getElementById('wg-tau-t63');
+  var lt95 = document.getElementById('wg-tau-t95');
+  var lt99 = document.getElementById('wg-tau-t99');
+  var lt = document.getElementById('wg-tau-t');
+  var lpct = document.getElementById('wg-tau-pct');
+  var note = document.getElementById('wg-tau-note');
+  var curve = document.getElementById('wg-tau-curve');
+  var dot = document.getElementById('wg-tau-dot');
+  var d1 = document.getElementById('wg-tau-d1');
+  var d3 = document.getElementById('wg-tau-d3');
+  var d5 = document.getElementById('wg-tau-d5');
+  var l1 = document.getElementById('wg-tau-l1');
+  var l3 = document.getElementById('wg-tau-l3');
+  var l5 = document.getElementById('wg-tau-l5');
+  var b1 = document.getElementById('wg-tau-b1');
+  var b3 = document.getElementById('wg-tau-b3');
+  var b5 = document.getElementById('wg-tau-b5');
+  var bnow = document.getElementById('wg-tau-bnow');
+  var bnowT = document.getElementById('wg-tau-bnow-t');
+  var playing = true;
+  var tNorm = 0;
+  var last = 0;
+  var x0 = 40, xSpan = 260, yBase = 160, ySpan = 105;
+
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) return '0.00 s';
+    if (s >= 100) return s.toFixed(1) + ' s';
+    if (s >= 10) return s.toFixed(2) + ' s';
+    return s.toFixed(3) + ' s';
+  }
+  function tau() {
+    var R = Math.max(parseFloat(rin.value) || 1, 1) * 1000;
+    var C = Math.max(parseFloat(cin.value) || 1, 1) * 1e-6;
+    return R * C;
+  }
+  function chargePct(nTau) {
+    return (1 - Math.exp(-Math.max(nTau, 0))) * 100;
+  }
+  function yOf(pct) {
+    return yBase - Math.min(Math.max(pct, 0), 100) / 100 * ySpan;
+  }
+  function xOf(nTau) {
+    return x0 + Math.min(Math.max(nTau, 0), 5) / 5 * xSpan;
+  }
+  function update() {
+    var T = tau();
+    var Rk = Math.max(parseFloat(rin.value) || 1, 1);
+    var Cu = Math.max(parseFloat(cin.value) || 1, 1);
+    var n = Math.min(Math.max(tNorm, 0), 5);
+    var pct = chargePct(n);
+    var t = n * T;
+    lr.textContent = Rk.toFixed(1);
+    lc.textContent = Math.round(Cu);
+    lscrub.textContent = Math.round(n / 5 * 100) + '%';
+    scrub.value = String(Math.round(n / 5 * 100));
+    badge.textContent = 'τ = ' + fmtTime(T).replace(' s', '') + ' s';
+    ltau.textContent = fmtTime(T);
+    lt63.textContent = fmtTime(T);
+    lt95.textContent = fmtTime(3 * T);
+    lt99.textContent = fmtTime(5 * T);
+    lt.textContent = fmtTime(t);
+    lpct.textContent = pct.toFixed(1) + '%';
+
+    var d = 'M' + x0 + ' ' + yBase;
+    for (var j = 1; j <= 80; j++) {
+      var nn = 5 * j / 80;
+      d += ' L' + xOf(nn).toFixed(1) + ' ' + yOf(chargePct(nn)).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    l1.setAttribute('d', 'M' + xOf(1).toFixed(1) + ' ' + yBase + 'V' + yOf(63.2).toFixed(1));
+    l3.setAttribute('d', 'M' + xOf(3).toFixed(1) + ' ' + yBase + 'V' + yOf(95.0).toFixed(1));
+    l5.setAttribute('d', 'M' + xOf(5).toFixed(1) + ' ' + yBase + 'V' + yOf(99.3).toFixed(1));
+    d1.setAttribute('cx', xOf(1).toFixed(1)); d1.setAttribute('cy', yOf(63.2).toFixed(1));
+    d3.setAttribute('cx', xOf(3).toFixed(1)); d3.setAttribute('cy', yOf(95.0).toFixed(1));
+    d5.setAttribute('cx', xOf(5).toFixed(1)); d5.setAttribute('cy', yOf(99.3).toFixed(1));
+    dot.setAttribute('cx', xOf(n).toFixed(1));
+    dot.setAttribute('cy', yOf(pct).toFixed(1));
+
+    b1.style.width = '63%';
+    b3.style.width = '95%';
+    b5.style.width = '99%';
+    bnow.style.width = Math.min(pct, 100).toFixed(1) + '%';
+    bnowT.textContent = Math.round(pct) + '%';
+    bnow.style.background = pct >= 99 ? '#7c3aed' : (pct >= 63 ? '#0e7490' : '#b45309');
+
+    note.className = 'wg-tau-note';
+    if (n < 1) {
+      note.textContent = '起步阶段：已过 ' + n.toFixed(2) + 'τ，完成度 ' + pct.toFixed(1) + '%。1τ 时到约 63%。';
+    } else if (n < 3) {
+      note.classList.add('warn');
+      note.textContent = '已过 1τ：约 63% 已充上。继续到 3τ（95%）才算「差不多满」。';
+    } else if (n < 5) {
+      note.classList.add('warn');
+      note.textContent = '已过 3τ：约 95%。再等 2τ 到 5τ，工程上可认为充满（≈99%）。';
+    } else {
+      note.classList.add('bad');
+      note.textContent = '已到 5τ：完成度 ≈99%。再等下去增益极小——别用「再等 10τ」当策略，改小 R 或 C 更快。';
+    }
+    playBtn.className = playing ? 'active' : '';
+    pauseBtn.className = !playing ? 'active' : '';
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    if (playing) {
+      var T = Math.max(tau(), 1e-9);
+      tNorm += dt / T;
+      if (tNorm >= 5) { tNorm = 5; playing = false; }
+      update();
+    }
+    requestAnimationFrame(frame);
+  }
+  function reset() {
+    tNorm = 0;
+    playing = true;
+    last = 0;
+    update();
+  }
+  playBtn.addEventListener('click', function () {
+    if (tNorm >= 5) tNorm = 0;
+    playing = true;
+    last = 0;
+    update();
+  });
+  pauseBtn.addEventListener('click', function () { playing = false; update(); });
+  resetBtn.addEventListener('click', reset);
+  rin.addEventListener('input', function () { update(); });
+  cin.addEventListener('input', function () { update(); });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    tNorm = Math.max(0, Math.min(5, (parseFloat(scrub.value) || 0) / 100 * 5));
+    update();
+  });
+  update();
+  requestAnimationFrame(frame);
+})();
+</script>

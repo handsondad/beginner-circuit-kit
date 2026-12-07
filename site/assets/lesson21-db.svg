@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="分贝阶梯与示波器带宽滚降图解">
+  <defs>
+    <linearGradient id="glesson21db" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr21d" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr21b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson21db)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">分贝阶梯：把巨大比值压成可读数字</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是电压比到 dB 的换算尺，右边是示波器带宽滚降曲线与 -3 dB 点</text>
+
+  <!-- 左：dB 阶梯 -->
+  <rect x="40" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">电压比 → dB：20·log₁₀(V₂/V₁)</text>
+  <line x1="70" y1="300" x2="350" y2="300" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr21d)"/>
+  <text x="316" y="318" fill="#64748b" font-size="12">电压比</text>
+  <path d="M70 290 L120 262 L170 232 L220 196 L270 164 L320 138" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr21d)"/>
+  <circle cx="70" cy="290" r="4" fill="#0f766e"/>
+  <circle cx="120" cy="262" r="4" fill="#0f766e"/>
+  <circle cx="170" cy="232" r="5" fill="#be123c"/>
+  <circle cx="220" cy="196" r="4" fill="#0f766e"/>
+  <circle cx="270" cy="164" r="4" fill="#0f766e"/>
+  <circle cx="320" cy="138" r="4" fill="#0f766e"/>
+  <text x="76" y="304" fill="#64748b" font-size="11">0.1 → -20 dB</text>
+  <text x="126" y="256" fill="#64748b" font-size="11">0.5 → -6 dB</text>
+  <text x="176" y="226" fill="#be123c" font-size="11" font-weight="600">0.707 → -3 dB</text>
+  <text x="226" y="190" fill="#64748b" font-size="11">1 → 0 dB</text>
+  <text x="276" y="158" fill="#64748b" font-size="11">2 → +6 dB</text>
+  <text x="60" y="150" fill="#b45309" font-size="13" font-weight="600">红点：电压 70.7% = 功率减半</text>
+
+  <!-- 右：带宽滚降 -->
+  <rect x="420" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">示波器滚降：超过带宽就量不准</text>
+  <path d="M460 140V290M460 290H730" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M460 152 C540 153 570 158 600 178 C630 208 660 268 720 284" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+  <path d="M460 226H730" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M600 140V290" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="600" cy="178" r="5" fill="#b45309"/>
+  <text x="466" y="150" fill="#64748b" font-size="11">幅度 100%</text>
+  <text x="668" y="222" fill="#be123c" font-size="11">-3 dB（70.7%）</text>
+  <text x="574" y="306" fill="#b45309" font-size="11" font-weight="600">带宽 BW</text>
+  <text x="676" y="306" fill="#64748b" font-size="11">频率 →</text>
+  <text x="440" y="308" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">带宽 ≥ 5× 信号频率，误差才 ≤ 2%</text>
+
+  <text x="36" y="352" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：dB 是对数尺，-3 dB 是「功率减半」的刻度——同一把尺子量增益、量衰减、量带宽</text>
+</svg>

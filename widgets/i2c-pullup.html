@@ -1,0 +1,140 @@
+<!-- 交互组件：I2C 上拉阻值 · 第 15 课 -->
+<div class="wgt wgt-i2c-pullup" id="wg-i2cpullup">
+  <div class="wgt-head"><span>交互实验：I²C 上拉电阻选型</span><span class="wgt-badge">太小发热、太大起不来</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>上拉电阻 Rp = <b id="xi2cpullup-rp">4700</b> Ω<input type="range" id="xi2cpullup-rpin" min="330" max="10000" step="10" value="4700"></label>
+        <label>总线电容 Cb = <b id="xi2cpullup-cb">100</b> pF<input type="range" id="xi2cpullup-cbin" min="10" max="500" step="5" value="100"></label>
+        <div class="wgt-btnbar" role="group" aria-label="总线速率">
+          <button type="button" id="xi2cpullup-f100" data-k="100" class="active">100 kHz</button>
+          <button type="button" id="xi2cpullup-f400" data-k="400">400 kHz</button>
+          <button type="button" id="xi2cpullup-f1m" data-k="1000">1 MHz</button>
+        </div>
+        <div class="wgx-read">
+          <div><span>上升时间 tr</span><b id="xi2cpullup-tr">376 ns</b></div>
+          <div><span>规范限值</span><b id="xi2cpullup-lim">1000 ns</b></div>
+          <div><span>拉低电流</span><b id="xi2cpullup-i">0.62 mA</b></div>
+          <div><span>状态</span><b id="xi2cpullup-st">正常</b></div>
+        </div>
+        <div id="xi2cpullup-note" class="wgx-note">Rp = 4.7 kΩ、Cb = 100 pF：上升 376 ns &lt; 1000 ns，拉低电流 0.62 mA &lt; 3 mA——规范内。</div>
+        <button type="button" id="xi2cpullup-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="I2C 总线电平的指数上升与上升时间">
+          <rect width="320" height="170" fill="#f8fbfd"/>
+          <path d="M40 140V22M40 140H300" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="40" y1="52" x2="300" y2="52" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="40" y1="97" x2="300" y2="97" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path id="xi2cpullup-wave" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <rect id="xi2cpullup-trband" x="150" y="40" width="40" height="70" fill="#b45309" opacity="0.12"/>
+          <text x="46" y="48" fill="#0f766e" font-size="11">0.7 VDD</text>
+          <text x="46" y="93" fill="#0f766e" font-size="11">0.3 VDD</text>
+          <text x="46" y="34" fill="#64748b" font-size="11">VDD 3.3 V</text>
+          <text id="xi2cpullup-lb" x="150" y="126" fill="#b45309" font-size="12" font-family="monospace">tr = 376 ns</text>
+          <text x="272" y="156" fill="#64748b" font-size="11">t</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">tr ≈ 0.8 × Rp × Cb（0.3→0.7 VDD）；限值 100 kHz/1000 ns、400 kHz/300 ns、1 MHz/120 ns；拉低电流 (VDD−0.4 V)/Rp 不得超 3 mA。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgt-btnbar{display:flex;gap:6px;margin:2px 0 8px}
+.wgt-btnbar button{font-size:.8em;padding:.3em .7em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+.wgt-btnbar button.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xi2cpullup-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-i2cpullup");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var rin=document.getElementById("xi2cpullup-rpin"),cin=document.getElementById("xi2cpullup-cbin");
+  var lrp=document.getElementById("xi2cpullup-rp"),lcb=document.getElementById("xi2cpullup-cb");
+  var tr=document.getElementById("xi2cpullup-tr"),lim=document.getElementById("xi2cpullup-lim");
+  var cur=document.getElementById("xi2cpullup-i"),st=document.getElementById("xi2cpullup-st");
+  var note=document.getElementById("xi2cpullup-note"),lb=document.getElementById("xi2cpullup-lb");
+  var wave=document.getElementById("xi2cpullup-wave"),band=document.getElementById("xi2cpullup-trband");
+  var reset=document.getElementById("xi2cpullup-reset");
+  var fs=100;
+  var fbtns=[document.getElementById("xi2cpullup-f100"),document.getElementById("xi2cpullup-f400"),document.getElementById("xi2cpullup-f1m")];
+  var fkeys=[100,400,1000];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function fmtTr(ns){return ns>=1000?(ns/1000).toFixed(2)+" µs":Math.round(ns)+" ns";}
+  function fmtRp(ohm){return ohm>=1000?(ohm/1000).toFixed(2)+" kΩ":Math.round(ohm)+" Ω";}
+  function limOf(m){return m===100?1000:m===400?300:120;}
+  function upd(){
+    var rp=num(rin,4700),cb=num(cin,100);
+    if(rp<1)rp=1;if(cb<1)cb=1;
+    var trns=0.8*(rp/1000)*(cb);           // kΩ × pF → ns
+    var lm=limOf(fs);
+    var ilow=(3.3-0.4)/(rp/1000);          // mA
+    lrp.textContent=String(Math.round(rp));
+    lcb.textContent=String(Math.round(cb));
+    tr.textContent=fmtTr(trns);
+    lim.textContent=fmtTr(lm);
+    cur.textContent=ilow.toFixed(2)+" mA";
+    lb.textContent="tr = "+fmtTr(trns);
+    // 波形：先拉低，再按指数上升
+    var x0=110,x1=300,ylo=132,yhi=30;
+    var rise=Math.max(20,Math.min(150,(trns/1000)*60+20));
+    var d="M40 "+yhi+"H"+x0+"V"+ylo;
+    var N=40;
+    for(var k=1;k<=N;k++){
+      var t=k/N*1, x=x0+rise*t, y=ylo+(yhi-ylo)*(1-Math.exp(-3.2*t));
+      d+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    d+=" L"+(x0+rise).toFixed(1)+" "+yhi+"H"+x1;
+    wave.setAttribute("d",d);
+    band.setAttribute("x",String(x0));
+    band.setAttribute("width",String(Math.max(6,rise)));
+    note.className="wgx-note";
+    if(ilow>3){
+      note.className="wgx-note bad";st.textContent="功耗超标";
+      note.textContent="拉低电流 "+ilow.toFixed(2)+" mA 超过 3 mA 上限：Rp 太小，从机拉不动线还发热——最小取 1 kΩ。";
+    }else if(trns>lm){
+      note.className="wgx-note bad";st.textContent="上升太慢";
+      note.textContent="上升 "+fmtTr(trns)+" 超过 "+fs+" kHz 的 "+fmtTr(lm)+" 限值：数据还没爬到高电平就被采样——减小 Rp 或缩短走线（Cb 变小）。";
+    }else if(trns>lm*0.7){
+      note.className="wgx-note warn";st.textContent="临界";
+      note.textContent="上升 "+fmtTr(trns)+" 接近 "+fmtTr(lm)+" 限值（"+fs+" kHz）：留点余量，挂更多设备 Cb 会变大。";
+    }else{
+      st.textContent="正常";
+      note.textContent="Rp = "+fmtRp(rp)+"、Cb = "+Math.round(cb)+" pF：上升 "+fmtTr(trns)+" < "+fmtTr(lm)+"，拉低电流 "+ilow.toFixed(2)+" mA < 3 mA——规范内。";
+    }
+  }
+  for(var i=0;i<fbtns.length;i++){
+    (function(b,m){
+      if(!b)return;
+      b.addEventListener("click",function(){
+        fs=m;
+        for(var j=0;j<fbtns.length;j++)if(fbtns[j])fbtns[j].classList.remove("active");
+        b.classList.add("active");
+        upd();
+      });
+    })(fbtns[i],fkeys[i]);
+  }
+  rin.addEventListener("input",upd);cin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){
+    rin.value="4700";cin.value="100";fs=100;
+    for(var j=0;j<fbtns.length;j++)if(fbtns[j])fbtns[j].classList.remove("active");
+    if(fbtns[0])fbtns[0].classList.add("active");
+    upd();
+  });
+  upd();
+})();
+</script>

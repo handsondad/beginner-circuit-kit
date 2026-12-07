@@ -151,25 +151,31 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 11 / 25 课</span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 11 / 31 课</span>
   <span class="quick-jump"><a href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html">‹ 上一课</a><a href="12-%E7%94%B5%E6%BA%90%E6%95%B4%E6%B5%81%E7%A8%B3%E5%8E%8B%E4%B8%8E%E5%BC%80%E5%85%B3%E7%94%B5%E6%BA%90.html">下一课 ›</a></span>
 </nav>
 <h1>第 11 课：运算放大器——两条黄金法则</h1>
-<blockquote><p><strong>阶段三 · 半导体与模拟电路</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
+<blockquote><p><strong>阶段三 · 半导体与模拟电路</strong> ｜ 难度：★★★★☆ ｜ 预计用时：45–55 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson11-hero.svg" alt="运放虚短虚断"></p>
 <blockquote><p>学完这课，你能看懂反相放大器、同相放大器和电压跟随器，也能回答「为什么两个输入端电压几乎一样，却说它们没连在一起」。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解运放的「虚短」与「虚断」及成立条件</li><li>✅ 会算反相、同相放大电路的增益</li><li>✅ 知道输出为什么会削顶、轨到轨意味着什么</li><li>✅ 理解电压跟随器如何解决第 3 课的负载效应</li></ol>
+<ol><li>✅ 理解运放的「虚短」与「虚断」及成立条件</li><li>✅ 会算反相、同相放大电路的增益</li><li>✅ 知道输出为什么会削顶、轨到轨意味着什么</li><li>✅ 理解电压跟随器如何解决第 3 课的负载效应</li><li>✅ 会用增益带宽积与压摆率估算运放的速度上限</li></ol>
 <hr>
 <h2>11.1 运放是什么：一个「拼命让两个输入相等」的器件</h2>
+<p>上面的 hero 图分左右两半：左边是<strong>运算放大器</strong>的符号——三角形左侧两个输入端 <strong>−</strong>、<strong>+</strong> 分别接 Vin−、Vin+，尖端引出 Vout；右边方框标题「负反馈成立时」，下面三行结论：<strong>虚短：V− ≈ V+</strong>、<strong>虚断：I− = I+ ≈ 0</strong>、<strong>增益由两只电阻决定</strong>，最后一行是反相公式 <strong>Vout = −(R2/R1)·Vin</strong>。这节课的任务，就是把这三行变成你能随手算的工具。</p>
 <p>运算放大器（Op-Amp）有两个输入端（＋、−）和一个输出端。理想运放满足：</p>
-<div class="formula">V<sub>out</sub> = A<sub>OL</sub> × (V_+ - V_-)</div>
-<p>开环增益 <span class="math">A<sub>OL</sub></span> 极大（10⁵–10⁶ 倍）。这意味着只要两个输入端有 1 mV 的差别，输出就想跑到 100 V——实际当然做不到，它会直接冲到电源上限或下限（饱和）。</p>
-<p><strong>所以运放单独用基本只会比较大小</strong>（这就是比较器的用法）。要让输出可控，必须引入<strong>负反馈</strong>：把输出通过电阻送回反相输入端。这时运放会自动调整输出，让 <span class="math">V_+ ≈ V_-</span>。</p>
-<p>于是得到两条黄金法则（成立前提：<strong>负反馈 + 输出未饱和</strong>）：</p>
-<table><thead><tr><th>法则</th><th>内容</th><th>人话解释</th></tr></thead><tbody><tr><td><strong>虚短</strong></td><td><span class="math">V_+ ≈ V_-</span></td><td>两个输入端电压几乎相同，但不是真的连在一起</td></tr><tr><td><strong>虚断</strong></td><td><span class="math">I_+ ≈ I_- ≈ 0</span></td><td>输入端几乎不流进电流</td></tr></tbody></table>
+<div class="formula">V<sub>out</sub> = A<sub>OL</sub> × (V<sub>+</sub> - V<sub>-</sub>)</div>
+<p>开环增益 <span class="math">A<sub>OL</sub></span> 极大（10⁵–10⁶ 倍）。<strong>算例</strong>：LM358 的 <span class="math">A<sub>OL</sub></span> 约 2×10⁵，两个输入端只要差 1 mV，输出就想跑到 0.001 V × 2×10⁵ = 200 V——电源才 5 V，当然做不到，输出会直接<strong>顶死在电源轨附近</strong>（饱和）。</p>
+<p><strong>所以运放单独用基本只会比较大小</strong>（这就是比较器的用法）。要让输出可控，必须引入<strong>负反馈</strong>：把输出通过电阻送回反相输入端。这时运放会自动调整输出——输出偏高就往回压、偏低就往前推，最后停在「两个输入端几乎相等」的平衡点，也就是 <span class="math">V<sub>+</sub> ≈ V<sub>-</sub></span>。</p>
+<p>于是得到两条黄金法则（成立前提：<strong>负反馈 + 输出未饱和 + 频率在带宽内</strong>）：</p>
+<table><thead><tr><th>法则</th><th>内容</th><th>人话解释</th></tr></thead><tbody><tr><td><strong>虚短</strong></td><td><span class="math">V<sub>+</sub> ≈ V<sub>-</sub></span></td><td>两个输入端电压几乎相同，但不是真的连在一起</td></tr><tr><td><strong>虚断</strong></td><td><span class="math">I<sub>+</sub> ≈ I<sub>-</sub> ≈ 0</span></td><td>输入端几乎不流进电流</td></tr></tbody></table>
+<p><strong>为什么都带个「虚」字</strong>：真短路是拿导线把两点焊死，电流想多大就多大；<strong>虚短</strong>只是负反馈把两点电压「拉齐」，两点之间仍隔着运放输入级，外部一硬拉立刻分开。<strong>虚断</strong>同理——输入端不是断路，只是流进去的电流极小（理想为 0，实际纳安到皮安级），所以输入阻抗极高（理想无穷大，实际 10⁶–10¹² Ω）。</p>
+<p><img src="assets/lesson11-virtual-short.svg" alt="虚短与虚断示意"></p>
+<p>上面这张中插图把法则画回电路：左边 OA 三角形的 <strong>V+</strong>、<strong>V−</strong> 两个输入节点各点了一个圆点，<strong>Vout</strong> 从尖端引出，一条<strong>棕色虚线从输出绕回反相输入端</strong>——那就是<strong>负反馈</strong>；右边方框写着「虚短 V+ ≈ V−，<strong>不是真短路，只是电压被拉齐</strong>」和「虚断 I+ ≈ I− ≈ 0，<strong>输入端几乎不吃电流</strong>」。盯住那条虚线：<strong>没有它，两条法则一条都不成立</strong>。</p>
+<p><strong>三个条件缺一不可</strong>：① 存在从输出回到 − 端的负反馈通路；② 输出没撞电源轨（还在下轨与上轨之间摆）；③ 信号频率没超过运放带宽（11.4 节会算）。条件不满足时，运放退回开环比较器状态，输出非黑即白。</p>
+<p>先动手：切换电路拓扑，看增益公式和削顶：</p>
 <!-- 交互组件：运放放大器 · 第 11 课 -->
 <div class="wgt wgt-op" id="wg-op">
   <div class="wgt-head"><span>交互实验：运放放大器虚拟实验台</span><span class="wgt-badge">切换电路，看增益与削顶</span></div>
@@ -272,46 +278,348 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>这台实验台是单电源模型</strong>：下轨固定 0.10 V，上轨 = 电源上限 − 1.5 V，输出只能夹在两者之间。按顺序点一遍，读数和课文逐字对得上：</p>
+<ul><li><strong>默认（反相放大，Vin 0.50 V、R1 10.0 kΩ、R2 100.0 kΩ、电源上限 5.0 V）</strong>：理论增益 <strong>-10.0 ×</strong>、理论输出 <strong>-5.00 V</strong>、实际输出 <strong>0.10 V</strong>、状态「<strong>削顶</strong>」，提示「输出被电源轨限制，波形被削平：降低增益、提高电源或换轨到轨运放。」——<strong>反相放大器想输出负压，可下轨是 0 V，只能贴在 0.10 V 上</strong>，这就是 11.3 节要讲的单电源陷阱。</li><li><strong>点「同相放大」</strong>：增益 <strong>+11.0 ×</strong>、理论输出 <strong>5.50 V</strong>、实际输出 <strong>3.50 V</strong>、仍「削顶」——上轨 = 5.0 − 1.5 = <strong>3.50 V</strong>，理论值出不去。</li><li><strong>点「电压跟随」</strong>：增益 <strong>+1.0 ×</strong>、理论 <strong>0.50 V</strong>、实际 <strong>0.50 V</strong>、状态「<strong>正常放大</strong>」，提示变绿「负反馈成立，虚短虚断可用，输出与理论值一致。」，公式条显示「Vout = Vin（增益 1，隔离负载）」——<strong>三种模式里唯一默认不削顶的</strong>，增益 1 谁也撞不了轨。</li><li><strong>跟随器把 Vin 拖到 3.00 V、电源上限拖到 12.0 V</strong>：<strong>3.00 V / 3.00 V</strong> 照样正常放大。</li><li><strong>跟随器 Vin 拖到 0.00 V、电源上限拖到 3.0 V</strong>：实际输出 <strong>0.10 V</strong>、状态变「削顶」——<strong>连 0 V 都到不了</strong>，下轨那 0.10 V 死区是实打实的。</li><li><strong>同相 Vin 拖到 3.00 V、电源上限 12.0 V</strong>：理论 <strong>33.00 V</strong>、实际 <strong>10.50 V</strong>（= 12.0 − 1.5）——<strong>理论值再吓人，输出也出不了电源</strong>。</li><li><strong>同相 R1 1 kΩ、R2 200 kΩ、Vin 3.00 V、电源上限 3.0 V</strong>：增益 <strong>+201.0 ×</strong>、理论 <strong>603.00 V</strong>、实际 <strong>1.50 V</strong>，滑块推到极限也没冒出 NaN。</li><li><strong>反相 R1 50 kΩ、R2 200 kΩ</strong>：增益 <strong>-4.0 ×</strong>、理论 <strong>-2.00 V</strong>、实际 <strong>0.10 V</strong>（照旧撞下轨）。</li><li><strong>反相 Vin 3.00 V、R1 50 kΩ、R2 1 kΩ</strong>：增益显示 <strong>-0.0 ×</strong>（真实值 -0.02，一位小数四舍五入）、理论输出 <strong>-0.06 V</strong>、实际 <strong>0.10 V</strong>——<strong>反相能把信号衰减下来，同相增益永远 ≥ 1</strong>，这是两者最本质的分工。</li><li><strong>两个角落</strong>：Vin 0.00 V / R1 1 kΩ / R2 200 kΩ / 电源 3.0 V → <strong>-200.0 × / 0.00 V / 0.10 V</strong>；Vin 3.00 V / R1 50 kΩ / R2 1 kΩ / 电源 12.0 V → <strong>-0.0 × / -0.06 V / 0.10 V</strong>——滑块推到两端，读数里没有 undefined、没有 Infinity。</li></ul>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>运放两条黄金法则成立的前提是什么？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 只要有电就行</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 存在负反馈且输出未饱和</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 输入端必须接地</button></div>
   <div class="quiz-exp">开环时运放只会饱和；只有引入负反馈且输出在线性范围内，虚短虚断才成立。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>实验台默认反相档理论输出 -5.00 V，实际输出却只有 0.10 V，原因是什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 单电源下轨的限制，理论负输出出不去</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 增益公式记反了</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电源上限被拖到了最小</button></div>
+  <div class="quiz-exp">这是单电源 0–5 V 模型：下轨 0.10 V，理论 -5.00 V 越界，实际被钳在 0.10 V。</div>
 </div>
 <hr>
 <h2>11.2 三个基本电路</h2>
 <h3>反相放大器</h3>
 <p>输入经 R1 接到 − 端，输出经 R2 反馈到 − 端，＋ 端接地。虚短让 − 端为「虚地」(0 V)：</p>
 <div class="formula">V<sub>out</sub> = -<span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span> × V<sub>in</sub></div>
-<p><strong>算例</strong>：R1 = 10 kΩ，R2 = 100 kΩ，Vin = 0.5 V → Vout = −5 V。负号表示反相。</p>
+<p><strong>先直觉</strong>：Vin 把电流 <span class="math">I = V<sub>in</sub>/R<sub>1</sub></span> 灌进 − 端，虚断说这电流进不了运放，只能全数流过 R2，于是输出端必须后退 <span class="math">I × R<sub>2</sub></span> 才能把电流接住——负号就是「往后退」。</p>
+<p><strong>算例</strong>：R1 = 10 kΩ，R2 = 100 kΩ，Vin = 0.5 V → <span class="math">V<sub>out</sub> = -(100/10) × 0.5 = -5 V</span>。负号表示反相。实验台默认档的理论输出 <strong>-5.00 V</strong> 与它逐字一致。</p>
+<p><strong>输入阻抗提醒</strong>：反相放大器的输入阻抗 ≈ R1（− 端是虚地，在信号眼里就是 R1 对地）。R1 = 10 kΩ 时前级要喂 0.5 V / 10 kΩ = 50 µA；R1 取 1 kΩ 负担重十倍、速度却更快——<strong>反相的 R1 不是随便选的</strong>。</p>
 <h3>同相放大器</h3>
 <p>输入直接接 ＋ 端，反馈网络接 − 端：</p>
 <div class="formula">V<sub>out</sub> = (1 + <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>) × V<sub>in</sub></div>
-<p>增益永远 ≥ 1，且输入输出同相。</p>
+<p>增益永远 ≥ 1，且输入输出同相。<strong>算例</strong>：同样的 10 kΩ / 100 kΩ，Vin = 0.5 V → <span class="math">V<sub>out</sub> = (1 + 10) × 0.5 = 5.5 V</span>，实验台同相档的理论输出 <strong>5.50 V</strong> 就是这么来的。信号直进 + 端、几乎不流电流，<strong>输入阻抗极高</strong>，这是它比反相「温和」的地方。</p>
 <h3>电压跟随器</h3>
 <p>输出直接接回 − 端，增益为 1：</p>
 <div class="formula">V<sub>out</sub> = V<sub>in</sub></div>
-<p>看起来「什么都没做」，但极其有用：输入阻抗极高、输出阻抗极低。加在第 3 课的分压器后面，负载就再也拖不垮分压比了。</p>
-<blockquote><p><strong>回收伏笔</strong>：第 3 课说 10 kΩ 分压接 10 kΩ 负载会从 2.5 V 掉到 1.67 V。在分压器后加一个电压跟随器，输出重新稳定在 2.5 V，负载电流由运放提供。</p></blockquote>
+<p>看起来「什么都没做」，但极其有用：输入阻抗极高、输出阻抗极低。</p>
+<p><strong>算例（回收第 3 课伏笔）</strong>：第 3 课算过，5 V 经 10 kΩ + 10 kΩ 分压，中点是 2.5 V，接上 10 kΩ 负载会掉到 1.67 V。在分压器后加一个电压跟随器：输出重新稳定在 <strong>2.50 V</strong>，负载需要的 2.5 V / 10 kΩ = 0.25 mA 由运放供给，分压比再也不会被拖垮。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 3 课的负载效应，被一颗运放彻底解决——<strong>隔离</strong>是运放最日常的用途，比「放大」还常用。</p></blockquote>
+<p><strong>电阻怎么选</strong>：R1、R2 常取 1–100 kΩ。太小（&lt; 1 kΩ）白费电流，5 V 下 1 kΩ 的反馈网络要吃 5 mA；太大（&gt; 1 MΩ）偏置电流和杂散电容开始说谎，还容易跟 PCB 漏电打架。折中取 10 kΩ 附近最稳。</p>
+<p>同一组 Vin、R1、R2，左右对照反相与同相——注意增益差 1，以及单电源时负输出会被截断：</p>
+<!-- 交互组件：反相 vs 同相放大器对照 · 第 11 课 -->
+<div class="wgt wgt-opc" id="wg-opc">
+  <div class="wgt-head"><span>交互实验：反相 / 同相对照台</span><span class="wgt-badge">同一 Vin、同一电阻，看两边增益与削顶</span></div>
+  <div class="wgt-body">
+    <div class="wg-opc-bar">
+      <button type="button" id="wg-opc-dual" class="active">双电源 ±Vs</button>
+      <button type="button" id="wg-opc-single">单电源 0–5 V</button>
+      <button type="button" id="wg-opc-reset">重置</button>
+    </div>
+    <div class="wg-opc-grid">
+      <div class="wg-opc-ctrl">
+        <label>输入 Vin = <b id="wg-opc-vin">0.50</b> V<input type="range" id="wg-opc-vinin" min="-2" max="2" step="0.05" value="0.5"></label>
+        <label>R1 = <b id="wg-opc-r1">10.0</b> kΩ<input type="range" id="wg-opc-r1in" min="1" max="50" step="1" value="10"></label>
+        <label>R2 = <b id="wg-opc-r2">100</b> kΩ<input type="range" id="wg-opc-r2in" min="1" max="200" step="1" value="100"></label>
+        <label id="wg-opc-vs-lab">电源 Vs = <b id="wg-opc-vs">5.0</b> V（轨 ±Vs）<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="5"></label>
+        <div class="wg-opc-read">
+          <div><span>反相增益</span><b id="wg-opc-gi">−10.0 ×</b></div>
+          <div><span>同相增益</span><b id="wg-opc-gn">+11.0 ×</b></div>
+          <div><span>反相 Vout</span><b id="wg-opc-vi">−5.00 V</b></div>
+          <div><span>同相 Vout</span><b id="wg-opc-vn">+5.50 V</b></div>
+        </div>
+        <div id="wg-opc-note" class="wg-opc-note">负反馈成立，两边输出都在电源轨内。</div>
+      </div>
+      <div class="wg-opc-vis">
+        <div class="wg-opc-cols">
+          <div class="wg-opc-col">
+            <div class="wg-opc-title">反相 −R2/R1</div>
+            <svg viewBox="0 0 160 130" width="100%" role="img" aria-label="反相输出条">
+              <rect x="0" y="0" width="160" height="130" fill="#f8fbfd"/>
+              <path d="M30 10V120M30 65H145" stroke="#94a3b8" stroke-width="1.5"/>
+              <path id="wg-opc-rail-hi-i" d="M30 18H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <path id="wg-opc-rail-lo-i" d="M30 112H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <rect id="wg-opc-bar-i" x="70" y="65" width="28" height="0" fill="#0e7490"/>
+              <text x="84" y="126" text-anchor="middle" fill="#64748b" font-size="10">Vout</text>
+            </svg>
+            <div class="wg-opc-mini" id="wg-opc-state-i">正常</div>
+          </div>
+          <div class="wg-opc-col">
+            <div class="wg-opc-title">同相 1+R2/R1</div>
+            <svg viewBox="0 0 160 130" width="100%" role="img" aria-label="同相输出条">
+              <rect x="0" y="0" width="160" height="130" fill="#fbf8f2"/>
+              <path d="M30 10V120M30 65H145" stroke="#94a3b8" stroke-width="1.5"/>
+              <path id="wg-opc-rail-hi-n" d="M30 18H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <path id="wg-opc-rail-lo-n" d="M30 112H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <rect id="wg-opc-bar-n" x="70" y="65" width="28" height="0" fill="#b45309"/>
+              <text x="84" y="126" text-anchor="middle" fill="#64748b" font-size="10">Vout</text>
+            </svg>
+            <div class="wg-opc-mini" id="wg-opc-state-n">正常</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 340 90" width="100%" role="img" aria-label="两边输出波形对照" style="margin-top:8px">
+          <rect x="0" y="0" width="340" height="90" fill="#fbfdfe"/>
+          <path d="M20 45H320M20 10V80" stroke="#94a3b8" stroke-width="1.5"/>
+          <path id="wg-opc-wave-i" d="" fill="none" stroke="#0e7490" stroke-width="2.5"/>
+          <path id="wg-opc-wave-n" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <text x="250" y="16" fill="#0e7490" font-size="10">反相</text>
+          <text x="290" y="16" fill="#b45309" font-size="10">同相</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">反相增益永远带负号；同相增益永远 ≥ 1。把 Vin 或增益调大，看哪边先撞到电源轨——那就是削顶。</p>
+  </div>
+</div>
+<style>
+.wg-opc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.wg-opc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+.wg-opc-ctrl label { display: block; font-size: .9em; margin-bottom: 8px; }
+.wg-opc-ctrl input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-opc-ctrl b { color: #0e7490; }
+.wg-opc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.wg-opc-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-opc-read span { display: block; color: #66748a; }
+.wg-opc-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-opc-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-opc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-opc-note.bad { background: #fdecef; color: #be123c; }
+.wg-opc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wg-opc-title { text-align: center; font-size: .85em; color: #475569; margin-bottom: 4px; }
+.wg-opc-col svg { display: block; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-opc-mini { text-align: center; font-size: .8em; margin-top: 4px; font-family: Consolas, monospace; color: #0e7490; }
+.wg-opc-mini.clip { color: #be123c; }
+.wg-opc-vis > svg { display: block; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-opc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-opc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-opc-vinin');
+  var r1 = document.getElementById('wg-opc-r1in');
+  var r2 = document.getElementById('wg-opc-r2in');
+  var vs = document.getElementById('wg-opc-vsin');
+  var dualBtn = document.getElementById('wg-opc-dual');
+  var singleBtn = document.getElementById('wg-opc-single');
+  var resetBtn = document.getElementById('wg-opc-reset');
+  var lv = document.getElementById('wg-opc-vin');
+  var lr1 = document.getElementById('wg-opc-r1');
+  var lr2 = document.getElementById('wg-opc-r2');
+  var lvs = document.getElementById('wg-opc-vs');
+  var vsLab = document.getElementById('wg-opc-vs-lab');
+  var gi = document.getElementById('wg-opc-gi');
+  var gn = document.getElementById('wg-opc-gn');
+  var vi = document.getElementById('wg-opc-vi');
+  var vn = document.getElementById('wg-opc-vn');
+  var note = document.getElementById('wg-opc-note');
+  var barI = document.getElementById('wg-opc-bar-i');
+  var barN = document.getElementById('wg-opc-bar-n');
+  var railHiI = document.getElementById('wg-opc-rail-hi-i');
+  var railLoI = document.getElementById('wg-opc-rail-lo-i');
+  var railHiN = document.getElementById('wg-opc-rail-hi-n');
+  var railLoN = document.getElementById('wg-opc-rail-lo-n');
+  var stateI = document.getElementById('wg-opc-state-i');
+  var stateN = document.getElementById('wg-opc-state-n');
+  var waveI = document.getElementById('wg-opc-wave-i');
+  var waveN = document.getElementById('wg-opc-wave-n');
+  var supply = 'dual';
+
+  function num(el, fallback) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function rails() {
+    if (supply === 'single') return { hi: 5, lo: 0, head: 0.1 };
+    var V = Math.max(num(vs, 5), 3);
+    return { hi: V, lo: -V, head: 0 };
+  }
+  function clip(ideal, r) {
+    var hi = r.hi - r.head;
+    var lo = r.lo + r.head;
+    var out = Math.max(lo, Math.min(hi, ideal));
+    return { out: out, clipped: Math.abs(out - ideal) > 0.01 };
+  }
+  function yMap(v, r, midY, span) {
+    var range = Math.max(r.hi - r.lo, 0.1);
+    return midY - (v - (r.hi + r.lo) / 2) / range * span;
+  }
+  function setBar(el, v, r) {
+    var mid = 65;
+    var yTop = yMap(Math.max(v, 0), r, mid, 94);
+    var yBot = yMap(Math.min(v, 0), r, mid, 94);
+    if (v >= 0) {
+      el.setAttribute('y', yTop.toFixed(1));
+      el.setAttribute('height', Math.max(mid - yTop, 0).toFixed(1));
+    } else {
+      el.setAttribute('y', mid.toFixed(1));
+      el.setAttribute('height', Math.max(yBot - mid, 0).toFixed(1));
+    }
+  }
+  function update() {
+    var V = num(vin, 0.5);
+    var a = Math.max(num(r1, 10), 1);
+    var b = Math.max(num(r2, 100), 1);
+    var r = rails();
+    var gInv = -b / a;
+    var gNon = 1 + b / a;
+    var idealI = gInv * V;
+    var idealN = gNon * V;
+    var cI = clip(idealI, r);
+    var cN = clip(idealN, r);
+
+    lv.textContent = V.toFixed(2);
+    lr1.textContent = a.toFixed(1);
+    lr2.textContent = b.toFixed(1);
+    lvs.textContent = supply === 'single' ? '5.0' : num(vs, 5).toFixed(1);
+    vsLab.firstChild.textContent = supply === 'single'
+      ? '电源 Vs = '
+      : '电源 Vs = ';
+    vsLab.childNodes[0].nodeValue = supply === 'single'
+      ? '单电源固定 0–5 V（滑块仅作对照） '
+      : '电源 Vs = ';
+    if (supply === 'single') {
+      vsLab.innerHTML = '单电源轨 0–5 V（对照） <b id="wg-opc-vs">5.0</b> V<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="' + vs.value + '" disabled>';
+      vs = document.getElementById('wg-opc-vsin');
+      lvs = document.getElementById('wg-opc-vs');
+    } else {
+      vsLab.innerHTML = '电源 Vs = <b id="wg-opc-vs">' + num(vs, 5).toFixed(1) + '</b> V（轨 ±Vs）<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="' + vs.value + '">';
+      vs = document.getElementById('wg-opc-vsin');
+      lvs = document.getElementById('wg-opc-vs');
+      vs.addEventListener('input', update);
+    }
+
+    gi.textContent = gInv.toFixed(1) + ' ×';
+    gn.textContent = '+' + gNon.toFixed(1) + ' ×';
+    vi.textContent = cI.out.toFixed(2) + ' V';
+    vn.textContent = cN.out.toFixed(2) + ' V';
+
+    var yHi = yMap(r.hi, r, 65, 94);
+    var yLo = yMap(r.lo, r, 65, 94);
+    railHiI.setAttribute('d', 'M30 ' + yHi.toFixed(1) + 'H145');
+    railLoI.setAttribute('d', 'M30 ' + yLo.toFixed(1) + 'H145');
+    railHiN.setAttribute('d', 'M30 ' + yHi.toFixed(1) + 'H145');
+    railLoN.setAttribute('d', 'M30 ' + yLo.toFixed(1) + 'H145');
+    setBar(barI, cI.out, r);
+    setBar(barN, cN.out, r);
+    barI.setAttribute('fill', cI.clipped ? '#be123c' : '#0e7490');
+    barN.setAttribute('fill', cN.clipped ? '#be123c' : '#b45309');
+
+    stateI.textContent = cI.clipped ? '削顶' : '正常';
+    stateN.textContent = cN.clipped ? '削顶' : '正常';
+    stateI.className = 'wg-opc-mini' + (cI.clipped ? ' clip' : '');
+    stateN.className = 'wg-opc-mini' + (cN.clipped ? ' clip' : '');
+
+    var pi = '', pn = '';
+    for (var j = 0; j <= 80; j++) {
+      var x = 20 + j / 80 * 300;
+      var vinW = V * Math.sin(j / 80 * Math.PI * 2);
+      if (supply === 'single') vinW = Math.abs(V) * (0.5 + 0.5 * Math.sin(j / 80 * Math.PI * 2));
+      var oi = clip(gInv * vinW, r).out;
+      var on = clip(gNon * vinW, r).out;
+      var yi = 45 - oi / Math.max(Math.abs(r.hi), Math.abs(r.lo), 1) * 28;
+      var yn = 45 - on / Math.max(Math.abs(r.hi), Math.abs(r.lo), 1) * 28;
+      pi += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + yi.toFixed(1);
+      pn += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + yn.toFixed(1);
+    }
+    waveI.setAttribute('d', pi);
+    waveN.setAttribute('d', pn);
+
+    dualBtn.className = supply === 'dual' ? 'active' : '';
+    singleBtn.className = supply === 'single' ? 'active' : '';
+    note.className = 'wg-opc-note';
+    if (cI.clipped && cN.clipped) {
+      note.classList.add('bad');
+      note.textContent = '两边都削顶了：降低 |Vin|、减小 R2/R1，或提高电源 / 换轨到轨运放。';
+    } else if (cI.clipped || cN.clipped) {
+      note.classList.add('warn');
+      note.textContent = (cI.clipped ? '反相' : '同相') + '侧已撞轨。同相增益更大（1+R2/R1），通常先削顶。';
+    } else if (supply === 'single' && V < 0) {
+      note.classList.add('warn');
+      note.textContent = '单电源不能输出负电压；负向输入会被截断。处理交流信号请加 2.5 V 偏置。';
+    } else {
+      note.textContent = '负反馈成立：反相 Vout = −(R2/R1)·Vin，同相 Vout = (1+R2/R1)·Vin，均未饱和。';
+    }
+  }
+
+  function setSupply(mode) {
+    supply = mode;
+    if (mode === 'single') {
+      vin.min = '0';
+      vin.max = '2';
+      if (parseFloat(vin.value) < 0) vin.value = '0.5';
+    } else {
+      vin.min = '-2';
+      vin.max = '2';
+    }
+    update();
+  }
+  function reset() {
+    supply = 'dual';
+    vin.min = '-2'; vin.max = '2'; vin.value = '0.5';
+    r1.value = '10'; r2.value = '100'; vs.value = '5';
+    update();
+  }
+
+  dualBtn.addEventListener('click', function () { setSupply('dual'); });
+  singleBtn.addEventListener('click', function () { setSupply('single'); });
+  resetBtn.addEventListener('click', reset);
+  vin.addEventListener('input', update);
+  r1.addEventListener('input', update);
+  r2.addEventListener('input', update);
+  vs.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（双电源 ±5.0 V，Vin 0.50 V、R1 10.0 kΩ、R2 100.0 kΩ）</strong>：反相 <strong>-10.0 × → -5.00 V「正常」</strong>，同相 <strong>+11.0 × → 5.00 V「削顶」</strong>（理论 5.50 V 撞上 +5.00 V 轨），提示橙色「同相侧已撞轨。同相增益更大（1+R2/R1），通常先削顶。」——<strong>同一组电阻，同相增益比反相大 1，所以总是同相先撞轨</strong>。</li><li><strong>Vin 拖到 0.20 V</strong>：<strong>-2.00 V「正常」/ 2.20 V「正常」</strong>，提示「负反馈成立：反相 Vout = −(R2/R1)·Vin，同相 Vout = (1+R2/R1)·Vin，均未饱和。」——<strong>这一档两条黄金法则完全成立，两边都乖乖听公式</strong>。</li><li><strong>Vin 拖到 -0.50 V</strong>：反相 <strong>5.00 V「正常」</strong>、同相 <strong>-5.00 V「削顶」</strong>——<strong>输入一反号，撞轨的一方也换边</strong>。</li><li><strong>Vin 拖到 -0.60 V</strong>：反相 <strong>5.00 V</strong>、同相 <strong>-5.00 V</strong>，双双「削顶」，提示变红「两边都削顶了：降低 |Vin|、减小 R2/R1，或提高电源 / 换轨到轨运放。」</li><li><strong>电源 Vs 拖到 15.0 V</strong>（Vin 0.50 V）：<strong>-5.00 V「正常」/ 5.50 V「正常」</strong>——<strong>电源给足，5.50 V 的理论输出也装得下</strong>。</li><li><strong>电源 Vs 拖到 3.0 V</strong>：<strong>-3.00 V / 3.00 V</strong> 双双「削顶」，红色提示——<strong>增益不变、只砍电源，立刻撞轨</strong>。</li><li><strong>R1 50 kΩ、R2 200 kΩ（±3.0 V）</strong>：<strong>-4.0 × → -2.00 V「正常」/ +5.0 × → 2.50 V「正常」</strong>——<strong>降增益比升电源省事</strong>。</li><li><strong>R1 1 kΩ、R2 1 kΩ、Vin 1.50 V（±3.0 V）</strong>：<strong>-1.0 × → -1.50 V「正常」/ +2.0 × → 3.00 V「正常」</strong>——同相正好压在 +3.00 V 轨上，是临界读数。</li><li><strong>点「单电源 0–5 V」</strong>：Vin 滑块下限立刻从 -2 变成 <strong>0</strong>，默认档下反相 <strong>0.10 V「削顶」</strong>、同相 <strong>4.90 V「削顶」</strong>（上轨 = 5 − 0.1 = 4.90），提示变红——<strong>单电源给不出 0.10 V 以下和 4.90 V 以上的任何电压</strong>。</li><li><strong>单电源 Vin 拖到 0.05 V</strong>：反相 <strong>0.10 V「削顶」</strong>、同相 <strong>0.55 V「正常」</strong>，提示「反相侧已撞轨。同相增益更大（1+R2/R1），通常先削顶。」——<strong>单电源下反相放大器的输出永远在往 0 V 以下跑，先撞下轨</strong>。</li><li><strong>负输入演示</strong>：先点「双电源」把 Vin 拖到 <strong>-1.00 V</strong>（反相 <strong>5.00 V</strong>、同相 <strong>-5.00 V</strong>，都削顶），再点「单电源」——<strong>Vin 瞬间被拉回 0.50 V、滑块下限变 0</strong>：单电源根本没有「负输入」这回事。</li><li><strong>点「重置」</strong>：一切回到双电源默认档，-10.0 × / +11.0 × 各就各位。</li></ul>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>R1 = 10 kΩ，R2 = 100 kΩ 时，同相放大器增益约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> −10</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 10</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 11</button></div>
+  <div class="quiz-exp">同相增益 = 1 + R2/R1 = 1 + 10 = 11；反相才是 −R2/R1 = −10。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>把传感器信号先接成电压跟随器再往后级送，主要目的是什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 把信号放大 100 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 增益为 1，输入阻抗高、输出阻抗低，用来隔离负载</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把信号反相 180°</button></div>
+  <div class="quiz-exp">跟随器不放大：高输入阻抗「只取样不索取」，低输出阻抗扛住后级负载，解决负载效应。</div>
+</div>
 <hr>
 <h2>11.3 输出为什么削顶</h2>
-<p>运放输出不可能超过电源电压。普通运放离电源轨还有 1–2 V 余量，「轨到轨」运放能输出到离轨几十毫伏。</p>
-<p><strong>算例</strong>：LM358 用 5 V 单电源供电，同相放大器增益 10，输入 0.5 V。</p>
-<p>理论输出 5 V，但实际最高大约 3.5 V——波形顶部被削平，这就是<strong>削顶失真</strong>。</p>
+<p>运放输出不可能超过电源电压。普通运放离电源轨还有 1–2 V 余量，「轨到轨」运放能输出到离轨几十毫伏。<strong>组件里的两个数字</strong>：实验台上轨 = 电源上限 − 1.5 V、下轨 0.10 V；对照台双电源档的轨是干净的 ±Vs，单电源档是 0.10–4.90 V。</p>
+<p><strong>算例</strong>：LM358 用 5 V 单电源供电，同相放大器增益 11，输入 0.5 V。</p>
+<p>理论输出 5.50 V，但实际最高大约 3.50 V（5.0 − 1.5）——波形顶部被削平，这就是<strong>削顶失真</strong>。实验台同相档读到的 <strong>5.50 V → 3.50 V</strong> 就是活例子；对照台把电源砍到 3.0 V 时，两边读数双双撞轨，也是同一件事。</p>
 <table><thead><tr><th>解决办法</th><th>说明</th></tr></thead><tbody><tr><td>降低增益或输入幅度</td><td>保证 <span class="math">V<sub>out</sub></span> 在电源轨内</td></tr><tr><td>提高电源电压</td><td>例如改成 ±12 V 双电源</td></tr><tr><td>选轨到轨运放</td><td>如 MCP6002、TLV9002</td></tr><tr><td>给输入加偏置</td><td>单电源时把信号抬到中点</td></tr></tbody></table>
-<blockquote><p><strong>单电源陷阱</strong>：LM358 用 0/5 V 供电时，输入和输出都不能到 0 V 以下。处理交流信号必须先把信号偏置到 2.5 V 附近。</p></blockquote>
+<p><strong>算例（偏置怎么加）</strong>：一路 ±1 V 的交流信号直接进单电源放大器，负半周全变成 0.10 V 的平底。先用第 3 课的分压器把信号抬到 2.5 V 中点，信号变成 1.5–3.5 V，完整落在 0.10–4.90 V 摆幅内，削顶消失——<strong>代价是多两个电阻，换来单电源能处理交流</strong>。</p>
+<blockquote><p><strong>单电源陷阱</strong>：LM358 用 0/5 V 供电时，输入和输出都不能到 0 V 以下。处理交流信号必须先把信号偏置到 2.5 V 附近。实验台「电压跟随」档把 Vin 拖到 0.00 V 却只输出 0.10 V，就是这条陷阱的最小演示。</p></blockquote>
+<p><strong>削顶 ≠ 运放坏了</strong>：削顶时负反馈还在，只是输出被电源钳住，增益公式暂时失效。<strong>判断口诀</strong>：算出的理论输出只要越出「下轨 ~ 上轨」范围，就别再信虚短——这正是黄金法则的成立条件之二。</p>
 <hr>
 <h2>11.4 选型时看什么</h2>
 <table><thead><tr><th>参数</th><th>意义</th><th>典型值</th></tr></thead><tbody><tr><td>电源电压</td><td>单电源 / 双电源范围</td><td>3–36 V（LM358）</td></tr><tr><td>输入失调电压</td><td>两个输入端不等造成的误差</td><td>1–5 mV，精密型 &lt; 100 µV</td></tr><tr><td>增益带宽积 GBW</td><td>增益越高可用带宽越低</td><td>LM358 约 1 MHz</td></tr><tr><td>压摆率</td><td>输出变化速度</td><td>0.3 V/µs（LM358）</td></tr><tr><td>输入共模范围</td><td>输入电压允许范围</td><td>单电源时通常不含地</td></tr><tr><td>轨到轨</td><td>输出是否能接近电源轨</td><td>是/否</td></tr></tbody></table>
+<p><strong>算例（增益带宽积）</strong>：GBW 是「增益 × 带宽」的守恒量。LM358 的 GBW ≈ 1 MHz，接成 100 倍放大器，闭环带宽只剩 1 MHz ÷ 100 = <strong>10 kHz</strong>；接成 10 倍则有 100 kHz。<strong>放大得越多，看得越窄</strong>——这是运放铁律，第 16 课选信号调理方案时会再遇到。</p>
+<p><strong>算例（压摆率）</strong>：压摆率 SR = 0.3 V/µs，表示输出每微秒最多爬 0.3 V。把 3.5 V 满摆翻个面至少要 3.5 ÷ 0.3 ≈ <strong>11.7 µs</strong>；正弦不失真上限 <span class="math">f = SR/(2π V<sub>p</sub>)</span>，峰值 1.75 V 时约 3×10⁵ V/s ÷ 11 ≈ <strong>27 kHz</strong>——<strong>LM358 放大音频够用，放大 200 kHz 中频就力不从心</strong>。</p>
+<p><strong>算例（失调与偏置）</strong>：输入失调电压 Vos 是「两个输入端天生不等」的等效值，LM358 典型 2 mV。接成 100 倍直流放大，输出平白多出 2 mV × 100 = <strong>200 mV</strong> 误差——高增益直流放大必须换精密运放（OP07、LTC2057）或软件校零。同理，输入偏置电流流过 100 kΩ 反馈电阻也会造出毫伏级误差，办法是让两输入端外接等效电阻相等（≈ R1 ∥ R2）把误差对冲掉。</p>
 <p>常用型号：<strong>LM358</strong>（便宜、双运放、慢）、<strong>MCP6002</strong>（轨到轨、低功耗）、<strong>OP07</strong>（精密直流）、<strong>TL081</strong>（通用高速、需双电源）。</p>
-<hr>
-<h2>11.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>输出一直顶在电源电压</td><td>接成了正反馈或开环</td><td>检查反馈是否回到 − 端</td></tr><tr><td>输出波形顶部/底部被削平</td><td>超出输出摆幅</td><td>降低增益、提高电源或换轨到轨</td></tr><tr><td>算出的增益和实际差很多</td><td>电阻精度不够或没算输入偏置</td><td>用 1% 电阻，必要时校准</td></tr><tr><td>单电源运放处理交流信号失真</td><td>信号低于 0 V 被截断</td><td>加 2.5 V 偏置，或用双电源</td></tr><tr><td>运放自激振荡</td><td>电源没去耦或容性负载</td><td>电源脚加 100 nF，输出端串小电阻</td></tr></tbody></table>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>增益带宽积 1 MHz 的运放接成 100 倍同相放大，闭环带宽约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 MHz</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 100 kHz</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 10 kHz</button></div>
+  <div class="quiz-exp">GBW = 增益 × 带宽：1 MHz ÷ 100 = 10 kHz。增益越高，带宽越窄。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>黄金法则：虚短 <span class="math">V_+ ≈ V_-</span>、虚断 <span class="math">I_+ ≈ I_- ≈ 0</span></strong>，前提是负反馈且未饱和。</li><li><strong>反相增益 −R2/R1，同相增益 1+R2/R1，跟随器增益 1</strong>。</li><li><strong>跟随器隔离负载</strong>，解决分压器被拖垮的问题。</li><li><strong>输出受电源轨限制</strong>，会削顶；单电源要偏置，轨到轨能缓解。</li></ul>
+<ul><li><strong>黄金法则：虚短 <span class="math">V<sub>+</sub> ≈ V<sub>-</sub></span>、虚断 <span class="math">I<sub>+</sub> ≈ I<sub>-</sub> ≈ 0</span></strong>，前提是负反馈、未饱和、频率在带宽内。</li><li><strong>反相增益 −R2/R1（可 &lt; 1，输入阻抗 ≈ R1），同相增益 1+R2/R1（≥ 1，输入阻抗极高），跟随器增益 1</strong>。</li><li><strong>跟随器隔离负载</strong>，解决分压器被拖垮的问题。</li><li><strong>输出受电源轨限制</strong>，会削顶；单电源要偏置，轨到轨能缓解。</li><li><strong>选型三问</strong>：电源范围对不对、GBW 与压摆率够不够快、失调与偏置误差超没超预算。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>手算对照</strong>：R1 = 4.7 kΩ，R2 = 47 kΩ，Vin = 0.3 V。分别算反相（−3.00 V）与同相（+3.30 V）的理论 Vout；若电源只有 ±3 V，谁会先削顶？</li><li><strong>拖端点</strong>：在对照台点「双电源」把 Vin 拖到 -1.00 V，记录两边读数；再点「单电源」，描述 Vin 和输出发生了什么，并说出一种让单电源处理交流信号的工程解法。</li><li><strong>伏笔预习（第 16 课）</strong>：传感器小信号常常只要放大 10–100 倍却怕噪声——你会优先选反相还是仪用/差分结构？第 16 课信号调理会回收。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出虚短、虚断的内容和成立条件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出反相、同相放大器的增益并写出公式</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释电压跟随器为什么能隔离负载</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说明削顶失真的原因和两种解决办法</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调大输入，观察到输出削顶</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出虚短、虚断的内容和成立条件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出反相、同相放大器的增益并写出公式</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释电压跟随器为什么能隔离负载</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说明削顶失真的原因和两种解决办法</li><li class="task-item"><input type="checkbox" class="task-cb"> 在运放实验台切换三种模式，说出默认档 -10.0 × / +11.0 × / +1.0 × 的差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 在对照台切换双电源/单电源，说出 Vin 下限与 0.10–4.90 V 摆幅的变化</li><li class="task-item"><input type="checkbox" class="task-cb"> 两个组件重置后数值回到默认且无 NaN</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>输出一直顶在电源电压</td><td>接成了正反馈或开环</td><td>检查反馈是否回到 − 端</td></tr><tr><td>输出波形顶部/底部被削平</td><td>超出输出摆幅</td><td>降低增益、提高电源或换轨到轨</td></tr><tr><td>算出的增益和实际差很多</td><td>电阻精度不够或没算输入偏置</td><td>用 1% 电阻，必要时校准</td></tr><tr><td>单电源运放处理交流信号失真</td><td>信号低于 0 V 被截断</td><td>加 2.5 V 偏置，或用双电源</td></tr><tr><td>运放自激振荡</td><td>电源没去耦或容性负载</td><td>电源脚加 100 nF，输出端串小电阻</td></tr><tr><td>把虚短当成真短路焊接</td><td>误解「虚」字</td><td>输入端之间不要焊短路；靠反馈拉齐电压</td></tr><tr><td>反相与同相增益公式记反</td><td>−R2/R1 与 1+R2/R1 混淆</td><td>反相有负号且可 &lt;1；同相增益 ≥1</td></tr><tr><td>高增益直流输出慢慢跑偏</td><td>失调电压与偏置电流被放大</td><td>换精密运放，两输入端等效电阻配平</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>你已经能放大信号了。现在把所有学过的东西组装起来：把墙上的交流变成稳定的直流，给整个电路供电。下一课：整流、稳压与开关电源。</p>

@@ -1,0 +1,162 @@
+<!-- 交互组件：运放环路稳定性（容性负载与隔离电阻） -->
+<div class="wgt wgt-opamp-stability" id="wg-opampstability">
+  <div class="wgt-head"><span>交互实验：运放环路稳定性</span><span class="wgt-badge">容性负载吃掉相位裕度</span></div>
+  <div class="wgt-body">
+    <div class="wgos-grid">
+      <div class="wgos-ctrl">
+        <label>闭环增益 G = <b id="xopampstabil-g">1</b> V/V<input type="range" id="xopampstabil-gin" min="1" max="100" step="1" value="1"></label>
+        <label>负载电容 CL = <b id="xopampstabil-cl">100</b> pF<input type="range" id="xopampstabil-clin" min="1" max="2000" step="1" value="100"></label>
+        <label>隔离电阻 Rs = <b id="xopampstabil-rs">0</b> Ω<input type="range" id="xopampstabil-rsin" min="0" max="100" step="1" value="0"></label>
+        <div class="wgos-read">
+          <div><span>穿越频率 fc</span><b id="xopampstabil-fc">—</b></div>
+          <div><span>相位裕度 PM</span><b id="xopampstabil-pm">—</b></div>
+          <div><span>负载极点 fp</span><b id="xopampstabil-fp">—</b></div>
+          <div><span>隔离零点 fz</span><b id="xopampstabil-fz">—</b></div>
+        </div>
+        <div class="wgos-state">状态：<b id="xopampstabil-st">—</b></div>
+        <div id="xopampstabil-note" class="wgos-note">拖动滑块，观察容性负载如何吃掉相位裕度。</div>
+        <button type="button" id="xopampstabil-reset">重置</button>
+      </div>
+      <div class="wgos-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="环路增益与相位波特图">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="10" x2="40" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="100" x2="320" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="55" x2="320" y2="55" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+          <path id="xopampstabil-gcurve" d="" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="40" y1="120" x2="40" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="200" x2="320" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="160" x2="320" y2="160" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+          <path id="xopampstabil-pcurve" d="" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <line id="xopampstabil-fcline" x1="0" y1="10" x2="0" y2="200" stroke="#be123c" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle id="xopampstabil-dot" cx="0" cy="0" r="4.5" fill="#be123c"/>
+          <text x="44" y="24" fill="#0f766e" font-size="11">环路增益 |T| (dB)</text>
+          <text x="250" y="52" fill="#64748b" font-size="10">0 dB</text>
+          <text x="44" y="134" fill="#7c3aed" font-size="11">相位 (°)</text>
+          <text x="244" y="157" fill="#64748b" font-size="10">-90°</text>
+          <text x="40" y="208" fill="#64748b" font-size="9">100 kHz</text>
+          <text x="160" y="208" fill="#64748b" font-size="9">1 MHz</text>
+          <text x="280" y="208" fill="#64748b" font-size="9">100 MHz</text>
+          <text id="xopampstabil-pmtext" x="150" y="130" fill="#be123c" font-size="11" font-weight="600">PM —</text>
+        </svg>
+        <p class="wgos-hint">GBW = 10 MHz、开环输出阻抗 Rout = 50 Ω 的典型运放；数值由公式实时计算。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgos-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgos-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgos-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wgos-ctrl b{color:#173b4b}
+.wgos-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgos-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgos-read span{display:block;color:#66748a}
+.wgos-state{font-size:.86em;margin-bottom:6px}
+.wgos-state b{color:#0f766e}
+.wgos-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgos-note.warn{background:#fff4e5;color:#b45309}
+.wgos-note.bad{background:#fdecef;color:#be123c}
+.wgos-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgos-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgos-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-opampstability");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var gin=document.getElementById("xopampstabil-gin"),
+      clin=document.getElementById("xopampstabil-clin"),
+      rsin=document.getElementById("xopampstabil-rsin");
+  var lg=document.getElementById("xopampstabil-g"),
+      lcl=document.getElementById("xopampstabil-cl"),
+      lrs=document.getElementById("xopampstabil-rs");
+  var efc=document.getElementById("xopampstabil-fc"),
+      epm=document.getElementById("xopampstabil-pm"),
+      efp=document.getElementById("xopampstabil-fp"),
+      efz=document.getElementById("xopampstabil-fz"),
+      est=document.getElementById("xopampstabil-st"),
+      note=document.getElementById("xopampstabil-note");
+  var gcurve=document.getElementById("xopampstabil-gcurve"),
+      pcurve=document.getElementById("xopampstabil-pcurve"),
+      fcline=document.getElementById("xopampstabil-fcline"),
+      dot=document.getElementById("xopampstabil-dot"),
+      pmtext=document.getElementById("xopampstabil-pmtext");
+  var reset=document.getElementById("xopampstabil-reset");
+  var GBW=10e6, ROUT=50, DEG=180/Math.PI;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function mhz(f){ return f>=1e6? num(f/1e6,2)+" MHz" : num(f/1e3,1)+" kHz"; }
+  function model(G,clp,rs){
+    var CL=clp*1e-12;
+    var fp=1/(2*Math.PI*(ROUT+rs)*CL);
+    var fz=rs>0?1/(2*Math.PI*rs*CL):Infinity;
+    function H(f){ return Math.sqrt((1+(f/fz)*(f/fz))/(1+(f/fp)*(f/fp))); }
+    function T(f){ return (GBW/f)/G*H(f); }
+    var lo=1e3, hi=1e11, i, mid;
+    for(i=0;i<90;i++){ mid=Math.sqrt(lo*hi); if(T(mid)>1) lo=mid; else hi=mid; }
+    var fc=Math.sqrt(lo*hi);
+    var phase=-90+Math.atan(fc/fz)*DEG-Math.atan(fc/fp)*DEG;
+    var pm=180+phase;
+    return {fc:fc,pm:pm,fp:fp,fz:fz,G:G,clp:clp,rs:rs,H:H,T:T};
+  }
+  function fmtPm(pm){ return num(pm,1)+"°"; }
+  function draw(m){
+    var fmin=1e5, fmax=1e8, i, f, x, y, dg, ph, pg="", pp="";
+    for(i=0;i<=48;i++){
+      f=fmin*Math.pow(fmax/fmin,i/48);
+      x=40+(Math.log(f/fmin)/Math.log(fmax/fmin))*280;
+      dg=20*Math.log(m.T(f))/Math.LN10;
+      y=55-(dg/60)*45; if(y<10)y=10; if(y>100)y=100;
+      pg+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+      ph=-90+Math.atan(f/m.fz)*DEG-Math.atan(f/m.fp)*DEG;
+      y=160-((ph+180)/180)*40; if(y<120)y=120; if(y>200)y=200;
+      pp+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    gcurve.setAttribute("d",pg);
+    pcurve.setAttribute("d",pp);
+    var fcx=40+(Math.log(m.fc/fmin)/Math.log(fmax/fmin))*280;
+    fcline.setAttribute("x1",fcx.toFixed(1)); fcline.setAttribute("x2",fcx.toFixed(1));
+    var pcy=160-(((-90+Math.atan(m.fc/m.fz)*DEG-Math.atan(m.fc/m.fp)*DEG)+180)/180)*40;
+    if(pcy<120)pcy=120; if(pcy>200)pcy=200;
+    dot.setAttribute("cx",fcx.toFixed(1)); dot.setAttribute("cy",pcy.toFixed(1));
+    pmtext.setAttribute("x",Math.min(fcx+6,238).toFixed(1));
+    pmtext.textContent="PM "+fmtPm(m.pm);
+  }
+  function upd(){
+    var G=+gin.value, clp=+clin.value, rs=+rsin.value;
+    if(!isFinite(G)||G<1)G=1;
+    if(!isFinite(clp)||clp<1)clp=1;
+    if(!isFinite(rs)||rs<0)rs=0;
+    lg.textContent=String(G); lcl.textContent=String(clp); lrs.textContent=String(rs);
+    var m=model(G,clp,rs);
+    efc.textContent=mhz(m.fc);
+    epm.textContent=fmtPm(m.pm);
+    efp.textContent=mhz(m.fp);
+    efz.textContent=isFinite(m.fz)?mhz(m.fz):"无（Rs=0）";
+    draw(m);
+    note.className="wgos-note";
+    if(m.pm<30){
+      est.textContent="振荡危险"; est.style.color="#be123c";
+      note.className="wgos-note bad";
+      note.textContent="负载极点 fp "+mhz(m.fp)+" 压在穿越频率 "+efc.textContent+" 上，相位裕度只剩 "+fmtPm(m.pm)+"——板子会自己唱歌。串 Rs 或换更高 GBW 的运放。";
+    }else if(m.pm<45){
+      est.textContent="临界"; est.style.color="#b45309";
+      note.className="wgos-note warn";
+      note.textContent="相位裕度 "+fmtPm(m.pm)+"，阶跃响应过冲明显、振铃拖很久；能用但没余量，加大隔离电阻再看。";
+    }else if(m.pm<60){
+      est.textContent="可用"; est.style.color="#b45309";
+      note.className="wgos-note warn";
+      note.textContent="相位裕度 "+fmtPm(m.pm)+"，稳定但过冲偏大；一般工程上希望 ≥60° 才算舒服。";
+    }else{
+      est.textContent="稳定"; est.style.color="#0f766e";
+      note.textContent="相位裕度 "+fmtPm(m.pm)+"，穿越频率 "+efc.textContent+"，阶跃过冲小——环路稳稳当当。";
+    }
+  }
+  gin.addEventListener("input",upd);
+  clin.addEventListener("input",upd);
+  rsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){gin.value=1;clin.value=100;rsin.value=0;upd();});
+  upd();
+})();
+</script>

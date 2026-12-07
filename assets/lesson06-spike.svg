@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="断电瞬间的电压尖峰与续流钳位对比：续流回路与节点电压波形">
+  <defs>
+    <linearGradient id="g06s2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+    <marker id="ar06p" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#g06s2)"/>
+  <text x="24" y="42" fill="#0f766e" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">断电瞬间：200 V 感应电压，和一颗二极管的救场</text>
+  <text x="24" y="68" fill="#52667a" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">L = 100 µH · I = 2 A · 1 µs 内切断 · 电源 12 V（与实验台默认参数一致）</text>
+
+  <!-- 左：续流回路原理图 -->
+  <g>
+    <rect x="24" y="86" width="366" height="254" rx="12" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+    <rect x="24" y="86" width="366" height="32" rx="12" fill="#e3f4f7"/>
+    <rect x="24" y="106" width="366" height="12" fill="#e3f4f7"/>
+    <text x="40" y="108" fill="#0e7490" font-size="15" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">① 断开后电流往哪走：续流回路</text>
+
+    <!-- 电源引线与回路 -->
+    <path d="M70 150H250M70 150V305M70 305H150" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <!-- 电池（IEC：长正短负） -->
+    <path d="M58 210H82M64 220H76" stroke="#173b4b" stroke-width="2.5"/>
+    <text x="44" y="204" fill="#0e7490" font-size="14" font-weight="700">+</text>
+    <text x="46" y="242" fill="#64748b" font-size="14">−</text>
+    <text x="88" y="200" fill="#0e7490" font-size="13" font-weight="700">12 V</text>
+    <text x="34" y="330" fill="#64748b" font-size="12">0 V</text>
+
+    <!-- 线圈（IEC 弧线符号） -->
+    <path d="M150 150c18 0 18 14 0 14c-18 0-18 14 0 14c18 0 18 14 0 14c-18 0-18 14 0 14c18 0 18 14 0 14" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <path d="M150 220V240" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <text x="170" y="140" fill="#0f766e" font-size="12" font-weight="700">线圈 L = 100 µH</text>
+
+    <!-- 节点与开关 -->
+    <path d="M150 240V265" fill="none" stroke="#173b4b" stroke-width="3"/>
+    <path d="M150 305L174 277" fill="none" stroke="#173b4b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="150" cy="265" r="4" fill="#fff" stroke="#173b4b" stroke-width="2.5"/>
+    <circle cx="150" cy="305" r="4" fill="#fff" stroke="#173b4b" stroke-width="2.5"/>
+    <text x="184" y="300" fill="#b45309" font-size="13" font-weight="700">开关断开</text>
+
+    <!-- 续流二极管支路（与线圈并联，阴极接 +12 V） -->
+    <path d="M250 150V180M241 180H259M250 214V240" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <path d="M241 214H259L250 180Z" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+    <text x="266" y="196" fill="#7c3aed" font-size="13" font-weight="700">续流二极管</text>
+    <text x="266" y="214" fill="#64748b" font-size="11">阴极接 +12 V</text>
+
+    <!-- 节点圆点 -->
+    <circle cx="150" cy="150" r="4" fill="#173b4b"/>
+    <circle cx="250" cy="150" r="4" fill="#173b4b"/>
+    <circle cx="250" cy="240" r="4" fill="#173b4b"/>
+    <circle cx="150" cy="240" r="4" fill="#173b4b"/>
+
+    <!-- 续流方向箭头：节点 → 二极管 → 电源正 → 线圈（画在导线旁，避免与导线同色看不清） -->
+    <g stroke="#7c3aed" stroke-width="2.5" fill="none" stroke-dasharray="6 4">
+      <path d="M178 236H226" marker-end="url(#ar06p)"/>
+      <path d="M257 234V220" marker-end="url(#ar06p)"/>
+      <path d="M236 145H180" marker-end="url(#ar06p)"/>
+    </g>
+    <text x="176" y="228" fill="#7c3aed" font-size="12" font-weight="700">续流电流 i</text>
+
+    <!-- 断开瞬间的尖峰标注 -->
+    <circle cx="150" cy="240" r="10" fill="none" stroke="#be123c" stroke-width="2.5" stroke-dasharray="3 3"/>
+    <text x="138" y="268" text-anchor="end" fill="#be123c" font-size="13" font-weight="700">212 V</text>
+    <text x="96" y="330" fill="#be123c" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">节点尖峰 = 12 V + 200 V = 212 V</text>
+  </g>
+
+  <!-- 右：节点电压波形 -->
+  <g>
+    <rect x="408" y="86" width="368" height="254" rx="12" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+    <rect x="408" y="86" width="368" height="32" rx="12" fill="#fdecef"/>
+    <rect x="408" y="106" width="368" height="12" fill="#fdecef"/>
+    <text x="424" y="108" fill="#be123c" font-size="15" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">② 开关节点电压：钳位前后对比</text>
+
+    <!-- 图例 -->
+    <path d="M462 124H478" stroke="#be123c" stroke-width="3"/>
+    <text x="484" y="128" fill="#be123c" font-size="11" font-weight="700">无续流：尖峰 212 V</text>
+    <path d="M612 124H628" stroke="#7c3aed" stroke-width="3"/>
+    <text x="634" y="128" fill="#7c3aed" font-size="11" font-weight="700">有续流：钳位 12.7 V</text>
+
+    <!-- 坐标轴 -->
+    <path d="M455 135V300H745" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <text x="444" y="142" text-anchor="end" fill="#64748b" font-size="11">V</text>
+    <text x="686" y="320" fill="#64748b" font-size="11">t（断开后时间）</text>
+
+    <!-- 60 V 耐压参考线 -->
+    <path d="M455 259H745" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="560" y="253" fill="#b45309" font-size="11">60 V 器件耐压</text>
+    <path d="M452 163H446" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="444" y="166" text-anchor="end" fill="#64748b" font-size="10">200 V</text>
+    <path d="M452 259H446" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="444" y="262" text-anchor="end" fill="#64748b" font-size="10">60 V</text>
+
+    <!-- 无续流：1 µs 冲到 212 V 再按寄生参数回落 -->
+    <path d="M455 300L470 154C486 210 505 246 535 265C575 290 620 294 745 296" fill="none" stroke="#be123c" stroke-width="2.5"/>
+    <circle cx="470" cy="154" r="4.5" fill="#be123c"/>
+
+    <!-- 有续流：升到 V + 0.7 V 后被钳住，电流耗尽才回落 -->
+    <path d="M455 300L470 291H670C700 291 716 297 745 300" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+
+    <!-- 1 µs 刻度 -->
+    <path d="M470 300V306" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="470" y="318" text-anchor="middle" fill="#64748b" font-size="10">1 µs</text>
+
+    <text x="424" y="334" fill="#52667a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">v = L × di/dt = 100 µH × 2 A ÷ 1 µs = 200 V，叠加 12 V → 212 V</text>
+  </g>
+</svg>

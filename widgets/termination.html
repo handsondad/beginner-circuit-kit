@@ -1,0 +1,194 @@
+<!-- 交互组件：端接策略对比（不端接 / 源端串阻 / 远端并阻 / 戴维南） -->
+<div class="wgt wgt-termination" id="wg-termination">
+  <div class="wgt-head"><span>交互实验：端接策略</span><span class="wgt-badge">Z0 = 50 Ω · 串阻 / 并阻 / 戴维南</span></div>
+  <div class="wgt-body">
+    <div class="wgte-grid">
+      <div class="wgte-ctrl">
+        <label>端接方式 = <b id="xtermination-mode">不端接</b><input type="range" id="xtermination-modein" min="0" max="3" step="1" value="0"></label>
+        <label>阻值比例 = <b id="xtermination-pct">100</b>% × Z0（<b id="xtermination-rv">50</b> Ω）<input type="range" id="xtermination-pctin" min="0" max="200" step="5" value="100"></label>
+        <div class="wgte-read">
+          <div><span>端接电阻</span><b id="xtermination-r">—</b></div>
+          <div><span>Γ 负载</span><b id="xtermination-gl">—</b></div>
+          <div><span>首达负载</span><b id="xtermination-vl">—</b></div>
+          <div><span>稳态负载</span><b id="xtermination-vss">—</b></div>
+          <div><span>过冲</span><b id="xtermination-os">—</b></div>
+          <div><span>判定</span><b id="xtermination-st">—</b></div>
+        </div>
+        <div id="xtermination-note" class="wgte-note">先看默认「不端接」的 100% 过冲，再把方式拨到源端串阻。</div>
+        <button type="button" id="xtermination-reset">重置</button>
+      </div>
+      <div class="wgte-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="端接方式电路与台阶电平对比">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <!-- 源 -->
+          <circle cx="40" cy="70" r="13" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <text x="34" y="74" fill="#0f172a" font-size="10">Vin</text>
+          <line x1="53" y1="70" x2="86" y2="70" stroke="#475569" stroke-width="2"/>
+          <rect id="xtermination-srs" x="86" y="60" width="34" height="20" rx="3" fill="#fff" stroke="#475569" stroke-width="2"/>
+          <text id="xtermination-srsT" x="88" y="56" fill="#475569" font-size="10">Rs 0 Ω</text>
+          <line x1="120" y1="70" x2="238" y2="70" stroke="#475569" stroke-width="2"/>
+          <text x="150" y="62" fill="#0f766e" font-size="10">传输线 Z0 = 50 Ω</text>
+          <!-- 负载：开路 -->
+          <g id="xtermination-ldopen">
+            <line x1="238" y1="70" x2="252" y2="56" stroke="#475569" stroke-width="2"/>
+            <line x1="238" y1="70" x2="252" y2="84" stroke="#475569" stroke-width="2"/>
+            <text x="258" y="60" fill="#be123c" font-size="10">开路</text>
+            <text x="258" y="74" fill="#be123c" font-size="10">ΓL = +1</text>
+            <text x="258" y="88" fill="#64748b" font-size="10">首达 2.00</text>
+          </g>
+          <!-- 负载：并阻 -->
+          <g id="xtermination-ldshunt" style="display:none">
+            <line x1="238" y1="70" x2="268" y2="70" stroke="#475569" stroke-width="2"/>
+            <rect x="262" y="70" width="18" height="34" rx="3" fill="#fff" stroke="#b45309" stroke-width="2"/>
+            <text id="xtermination-shuntT" x="286" y="84" fill="#b45309" font-size="10">Rt</text>
+            <line x1="271" y1="104" x2="271" y2="120" stroke="#475569" stroke-width="2"/>
+            <line x1="261" y1="120" x2="281" y2="120" stroke="#475569" stroke-width="2"/>
+            <line x1="265" y1="125" x2="277" y2="125" stroke="#475569" stroke-width="2"/>
+            <line x1="268" y1="130" x2="274" y2="130" stroke="#475569" stroke-width="2"/>
+            <text x="286" y="112" fill="#64748b" font-size="10">到地</text>
+          </g>
+          <!-- 负载：戴维南 -->
+          <g id="xtermination-ldth" style="display:none">
+            <line x1="238" y1="70" x2="256" y2="70" stroke="#475569" stroke-width="2"/>
+            <line x1="256" y1="70" x2="256" y2="34" stroke="#475569" stroke-width="2"/>
+            <rect x="248" y="14" width="16" height="24" rx="3" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+            <text x="268" y="26" fill="#0f766e" font-size="10">R1</text>
+            <line x1="256" y1="70" x2="256" y2="110" stroke="#475569" stroke-width="2"/>
+            <rect x="248" y="110" width="16" height="24" rx="3" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+            <text x="268" y="126" fill="#0f766e" font-size="10">R2</text>
+            <circle cx="256" cy="70" r="3.5" fill="#0f172a"/>
+            <text x="282" y="74" fill="#0f766e" font-size="10">中点</text>
+            <text x="282" y="88" fill="#64748b" font-size="10">Vin/2</text>
+          </g>
+          <!-- 台阶电平条 -->
+          <line x1="30" y1="146" x2="310" y2="146" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="30" y="164" fill="#66748a" font-size="10">首达</text>
+          <rect id="xtermination-barvl" x="66" y="154" width="100" height="12" rx="3" fill="#b45309"/>
+          <text id="xtermination-barvlT" x="172" y="164" fill="#b45309" font-size="10">2.00 ×Vin</text>
+          <text x="30" y="186" fill="#66748a" font-size="10">稳态</text>
+          <rect id="xtermination-barvss" x="66" y="176" width="50" height="12" rx="3" fill="#0f766e"/>
+          <text id="xtermination-barvssT" x="122" y="186" fill="#0f766e" font-size="10">1.00 ×Vin</text>
+          <text x="216" y="196" fill="#475569" font-size="10">每格 0.5 ×Vin</text>
+        </svg>
+        <p class="wgte-hint">串阻吃回波（源端），并阻吃正波（远端），戴维南多给一个半压偏置；残余反射 = ΓL·Γs。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgte-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgte-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgte-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgte-ctrl b{color:#173b4b}
+.wgte-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgte-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgte-read span{display:block;color:#66748a}
+.wgte-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgte-note.warn{background:#fff4e5;color:#b45309}
+.wgte-note.bad{background:#fdecef;color:#be123c}
+.wgte-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgte-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgte-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-termination");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var modein=document.getElementById("xtermination-modein"),
+      pctin=document.getElementById("xtermination-pctin");
+  var lmode=document.getElementById("xtermination-mode"),
+      lpct=document.getElementById("xtermination-pct"),
+      lrv=document.getElementById("xtermination-rv");
+  var er=document.getElementById("xtermination-r"),
+      eg=document.getElementById("xtermination-gl"),
+      ev=document.getElementById("xtermination-vl"),
+      evs=document.getElementById("xtermination-vss"),
+      eo=document.getElementById("xtermination-os"),
+      st=document.getElementById("xtermination-st"),
+      note=document.getElementById("xtermination-note"),
+      srsT=document.getElementById("xtermination-srsT"),
+      ldopen=document.getElementById("xtermination-ldopen"),
+      ldshunt=document.getElementById("xtermination-ldshunt"),
+      ldth=document.getElementById("xtermination-ldth"),
+      shuntT=document.getElementById("xtermination-shuntT"),
+      barvl=document.getElementById("xtermination-barvl"),
+      barvlT=document.getElementById("xtermination-barvlT"),
+      barvss=document.getElementById("xtermination-barvss"),
+      barvssT=document.getElementById("xtermination-barvssT");
+  var reset=document.getElementById("xtermination-reset");
+  var NAMES=["不端接","源端串阻","远端并阻","戴维南"];
+  var Z0=50;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function sgn(v,d){ return (v>=0?"+":"-")+Math.abs(v).toFixed(d); }
+  function bar(el,txtEl,v,color){
+    var w=v*50; if(w<0)w=0; if(w>140)w=140;
+    el.setAttribute("width",w.toFixed(1));
+    el.setAttribute("fill",color);
+    txtEl.setAttribute("x",(66+w+6).toFixed(1));
+    txtEl.textContent=num(v,2)+" ×Vin";
+  }
+  function upd(){
+    var mode=+modein.value, pct=+pctin.value;
+    if(!isFinite(mode)||mode<0)mode=0; if(mode>3)mode=3;
+    if(!isFinite(pct)||pct<0)pct=0; if(pct>200)pct=200;
+    var R=Math.round(Z0*pct/100);
+    lmode.textContent=NAMES[mode];
+    lpct.textContent=String(pct);
+    lrv.textContent=String(R);
+    srsT.textContent="Rs "+(mode===1?R:0)+" Ω";
+    ldopen.style.display=(mode===0)?"":"none";
+    ldshunt.style.display=(mode===2)?"":"none";
+    ldth.style.display=(mode===3)?"":"none";
+    shuntT.textContent="Rt "+R+" Ω";
+    var Rs=(mode===1)?R:0;
+    var gl,v1,vss,gs;
+    if(mode===0){ gl=1; v1=2; vss=1; gs=-1; }
+    else if(mode===1){ gl=1; v1=2*Z0/(Rs+Z0); vss=1; gs=(Rs-Z0)/(Rs+Z0); }
+    else { // 远端并阻 / 戴维南：Rs=0，负载 = R
+      gl=(R-Z0)/(R+Z0); v1=1+gl; vss=(R>0)?1:0; gs=-1;
+    }
+    var r=gl*gs;
+    var os=vss>1e-9?(v1-vss)/vss*100:0;
+    if(Math.abs(os)<0.05)os=0;
+    er.textContent=(mode===0)?"未接":num(R,0)+" Ω";
+    eg.textContent=sgn(gl,2);
+    ev.textContent=num(v1,2)+" ×Vin";
+    evs.textContent=num(vss,2)+" ×Vin";
+    eo.textContent=(os>=0?"+":"-")+num(Math.abs(os),1)+" %";
+    bar(barvl,barvlT,v1,"#b45309");
+    bar(barvss,barvssT,vss,"#0f766e");
+    note.className="wgte-note";
+    if(mode>=2&&R===0){
+      st.textContent="短路"; st.style.color="#be123c";
+      note.className="wgte-note bad";
+      note.textContent=(mode===3?"戴维南下臂":"并阻 Rt")+" = 0 Ω 等于把线对地短路：ΓL = -1.00，负载恒 0.00 ×Vin——端接电阻最小也得贴近 Z0 才有意义。";
+    }else if(Math.abs(r)<0.05&&Math.abs(os)<10){
+      st.textContent="匹配良好"; st.style.color="#0f766e";
+      if(mode===1){
+        note.textContent="源端串阻 Rs = "+num(R,0)+" Ω = Z0：Γs = "+sgn(gs,2)+"，回波在源端被吃掉，首达 "+num(v1,2)+" ×Vin 后一动不动——0% 过冲，代价是驱动电流翻倍。";
+      }else if(mode===0){
+        note.textContent="ΓL·Γs = "+sgn(r,2)+"，残余为 0，台阶一次贴住 "+num(vss,2)+" ×Vin。";
+      }else{
+        note.textContent=(mode===3?"戴维南":"并阻")+" Rt = "+num(R,0)+" Ω = Z0：ΓL = "+sgn(gl,2)+"，远端把台阶一口吃住，首达即稳态 "+num(vss,2)+" ×Vin"+(mode===3?"，且中点偏置在 Vin/2——开漏总线最爱":"")+"。";
+      }
+    }else if(Math.abs(os)>=50){
+      st.textContent="严重失配"; st.style.color="#be123c";
+      note.className="wgte-note bad";
+      note.textContent=NAMES[mode]+"：首达 "+num(v1,2)+" ×Vin vs 稳态 "+num(vss,2)+" ×Vin，过冲 "+(os>=0?"+":"-")+num(Math.abs(os),1)+"%，残余反射 "+num(Math.abs(r),2)+"——先把阻值拨回 100% ×Z0 再看。";
+    }else if(Math.abs(os)>=10){
+      st.textContent="失配"; st.style.color="#b45309";
+      note.className="wgte-note warn";
+      note.textContent="阻值 = "+num(pct,0)+"% ×Z0（"+num(R,0)+" Ω），首达 "+num(v1,2)+" 与稳态 "+num(vss,2)+" 差 "+num(Math.abs(os),1)+"%，ΓL·Γs = "+sgn(r,2)+"——台阶要弹几个来回，边沿快就是振铃。";
+    }else{
+      st.textContent="轻微失配"; st.style.color="#b45309";
+      note.className="wgte-note warn";
+      note.textContent="阻值 = "+num(pct,0)+"% ×Z0（"+num(R,0)+" Ω），首达 "+num(v1,2)+" 与稳态只差 "+num(Math.abs(os),1)+"%——已接近匹配，可再微调到 100%。";
+    }
+  }
+  modein.addEventListener("input",upd);
+  pctin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){modein.value=0;pctin.value=100;upd();});
+  upd();
+})();
+</script>

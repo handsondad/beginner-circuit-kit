@@ -1,0 +1,228 @@
+<!-- 交互组件：负载线与削波实验台 · 第 26 课 -->
+<div class="wgt wgt-ll" id="wg-ll">
+  <div class="wgt-head"><span>交互实验：负载线与削波实验台</span><span class="wgt-badge">拖 Q 点和输入幅度，看波形先削哪边</span></div>
+  <div class="wgt-body">
+    <div class="wll-grid">
+      <div class="wll-ctrl">
+        <label>电源 Vcc = <b id="wll-vcc">12</b> V
+          <input type="range" id="wll-vccin" min="5" max="24" step="1" value="12"></label>
+        <label>集电极电阻 Rc = <b id="wll-rc">6.0</b> kΩ
+          <input type="range" id="wll-rcin" min="0.5" max="10" step="0.1" value="6"></label>
+        <label>静态电流 IcQ = <b id="wll-icq">1.00</b> mA
+          <input type="range" id="wll-icqin" min="0.05" max="1.92" step="0.05" value="1"></label>
+        <label>输入正弦峰值 Vin = <b id="wll-vin">20</b> mV
+          <input type="range" id="wll-vinin" min="0" max="200" step="5" value="20"></label>
+        <div class="wll-formula" id="wll-formula">Vceq = Vcc − IcQ × Rc = 12 − 1.00 × 6 = 6.0 V</div>
+        <div class="wll-read">
+          <div><span>Q 点</span><b id="wll-q">6.0 V / 1.0 mA</b></div>
+          <div><span>可用峰值摆幅</span><b id="wll-swing">5.8 V</b></div>
+          <div><span>实际输出峰值</span><b id="wll-out">4.6 V</b></div>
+          <div><span>状态</span><b id="wll-state">无失真</b></div>
+        </div>
+        <div id="wll-note" class="wll-note">Q 点居中，摆幅上下都有余量。</div>
+        <button type="button" id="wll-reset">重置</button>
+      </div>
+      <div class="wll-vis">
+        <svg class="wll-svg" viewBox="0 0 330 210" role="img" aria-label="直流负载线与 Q 点">
+          <rect width="330" height="210" fill="#fbfdfe"/>
+          <rect x="56" y="26" width="14" height="150" fill="#be123c" opacity="0.1"/>
+          <rect x="56" y="166" width="260" height="10" fill="#64748b" opacity="0.14"/>
+          <path d="M56 26v150h260" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <path d="M56 26L316 176" stroke="#0e7490" stroke-width="3"/>
+          <path id="wll-projh" d="M56 100h130" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5"/>
+          <path id="wll-projv" d="M186 100v76" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle id="wll-qdot" cx="186" cy="100" r="7" fill="#b45309" stroke="#fff" stroke-width="2.5"/>
+          <text id="wll-qlabel" x="196" y="94" fill="#b45309" font-size="12" font-weight="700">Q</text>
+          <text x="60" y="44" fill="#be123c" font-size="10">饱和</text>
+          <text x="270" y="174" fill="#475569" font-size="10">截止</text>
+          <text x="320" y="180" fill="#64748b" font-size="11">Vce</text>
+          <text x="30" y="34" fill="#64748b" font-size="11">Ic</text>
+          <text id="wll-vccmark" x="300" y="196" fill="#64748b" font-size="10">12 V</text>
+          <text x="76" y="40" fill="#0e7490" font-size="11">负载线</text>
+        </svg>
+        <svg class="wll-svg" viewBox="0 0 330 170" role="img" aria-label="集电极输出波形与削波">
+          <rect width="330" height="170" fill="#fbfdfe"/>
+          <path d="M40 16v134h280" fill="none" stroke="#475569" stroke-width="2"/>
+          <path id="wll-railvcc" d="M40 16h280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="wll-railsat" d="M40 148h280" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="wll-railq" d="M40 82h280" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.7"/>
+          <text x="324" y="20" fill="#64748b" font-size="10">Vcc</text>
+          <text id="wll-satlabel" x="324" y="152" fill="#be123c" font-size="10">0.2 V</text>
+          <text id="wll-qlabel2" x="324" y="86" fill="#b45309" font-size="10">Q</text>
+          <path id="wll-wave" d="M40 82L320 82" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="44" y="164" fill="#64748b" font-size="10">t →</text>
+          <text x="44" y="30" fill="#64748b" font-size="10">vce</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">把 <b>Vin 拖大</b>先看双向削波，再<b>把 IcQ 拖到最小或最大</b>，观察失真如何从单边开始——这正是「Q 点决定削哪边」的含义。滑块端点与动态量程都不会出现 <code>NaN</code>。</p>
+  </div>
+</div>
+<style>
+.wll-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+.wll-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wll-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wll-ctrl b { color: #0e7490; font-size: 1.06em; }
+.wll-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .86em; text-align: center; margin: 10px 0; }
+.wll-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.wll-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .42em .6em; font-size: .8em; }
+.wll-read span { display: block; color: #66748a; }
+.wll-read b { font-family: Consolas, monospace; font-size: 1.02em; }
+.wll-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wll-note.warn { background: #fff4e5; color: #b45309; }
+.wll-note.bad { background: #fdecef; color: #be123c; }
+.wll-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wll-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ll');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vccin = document.getElementById('wll-vccin');
+  var rcin = document.getElementById('wll-rcin');
+  var icqin = document.getElementById('wll-icqin');
+  var vinin = document.getElementById('wll-vinin');
+  var lvcc = document.getElementById('wll-vcc');
+  var lrc = document.getElementById('wll-rc');
+  var licq = document.getElementById('wll-icq');
+  var lvin = document.getElementById('wll-vin');
+  var formula = document.getElementById('wll-formula');
+  var lq = document.getElementById('wll-q');
+  var lswing = document.getElementById('wll-swing');
+  var lout = document.getElementById('wll-out');
+  var lstate = document.getElementById('wll-state');
+  var note = document.getElementById('wll-note');
+  var projh = document.getElementById('wll-projh');
+  var projv = document.getElementById('wll-projv');
+  var qdot = document.getElementById('wll-qdot');
+  var qlabel = document.getElementById('wll-qlabel');
+  var vccmark = document.getElementById('wll-vccmark');
+  var railvcc = document.getElementById('wll-railvcc');
+  var railsat = document.getElementById('wll-railsat');
+  var railq = document.getElementById('wll-railq');
+  var satlabel = document.getElementById('wll-satlabel');
+  var qlabel2 = document.getElementById('wll-qlabel2');
+  var wave = document.getElementById('wll-wave');
+  var reset = document.getElementById('wll-reset');
+  var VT_MV = 26;
+  function num(el, def) { var v = parseFloat(el.value); return isFinite(v) ? v : def; }
+  function syncIcqMax() {
+    var Vcc = num(vccin, 12), Rc = num(rcin, 6);
+    if (!(Vcc > 0)) Vcc = 5;
+    if (!(Rc > 0)) Rc = 0.5;
+    var max = (Vcc - 0.5) / Rc;
+    if (!(max > 0.05)) max = 0.05;
+    icqin.max = max.toFixed(2);
+    var v = parseFloat(icqin.value);
+    if (!isFinite(v)) v = 1;
+    if (v > max) v = max;
+    if (v < 0.05) v = 0.05;
+    icqin.value = String(Math.round(v * 100) / 100);
+  }
+  function state() {
+    syncIcqMax();
+    var Vcc = num(vccin, 12), Rc = num(rcin, 6), IcQ = num(icqin, 1), Vin = num(vinin, 20);
+    if (!(Vcc > 0)) Vcc = 12;
+    if (!(Rc > 0)) Rc = 6;
+    if (!(IcQ > 0)) IcQ = 0.05;
+    if (!(Vin >= 0)) Vin = 0;
+    var Imax = Vcc / Rc;                       // 负载线顶端 (mA)
+    var Iclip = (Vcc - 0.2) / Rc;              // 物理最大 Ic (mA)
+    if (IcQ > Iclip) IcQ = Iclip;
+    var Vceq = Vcc - IcQ * Rc;
+    if (!isFinite(Vceq) || Vceq < 0.2) Vceq = 0.2;
+    var gm = IcQ / (VT_MV / 1000);             // mA / V = mS
+    var icPeak = IcQ * Vin / VT_MV;            // mA
+    var outPeak = icPeak * Rc;                 // V
+    var marginDown = Vceq - 0.2;
+    var marginUp = IcQ * Rc;
+    var swing = Math.max(0, Math.min(marginDown, marginUp));
+    var satClip = (icPeak > 0) && (IcQ + icPeak > Iclip);
+    var cutClip = (icPeak > 0) && (IcQ - icPeak < 0);
+    return { Vcc: Vcc, Rc: Rc, IcQ: IcQ, Vin: Vin, Imax: Imax, Iclip: Iclip, Vceq: Vceq,
+      gm: gm, icPeak: icPeak, outPeak: outPeak, swing: swing, satClip: satClip, cutClip: cutClip };
+  }
+  function update() {
+    var s = state();
+    lvcc.textContent = String(s.Vcc);
+    lrc.textContent = s.Rc.toFixed(1);
+    licq.textContent = s.IcQ.toFixed(2);
+    lvin.textContent = String(s.Vin);
+    formula.textContent = 'Vceq = Vcc − IcQ × Rc = ' + s.Vcc + ' − ' + s.IcQ.toFixed(2) + ' × ' +
+      s.Rc.toFixed(1) + ' = ' + s.Vceq.toFixed(1) + ' V';
+    lq.textContent = s.Vceq.toFixed(1) + ' V / ' + s.IcQ.toFixed(2) + ' mA';
+    lswing.textContent = s.swing.toFixed(1) + ' V';
+    lout.textContent = s.outPeak.toFixed(1) + ' V';
+    var st = (s.satClip && s.cutClip) ? '双向削波' : (s.satClip ? '底部削波' : (s.cutClip ? '顶部削波' : '无失真'));
+    lstate.textContent = st;
+    // 提示
+    note.className = 'wll-note';
+    if (s.satClip && s.cutClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '上下同时被削：输入峰值 ' + s.Vin + ' mV 过猛。先把 Vin 拖小，或提高 Vcc 扩大动态范围。';
+    } else if (s.satClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '底部削平 = 饱和失真：IcQ + 摆幅撞上 ' + s.Iclip.toFixed(1) + ' mA 的饱和边界。降 IcQ、降 Rc 或升 Vcc，把 Q 往中间挪。';
+    } else if (s.cutClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '顶部削平 = 截止失真：IcQ 摆到了 0（Q 太低或 Vin 太大）。升 IcQ，让 Q 回到负载线中段。';
+    } else {
+      note.textContent = '无失真：可用峰值摆幅 ' + s.swing.toFixed(1) + ' V，实际用掉 ' + s.outPeak.toFixed(1) +
+        ' V，余量 ' + Math.max(0, s.swing - s.outPeak).toFixed(1) + ' V。';
+    }
+    drawQ(s);
+    drawWave(s);
+  }
+  function drawQ(s) {
+    // 负载线坐标系：x 0..Vcc 映射 56..316，y Imax..0 映射 26..176
+    var x = 56 + (s.Vceq / s.Vcc) * 260;
+    var y = 176 - (s.IcQ / s.Imax) * 150;
+    if (!isFinite(x)) x = 56;
+    if (!isFinite(y)) y = 176;
+    qdot.setAttribute('cx', x.toFixed(1));
+    qdot.setAttribute('cy', y.toFixed(1));
+    projh.setAttribute('d', 'M56 ' + y.toFixed(1) + 'h' + (x - 56).toFixed(1));
+    projv.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'v' + (176 - y).toFixed(1));
+    qlabel.setAttribute('x', (x + 10).toFixed(1));
+    qlabel.setAttribute('y', (y - 6).toFixed(1));
+    vccmark.textContent = s.Vcc + ' V';
+  }
+  function drawWave(s) {
+    // 波形区：x 40..320，y 16(Vcc)..150(0 V)
+    var yOf = function (v) { return 16 + (s.Vcc - v) / s.Vcc * 134; };
+    var yVcc = yOf(s.Vcc);
+    var ySat = yOf(0.2);
+    var yQ = yOf(s.Vceq);
+    railvcc.setAttribute('d', 'M40 ' + yVcc.toFixed(1) + 'h280');
+    railsat.setAttribute('d', 'M40 ' + ySat.toFixed(1) + 'h280');
+    railq.setAttribute('d', 'M40 ' + yQ.toFixed(1) + 'h280');
+    satlabel.setAttribute('y', (ySat + 4).toFixed(1));
+    qlabel2.setAttribute('y', (yQ + 4).toFixed(1));
+    var N = 160, pts = [];
+    for (var k = 0; k <= N; k++) {
+      var t = k / N;
+      var ic = s.IcQ + s.icPeak * Math.sin(t * Math.PI * 4);
+      var v = s.Vcc - s.Rc * ic;
+      if (!isFinite(v)) v = s.Vceq;
+      if (v < 0.2) v = 0.2;
+      if (v > s.Vcc) v = s.Vcc;
+      var px = 40 + t * 280;
+      var py = yOf(v);
+      pts.push((k ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1));
+    }
+    wave.setAttribute('d', pts.join(''));
+    var clipped = s.satClip || s.cutClip;
+    wave.setAttribute('stroke', clipped ? '#be123c' : '#0e7490');
+  }
+  reset.addEventListener('click', function () {
+    vccin.value = 12; rcin.value = 6; icqin.value = 1; vinin.value = 20;
+    update();
+  });
+  vccin.addEventListener('input', update);
+  rcin.addEventListener('input', update);
+  icqin.addEventListener('input', update);
+  vinin.addEventListener('input', update);
+  update();
+})();
+</script>

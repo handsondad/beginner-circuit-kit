@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="RC 低通波特图：增益随频率变化">
+  <defs><linearGradient id="g7bode" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient></defs>
+  <rect width="800" height="400" rx="14" fill="url(#g7bode)"/>
+  <text x="36" y="46" fill="#7c3aed" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">RC 低通的波特图：一条折线两个规矩</text>
+  <text x="36" y="74" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">横轴按十倍频（对数）拉开，纵轴是增益 dB；实测曲线（紫）贴着理想折线（灰虚线）走</text>
+
+  <!-- 绘图区 -->
+  <rect x="70" y="100" width="660" height="240" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <!-- 横向网格：0 / -3 / -20 / -40 / -60 dB -->
+  <path d="M70 130H730M70 160H730M70 235H730M70 310H730" stroke="#e8eef2" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="62" y="135" text-anchor="end" fill="#52667a" font-size="13" font-family="monospace">0 dB</text>
+  <text x="62" y="165" text-anchor="end" fill="#b45309" font-size="13" font-family="monospace">-3 dB</text>
+  <text x="62" y="240" text-anchor="end" fill="#52667a" font-size="13" font-family="monospace">-20 dB</text>
+  <text x="62" y="315" text-anchor="end" fill="#52667a" font-size="13" font-family="monospace">-40 dB</text>
+
+  <!-- 纵向十倍频网格 -->
+  <path d="M180 100V340M360 100V340M540 100V340M720 100V340" stroke="#e8eef2" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="180" y="360" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">100 Hz</text>
+  <text x="360" y="360" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">1 kHz</text>
+  <text x="540" y="360" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">10 kHz</text>
+  <text x="720" y="360" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">100 kHz</text>
+
+  <!-- 理想折线：通带 0 dB 到 fc，再 -20 dB/dec -->
+  <path d="M70 130H360L720 310" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <!-- 实测曲线（一阶低通真实形状，fc=1kHz 处 3dB） -->
+  <path d="M70 131C180 131 280 132 330 136S352 146 360 160C420 222 540 284 720 306" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+
+  <!-- fc 标注点 -->
+  <path d="M360 160V340" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="360" cy="160" r="6" fill="#b45309"/>
+  <text x="372" y="152" fill="#b45309" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">fc 截止点 = -3 dB（输出 70.7%）</text>
+  <text x="372" y="182" fill="#7c3aed" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">相位在此处正好 -45°</text>
+
+  <!-- 斜率标注 -->
+  <text x="560" y="230" fill="#52667a" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">阻带斜率：每十倍频 -20 dB</text>
+  <text x="560" y="252" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">十倍频 = 频率 ×10 的一格</text>
+  <text x="96" y="122" fill="#0e7490" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">通带 ≈ 0 dB：原样通过</text>
+
+  <!-- 图例 -->
+  <path d="M70 385H100" stroke="#7c3aed" stroke-width="3.5"/>
+  <text x="106" y="390" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">实测增益</text>
+  <path d="M200 385H230" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="236" y="390" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">理想折线（渐近线）</text>
+  <text x="730" y="390" text-anchor="end" fill="#94a3b8" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">对应交互实验：RC 滤波器扫频仪</text>
+</svg>

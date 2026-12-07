@@ -151,23 +151,27 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段六 · 专家进阶 · 第 24 / 25 课</span>
+  <span class="meta-pill">阶段六 · 进阶全景 · 第 24 / 31 课</span>
   <span class="quick-jump"><a href="23-%E6%8C%AF%E8%8D%A1%E5%99%A8%E4%B8%8E555%E5%AE%9A%E6%97%B6%E5%99%A8.html">‹ 上一课</a><a href="25-%E5%B0%84%E9%A2%91%E4%B8%8E%E6%97%A0%E7%BA%BF%E5%9F%BA%E7%A1%80.html">下一课 ›</a></span>
 </nav>
 <h1>第 24 课：RS-485、CAN 与 USB——差分总线</h1>
-<blockquote><p><strong>阶段六 · 专家进阶</strong> ｜ 难度：★★★★☆ ｜ 预计用时：35–45 分钟</p></blockquote>
+<blockquote><p><strong>阶段六 · 进阶全景</strong> ｜ 难度：★★★★☆ ｜ 预计用时：35–45 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson24-hero.svg" alt="差分信号抗干扰"></p>
 <blockquote><p>学完这课，你能解释为什么工厂里几百米的通信线要用两根线传输同一个信号，也能理解终端电阻为什么不能省。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解差分信号如何抑制共模干扰</li><li>✅ 区分推挽、开漏、差分三种输出结构</li><li>✅ 知道 RS-485、CAN、USB 的拓扑、速率与终端要求</li><li>✅ 能为长线通信选择波特率、双绞线与匹配电阻</li></ol>
+<ol><li>✅ 理解差分信号如何用「相减」抑制共模干扰</li><li>✅ 区分推挽、开漏、差分三种输出结构</li><li>✅ 知道 RS-485、CAN、USB 的拓扑、速率与终端要求</li><li>✅ 会算共模抑制比 CMRR，判断噪声会不会把判决打翻</li><li>✅ 能为长线通信选择波特率、双绞线与匹配电阻</li></ol>
+<p>先看 hero 图：标题「<strong>差分：两根线，同一个干扰，相减抵消</strong>」，左边画着「<strong>单端：干扰直接叠加</strong>」的一根线，干扰直接改写电平，标注「<strong>幅度变了 → 可能误判</strong>」；右边是两根互补的线，「<strong>差分：共模干扰被抵消</strong>」，结论一行字「<strong>A − B 保持不变 → 判断正确</strong>」。图底给出全课的适用范围：「<strong>RS-485 / CAN / USB 都靠这一招实现远距离高速通信</strong>」——<strong>同一根导线上叠加的噪声，到了「做差」这一步就自己消失了</strong>，下面 24.1 的实验台会把这一步做成可以拖的滑块。</p>
 <hr>
 <h2>24.1 差分信号：用「差值」传递信息</h2>
 <p>单端信号以地为参考，干扰叠加在线上就会直接改变接收端判断。差分信号用两根线传输互补电压：</p>
 <div class="formula">V<sub>diff</sub> = V<sub>A</sub> - V<sub>B</sub></div>
 <p>干扰通常同时作用在两根线上（共模噪声），相减后被抵消。这就是<strong>共模抑制</strong>。</p>
+<p><strong>算例</strong>：发送端约定 A = 1.0 V、B = −1.0 V，差分 2.0 V 表示 1。现场一台变频器在双绞线上感应出 3.0 V 共模噪声——接收端量到 A = 4.0 V、B = 2.0 V，看着面目全非，但做差 4.0 − 2.0 = 2.0 V，<strong>判决纹丝不动</strong>。若换成单端（以地为参考的 1.0 V），1.0 + 3.0 = 4.0 V 直接冲过判决门限，0 被读成 1。<strong>关键在于噪声是「两根线一起挨打」，而信息藏在「两根线的差」里</strong>——一起挨打的部分相减就没了。</p>
 <table><thead><tr><th>对比</th><th>单端（UART）</th><th>差分（RS-485/CAN）</th></tr></thead><tbody><tr><td>信号线</td><td>1 根 + 地</td><td>2 根（双绞线）</td></tr><tr><td>抗干扰</td><td>弱</td><td>强</td></tr><tr><td>传输距离</td><td>几米</td><td>上百米到上千米</td></tr><tr><td>速率</td><td>低到中</td><td>中到高</td></tr><tr><td>典型应用</td><td>板内调试</td><td>工业现场、汽车</td></tr></tbody></table>
+<p><strong>算例（为什么一定要双绞）</strong>：噪声能被减掉的前提是「两根线挨打得一样重」。双绞线让 A、B 交替占据同一空间位置——上一个扭绞里 A 在左，下一个扭绞里 A 就换到右，<strong>外部磁场在两根线上感应出的电压几乎相等</strong>，做差时才能对消。如果一根直一根弯、或者两根线分开走 10 cm，感应电压就不相等了，差值里会残留一部分噪声——<strong>差分的抗扰度一半来自芯片，一半来自电缆工艺</strong>，这就是「必须用双绞线」而不是「随便找两根线」的原因。</p>
+<p>下面这台差分实验台，三根滑块分别是：注入的共模噪声 Vn（0–2.0 V）、发送端差分幅度 S（0.2–2.0 V）、单端判决阈值 T（0.1–1.5 V）。左侧两条接收线 A、B 会随噪声一起抬升，右侧给出单端与差分各自的判决结果：</p>
 <!-- 交互组件：差分信号 · 第 24 课 -->
 <div class="wgt wgt-diff" id="wg-diff">
   <div class="wgt-head"><span>交互实验：差分信号的共模抑制</span><span class="wgt-badge">加大噪声，看单端与差分谁先出错</span></div>
@@ -250,41 +254,205 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（Vn 0.4 V、S 1.0 V、T 0.5 V）</strong>：A <strong>1.40 V</strong>、B <strong>−0.60 V</strong>，单端「<strong>正确</strong>」、差分「<strong>正确</strong>」，提示「噪声低于阈值，两种接收都正确；加大噪声看单端先出错。」——A = S + Vn = 1.40 V，B = Vn − S = −0.60 V，<strong>做差正好 2.00 V，噪声被减没了</strong>。</li><li><strong>Vn 拖到 2.0</strong>：A <strong>3.00 V</strong>、B <strong>1.00 V</strong>，单端变「<strong>误判</strong>」、差分仍「<strong>正确</strong>」，橙色提示「单端已误判：噪声 2.0 V 超过阈值 0.5 V；差分仍正确。」——<strong>单端的判决只看一根线，噪声一过阈值就翻车；差分只关心两根线的差</strong>。</li><li><strong>Vn 拖到 0</strong>：A <strong>1.00 V</strong>、B <strong>−1.00 V</strong>，双双「正确」——<strong>没有噪声时两者等价</strong>，这就是板内短距用 UART 没问题的原因。</li><li><strong>S 拖到 0.2</strong>：A <strong>0.60 V</strong>、B <strong>0.20 V</strong>；<strong>S 拖到 2.0</strong>：A <strong>2.40 V</strong>、B <strong>−1.60 V</strong>——<strong>发送幅度越大，做差后的余量越足</strong>，但功耗和电磁辐射也跟着涨，所以 RS-485 把幅度定在 1.5–2.5 V 的够用区间。</li><li><strong>T 拖到 0.1</strong>（Vn 仍 0.4）：单端「<strong>误判</strong>」，提示「单端已误判：噪声 0.4 V 超过阈值 0.1 V；差分仍正确。」——<strong>阈值收得越紧越容易被噪声越过</strong>，这是「灵敏度」和「抗扰度」的经典交换。</li><li><strong>T 拖到 1.5</strong>：单端恢复「正确」——<strong>阈值放宽抗扰变强，但小信号幅度也会被挡在门外</strong>。</li><li><strong>极端角落</strong>（Vn 0、S 0.2、T 0.1）：A <strong>0.20 V</strong>、B <strong>−0.20 V</strong>，双「正确」；（Vn 2.0、S 2.0、T 1.5）：A <strong>4.00 V</strong>、B <strong>0.00 V</strong>，单端「误判」、差分「正确」，提示「单端已误判：噪声 2.0 V 超过阈值 1.5 V；差分仍正确。」——<strong>两端都无坏值，且差分在最恶劣组合下依然稳</strong>。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>差分信号抗共模干扰的根本原因是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 两根线用了双绞线</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 信息在两根线的差值里，共模噪声做差时被抵消</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 差分信号幅度更大</button></div>
+  <div class="quiz-exp">噪声同时叠加到 A、B 两根线上，做差时 Vn − Vn = 0，剩下纯信号差值。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>RS-485 电缆两端常接？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 4.7 kΩ 上拉</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 120 Ω 终端电阻</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电解电容</button></div>
+  <div class="quiz-exp">差分对特征阻抗约 120 Ω，末端匹配抑制反射。</div>
+</div>
 <hr>
 <h2>24.2 三种输出结构</h2>
 <table><thead><tr><th>结构</th><th>特点</th><th>用途</th></tr></thead><tbody><tr><td><strong>推挽 Push-Pull</strong></td><td>上管拉高、下管拉低，边沿快、驱动强</td><td>SPI、GPIO、时钟输出</td></tr><tr><td><strong>开漏 Open-Drain</strong></td><td>只能拉低，靠上拉电阻拉高</td><td>I²C、中断线、电平转换</td></tr><tr><td><strong>差分 Differential</strong></td><td>两根线互补驱动，抗共模干扰</td><td>RS-485、CAN、USB、以太网</td></tr></tbody></table>
+<p><strong>算例（怎么选）</strong>：芯片要和 5 V 单片机说话而自己是 3.3 V——开漏 + 上拉到 5 V，线与逻辑天然解决电平转换；要驱动一根 30 cm 的 SPI 走线给 Flash——推挽，边沿陡、速度快；要穿过 200 m 电缆从一个车间到另一个车间——差分，<strong>距离一过 10 m，差分基本是唯一选项</strong>。判断口诀：<strong>板内用推挽，多机共享用开漏，出了板子用差分</strong>。</p>
+<p><strong>算例（开漏的「线与」妙在哪）</strong>：两条开漏中断线都接同一个上拉——只要任何一颗芯片把线拉低，整条线就是低，<strong>天然实现「任一事件都触发」的或逻辑</strong>，不需要额外门电路；而且两颗芯片不会打架（都只会拉低，没有对推）。SPI 的推挽则相反：两颗芯片同时驱动一根线会短路，所以片选必须保证任一时刻只有一个从机被选中——<strong>开漏允许多个「拉低者」共存，推挽只许一个司机</strong>，这正是 I²C 能多机而 SPI 要片选的底层原因。</p>
 <blockquote><p><strong>回收伏笔</strong>：第 15 课讲 I²C 为什么必须上拉，答案就是「开漏输出只能拉低」。第 10 课讲 MOSFET 栅极下拉，也是为了防止浮空——这些都是同一类「谁把线拉到高电平」的问题。</p></blockquote>
 <hr>
 <h2>24.3 RS-485：工业现场的老将</h2>
 <table><thead><tr><th>特性</th><th>参数</th></tr></thead><tbody><tr><td>拓扑</td><td>总线型，最多 32 个标准负载（可扩展到 256+）</td></tr><tr><td>距离</td><td>1200 m @ 100 kbps 量级；速率越高距离越短</td></tr><tr><td>速率</td><td>最高约 10 Mbps（短距离）</td></tr><tr><td>信号</td><td>差分 A/B，接收器阈值 ±200 mV</td></tr><tr><td>终端</td><td>总线两端各接一个 120 Ω 电阻匹配双绞线特性阻抗</td></tr><tr><td>偏置</td><td>空闲时加偏置电阻，保证 A−B 不落在不确定区</td></tr></tbody></table>
 <p><strong>关键细节</strong>：终端电阻只在<strong>总线两端</strong>接，中间节点不要接。多点接终端会让总线阻抗过低，驱动器过载。</p>
+<p><strong>算例（现场量一遍）</strong>：断电后用万用表量总线 A、B 两端——两个 120 Ω 终端并联，读数应约 <strong>60 Ω</strong>。读到 120 Ω 说明只接了一端（反射必然出现），读到 40 Ω 说明中间节点多接了一个（驱动器过载），读到开路说明一个都没接。<strong>一根表笔量出接线对错</strong>，这招在排查「距离一长就误码」时十有八九直接破案。</p>
+<p><strong>算例（距离与速率怎么配）</strong>：电磁波在双绞线里跑约 0.67 倍光速，即 5 ns/m——1200 m 单程 6 µs。100 kbps 的 bit 宽 10 µs，<strong>6 µs 装得下，所以 1200 m 能跑</strong>；同样的线跑 10 Mbps，bit 宽只有 100 ns，只够信号走 20 m，线一长必然误码。<strong>经验公式：速率 × 距离 ≈ 常数</strong>，100 kbps 对 1200 m、10 Mbps 对 10 m 量级都符合这条双曲线。</p>
+<p><strong>算例（偏置电阻怎么算）</strong>：总线空闲时所有驱动器都释放，A−B 漂在 0 V 附近，正好落在接收器 ±200 mV 的不确定区，谁碰一下线就当数据收。解决办法是给总线加「失效保护偏置」：上拉 A、下拉 B，比如 3.3 V 电源经 270 Ω 拉 A、270 Ω 拉 B，总线两端 120 Ω 终端并联成 60 Ω，回路总阻 270+60+270 = 600 Ω，电流 5.5 mA，A−B 压差 5.5 mA × 60 Ω ≈ <strong>330 mV</strong>——<strong>刚好压过 200 mV 门限</strong>。偏置太弱压不过门限，太强又会加重驱动器负担，<strong>算的就是这一百多毫伏的余量</strong>。</p>
 <hr>
 <h2>24.4 CAN：汽车与工业的事件驱动总线</h2>
 <p>CAN 同样是差分总线，但协议比 RS-485 复杂得多：</p>
 <ul><li><strong>多主 arbitration</strong>：多个节点可同时发送，按标识符优先级无损仲裁</li><li><strong>消息 ID 而非地址</strong>：节点订阅感兴趣的 ID，扩展性好</li><li><strong>差分电平</strong>：CANH−CANL 约 2 V（显性 0）或 0 V（隐性 1）</li><li><strong>终端电阻</strong>：两端各 120 Ω</li><li><strong>速率</strong>：经典 CAN 最高 1 Mbps，CAN FD 可达 5 Mbps</li></ul>
 <p>CAN 的强项是<strong>可靠</strong>：硬件 CRC、自动重传、错误计数与节点离线保护。汽车里发动机、ABS、仪表都挂在 CAN 总线上。</p>
+<p><strong>算例（仲裁为什么不会撞车）</strong>：两节点同时发 ID，A 发 0x108（二进制 0001 0000 1000）、B 发 0x110（0001 0001 0000）。第 5 个 bit 上 A 是 0（显性）、B 是 1（隐性），而 CAN 的显性压过隐性——B 读回的和自己发的不一致，立刻退出发送转为接收；A 毫无察觉继续发完。<strong>ID 数值越小优先级越高</strong>，这是「按位线与」的物理特性直接白送的仲裁规则，全程不丢一帧。加上错误计数器（发送错 16 次进错误被动、再错进离线），坏节点自动退出总线，不至于拖垮全车——<strong>可靠性是拿状态机换来的，不是运气</strong>。</p>
 <hr>
 <h2>24.5 USB：复杂的通用总线</h2>
 <p>USB 也用差分线（D+ / D−），但协议栈远复杂于 RS-485/CAN：</p>
 <table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>物理层</td><td>差分收发、NRZI 编码、上拉电阻标识速度</td></tr><tr><td>链路层</td><td>包、令牌、握手、CRC</td></tr><tr><td>协议层</td><td>端点、传输类型（控制/批量/中断/同步）</td></tr><tr><td>设备层</td><td>设备类（HID、CDC、MSC 等）</td></tr></tbody></table>
 <p>USB 2.0 Full-Speed 12 Mbps、High-Speed 480 Mbps；USB 3.x 又增加了独立的超高速差分对。做 USB 设备通常用芯片内置 USB 控制器，不自己手写协议。</p>
+<p><strong>算例（四种传输类型各干什么）</strong>：键盘每次 8 字节、1 ms 上报一次——用<strong>中断传输</strong>，主机定期轮询、保证低延迟；U 盘拷 4 GB——用<strong>批量传输</strong>，不赶时间但要吞吐，总线空闲时全给它；摄像头 720p 视频——用<strong>同步传输</strong>，宁可丢包不重传，卡一下比花屏难受；枚举和配置——用<strong>控制传输</strong>，最可靠的一等公民。<strong>同样是差分对，走什么「货」决定用哪条规则</strong>：RS-485 是「谁抢到谁发」的裸总线，USB 则是主机独裁的调度系统——<strong>主机说轮到你，你才能出声</strong>，这也是 USB 永远不会像 CAN 那样靠优先级打架的原因。</p>
+<p><strong>算例（枚举那一下发生了什么）</strong>：设备上电后，全速设备把 D+ 通过 1.5 kΩ 上拉到 3.3 V，主机看到 D+ 变高就知道「来了一台全速设备」，随后复位、读描述符、分配地址——<strong>速度是靠「哪根线被上拉」识别的</strong>，这也解释了常见坑表里「USB 枚举失败先查 D+ 上拉」。至于 480 Mbps 的 NRZI 编码靠「插 0」保持时钟同步（连续 6 个 1 后强制插 0），这套机制已经复杂到必须用硬件状态机，<strong>软件模拟在 USB 上没有生存空间</strong>。</p>
 <hr>
-<h2>24.6 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>长线通信误码</td><td>没接终端电阻或阻抗不匹配</td><td>两端各接 120 Ω，用双绞线</td></tr><tr><td>总线空闲时乱码</td><td>差分电压落在不确定区</td><td>加偏置电阻，确保空闲电平</td></tr><tr><td>中间节点接了终端电阻</td><td>总线阻抗过低</td><td>只在最远两端接</td></tr><tr><td>RS-485 收发器烧毁</td><td>节点地电位差过大</td><td>用隔离收发器或加保护</td></tr><tr><td>CAN 总线全体报错</td><td>终端缺失或波特率不匹配</td><td>测两端电阻约 60 Ω，核对波特率</td></tr><tr><td>USB 设备枚举失败</td><td>上拉电阻/描述符/供电问题</td><td>查 D+ 上拉、5 V 供电与描述符</td></tr></tbody></table>
+<p><img src="assets/lesson24-term.svg" alt="差分与终端"></p>
+<p>先看中插图：标题「<strong>差分总线：两头各一个 120 Ω，中间一个都不许接</strong>」，副标题「<strong>上面是总线拓扑与终端接法，下面是共模噪声如何在相减中被抵消</strong>」。上框「<strong>RS-485 总线拓扑（A / B 双绞线）</strong>」画了绿色 A 线、紫色 B 线，两端各一个红色 <strong>120 Ω</strong> 方块标着「<strong>左端终端</strong>」「右端终端」，中间挂三个节点「<strong>节点1 MCU</strong>」「<strong>节点2 传感器</strong>」「<strong>节点3 HMI</strong>」，配文「<strong>中间节点：只挂不接终端</strong>」「两端之间最多 1200 m」。左下框「<strong>共模噪声：两根线一起挨打</strong>」画红色箭头 <strong>Vn（马达/继电器）</strong> 同时打进两根线，线上标「A + Vn」「B + Vn」；右下框「<strong>接收端相减：Vn − Vn = 0</strong>」给出算式「<strong>(A + Vn) − (B + Vn) = A − B</strong>」「Vdiff 保持不变 → 判决正确」，底下一行小字提醒「<strong>前提是 Vn 没大到把接收器推翻</strong>」。图底收束：「<strong>一句收束：终端电阻吃掉反射，差分相减吃掉噪声——两件事缺一不可</strong>」。</p>
+<p><strong>「没大到推翻」这半句由下面这台实验台量化</strong>：它把 CMRR（共模抑制比）做成滑块——差分放大器不是理想减法器，两臂的电阻总有一点失配，共模噪声会漏一点变成差模误差，<strong>CMRR 就是「漏得有多厉害」的指标</strong>：</p>
+<!-- 交互组件：共模抑制比 CMRR · 第 24 课 -->
+<div class="wgt wgt-cmrr-noise" id="wg-cmrrnoise">
+  <div class="wgt-head"><span>交互实验：共模抑制比 CMRR</span><span class="wgt-badge">同样噪声，换颗芯片差多少倍</span></div>
+  <div class="wgt-body">
+    <div class="wgcm-grid">
+      <div class="wgcm-ctrl">
+        <label>共模噪声幅度 Vn = <b id="xcmrrnoise-vn">500</b> mV<input type="range" id="xcmrrnoise-ain" min="0" max="2000" step="10" value="500"></label>
+        <label>放大器 CMRR = <b id="xcmrrnoise-cmrr">60</b> dB<input type="range" id="xcmrrnoise-bin" min="20" max="120" step="1" value="60"></label>
+        <div class="wgcm-read">
+          <div><span>抑制倍数</span><b id="xcmrrnoise-gain">1000×</b></div>
+          <div><span>等效误差</span><b id="xcmrrnoise-err">0.50 mV</b></div>
+          <div><span>误差占比</span><b id="xcmrrnoise-pct">0.50 %</b></div>
+          <div><span>状态</span><b id="xcmrrnoise-st">安全</b></div>
+        </div>
+        <div id="xcmrrnoise-note" class="wgcm-note">CMRR 60 dB 抑制 1000 倍：500 mV 共模噪声只剩 0.50 mV（信号 100 mV 的 0.50 %），判决安全。</div>
+        <button type="button" id="xcmrrnoise-reset">重置</button>
+      </div>
+      <div class="wgcm-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="共模误差随噪声幅度变化曲线">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <path d="M46 15V138M46 138H312" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="46" y1="44" x2="312" y2="44" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="46" y1="66" x2="312" y2="66" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="50" y="40" fill="#be123c" font-size="10">50 mV（危险）</text>
+          <text x="50" y="62" fill="#b45309" font-size="10">10 mV（告警）</text>
+          <path id="xcmrrnoise-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <circle id="xcmrrnoise-dot" cx="46" cy="138" r="5" fill="#0f766e"/>
+          <text x="46" y="156" fill="#64748b" font-size="10">0</text>
+          <text x="286" y="156" fill="#64748b" font-size="10">2000 mV</text>
+          <text x="12" y="30" fill="#64748b" font-size="10">误差</text>
+          <text x="12" y="46" fill="#64748b" font-size="10">(对数)</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">误差 = Vn / 10^(CMRR/20)。差分信号固定 100 mV：误差 &gt; 10 mV 告警、&gt; 50 mV 危险。RS-485 接收器典型 CMRR ≥ 70 dB。</p>
+  </div>
+</div>
+<style>
+.wgcm-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgcm-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgcm-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgcm-ctrl b{color:#475569}
+.wgcm-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgcm-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgcm-read span{display:block;color:#66748a}
+.wgcm-read b{color:#b45309;font-family:Consolas,monospace}
+.wgcm-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgcm-note.warn{background:#fff4e5;color:#b45309}
+.wgcm-note.bad{background:#fdecef;color:#be123c}
+.wgcm-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xcmrrnoise-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgcm-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-cmrrnoise");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var ain=document.getElementById("xcmrrnoise-ain"),bin=document.getElementById("xcmrrnoise-bin");
+  var lvn=document.getElementById("xcmrrnoise-vn"),lcm=document.getElementById("xcmrrnoise-cmrr");
+  var lgain=document.getElementById("xcmrrnoise-gain"),lerr=document.getElementById("xcmrrnoise-err");
+  var lpct=document.getElementById("xcmrrnoise-pct"),st=document.getElementById("xcmrrnoise-st");
+  var note=document.getElementById("xcmrrnoise-note");
+  var curve=document.getElementById("xcmrrnoise-curve"),dot=document.getElementById("xcmrrnoise-dot");
+  var reset=document.getElementById("xcmrrnoise-reset");
+  var VS=100; // 差分信号幅度 mV
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function disp(e){
+    if(e<=0)return "0";
+    if(e>=10)return e.toFixed(1);
+    if(e>=1)return e.toFixed(2);
+    if(e>=0.01)return e.toFixed(3);
+    return e.toExponential(1);
+  }
+  /* y 映射：log10(err) 从 -6..2.5 → 138..20 */
+  function mapY(e){
+    var l=Math.log(Math.max(e,1e-9))/Math.LN10;
+    if(l<-6)l=-6; if(l>2.5)l=2.5;
+    return 138-((l+6)/8.5)*118;
+  }
+  function pathFor(gain){
+    var d="";
+    for(var i=0;i<=20;i++){
+      var vn=i*100;
+      var err=vn/gain;
+      var x=46+(vn/2000)*266;
+      d+=(i===0?"M":"L")+x.toFixed(1)+" "+mapY(err).toFixed(1)+" ";
+    }
+    return d;
+  }
+  function upd(){
+    var vn=num(ain,500),db=num(bin,60);
+    if(vn<0)vn=0;if(vn>2000)vn=2000;
+    if(db<20)db=20;if(db>120)db=120;
+    var gain=Math.pow(10,db/20);
+    var err=vn/gain;
+    var pct=err/VS*100;
+    lvn.textContent=String(Math.round(vn));
+    lcm.textContent=String(Math.round(db));
+    lgain.textContent=(gain>=100?Math.round(gain):gain.toFixed(gain<10?1:0))+"×";
+    lerr.textContent=disp(err)+" mV";
+    lpct.textContent=disp(pct)+" %";
+    curve.setAttribute("d",pathFor(gain));
+    dot.setAttribute("cx",(46+(vn/2000)*266).toFixed(1));
+    dot.setAttribute("cy",mapY(err).toFixed(1));
+    var base="CMRR "+Math.round(db)+" dB 抑制 "+(gain>=100?Math.round(gain):gain.toFixed(gain<10?1:0))+" 倍："+Math.round(vn)+" mV 共模噪声只剩 "+disp(err)+" mV（信号 100 mV 的 "+disp(pct)+" %）";
+    if(err>50){
+      st.textContent="危险";
+      note.className="wgcm-note bad";
+      note.textContent=base+"，超过信号一半——接收端会误判，必须提高 CMRR 或压低共模噪声。";
+      dot.setAttribute("fill","#be123c");
+    }else if(err>10){
+      st.textContent="裕量偏小";
+      note.className="wgcm-note warn";
+      note.textContent=base+"，裕量偏小：布局和电源纹波要再收一收。";
+      dot.setAttribute("fill","#b45309");
+    }else{
+      st.textContent="安全";
+      note.className="wgcm-note";
+      note.textContent=base+"，判决安全。";
+      dot.setAttribute("fill","#0f766e");
+    }
+  }
+  ain.addEventListener("input",upd);bin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){ain.value="500";bin.value="60";upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（Vn 500 mV、CMRR 60 dB）</strong>：抑制倍数 <strong>1000×</strong>、等效误差 <strong>0.500 mV</strong>、误差占比 <strong>0.500 %</strong>、状态「<strong>安全</strong>」，绿色提示「CMRR 60 dB 抑制 1000 倍：500 mV 共模噪声只剩 0.500 mV（信号 100 mV 的 0.500 %），判决安全。」——<strong>误差 = Vn ÷ 10^(CMRR/20) = 500 ÷ 1000</strong>，分母的 1000 就是 60 dB 的含义。</li><li><strong>CMRR 拖到 20</strong>：抑制 <strong>10×</strong>、误差 <strong>50.0 mV</strong>、占比 <strong>50.0 %</strong>、状态「<strong>裕量偏小</strong>」，橙色提示「CMRR 20 dB 抑制 10 倍：500 mV 共模噪声只剩 50.0 mV（信号 100 mV 的 50.0 %），裕量偏小：布局和电源纹波要再收一收。」——<strong>20 dB 只有 10 倍，一半的信号余量被噪声吃掉</strong>。</li><li><strong>CMRR 拖到 120</strong>：抑制 <strong>1000000×</strong>、误差 <strong>5.0e-4 mV</strong>、状态「安全」，绿色提示「CMRR 120 dB 抑制 1000000 倍：500 mV 共模噪声只剩 5.0e-4 mV（信号 100 mV 的 5.0e-4 %），判决安全。」——<strong>120 dB 是一百万倍，500 mV 噪声只剩半微伏</strong>，这是仪表级放大器的水平。</li><li><strong>Vn 拖到 2000、CMRR 拖到 40</strong>：抑制 <strong>100×</strong>、误差 <strong>20.0 mV</strong>、占比 <strong>20.0 %</strong>、状态「裕量偏小」——<strong>40 dB 只有 100 倍，2 V 噪声漏出 20 mV</strong>，已经吃掉五分之一的信号余量。</li><li><strong>Vn 拖到 2000、CMRR 拖到 20</strong>：误差 <strong>200.0 mV</strong>、占比 <strong>200.0 %</strong>、状态「<strong>危险</strong>」，红色提示「CMRR 20 dB 抑制 10 倍：2000 mV 共模噪声只剩 200.0 mV（信号 100 mV 的 200.0 %），超过信号一半——接收端会误判，必须提高 CMRR 或压低共模噪声。」——<strong>误差比信号还大，判决彻底翻车</strong>。</li><li><strong>Vn 拖到 1000</strong>（CMRR 20）：误差 <strong>100.0 mV</strong>、<strong>100.0 %</strong>、仍「危险」；<strong>Vn 拖到 300</strong>：<strong>30.0 mV</strong>、<strong>30.0 %</strong>、「裕量偏小」；<strong>Vn 拖到 110</strong>：<strong>11.0 mV</strong>、<strong>11.0 %</strong>、「裕量偏小」——<strong>临界点就在 Vn = 10 mV × 倍数附近</strong>，10% 是告警线、50% 是危险线。</li><li><strong>CMRR 拖到 70、Vn 2000</strong>：抑制 <strong>3162×</strong>、误差 <strong>0.632 mV</strong>、占比 <strong>0.632 %</strong>、「安全」，绿色提示「CMRR 70 dB 抑制 3162 倍：2000 mV 共模噪声只剩 0.632 mV（信号 100 mV 的 0.632 %），判决安全。」——<strong>RS-485 收发器典型 70 dB，就算 2 V 共模噪声也只漏 0.63 mV</strong>，这正是差分在变频器旁边还能跑的原因。</li><li><strong>极端角落</strong>（Vn 0、CMRR 20）：误差 <strong>0 mV</strong>、「安全」；（Vn 2000、CMRR 120）：<strong>2.0e-3 mV</strong>、「安全」——两端都无坏值。</li><li><strong>点「重置」</strong>：回到 500 mV / 60 dB 的基准。</li></ul>
 <div class="quiz" data-answer="2">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>RS-485 总线两端各接一个 120 Ω 终端电阻，用万用表在总线两端测得的等效电阻大约是多少？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 120 Ω</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 240 Ω</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 60 Ω</button></div>
-  <div class="quiz-exp">两个 120 Ω 并联，等效约 60 Ω。这也是现场检查终端是否正确接法的常用方法。</div>
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>CMRR = 60 dB 的放大器，对 500 mV 共模噪声的等效差模误差是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 500 mV</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 5 mV</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 0.5 mV</button></div>
+  <div class="quiz-exp">60 dB 对应 10^(60/20) = 1000 倍抑制，500 mV ÷ 1000 = 0.5 mV。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>万用表在 RS-485 总线两端测得约 60 Ω，说明什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 只接了一个终端</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 两端各 120 Ω 终端正常并联</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 总线短路</button></div>
+  <div class="quiz-exp">两个 120 Ω 并联得 60 Ω，说明两端终端都正确接上；120 Ω 是只接一端，开路是一个都没接。</div>
 </div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>差分信号</strong>用 <span class="math">V<sub>A</sub>-V<sub>B</sub></span> 传递信息，共模干扰被相减抵消。</li><li>输出结构分<strong>推挽、开漏、差分</strong>三类，各自对应不同总线。</li><li><strong>RS-485</strong> 总线型、远距离、两端 120 Ω 终端；<strong>CAN</strong> 多主仲裁、消息 ID、高可靠。</li><li><strong>USB</strong> 是分层协议栈，实际项目优先用带 USB 控制器的芯片。</li></ul>
+<ul><li><strong>差分信号</strong>用 <span class="math">V<sub>A</sub>-V<sub>B</sub></span> 传递信息，共模干扰被相减抵消；CMRR 量化「漏多少」。</li><li>输出结构分<strong>推挽、开漏、差分</strong>三类：板内推挽、共享开漏、出板差分。</li><li><strong>RS-485</strong> 总线型、远距离、两端 120 Ω 终端、量出 60 Ω 才算接对。</li><li><strong>CAN</strong> 多主仲裁、消息 ID、显性压隐性、高可靠；<strong>USB</strong> 是分层协议栈，优先用带控制器的芯片。</li><li>长线三件套：<strong>双绞线 + 终端电阻 + 合适的波特率</strong>，缺一样就出怪毛病。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>对照读数</strong>：在差分实验台固定 S 1.0 V、T 0.5 V，把 Vn 从 0 拖到 2.0 V，记下单端第一次变「误判」的 Vn（超过 0.5 V 的第一个点），再回答：为什么差分的判决结果从头到尾没变过？（提示：做差时 Vn 被减掉了，与幅度无关。）</li><li><strong>操作</strong>：现场排查一条 300 m 的 RS-485 线——断电量 A、B 得 120 Ω（只接一端）、上电误码，补上另一端后量得 60 Ω、通信恢复；再用 CMRR 实验台算算：若共模噪声 1 V、收发器 CMRR 70 dB，漏出来的误差是多少（约 0.32 mV，远小于 200 mV 阈值，安全）。</li><li><strong>伏笔</strong>：总线讲完了，但信号跑得越快，导线就越不能当成「理想连线」——第 25 课进入射频：波长、天线、传输线与链路预算，看看第 20 课的阻抗概念怎么在天线上实战。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能解释差分信号如何抑制共模干扰</li><li class="task-item"><input type="checkbox" class="task-cb"> 能区分推挽、开漏、差分三种输出</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 RS-485 的终端电阻接法与测量方法</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 CAN 相比 RS-485 的两个优势</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里注入噪声，比较单端与差分的差别</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能解释差分信号如何抑制共模干扰，并手算一个做差的例子</li><li class="task-item"><input type="checkbox" class="task-cb"> 能区分推挽、开漏、差分三种输出并各举一个总线</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 RS-485 终端电阻的接法与 60 Ω 现场测量法</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 CAN 相比 RS-485 的两个优势与仲裁规则</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 CMRR 算出共模噪声漏成的误差并判断状态</li><li class="task-item"><input type="checkbox" class="task-cb"> 在两台实验台里复现单端误判与三档 CMRR 状态的关键读数</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>长线通信误码</td><td>没接终端电阻或阻抗不匹配</td><td>两端各接 120 Ω，用双绞线</td></tr><tr><td>总线空闲时乱码</td><td>差分电压落在不确定区</td><td>加偏置电阻，确保空闲电平</td></tr><tr><td>中间节点接了终端电阻</td><td>总线阻抗过低</td><td>只在最远两端接</td></tr><tr><td>RS-485 收发器烧毁</td><td>节点地电位差过大</td><td>用隔离收发器或加保护</td></tr><tr><td>CAN 总线全体报错</td><td>终端缺失或波特率不匹配</td><td>测两端电阻约 60 Ω，核对波特率</td></tr><tr><td>USB 设备枚举失败</td><td>上拉电阻/描述符/供电问题</td><td>查 D+ 上拉、5 V 供电与描述符</td></tr><tr><td>变频器旁传感器数据乱跳</td><td>共模噪声超过 CMRR 余量</td><td>换高 CMRR 器件、缩短双绞线、加磁环</td></tr></tbody></table>
+<p>前四条是「接线对不对」，第五、六条是「协议参数对不对」，最后一条是「噪声够不够小」——<strong>现场排查按这个顺序走，先物理层后协议层</strong>，能省掉一半的返工。</p>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>信号跑得越快，导线就越不能当成「理想连线」。最后一课进入射频：波长、天线、传输线与链路预算——看看无线信号是怎么从芯片飞到空中的。</p>
+<p>信号跑得越快，导线就越不能当成「理想连线」。下一课进入射频：波长、天线、传输线与链路预算——看看无线信号是怎么从芯片飞到空中的。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

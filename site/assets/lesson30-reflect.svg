@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="四种端接策略读数对照与三类失败模式">
+  <defs>
+    <linearGradient id="gb30" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f4fd"/><stop offset="1" stop-color="#fdf8f1"/>
+    </linearGradient>
+    <marker id="arr30b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#gb30)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">端接收得干净，台阶才听话</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边四种端接的实测读数，右边是三种最常见的翻车现场</text>
+
+  <!-- 左：四种端接对照 -->
+  <rect x="40" y="92" width="400" height="254" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="58" y="118" fill="#7c3aed" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">四种端接，四张成绩单</text>
+  <text x="58" y="142" fill="#66748a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">策略</text>
+  <text x="210" y="142" fill="#66748a" font-size="11" font-family="Consolas, monospace">首达</text>
+  <text x="278" y="142" fill="#66748a" font-size="11" font-family="Consolas, monospace">过冲</text>
+  <text x="344" y="142" fill="#66748a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">判定</text>
+  <line x1="58" y1="150" x2="424" y2="150" stroke="#e8e2d6" stroke-width="1.5"/>
+  <text x="58" y="174" fill="#be123c" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">不端接</text>
+  <text x="210" y="174" fill="#475569" font-size="12" font-family="Consolas, monospace">2.00</text>
+  <text x="278" y="174" fill="#be123c" font-size="12" font-family="Consolas, monospace">+100.0%</text>
+  <text x="344" y="174" fill="#be123c" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">严重失配</text>
+  <line x1="58" y1="184" x2="424" y2="184" stroke="#f1efe9" stroke-width="1"/>
+  <text x="58" y="206" fill="#b45309" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">串阻 50 Ω</text>
+  <text x="210" y="206" fill="#475569" font-size="12" font-family="Consolas, monospace">1.00</text>
+  <text x="278" y="206" fill="#0f766e" font-size="12" font-family="Consolas, monospace">+0.0%</text>
+  <text x="344" y="206" fill="#0f766e" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">匹配良好</text>
+  <line x1="58" y1="216" x2="424" y2="216" stroke="#f1efe9" stroke-width="1"/>
+  <text x="58" y="238" fill="#0f766e" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">并阻 50 Ω</text>
+  <text x="210" y="238" fill="#475569" font-size="12" font-family="Consolas, monospace">1.00</text>
+  <text x="278" y="238" fill="#0f766e" font-size="12" font-family="Consolas, monospace">+0.0%</text>
+  <text x="344" y="238" fill="#0f766e" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">匹配良好</text>
+  <line x1="58" y1="248" x2="424" y2="248" stroke="#f1efe9" stroke-width="1"/>
+  <text x="58" y="270" fill="#0f766e" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">戴维南 50 Ω</text>
+  <text x="210" y="270" fill="#475569" font-size="12" font-family="Consolas, monospace">1.00</text>
+  <text x="278" y="270" fill="#0f766e" font-size="12" font-family="Consolas, monospace">+0.0%</text>
+  <text x="344" y="270" fill="#0f766e" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">匹配良好</text>
+  <line x1="58" y1="282" x2="424" y2="282" stroke="#e8e2d6" stroke-width="1.5"/>
+  <text x="58" y="304" fill="#475569" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">串阻 25 Ω（偏小）</text>
+  <text x="210" y="304" fill="#475569" font-size="12" font-family="Consolas, monospace">1.33</text>
+  <text x="278" y="304" fill="#b45309" font-size="12" font-family="Consolas, monospace">+33.3%</text>
+  <text x="344" y="304" fill="#b45309" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">失配</text>
+  <text x="58" y="330" fill="#64748b" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">残余反射 = ΓL·Γs：两端只要有一个不闭嘴，台阶就继续弹</text>
+
+  <!-- 右：失败模式 -->
+  <rect x="460" y="92" width="300" height="254" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="478" y="118" fill="#be123c" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">三类翻车现场</text>
+  <rect x="476" y="132" width="268" height="66" rx="8" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="488" y="152" fill="#be123c" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">① 振铃吃掉时序</text>
+  <text x="488" y="172" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">过冲反复弹 → 建立时间被占，采样</text>
+  <text x="488" y="189" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">点踩在振铃上，误码就是这么来的</text>
+  <rect x="476" y="206" width="268" height="66" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="488" y="226" fill="#b45309" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">② 端接值选偏</text>
+  <text x="488" y="246" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">25 Ω → 首达 1.33（+33.3%）；</text>
+  <text x="488" y="263" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">100 Ω → 首达 0.67（−33.3%）</text>
+  <rect x="476" y="280" width="268" height="56" rx="8" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="488" y="300" fill="#0f766e" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">③ 只在仿真里匹配</text>
+  <text x="488" y="320" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">过孔、连接器、 stub 都是新的 Z0 突变</text>
+
+  <text x="36" y="368" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：源端端接省电、远端端接干净——先问「谁在反射」，再选端接</text>
+</svg>

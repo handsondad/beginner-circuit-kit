@@ -11,6 +11,7 @@
         <div class="wg-ohm-formula">I = V ÷ R = <span id="wg-ohm-vf">6.0</span> ÷ <span id="wg-ohm-rf">220</span> = <b id="wg-ohm-i">27.3</b> mA</div>
         <div class="wg-ohm-stats"><span>电阻功率 P = V × I<br><b id="wg-ohm-p">164</b> mW</span><span>LED 状态<br><b id="wg-ohm-ledtxt">过亮</b></span></div>
         <div id="wg-ohm-note" class="wg-ohm-note">电流超过 LED 的 20 mA 上限，会烧毁。</div>
+        <button type="button" id="wg-ohm-reset">重置</button>
       </div>
       <div class="wg-ohm-right">
         <svg viewBox="0 0 300 155" width="100%" role="img" aria-label="电池电阻 LED 串联电路">
@@ -78,7 +79,10 @@
     sv.textContent = V.toFixed(1); sr.textContent = Math.round(R);
     lt.textContent = I < 0.5 ? '熄灭' : (I <= 20 ? '正常发光' : '严重过流');
     note.className = 'wg-ohm-note';
-    if (I < 0.5) note.textContent = '电流太小，LED 几乎不亮。';
+    if (I < 0.5) {
+      note.classList.add('warn');
+      note.textContent = '电流 ' + I.toFixed(1) + ' mA 太小（低于 0.5 mA），LED 几乎不亮。';
+    }
     else if (I <= 20) {
       note.textContent = '安全区：电流 ' + I.toFixed(1) + ' mA，LED 可正常发光。';
       lamp.setAttribute('fill', '#fbbf24'); lamp.setAttribute('stroke', '#d97706');
@@ -111,7 +115,14 @@
     }
     requestAnimationFrame(frame);
   }
+  var btn = document.getElementById('wg-ohm-reset');
+  function reset() {
+    vin.value = '6';
+    rin.value = '220';
+    update();
+  }
   vin.addEventListener('input', update); rin.addEventListener('input', update);
+  if (btn) btn.addEventListener('click', reset);
   update(); requestAnimationFrame(frame);
 })();
 </script>

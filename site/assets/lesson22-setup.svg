@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="建立保持时间窗口与计数器链进位图解">
+  <defs>
+    <linearGradient id="glesson22st" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr22c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr22r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson22st)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">时序窗口与计数进位：快照的代价，数数的链条</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是 D 采样必须避开的危险窗口，右边是 4 级二进制计数器的进位传播</text>
+
+  <!-- 左：建立保持窗口 -->
+  <rect x="40" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#be123c" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">D 采样：边沿前后的危险窗口</text>
+  <line x1="60" y1="250" x2="360" y2="250" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr22c)"/>
+  <text x="336" y="268" fill="#64748b" font-size="11">时间 t →</text>
+  <!-- CLK 边沿 -->
+  <path d="M60 200 H170 L170 160 L250 160 L250 200 H360" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <line x1="210" y1="130" x2="210" y2="270" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="216" y="146" fill="#0f766e" font-size="12" font-weight="600">CLK ↑</text>
+  <!-- 窗口 -->
+  <rect x="160" y="212" width="100" height="26" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="164" y="230" fill="#be123c" font-size="11" font-weight="600">违例窗口：tsu + th</text>
+  <line x1="160" y1="250" x2="160" y2="238" stroke="#be123c" stroke-width="1.5"/>
+  <line x1="260" y1="250" x2="260" y2="238" stroke="#be123c" stroke-width="1.5"/>
+  <text x="150" y="288" fill="#64748b" font-size="11">tsu = 5 ns</text>
+  <text x="262" y="288" fill="#64748b" font-size="11">th = 2 ns</text>
+  <!-- 数据线 -->
+  <path d="M60 310 H180 L200 300 L230 310 H360" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="66" y="304" fill="#b45309" font-size="11" font-weight="600">D 在窗口内跳变 → Q = X（亚稳态）</text>
+  <text x="60" y="150" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">数据只许在窗口之外改：|Δt| ≥ tsu 才采得稳</text>
+
+  <!-- 右：计数器进位链 -->
+  <rect x="420" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">4 级计数器：进位一级级传下去</text>
+  <g font-family="Consolas, monospace">
+    <rect x="450" y="150" width="60" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="480" y="170" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600">÷16</text>
+    <text x="480" y="186" text-anchor="middle" font-size="10" fill="#64748b">Q4 8bit</text>
+    <rect x="530" y="150" width="60" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="560" y="170" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600">÷16</text>
+    <text x="560" y="186" text-anchor="middle" font-size="10" fill="#64748b">Q3</text>
+    <rect x="610" y="150" width="60" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="640" y="170" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600">÷16</text>
+    <text x="640" y="186" text-anchor="middle" font-size="10" fill="#64748b">Q2</text>
+    <rect x="690" y="150" width="60" height="44" rx="6" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+    <text x="720" y="170" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="600">÷16</text>
+    <text x="720" y="186" text-anchor="middle" font-size="10" fill="#64748b">Q1 低位</text>
+    <line x1="510" y1="172" x2="530" y2="172" stroke="#b45309" stroke-width="2" marker-end="url(#arr22r)"/>
+    <line x1="590" y1="172" x2="610" y2="172" stroke="#b45309" stroke-width="2" marker-end="url(#arr22r)"/>
+    <line x1="670" y1="172" x2="690" y2="172" stroke="#b45309" stroke-width="2" marker-end="url(#arr22r)"/>
+    <text x="520" y="144" fill="#b45309" font-size="10">carry</text>
+    <text x="600" y="144" fill="#b45309" font-size="10">carry</text>
+    <text x="680" y="144" fill="#b45309" font-size="10">carry</text>
+    <path d="M450 220 H750" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="450" y="240" fill="#475569" font-size="11">CLK ─▶ Q1 ─▶ Q2 ─▶ Q3 ─▶ Q4（高位最后动）</text>
+    <text x="450" y="264" fill="#b45309" font-size="11" font-weight="600">纹波延迟 = 4 × 2 ns = 8 ns</text>
+    <text x="450" y="288" fill="#64748b" font-size="11">模 = 16⁴ = 65536：500 Hz 下 131 s 回绕</text>
+    <text x="450" y="308" fill="#64748b" font-size="11">高位跳变沿低频走，别拿它当组合输出</text>
+  </g>
+
+  <text x="36" y="352" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：时序逻辑的两个硬约束——采样要避开窗口，级联要算清延迟</text>
+</svg>

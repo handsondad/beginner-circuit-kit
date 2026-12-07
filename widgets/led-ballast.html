@@ -1,0 +1,205 @@
+<!-- 交互组件：LED 限流电阻计算器 · 第 2 课 -->
+<div class="wgt wgt-ballast" id="wg-ballast">
+  <div class="wgt-head"><span>交互实验：LED 限流电阻计算器</span><span class="wgt-badge">拖 Vs、Vf、I，实时算 R 与功率</span></div>
+  <div class="wgt-body">
+    <div class="wg-bal-grid">
+      <div class="wg-bal-left">
+        <label>电源电压 Vs = <b id="wg-bal-vs">5.0</b> V
+          <input type="range" id="wg-bal-vsin" min="3" max="24" step="0.1" value="5"></label>
+        <label>LED 压降 Vf = <b id="wg-bal-vf">2.0</b> V
+          <input type="range" id="wg-bal-vfin" min="1.8" max="3.3" step="0.1" value="2"></label>
+        <label>目标电流 Itarget = <b id="wg-bal-it">10</b> mA
+          <input type="range" id="wg-bal-itin" min="1" max="20" step="0.5" value="10"></label>
+        <div class="wg-bal-formula">R = (Vs − Vf) ÷ I = (<span id="wg-bal-fvs">5.0</span> − <span id="wg-bal-fvf">2.0</span>) ÷ <span id="wg-bal-fi">0.010</span> = <b id="wg-bal-rcalc">300</b> Ω</div>
+        <div class="wg-bal-stats">
+          <span>就近 E12<br><b id="wg-bal-re12">330</b> Ω</span>
+          <span>实际电流<br><b id="wg-bal-iact">9.1</b> mA</span>
+          <span>电阻功率<br><b id="wg-bal-p">27</b> mW</span>
+        </div>
+        <div id="wg-bal-note" class="wg-bal-note">选用 330 Ω，实际约 9.1 mA，功率安全。</div>
+        <button type="button" id="wg-bal-reset">重置</button>
+      </div>
+      <div class="wg-bal-right">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="电池、限流电阻与 LED 串联原理图">
+          <!-- 电池符号 -->
+          <path d="M28 70h22" stroke="#334155" stroke-width="3"/>
+          <path d="M50 55v30" stroke="#0e7490" stroke-width="4"/>
+          <path d="M58 62v16" stroke="#0e7490" stroke-width="3"/>
+          <path d="M58 70h42" stroke="#334155" stroke-width="3"/>
+          <text x="32" y="48" fill="#0e7490" font-size="12">+ Vs</text>
+          <text x="30" y="108" fill="#64748b" font-size="11">−</text>
+          <!-- 电阻 -->
+          <rect x="100" y="58" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="145" y="75" text-anchor="middle" fill="#b45309" font-size="12">R=<tspan id="wg-bal-sr">330</tspan>Ω</text>
+          <path d="M190 70h30" stroke="#334155" stroke-width="3"/>
+          <!-- LED（IEC 二极管 + 光箭头） -->
+          <path d="M220 55l28 15-28 15Z" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+          <path d="M248 55v30" stroke="#b45309" stroke-width="3"/>
+          <path d="M248 70h32" stroke="#334155" stroke-width="3"/>
+          <path d="M258 48l12-10M266 50l12-10" stroke="#b45309" stroke-width="2" fill="none"/>
+          <path d="M268 40l4 6 6-2" fill="#b45309"/>
+          <path d="M276 42l4 6 6-2" fill="#b45309"/>
+          <text x="234" y="108" fill="#64748b" font-size="12">LED</text>
+          <text x="234" y="122" fill="#94a3b8" font-size="10">Vf</text>
+          <!-- 回到地 -->
+          <path d="M280 70v50H28V70" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M20 128h16M23 134h10M26 140h4" stroke="#64748b" stroke-width="2.5"/>
+          <text x="40" y="148" fill="#64748b" font-size="12">GND</text>
+          <text x="145" y="40" fill="#0e7490" font-size="12" text-anchor="middle">Vs = <tspan id="wg-bal-svs">5.0</tspan> V</text>
+          <text x="145" y="162" fill="#64748b" font-size="11" text-anchor="middle">I ≈ <tspan id="wg-bal-si">9.1</tspan> mA</text>
+          <g id="wg-bal-dots"></g>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">公式里的电压是电阻两端压差 <code>Vs − Vf</code>，不是电源电压。把 Vs 拖到低于 Vf，或把电流拉大看功率告警——第 8 课会用伏安曲线解释「Vf 几乎不变」。</p>
+  </div>
+</div>
+<style>
+.wg-bal-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start; }
+.wg-bal-left label { display: block; font-size: .94em; margin-bottom: 11px; }
+.wg-bal-left input[type=range] { width: 100%; margin-top: 5px; accent-color: #0e7490; }
+.wg-bal-left b { color: #0e7490; font-size: 1.08em; }
+.wg-bal-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .92em; text-align: center; line-height: 1.45; }
+.wg-bal-formula b { color: #b45309; }
+.wg-bal-stats { display: flex; gap: 8px; margin: 10px 0; }
+.wg-bal-stats span { flex: 1; font-size: .8em; color: #52667a; background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .5em; }
+.wg-bal-stats b { font-size: 1.12em; color: #0e7490; display: block; margin-top: 2px; }
+.wg-bal-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.5; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wg-bal-note.warn { background: #fff4e5; color: #b45309; }
+.wg-bal-note.bad { background: #fdecef; color: #be123c; }
+.wg-bal-right svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-bal-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ballast');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vsin = document.getElementById('wg-bal-vsin');
+  var vfin = document.getElementById('wg-bal-vfin');
+  var itin = document.getElementById('wg-bal-itin');
+  var lvs = document.getElementById('wg-bal-vs');
+  var lvf = document.getElementById('wg-bal-vf');
+  var lit = document.getElementById('wg-bal-it');
+  var fvs = document.getElementById('wg-bal-fvs');
+  var fvf = document.getElementById('wg-bal-fvf');
+  var fi = document.getElementById('wg-bal-fi');
+  var rcalc = document.getElementById('wg-bal-rcalc');
+  var re12 = document.getElementById('wg-bal-re12');
+  var iact = document.getElementById('wg-bal-iact');
+  var lp = document.getElementById('wg-bal-p');
+  var note = document.getElementById('wg-bal-note');
+  var sr = document.getElementById('wg-bal-sr');
+  var svs = document.getElementById('wg-bal-svs');
+  var si = document.getElementById('wg-bal-si');
+  var btn = document.getElementById('wg-bal-reset');
+  var g = document.getElementById('wg-bal-dots');
+  var E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+  var dots = [], phase = 0, last = 0;
+  for (var j = 0; j < 10; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3.2');
+    c.setAttribute('fill', '#0284c7');
+    g.appendChild(c);
+    dots.push(c);
+  }
+  function nearestE12(r) {
+    if (!(r > 0) || !isFinite(r)) return NaN;
+    var best = 10, bestDiff = Infinity;
+    for (var decade = 1; decade <= 100000; decade *= 10) {
+      for (var i = 0; i < E12.length; i++) {
+        var v = E12[i] * decade / 10;
+        var d = Math.abs(v - r);
+        // 等距时取更大阻值，LED 电流更保守
+        if (d < bestDiff || (d === bestDiff && v > best)) {
+          bestDiff = d;
+          best = v;
+        }
+      }
+    }
+    return best;
+  }
+  function update() {
+    var Vs = parseFloat(vsin.value);
+    var Vf = parseFloat(vfin.value);
+    var ImA = parseFloat(itin.value);
+    var I = ImA / 1000;
+    lvs.textContent = Vs.toFixed(1);
+    lvf.textContent = Vf.toFixed(1);
+    lit.textContent = String(ImA);
+    fvs.textContent = Vs.toFixed(1);
+    fvf.textContent = Vf.toFixed(1);
+    fi.textContent = I.toFixed(3);
+    svs.textContent = Vs.toFixed(1);
+    note.className = 'wg-bal-note';
+    if (Vs <= Vf) {
+      rcalc.textContent = '—';
+      re12.textContent = '—';
+      iact.textContent = '0.0';
+      lp.textContent = '0';
+      sr.textContent = '—';
+      si.textContent = '0.0';
+      note.classList.add('warn');
+      note.textContent = 'Vs ≤ Vf：电源电压压不过 LED 门槛，LED 不会亮，限流电阻无意义。';
+      return;
+    }
+    var Rideal = (Vs - Vf) / I;
+    var Rpick = nearestE12(Rideal);
+    var Iact = (Vs - Vf) / Rpick;
+    var PmW = (Vs - Vf) * Iact * 1000;
+    rcalc.textContent = Math.round(Rideal);
+    re12.textContent = String(Math.round(Rpick));
+    iact.textContent = (Iact * 1000).toFixed(1);
+    lp.textContent = String(Math.round(PmW));
+    sr.textContent = String(Math.round(Rpick));
+    si.textContent = (Iact * 1000).toFixed(1);
+    if (PmW > 250) {
+      note.classList.add('bad');
+      note.textContent = '电阻功率 ' + Math.round(PmW) + ' mW 超过常见 1/4 W（250 mW）额定，需换更大功率电阻或降低电流。';
+    } else {
+      note.textContent = '选用 ' + Math.round(Rpick) + ' Ω，实际约 ' + (Iact * 1000).toFixed(1) + ' mA，电阻功率 ' + Math.round(PmW) + ' mW，安全。';
+    }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    var Vs = parseFloat(vsin.value);
+    var Vf = parseFloat(vfin.value);
+    var Rpick = 330;
+    var flowing = Vs > Vf;
+    if (flowing) {
+      var Rideal = (Vs - Vf) / (parseFloat(itin.value) / 1000);
+      Rpick = nearestE12(Rideal);
+    }
+    var Iact = flowing ? (Vs - Vf) / Rpick : 0;
+    var speed = Math.min(Iact * 40, 0.85);
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1;
+      var x, y;
+      if (p < 0.18) { x = 28 + p / 0.18 * 72; y = 70; }
+      else if (p < 0.42) { x = 100 + (p - 0.18) / 0.24 * 90; y = 70; }
+      else if (p < 0.58) { x = 190 + (p - 0.42) / 0.16 * 90; y = 70; }
+      else if (p < 0.72) { x = 280; y = 70 + (p - 0.58) / 0.14 * 50; }
+      else { x = 280 - (p - 0.72) / 0.28 * 252; y = 120; }
+      dots[j].setAttribute('cx', x.toFixed(1));
+      dots[j].setAttribute('cy', y.toFixed(1));
+      dots[j].setAttribute('opacity', flowing ? '0.9' : '0.12');
+    }
+    requestAnimationFrame(frame);
+  }
+  function reset() {
+    vsin.value = '5';
+    vfin.value = '2';
+    itin.value = '10';
+    update();
+  }
+  vsin.addEventListener('input', update);
+  vfin.addEventListener('input', update);
+  itin.addEventListener('input', update);
+  btn.addEventListener('click', reset);
+  update();
+  requestAnimationFrame(frame);
+})();
+</script>

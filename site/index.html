@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电路从零到专家 · 25 课交互式电路学堂</title>
+<title>电路从零到专家 · 31 课交互式电路学堂</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -178,191 +178,230 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <img class="hero" src="assets/cover.svg" alt="电路从零到专家 · 交互式电路学堂">
 <h1>电路从零到专家 · 交互式电路学堂</h1>
-<p class="hero-sub">25 课循序渐进 · 25 个可拖可点的交互实验 · 每张图都会动 · 双击本页即可离线学习<br><a href="references.html">📚 权威参考与校验说明：每个公式都追到出处</a></p>
+<p class="hero-sub">31 课循序渐进 · 31 个可拖可点的交互实验 · 每张图都会动 · 双击本页即可离线学习<br><a href="references.html">📚 权威参考与校验说明：每个公式都追到出处</a></p>
 <div class="highlights">
   <div class="hl-card"><b>先动手，再讲道理</b>每课都有能拖滑块、能按开关的实验台；数值由真实公式实时算出，不是截图。</div>
   <div class="hl-card"><b>一张图讲清一个概念</b>手绘 SVG 原理图与波形图，放大不糊；配随堂测验，当场检验理解。</div>
   <div class="hl-card"><b>螺旋式埋伏笔</b>第 2 课的「为什么 LED 要串电阻」，到第 8 课的二极管伏安曲线才彻底破案。</div>
 </div>
 <div class="overall">
-  <div class="op-top"><strong id="op-summary">学习进度：已通关 0 / 25 课</strong>
+  <div class="op-top"><strong id="op-summary">学习进度：已通关 0 / 31 课</strong>
   <button type="button" class="op-reset" id="op-reset">重置进度</button></div>
   <div class="check-bar-wrap"><div class="check-bar-fill" id="op-bar"></div></div>
 </div>
 <section class="stage-block" style="--stage:#0e7490">
       <div class="stage-head"><h2>阶段一 · 建立电路直觉</h2><p>电压、电流、回路、欧姆定律与串并联：把「电」变成看得见的水流。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="01-%E7%94%B5%E6%98%AF%E4%BB%80%E4%B9%88%E7%94%B5%E5%8E%8B%E7%94%B5%E6%B5%81%E4%B8%8E%E9%97%AD%E5%90%88%E5%9B%9E%E8%B7%AF.html" data-lesson-key="01" data-total-checks="5">
+      <a class="lesson-card" href="01-%E7%94%B5%E6%98%AF%E4%BB%80%E4%B9%88%E7%94%B5%E5%8E%8B%E7%94%B5%E6%B5%81%E4%B8%8E%E9%97%AD%E5%90%88%E5%9B%9E%E8%B7%AF.html" data-lesson-key="01" data-total-checks="6">
         <div class="lc-num">L01</div>
         <div class="lc-main"><div class="lc-title">电是什么？电压、电流与闭合回路</div>
-        <div class="lc-meta">难度 ★☆☆☆☆ · 25–35 分钟</div></div>
-        <div class="lc-status" id="st-01">0 / 5</div>
+        <div class="lc-meta">难度 ★☆☆☆☆ · 35–45 分钟</div></div>
+        <div class="lc-status" id="st-01">0 / 6</div>
       </a>
-      <a class="lesson-card" href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html" data-lesson-key="02" data-total-checks="5">
+      <a class="lesson-card" href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html" data-lesson-key="02" data-total-checks="7">
         <div class="lc-num">L02</div>
         <div class="lc-main"><div class="lc-title">欧姆定律——知道两个量就够</div>
-        <div class="lc-meta">难度 ★☆☆☆☆ · 25–35 分钟</div></div>
-        <div class="lc-status" id="st-02">0 / 5</div>
+        <div class="lc-meta">难度 ★☆☆☆☆ · 40 分钟</div></div>
+        <div class="lc-status" id="st-02">0 / 7</div>
       </a>
-      <a class="lesson-card" href="03-%E4%B8%B2%E8%81%94%E5%B9%B6%E8%81%94%E4%B8%8E%E5%88%86%E5%8E%8B.html" data-lesson-key="03" data-total-checks="5">
+      <a class="lesson-card" href="03-%E4%B8%B2%E8%81%94%E5%B9%B6%E8%81%94%E4%B8%8E%E5%88%86%E5%8E%8B.html" data-lesson-key="03" data-total-checks="7">
         <div class="lc-num">L03</div>
         <div class="lc-main"><div class="lc-title">串联、并联与分压</div>
-        <div class="lc-meta">难度 ★★☆☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-03">0 / 5</div>
+        <div class="lc-meta">难度 ★★☆☆☆ · 45 分钟</div></div>
+        <div class="lc-status" id="st-03">0 / 7</div>
       </a></div></section>
 <section class="stage-block" style="--stage:#7c3aed">
       <div class="stage-head"><h2>阶段二 · 无源元件与交流</h2><p>功率、电容、电感、波形与滤波：电路不止有通和断，还有时间与频率。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="04-%E5%8A%9F%E7%8E%87%E4%B8%8E%E8%83%BD%E9%87%8F%E7%AE%97%E5%8F%91%E7%83%AD%E4%B9%9F%E7%AE%97%E7%BB%AD%E8%88%AA.html" data-lesson-key="04" data-total-checks="5">
+      <a class="lesson-card" href="04-%E5%8A%9F%E7%8E%87%E4%B8%8E%E8%83%BD%E9%87%8F%E7%AE%97%E5%8F%91%E7%83%AD%E4%B9%9F%E7%AE%97%E7%BB%AD%E8%88%AA.html" data-lesson-key="04" data-total-checks="7">
         <div class="lc-num">L04</div>
         <div class="lc-main"><div class="lc-title">功率与能量——算发热，也算续航</div>
-        <div class="lc-meta">难度 ★★☆☆☆ · 25–35 分钟</div></div>
-        <div class="lc-status" id="st-04">0 / 5</div>
+        <div class="lc-meta">难度 ★★☆☆☆ · 45 分钟</div></div>
+        <div class="lc-status" id="st-04">0 / 7</div>
       </a>
-      <a class="lesson-card" href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html" data-lesson-key="05" data-total-checks="5">
+      <a class="lesson-card" href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html" data-lesson-key="05" data-total-checks="7">
         <div class="lc-num">L05</div>
         <div class="lc-main"><div class="lc-title">电容器——充放电与时间常数</div>
-        <div class="lc-meta">难度 ★★☆☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-05">0 / 5</div>
+        <div class="lc-meta">难度 ★★☆☆☆ · 45 分钟</div></div>
+        <div class="lc-status" id="st-05">0 / 7</div>
       </a>
-      <a class="lesson-card" href="06-%E7%94%B5%E6%84%9F%E5%99%A8%E7%94%B5%E6%B5%81%E4%B8%8D%E8%83%BD%E7%AA%81%E5%8F%98.html" data-lesson-key="06" data-total-checks="5">
+      <a class="lesson-card" href="06-%E7%94%B5%E6%84%9F%E5%99%A8%E7%94%B5%E6%B5%81%E4%B8%8D%E8%83%BD%E7%AA%81%E5%8F%98.html" data-lesson-key="06" data-total-checks="7">
         <div class="lc-num">L06</div>
         <div class="lc-main"><div class="lc-title">电感器——电流不能突变</div>
-        <div class="lc-meta">难度 ★★★☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-06">0 / 5</div>
+        <div class="lc-meta">难度 ★★★☆☆ · 50 分钟</div></div>
+        <div class="lc-status" id="st-06">0 / 7</div>
       </a>
-      <a class="lesson-card" href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html" data-lesson-key="07" data-total-checks="5">
+      <a class="lesson-card" href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html" data-lesson-key="07" data-total-checks="7">
         <div class="lc-num">L07</div>
         <div class="lc-main"><div class="lc-title">波形、频率与 RC 滤波器</div>
         <div class="lc-meta">难度 ★★★☆☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-07">0 / 5</div>
+        <div class="lc-status" id="st-07">0 / 7</div>
       </a></div></section>
 <section class="stage-block" style="--stage:#b45309">
       <div class="stage-head"><h2>阶段三 · 半导体与模拟电路</h2><p>二极管、三极管、MOSFET、运放与电源：让电路学会「控制」和「放大」。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="08-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8ELED%E7%94%B5%E6%B5%81%E7%9A%84%E5%8D%95%E5%90%91%E9%98%80.html" data-lesson-key="08" data-total-checks="5">
+      <a class="lesson-card" href="08-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8ELED%E7%94%B5%E6%B5%81%E7%9A%84%E5%8D%95%E5%90%91%E9%98%80.html" data-lesson-key="08" data-total-checks="6">
         <div class="lc-num">L08</div>
         <div class="lc-main"><div class="lc-title">二极管与 LED——电流的单向阀</div>
         <div class="lc-meta">难度 ★★★☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-08">0 / 5</div>
+        <div class="lc-status" id="st-08">0 / 6</div>
       </a>
-      <a class="lesson-card" href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html" data-lesson-key="09" data-total-checks="5">
+      <a class="lesson-card" href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html" data-lesson-key="09" data-total-checks="6">
         <div class="lc-num">L09</div>
         <div class="lc-main"><div class="lc-title">三极管——小电流控制大电流</div>
         <div class="lc-meta">难度 ★★★☆☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-09">0 / 5</div>
+        <div class="lc-status" id="st-09">0 / 6</div>
       </a>
-      <a class="lesson-card" href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html" data-lesson-key="10" data-total-checks="5">
+      <a class="lesson-card" href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html" data-lesson-key="10" data-total-checks="6">
         <div class="lc-num">L10</div>
         <div class="lc-main"><div class="lc-title">MOSFET——电压控制的开关</div>
         <div class="lc-meta">难度 ★★★☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-10">0 / 5</div>
+        <div class="lc-status" id="st-10">0 / 6</div>
       </a>
-      <a class="lesson-card" href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html" data-lesson-key="11" data-total-checks="5">
+      <a class="lesson-card" href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html" data-lesson-key="11" data-total-checks="7">
         <div class="lc-num">L11</div>
         <div class="lc-main"><div class="lc-title">运算放大器——两条黄金法则</div>
-        <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-11">0 / 5</div>
+        <div class="lc-meta">难度 ★★★★☆ · 45–55 分钟</div></div>
+        <div class="lc-status" id="st-11">0 / 7</div>
       </a>
-      <a class="lesson-card" href="12-%E7%94%B5%E6%BA%90%E6%95%B4%E6%B5%81%E7%A8%B3%E5%8E%8B%E4%B8%8E%E5%BC%80%E5%85%B3%E7%94%B5%E6%BA%90.html" data-lesson-key="12" data-total-checks="5">
+      <a class="lesson-card" href="12-%E7%94%B5%E6%BA%90%E6%95%B4%E6%B5%81%E7%A8%B3%E5%8E%8B%E4%B8%8E%E5%BC%80%E5%85%B3%E7%94%B5%E6%BA%90.html" data-lesson-key="12" data-total-checks="6">
         <div class="lc-num">L12</div>
         <div class="lc-main"><div class="lc-title">电源——整流、稳压与开关电源</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-12">0 / 5</div>
+        <div class="lc-status" id="st-12">0 / 6</div>
       </a></div></section>
 <section class="stage-block" style="--stage:#0f766e">
       <div class="stage-head"><h2>阶段四 · 数字与系统</h2><p>逻辑门、ADC/PWM、通信总线与传感器：让电路学会思考、说话和感知。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="13-%E9%80%BB%E8%BE%91%E9%97%A8%E4%B8%8E%E7%9C%9F%E5%80%BC%E8%A1%A8.html" data-lesson-key="13" data-total-checks="5">
+      <a class="lesson-card" href="13-%E9%80%BB%E8%BE%91%E9%97%A8%E4%B8%8E%E7%9C%9F%E5%80%BC%E8%A1%A8.html" data-lesson-key="13" data-total-checks="6">
         <div class="lc-num">L13</div>
         <div class="lc-main"><div class="lc-title">逻辑门与真值表</div>
         <div class="lc-meta">难度 ★★☆☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-13">0 / 5</div>
+        <div class="lc-status" id="st-13">0 / 6</div>
       </a>
-      <a class="lesson-card" href="14-ADC-DAC%E4%B8%8EPWM.html" data-lesson-key="14" data-total-checks="5">
+      <a class="lesson-card" href="14-ADC-DAC%E4%B8%8EPWM.html" data-lesson-key="14" data-total-checks="6">
         <div class="lc-num">L14</div>
         <div class="lc-main"><div class="lc-title">ADC、DAC 与 PWM——模拟与数字之间的桥</div>
         <div class="lc-meta">难度 ★★★★☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-14">0 / 5</div>
+        <div class="lc-status" id="st-14">0 / 6</div>
       </a>
-      <a class="lesson-card" href="15-UART-I2C%E4%B8%8ESPI%E6%80%BB%E7%BA%BF.html" data-lesson-key="15" data-total-checks="5">
+      <a class="lesson-card" href="15-UART-I2C%E4%B8%8ESPI%E6%80%BB%E7%BA%BF.html" data-lesson-key="15" data-total-checks="6">
         <div class="lc-num">L15</div>
         <div class="lc-main"><div class="lc-title">UART、I²C 与 SPI 总线</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-15">0 / 5</div>
+        <div class="lc-status" id="st-15">0 / 6</div>
       </a>
-      <a class="lesson-card" href="16-%E4%BC%A0%E6%84%9F%E5%99%A8%E4%B8%8E%E4%BF%A1%E5%8F%B7%E8%B0%83%E7%90%86.html" data-lesson-key="16" data-total-checks="5">
+      <a class="lesson-card" href="16-%E4%BC%A0%E6%84%9F%E5%99%A8%E4%B8%8E%E4%BF%A1%E5%8F%B7%E8%B0%83%E7%90%86.html" data-lesson-key="16" data-total-checks="6">
         <div class="lc-num">L16</div>
         <div class="lc-main"><div class="lc-title">传感器与信号调理</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-16">0 / 5</div>
+        <div class="lc-status" id="st-16">0 / 6</div>
       </a></div></section>
 <section class="stage-block" style="--stage:#be123c">
       <div class="stage-head"><h2>阶段五 · 从想法到产品</h2><p>原理图、数据手册、PCB、调试与保护：把面包板实验变成可靠工作的产品。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="17-%E8%AF%BB%E6%87%82%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C.html" data-lesson-key="17" data-total-checks="5">
+      <a class="lesson-card" href="17-%E8%AF%BB%E6%87%82%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C.html" data-lesson-key="17" data-total-checks="6">
         <div class="lc-num">L17</div>
         <div class="lc-main"><div class="lc-title">读懂原理图与数据手册</div>
         <div class="lc-meta">难度 ★★★☆☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-17">0 / 5</div>
+        <div class="lc-status" id="st-17">0 / 6</div>
       </a>
-      <a class="lesson-card" href="18-PCB%E7%84%8A%E6%8E%A5%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%B0%83%E8%AF%95.html" data-lesson-key="18" data-total-checks="5">
+      <a class="lesson-card" href="18-PCB%E7%84%8A%E6%8E%A5%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%B0%83%E8%AF%95.html" data-lesson-key="18" data-total-checks="6">
         <div class="lc-num">L18</div>
         <div class="lc-main"><div class="lc-title">PCB、焊接与系统调试</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-18">0 / 5</div>
+        <div class="lc-status" id="st-18">0 / 6</div>
       </a>
-      <a class="lesson-card" href="19-%E4%BF%9D%E6%8A%A4%E5%99%A8%E4%BB%B6%E5%BC%80%E5%85%B3%E4%B8%8E%E6%8C%89%E9%94%AE%E6%B6%88%E6%8A%96.html" data-lesson-key="19" data-total-checks="5">
+      <a class="lesson-card" href="19-%E4%BF%9D%E6%8A%A4%E5%99%A8%E4%BB%B6%E5%BC%80%E5%85%B3%E4%B8%8E%E6%8C%89%E9%94%AE%E6%B6%88%E6%8A%96.html" data-lesson-key="19" data-total-checks="6">
         <div class="lc-num">L19</div>
         <div class="lc-main"><div class="lc-title">保护器件、开关与按键消抖</div>
         <div class="lc-meta">难度 ★★★☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-19">0 / 5</div>
+        <div class="lc-status" id="st-19">0 / 6</div>
       </a></div></section>
 <section class="stage-block" style="--stage:#475569">
-      <div class="stage-head"><h2>阶段六 · 专家进阶</h2><p>谐振、频谱、时序逻辑、振荡器、差分总线与射频：从「会做」走向「懂原理」。</p></div>
+      <div class="stage-head"><h2>阶段六 · 进阶全景</h2><p>谐振、频谱、时序逻辑、振荡器、差分总线与射频：从「会做」走向「懂原理」的全景入门。</p></div>
       <div class="lesson-list">
-      <a class="lesson-card" href="20-%E7%9B%B8%E9%87%8F%E9%98%BB%E6%8A%97%E4%B8%8ELC%E8%B0%90%E6%8C%AF.html" data-lesson-key="20" data-total-checks="5">
+      <a class="lesson-card" href="20-%E7%9B%B8%E9%87%8F%E9%98%BB%E6%8A%97%E4%B8%8ELC%E8%B0%90%E6%8C%AF.html" data-lesson-key="20" data-total-checks="6">
         <div class="lc-num">L20</div>
         <div class="lc-main"><div class="lc-title">相量、阻抗与 LC 谐振</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-20">0 / 5</div>
+        <div class="lc-status" id="st-20">0 / 6</div>
       </a>
-      <a class="lesson-card" href="21-%E9%A2%91%E8%B0%B1%E5%88%86%E8%B4%9D%E4%B8%8E%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.html" data-lesson-key="21" data-total-checks="5">
+      <a class="lesson-card" href="21-%E9%A2%91%E8%B0%B1%E5%88%86%E8%B4%9D%E4%B8%8E%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.html" data-lesson-key="21" data-total-checks="6">
         <div class="lc-num">L21</div>
         <div class="lc-main"><div class="lc-title">频谱、分贝与测量仪器</div>
         <div class="lc-meta">难度 ★★★★☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-21">0 / 5</div>
+        <div class="lc-status" id="st-21">0 / 6</div>
       </a>
-      <a class="lesson-card" href="22-%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91%E4%B8%8E%E6%97%B6%E5%BA%8F%E9%80%BB%E8%BE%91.html" data-lesson-key="22" data-total-checks="5">
+      <a class="lesson-card" href="22-%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91%E4%B8%8E%E6%97%B6%E5%BA%8F%E9%80%BB%E8%BE%91.html" data-lesson-key="22" data-total-checks="6">
         <div class="lc-num">L22</div>
         <div class="lc-main"><div class="lc-title">组合逻辑与时序逻辑</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-22">0 / 5</div>
+        <div class="lc-status" id="st-22">0 / 6</div>
       </a>
-      <a class="lesson-card" href="23-%E6%8C%AF%E8%8D%A1%E5%99%A8%E4%B8%8E555%E5%AE%9A%E6%97%B6%E5%99%A8.html" data-lesson-key="23" data-total-checks="5">
+      <a class="lesson-card" href="23-%E6%8C%AF%E8%8D%A1%E5%99%A8%E4%B8%8E555%E5%AE%9A%E6%97%B6%E5%99%A8.html" data-lesson-key="23" data-total-checks="6">
         <div class="lc-num">L23</div>
         <div class="lc-main"><div class="lc-title">振荡器与 555 定时器</div>
         <div class="lc-meta">难度 ★★★☆☆ · 30–40 分钟</div></div>
-        <div class="lc-status" id="st-23">0 / 5</div>
+        <div class="lc-status" id="st-23">0 / 6</div>
       </a>
-      <a class="lesson-card" href="24-RS485-CAN%E4%B8%8EUSB%E5%B7%AE%E5%88%86%E6%80%BB%E7%BA%BF.html" data-lesson-key="24" data-total-checks="5">
+      <a class="lesson-card" href="24-RS485-CAN%E4%B8%8EUSB%E5%B7%AE%E5%88%86%E6%80%BB%E7%BA%BF.html" data-lesson-key="24" data-total-checks="6">
         <div class="lc-num">L24</div>
         <div class="lc-main"><div class="lc-title">RS-485、CAN 与 USB——差分总线</div>
         <div class="lc-meta">难度 ★★★★☆ · 35–45 分钟</div></div>
-        <div class="lc-status" id="st-24">0 / 5</div>
+        <div class="lc-status" id="st-24">0 / 6</div>
       </a>
-      <a class="lesson-card" href="25-%E5%B0%84%E9%A2%91%E4%B8%8E%E6%97%A0%E7%BA%BF%E5%9F%BA%E7%A1%80.html" data-lesson-key="25" data-total-checks="5">
+      <a class="lesson-card" href="25-%E5%B0%84%E9%A2%91%E4%B8%8E%E6%97%A0%E7%BA%BF%E5%9F%BA%E7%A1%80.html" data-lesson-key="25" data-total-checks="6">
         <div class="lc-num">L25</div>
         <div class="lc-main"><div class="lc-title">射频与无线基础</div>
         <div class="lc-meta">难度 ★★★★☆ · 40–50 分钟</div></div>
-        <div class="lc-status" id="st-25">0 / 5</div>
+        <div class="lc-status" id="st-25">0 / 6</div>
+      </a></div></section>
+<section class="stage-block" style="--stage:#0f172a">
+      <div class="stage-head"><h2>阶段七 · 专家轨</h2><p>小信号放大、运放稳定性、Boost、EMC、信号完整性与综合设计：把全景变成可上手的工程深度。</p></div>
+      <div class="lesson-list">
+      <a class="lesson-card" href="26-BJT%E5%B0%8F%E4%BF%A1%E5%8F%B7%E6%94%BE%E5%A4%A7%E4%B8%8E%E9%9D%99%E6%80%81%E5%B7%A5%E4%BD%9C%E7%82%B9.html" data-lesson-key="26" data-total-checks="6">
+        <div class="lc-num">L26</div>
+        <div class="lc-main"><div class="lc-title">BJT 小信号放大与静态工作点</div>
+        <div class="lc-meta">难度 ★★★★★ · 50–60 分钟</div></div>
+        <div class="lc-status" id="st-26">0 / 6</div>
+      </a>
+      <a class="lesson-card" href="27-%E8%BF%90%E6%94%BE%E5%8F%8D%E9%A6%88%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%9B%B4%E8%A7%89.html" data-lesson-key="27" data-total-checks="6">
+        <div class="lc-num">L27</div>
+        <div class="lc-main"><div class="lc-title">运放反馈与稳定性直觉</div>
+        <div class="lc-meta">难度 ★★★★★ · 50–60 分钟</div></div>
+        <div class="lc-status" id="st-27">0 / 6</div>
+      </a>
+      <a class="lesson-card" href="28-Boost%E4%B8%8E%E7%94%B5%E6%84%9F%E9%80%89%E5%9E%8B.html" data-lesson-key="28" data-total-checks="6">
+        <div class="lc-num">L28</div>
+        <div class="lc-main"><div class="lc-title">Boost / Buck-Boost 与电感选型</div>
+        <div class="lc-meta">难度 ★★★★★ · 50–60 分钟</div></div>
+        <div class="lc-status" id="st-28">0 / 6</div>
+      </a>
+      <a class="lesson-card" href="29-EMC%E5%85%B1%E6%A8%A1%E6%89%BC%E6%B5%81%E4%B8%8E%E5%B8%83%E5%B1%80%E9%9B%B7%E5%8C%BA.html" data-lesson-key="29" data-total-checks="7">
+        <div class="lc-num">L29</div>
+        <div class="lc-main"><div class="lc-title">EMC、共模扼流与布局雷区</div>
+        <div class="lc-meta">难度 ★★★★★ · 45–55 分钟</div></div>
+        <div class="lc-status" id="st-29">0 / 7</div>
+      </a>
+      <a class="lesson-card" href="30-%E4%BF%A1%E5%8F%B7%E5%AE%8C%E6%95%B4%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E7%BA%BF%E5%85%A5%E9%97%A8.html" data-lesson-key="30" data-total-checks="7">
+        <div class="lc-num">L30</div>
+        <div class="lc-main"><div class="lc-title">信号完整性与传输线入门</div>
+        <div class="lc-meta">难度 ★★★★★ · 50–60 分钟</div></div>
+        <div class="lc-status" id="st-30">0 / 7</div>
+      </a>
+      <a class="lesson-card" href="31-%E7%BB%BC%E5%90%88%E8%AE%BE%E8%AE%A1%E4%BC%A0%E6%84%9F%E5%99%A8%E5%88%B0MCU%E6%8E%A5%E5%8F%A3.html" data-lesson-key="31" data-total-checks="7">
+        <div class="lc-num">L31</div>
+        <div class="lc-main"><div class="lc-title">综合设计：传感器到 MCU 接口</div>
+        <div class="lc-meta">难度 ★★★★★ · 55–70 分钟</div></div>
+        <div class="lc-status" id="st-31">0 / 7</div>
       </a></div></section>
 
 <p class="footer-note">从第一根导线，到第一块自己设计的电路板。</p>
 </div>
 <script>
 (function () {
-  var SK = 'circuit_tutorial_progress_v1', TOTAL = 25;
+  var SK = 'circuit_tutorial_progress_v1', TOTAL = 31;
   function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
   function paint() {
     var s = load(), done = 0, checks = 0;
@@ -378,8 +417,8 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
       else if (badge) { badge.textContent = '0 / ' + total; badge.className = 'lc-status'; }
     });
     var sum = document.getElementById('op-summary'), bar = document.getElementById('op-bar');
-    if (sum) sum.textContent = '学习进度：已通关 ' + done + ' / ' + TOTAL + ' 课（验收项 ' + checks + ' / 125）';
-    if (bar) bar.style.width = Math.round(checks / Math.max(125, 1) * 100) + '%';
+    if (sum) sum.textContent = '学习进度：已通关 ' + done + ' / ' + TOTAL + ' 课（验收项 ' + checks + ' / 196）';
+    if (bar) bar.style.width = Math.round(checks / Math.max(196, 1) * 100) + '%';
   }
   var btn = document.getElementById('op-reset');
   if (btn) btn.addEventListener('click', function () {

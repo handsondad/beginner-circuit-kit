@@ -1,0 +1,112 @@
+<!-- 交互组件：采样与混叠 · 第 14 课 -->
+<div class="wgt wgt-aliasing" id="wg-aliasing">
+  <div class="wgt-head"><span>交互实验：采样与混叠</span><span class="wgt-badge">降采样率，看假频率出现</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>信号频率 f = <b id="xaliasing-fsig">900</b> Hz<input type="range" id="xaliasing-fsin" min="10" max="5000" step="10" value="900"></label>
+        <label>采样率 fs = <b id="xaliasing-fs">1000</b> Hz<input type="range" id="xaliasing-fsin2" min="100" max="20000" step="100" value="1000"></label>
+        <div class="wgx-read">
+          <div><span>过采样倍数 fs/f</span><b id="xaliasing-ratio">1.1 ×</b></div>
+          <div><span>奈奎斯特频率 fs/2</span><b id="xaliasing-nyq">500 Hz</b></div>
+          <div><span>重建频率（假信号）</span><b id="xaliasing-falias">100 Hz</b></div>
+          <div><span>状态</span><b id="xaliasing-st">混叠</b></div>
+        </div>
+        <div id="xaliasing-note" class="wgx-note bad">信号 900 Hz 超过 fs/2 = 500 Hz：被采样成 100 Hz 假信号，数字域无法分辨真假。</div>
+        <button type="button" id="xaliasing-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="原始波形、采样点与重建的混叠频率">
+          <rect width="320" height="170" fill="#f8fbfd"/>
+          <path d="M40 85V18M40 85H300" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xaliasing-orig" d="" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+          <path id="xaliasing-alias" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <g id="xaliasing-dots" fill="#0f766e"></g>
+          <text x="46" y="32" fill="#64748b" font-size="11">原始（虚线）</text>
+          <text x="46" y="160" fill="#b45309" font-size="11" id="xaliasing-lb">重建 100 Hz 假信号</text>
+          <text x="272" y="100" fill="#64748b" font-size="11">t</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">f &gt; fs/2 时出现混叠：重建频率 = |f − 最近的 fs 整数倍|；f 正好是 fs 整数倍时重建 0 Hz 直流。工程上取 fs ≥ 5–10 × fmax。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wgx-ctrl > button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-aliasing");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xaliasing-fsin"),fsin=document.getElementById("xaliasing-fsin2");
+  var lf=document.getElementById("xaliasing-fsig"),lfs=document.getElementById("xaliasing-fs");
+  var ratio=document.getElementById("xaliasing-ratio"),nyq=document.getElementById("xaliasing-nyq");
+  var falias=document.getElementById("xaliasing-falias"),st=document.getElementById("xaliasing-st");
+  var note=document.getElementById("xaliasing-note"),lb=document.getElementById("xaliasing-lb");
+  var orig=document.getElementById("xaliasing-orig"),aliasPath=document.getElementById("xaliasing-alias");
+  var dots=document.getElementById("xaliasing-dots");
+  var reset=document.getElementById("xaliasing-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function freq(v){return v>=1000?(v/1000).toFixed(v>=10000?0:1)+" kHz":Math.round(v)+" Hz";}
+  function wave(cycles,n){
+    var d="",x0=40,w=260/n;
+    for(var k=0;k<=n;k++){
+      var x=x0+k*w,y=85-45*Math.sin(2*Math.PI*cycles*k/n);
+      d+=(k?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    return d;
+  }
+  function upd(){
+    var f=num(fin,900),Fs=num(fsin,1000);
+    var half=Fs/2, r=Fs/f;
+    var alias, m=f%Fs;
+    if(m>half)alias=Fs-m;else alias=m;
+    lf.textContent=String(Math.round(f));lfs.textContent=String(Math.round(Fs));
+    ratio.textContent=r.toFixed(1)+" ×";
+    nyq.textContent=freq(half);
+    falias.textContent=freq(alias);
+    lb.textContent=alias===0?"重建 0 Hz 直流":(f>half?"重建 "+freq(alias)+" 假信号":"还原 "+freq(alias)+"（原频率）");
+    // SVG：原始波形固定 8 周期，重建波形按 alias/f 周期数
+    orig.setAttribute("d",wave(8,160));
+    var ca=alias/f*8;
+    aliasPath.setAttribute("d",wave(ca,160));
+    var ns=24,dd="";
+    for(var k=0;k<=ns;k++){
+      var x=40+k*260/ns,y=85-45*Math.sin(2*Math.PI*8*k/ns);
+      dd+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.5"/>';
+    }
+    dots.innerHTML=dd;
+    note.className="wgx-note";
+    if(f===Fs*Math.round(f/Fs)&&f%Fs===0&&alias===0&&f>0){
+      note.className="wgx-note bad";st.textContent="混叠";
+      note.textContent="信号 "+Math.round(f)+" Hz 正好是 fs 的整数倍：采样点全落同一相位，重建出 0 Hz 直流——最极端的混叠。";
+    }else if(f>half){
+      note.className="wgx-note bad";st.textContent="混叠";
+      note.textContent="信号 "+Math.round(f)+" Hz 超过 fs/2 = "+freq(half)+"：被采样成 "+freq(alias)+" 假信号，数字域无法分辨真假。";
+    }else if(f===half){
+      note.className="wgx-note warn";st.textContent="临界";
+      note.textContent="fs "+freq(Fs)+" 正好是信号的 2.0 倍：奈奎斯特边界，工程上取 5–10 倍才稳。";
+    }else{
+      st.textContent="满足奈奎斯特";
+      note.textContent="fs "+freq(Fs)+" 是信号 "+freq(f)+" 的 "+r.toFixed(1)+" 倍：采样点足够密，原波形可完整还原。";
+    }
+  }
+  fin.addEventListener("input",upd);fsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value="900";fsin.value="1000";upd();});
+  upd();
+})();
+</script>

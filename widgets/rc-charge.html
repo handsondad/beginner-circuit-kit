@@ -15,11 +15,11 @@
         <label>电容 C = <b id="wg-rc-c">100</b> µF<input type="range" id="wg-rc-cin" min="1" max="470" step="1" value="100"></label>
         <div class="wg-rc-read">
           <div><span>电容电压 Vc</span><b id="wg-rc-vc">0.00 V</b></div>
-          <div><span>回路电流 I</span><b id="wg-rc-cur">0.50 mA</b></div>
+          <div><span>回路电流 I</span><b id="wg-rc-cur">0.500 mA</b></div>
           <div><span>已过时间</span><b id="wg-rc-time">0.00 s</b></div>
           <div><span>进度</span><b id="wg-rc-pct">0 %</b></div>
         </div>
-        <div id="wg-rc-note" class="wg-rc-note">刚开始充电，电流最大，电容电压从零开始上升。</div>
+        <div id="wg-rc-note" class="wg-rc-note">充电中：电流随电压上升而减小，1τ 时达到 63%。</div>
       </div>
       <div class="wg-rc-vis">
         <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="电容充电曲线">
@@ -83,7 +83,7 @@
   }
   function update() {
     var V = parseFloat(vin.value), T = tau(), v = vc();
-    var i = Math.abs(V - v) / (parseFloat(rin.value) * 1000) * 1000;
+    var i = (mode === 'charge' ? (V - v) : v) / (parseFloat(rin.value) * 1000) * 1000;
     lv.textContent = V.toFixed(1); lr.textContent = parseFloat(rin.value).toFixed(1);
     lc.textContent = Math.round(parseFloat(cin.value));
     ltau.textContent = 'τ = ' + T.toFixed(2) + ' s';

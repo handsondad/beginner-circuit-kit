@@ -1,0 +1,154 @@
+<!-- 交互组件：Buck-Boost 电感纹波与选型 -->
+<div class="wgt wgt-inductor-ripple" id="wg-inductorripple">
+  <div class="wgt-head"><span>交互实验：电感纹波与选型</span><span class="wgt-badge">纹波系数 r 的甜点区 0.2–0.4</span></div>
+  <div class="wgt-body">
+    <div class="wgir-grid">
+      <div class="wgir-ctrl">
+        <label>输入电压 Vin = <b id="xinductorrip-vin">12</b> V<input type="range" id="xinductorrip-vinin" min="3" max="24" step="1" value="12"></label>
+        <label>输出电压 Vout = <b id="xinductorrip-vout">5</b> V<input type="range" id="xinductorrip-voutin" min="2" max="24" step="1" value="5"></label>
+        <label>电感 L = <b id="xinductorrip-l">10</b> µH<input type="range" id="xinductorrip-lin" min="1" max="100" step="1" value="10"></label>
+        <label>开关频率 fsw = <b id="xinductorrip-fsw">500</b> kHz<input type="range" id="xinductorrip-fswin" min="100" max="2000" step="50" value="500"></label>
+        <label>负载电流 Iout = <b id="xinductorrip-io">0.50</b> A<input type="range" id="xinductorrip-ioin" min="0.05" max="2" step="0.05" value="0.5"></label>
+        <div class="wgir-read">
+          <div><span>占空比 D</span><b id="xinductorrip-d">—</b></div>
+          <div><span>纹波 ΔI</span><b id="xinductorrip-di">—</b></div>
+          <div><span>平均电感电流</span><b id="xinductorrip-il">—</b></div>
+          <div><span>峰值电流</span><b id="xinductorrip-ilk">—</b></div>
+          <div><span>纹波系数 r</span><b id="xinductorrip-r">—</b></div>
+          <div><span>选型判定</span><b id="xinductorrip-st">—</b></div>
+        </div>
+        <div id="xinductorrip-note" class="wgir-note">拖动 L 与 fsw，把 r 拖进 0.2–0.4 的甜点区。</div>
+        <button type="button" id="xinductorrip-reset">重置</button>
+      </div>
+      <div class="wgir-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="Buck-Boost 电感电流纹波波形">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="25" x2="40" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="185" x2="320" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="165" x2="320" y2="165" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="46" y="161" fill="#64748b" font-size="10">0 A</text>
+          <rect id="xinductorrip-band" x="40" y="70" width="280" height="40" fill="#e8f5f2" opacity="0.8"/>
+          <path id="xinductorrip-wave" d="" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <line id="xinductorrip-avg" x1="40" y1="90" x2="320" y2="90" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text id="xinductorrip-lbavg" x="252" y="86" fill="#b45309" font-size="10">IL 平均</text>
+          <text x="46" y="42" fill="#0f766e" font-size="11">电感电流 iL(t)：纹波 = 三角形的峰峰高度</text>
+          <text id="xinductorrip-lbr" x="46" y="60" fill="#7c3aed" font-size="12" font-weight="600">r = —</text>
+          <text id="xinductorrip-lbd" x="252" y="42" fill="#be123c" font-size="11">D = —</text>
+        </svg>
+        <p class="wgir-hint">Buck-Boost：D = Vout/(Vin+Vout)，ΔI = Vin·D/(fsw·L)，IL 平均 = Iout/(1−D)，r = ΔI/IL。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgir-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgir-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgir-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wgir-ctrl b{color:#173b4b}
+.wgir-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgir-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wgir-read span{display:block;color:#66748a}
+.wgir-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgir-note.warn{background:#fff4e5;color:#b45309}
+.wgir-note.bad{background:#fdecef;color:#be123c}
+.wgir-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgir-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgir-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-inductorripple");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vinin=document.getElementById("xinductorrip-vinin"),
+      voutin=document.getElementById("xinductorrip-voutin"),
+      lin=document.getElementById("xinductorrip-lin"),
+      fswin=document.getElementById("xinductorrip-fswin"),
+      ioin=document.getElementById("xinductorrip-ioin");
+  var lvin=document.getElementById("xinductorrip-vin"),
+      lvout=document.getElementById("xinductorrip-vout"),
+      ll=document.getElementById("xinductorrip-l"),
+      lfsw=document.getElementById("xinductorrip-fsw"),
+      lio=document.getElementById("xinductorrip-io");
+  var ed=document.getElementById("xinductorrip-d"),
+      edi=document.getElementById("xinductorrip-di"),
+      eil=document.getElementById("xinductorrip-il"),
+      eilk=document.getElementById("xinductorrip-ilk"),
+      er=document.getElementById("xinductorrip-r"),
+      est=document.getElementById("xinductorrip-st"),
+      note=document.getElementById("xinductorrip-note"),
+      wave=document.getElementById("xinductorrip-wave"),
+      band=document.getElementById("xinductorrip-band"),
+      avgl=document.getElementById("xinductorrip-avg"),
+      lbr=document.getElementById("xinductorrip-lbr"),
+      lbd=document.getElementById("xinductorrip-lbd");
+  var reset=document.getElementById("xinductorrip-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function fmtA(v){ return v<0.1?num(v,3)+" A":num(v,2)+" A"; }
+  function draw(D,ilAvg,di){
+    var x0=40, w=280, i, d="";
+    var top=ilAvg+di/2, bot=Math.max(ilAvg-di/2,0);
+    var iMax=Math.max(top,0.1)*1.25;
+    function y(v){ var yy=180-(v/iMax)*150; if(yy<30)yy=30; if(yy>184)yy=184; return yy; }
+    for(i=0;i<3;i++){
+      var bx=x0+i*w/3, half=w/3*D, seg=w/3;
+      d+=(i?" L":"M")+bx.toFixed(1)+" "+y(bot).toFixed(1);
+      d+=" L"+(bx+half).toFixed(1)+" "+y(top).toFixed(1);
+      d+=" L"+(bx+seg).toFixed(1)+" "+y(bot).toFixed(1);
+    }
+    wave.setAttribute("d",d);
+    band.setAttribute("y",y(top).toFixed(1));
+    band.setAttribute("height",Math.max(y(bot)-y(top),2).toFixed(1));
+    avgl.setAttribute("y1",y(ilAvg).toFixed(1));
+    avgl.setAttribute("y2",y(ilAvg).toFixed(1));
+    lbr.setAttribute("y",(y(top)-6).toFixed(1));
+  }
+  function upd(){
+    var vin=+vinin.value, vout=+voutin.value, L=+lin.value, fsw=+fswin.value, io=+ioin.value;
+    if(!isFinite(vin)||vin<3)vin=3;
+    if(!isFinite(vout)||vout<2)vout=2;
+    if(!isFinite(L)||L<1)L=1;
+    if(!isFinite(fsw)||fsw<100)fsw=100;
+    if(!isFinite(io)||io<0.05)io=0.05;
+    lvin.textContent=String(vin); lvout.textContent=String(vout);
+    ll.textContent=String(L); lfsw.textContent=String(fsw); lio.textContent=num(io,2);
+    var D=vout/(vin+vout);
+    var di=vin*D/(fsw*1000*L*1e-6);
+    var il=io/(1-D);
+    var ilk=il+di/2;
+    var r=di/il;
+    ed.textContent=num(D*100,1)+" %";
+    edi.textContent=fmtA(di);
+    eil.textContent=fmtA(il);
+    eilk.textContent=fmtA(ilk);
+    er.textContent=num(r*100,1)+" %";
+    lbr.textContent="r = "+num(r*100,1)+"%";
+    lbd.textContent="D = "+num(D*100,1)+"%";
+    draw(D,il,di);
+    note.className="wgir-note";
+    if(r>1){
+      est.textContent="纹波过大"; est.style.color="#be123c";
+      note.className="wgir-note bad";
+      note.textContent="纹波 "+fmtA(di)+" 已超过平均电流 "+fmtA(il)+"（r = "+num(r*100,1)+"%）——峰值冲到 "+fmtA(ilk)+"，电感太小或频率太低，磁芯和开关管都遭殃。";
+    }else if(r>0.4){
+      est.textContent="偏大"; est.style.color="#b45309";
+      note.className="wgir-note warn";
+      note.textContent="r = "+num(r*100,1)+"% 高于 0.2–0.4 的常用区间：峰值电流 "+fmtA(ilk)+" 偏高，把 L 加倍或 fsw 提高一档再看。";
+    }else if(r>=0.15){
+      est.textContent="合适"; est.style.color="#0f766e";
+      note.textContent="r = "+num(r*100,1)+"% 落在 0.15–0.4 的选型甜点区：纹波 "+fmtA(di)+"、峰值 "+fmtA(ilk)+"——电流应力与电感体积取得了平衡。";
+    }else{
+      est.textContent="电感偏大"; est.style.color="#b45309";
+      note.className="wgir-note warn";
+      note.textContent="r 只有 "+num(r*100,1)+"%，纹波被压到 "+fmtA(di)+"——电感偏大偏重，DCR 损耗和成本都上去了，没必要这么保守。";
+    }
+  }
+  vinin.addEventListener("input",upd);
+  voutin.addEventListener("input",upd);
+  lin.addEventListener("input",upd);
+  fswin.addEventListener("input",upd);
+  ioin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vinin.value=12;voutin.value=5;lin.value=10;fswin.value=500;ioin.value=0.5;upd();});
+  upd();
+})();
+</script>

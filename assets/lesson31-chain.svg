@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="传感链七道关卡检查清单与三类翻车现场">
+  <defs>
+    <linearGradient id="gb31" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f4fd"/><stop offset="1" stop-color="#f4fafb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#gb31)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">七道关卡，逐项打勾</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是上板前必须逐条过的检查单，右边是漏掉哪条会翻的车</text>
+
+  <!-- 左：检查单 -->
+  <rect x="40" y="92" width="420" height="254" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="58" y="118" fill="#7c3aed" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">上板前检查单（按顺序）</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12">
+    <rect x="58" y="132" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 139 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="143" fill="#475569">① 每个电源脚旁 100 nF，紧贴放置</text>
+    <rect x="58" y="158" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 165 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="169" fill="#475569">② 输入加分压 + TVS，先保护后放大</text>
+    <rect x="58" y="184" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 191 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="195" fill="#475569">③ 量程占用 90–100%，不削顶不浪费</text>
+    <rect x="58" y="210" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 217 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="221" fill="#475569">④ fc 落在 [2×fmax, fs/4] 窗口内</text>
+    <rect x="58" y="236" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 243 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="247" fill="#475569">⑤ 模拟地与数字地单点汇，回流不跨缝</text>
+    <rect x="58" y="262" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M61 269 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="80" y="273" fill="#475569">⑥ 基准源单独去耦，走线不与开关节点并行</text>
+    <rect x="58" y="288" width="14" height="14" rx="3" fill="#b45309"/>
+    <text x="80" y="299" fill="#475569">⑦ 上电前量程、上电后示波器看振铃</text>
+  </g>
+  <text x="58" y="330" fill="#64748b" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">①–⑥ 仿真能查，⑦ 必须上板——清单的价值在顺序</text>
+
+  <!-- 右：翻车 -->
+  <rect x="480" y="92" width="280" height="254" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="498" y="118" fill="#be123c" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">漏一条，翻一车</text>
+  <rect x="496" y="132" width="248" height="66" rx="8" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="508" y="152" fill="#be123c" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">③ 漏了 → 削顶</text>
+  <text x="508" y="172" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">G = 200 时满幅 10.000 V，占用</text>
+  <text x="508" y="189" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">303.0%，波顶全平、数据作废</text>
+  <rect x="496" y="206" width="248" height="66" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="508" y="226" fill="#b45309" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">④ 漏了 → 混叠</text>
+  <text x="508" y="246" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">fs/fc 只有 ×0.06：高频噪声折返</text>
+  <text x="508" y="263" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">进带宽，频谱上多出假信号</text>
+  <rect x="496" y="280" width="248" height="56" rx="8" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="508" y="300" fill="#0f766e" font-size="12.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">⑤ 漏了 → 地弹</text>
+  <text x="508" y="320" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">数字回流窜进模拟段，读数抖动</text>
+
+  <text x="36" y="368" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：清单不是仪式——每一条背后都有一块翻过的车</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="MOSFET 栅极驱动波形、开关损耗交叠区与导通开关损耗占比">
+  <defs>
+    <linearGradient id="g10drive" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="14" fill="url(#g10drive)"/>
+  <text x="36" y="46" fill="#b45309" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">栅极驱动与两类损耗</text>
+  <text x="36" y="74" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">上图是驱动波形，下图是同一次开关里导通损耗与开关损耗的分工</text>
+
+  <!-- 上：驱动波形 -->
+  <rect x="40" y="96" width="720" height="150" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="58" y="124" fill="#173b4b" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">栅极电压 Vgs：先跨过阈值，再爬到完全导通</text>
+
+  <path d="M70 214H736" stroke="#e1e7ee" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="740" y="218" fill="#be123c" font-size="12" font-family="monospace">Vgs(th) 1.5 V</text>
+
+  <!-- Vgs 阶跃 -->
+  <path d="M70 214H160L176 158H300L316 138H736" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="176" cy="158" r="5" fill="#b45309"/>
+  <text x="184" y="152" fill="#b45309" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">刚过阈值：仍在放大区</text>
+  <circle cx="316" cy="138" r="5" fill="#0f766e"/>
+  <text x="326" y="132" fill="#0f766e" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">4.5 V 平台：米勒效应</text>
+  <text x="640" y="132" fill="#0f766e" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">10 V 完全导通</text>
+  <text x="70" y="236" fill="#64748b" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">时间轴 →</text>
+
+  <!-- 下：开关过程交叠 -->
+  <rect x="40" y="262" width="352" height="130" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="58" y="290" fill="#173b4b" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">开关瞬间：Vds 与 Id 交叠</text>
+  <path d="M70 372H366M70 372V306" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <path d="M70 312H150L196 366H366" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M70 366H170L214 314H366" fill="none" stroke="#0e7490" stroke-width="3"/>
+  <path d="M150 306L196 372L214 372L196 306Z" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="176" y="304" text-anchor="middle" fill="#be123c" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">交叠区</text>
+  <text x="246" y="322" fill="#7c3aed" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vds 下降</text>
+  <text x="246" y="342" fill="#0e7490" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Id 上升</text>
+  <text x="58" y="384" fill="#64748b" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">tr + tf ≈ 60 ns，每次开关都发热一次</text>
+
+  <!-- 右下：损耗占比 -->
+  <rect x="408" y="262" width="352" height="130" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="426" y="290" fill="#173b4b" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">默认档：10 kHz、2 A、3.3 V</text>
+  <rect x="426" y="306" width="240" height="24" rx="5" fill="#0f766e"/>
+  <rect x="666" y="306" width="58" height="24" rx="5" fill="#b45309"/>
+  <text x="436" y="323" fill="#fff" font-size="13" font-weight="700" font-family="monospace">导通 54.0 mW</text>
+  <text x="736" y="323" text-anchor="end" fill="#b45309" font-size="13" font-weight="700" font-family="monospace">开关 13.1 mW</text>
+  <text x="426" y="356" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">总损耗 67.1 mW，温升仅 4.0 °C</text>
+  <text x="426" y="378" fill="#be123c" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">频率拉到 100 kHz，开关损耗涨到 130.9 mW</text>
+</svg>

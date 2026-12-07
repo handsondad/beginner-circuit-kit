@@ -1,0 +1,134 @@
+<!-- 交互组件：调制方式对照 · 第 25 课 -->
+<div class="wgt wgt-modulation-compare" id="wg-modulationcomp">
+  <div class="wgt-head"><span>交互实验：调制方式对照</span><span class="wgt-badge">带宽和信噪比，永远在互相换</span></div>
+  <div class="wgt-body">
+    <div class="wgmo-grid">
+      <div class="wgmo-ctrl">
+        <label>数据速率 Rb = <b id="xmodulationc-rb">2000</b> kbps<input type="range" id="xmodulationc-rbin" min="100" max="10000" step="100" value="2000"></label>
+        <label>调制方式 M = <b id="xmodulationc-m">16QAM</b><input type="range" id="xmodulationc-min" min="0" max="5" step="1" value="3"></label>
+        <label>可用信噪比 SNR = <b id="xmodulationc-snr">20</b> dB<input type="range" id="xmodulationc-snin" min="0" max="40" step="1" value="20"></label>
+        <div class="wgmo-read">
+          <div><span>占用带宽</span><b id="xmodulationc-bw">625.0 kHz</b></div>
+          <div><span>频谱效率</span><b id="xmodulationc-eff">3.20 bit/s/Hz</b></div>
+          <div><span>所需 SNR</span><b id="xmodulationc-req">16.5 dB</b></div>
+          <div><span>状态</span><b id="xmodulationc-st">余量偏小</b></div>
+        </div>
+        <div id="xmodulationc-note" class="wgmo-note">16QAM 需 SNR 16.5 dB，可用 20 dB，余量 3.5 dB：带宽 625.0 kHz（滚降 0.25），频谱效率 3.20 bit/s/Hz——余量偏小，多径一来就掉链。</div>
+        <button type="button" id="xmodulationc-reset">重置</button>
+      </div>
+      <div class="wgmo-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="各调制方式的带宽与所需信噪比">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <path d="M46 15V138M46 138H312" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xmodulationc-cbw" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="xmodulationc-csnr" d="" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle id="xmodulationc-dotb" cx="46" cy="30" r="5" fill="#0f766e"/>
+          <circle id="xmodulationc-dots" cx="46" cy="90" r="5" fill="#be123c"/>
+          <text x="52" y="30" fill="#0f766e" font-size="10">带宽（绿，越往后越省）</text>
+          <text x="52" y="112" fill="#be123c" font-size="10">所需 SNR（红，越往后越贵）</text>
+          <text x="46" y="156" fill="#64748b" font-size="10">BPSK</text>
+          <text x="270" y="156" fill="#64748b" font-size="10">256QAM</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">带宽 = Rb × 1.25 / log2(M)（滚降 0.25）；所需 SNR 取 BER = 10⁻⁶ 的典型值。同一速率下 M 越高带宽越省，但对 SNR 越挑——这就是「带宽换功率」。</p>
+  </div>
+</div>
+<style>
+.wgmo-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgmo-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgmo-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgmo-ctrl b{color:#475569}
+.wgmo-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgmo-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgmo-read span{display:block;color:#66748a}
+.wgmo-read b{color:#b45309;font-family:Consolas,monospace}
+.wgmo-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgmo-note.warn{background:#fff4e5;color:#b45309}
+.wgmo-note.bad{background:#fdecef;color:#be123c}
+.wgmo-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xmodulationc-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgmo-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-modulationcomp");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var rbin=document.getElementById("xmodulationc-rbin"),min=document.getElementById("xmodulationc-min");
+  var snin=document.getElementById("xmodulationc-snin");
+  var lrb=document.getElementById("xmodulationc-rb"),lm=document.getElementById("xmodulationc-m");
+  var lsnr=document.getElementById("xmodulationc-snr"),lbw=document.getElementById("xmodulationc-bw");
+  var leff=document.getElementById("xmodulationc-eff"),lreq=document.getElementById("xmodulationc-req");
+  var st=document.getElementById("xmodulationc-st"),note=document.getElementById("xmodulationc-note");
+  var cbw=document.getElementById("xmodulationc-cbw"),csnr=document.getElementById("xmodulationc-csnr");
+  var dotb=document.getElementById("xmodulationc-dotb"),dots=document.getElementById("xmodulationc-dots");
+  var reset=document.getElementById("xmodulationc-reset");
+  /* 档位：名称、log2(M)、BER 1e-6 所需 SNR(dB) */
+  var MODES=[
+    {n:"BPSK",m:1,req:10.5},
+    {n:"QPSK",m:2,req:13.5},
+    {n:"8PSK",m:3,req:18.3},
+    {n:"16QAM",m:4,req:16.5},
+    {n:"64QAM",m:6,req:22.0},
+    {n:"256QAM",m:8,req:27.5}
+  ];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function clamp(v,a,b){if(v<a)v=a;if(v>b)v=b;return v;}
+  function bwFmt(b){return b>=1000?(b/1000).toFixed(2)+" MHz":b.toFixed(1)+" kHz";}
+  function yBw(b){ /* 0..20000 kHz → 138..25 对数 */
+    var l=Math.log(Math.max(b,1))/Math.LN10; // 0..4.3
+    return 138-(clamp(l,0,4.3)/4.3)*113;
+  }
+  function ySnr(s){ return 138-(clamp(s,0,40)/40)*113; }
+  function xAt(i){ return 46+(i/5)*266; }
+  function buildPaths(rb){
+    var db="",ds="";
+    for(var i=0;i<6;i++){
+      var bw=rb*1.25/MODES[i].m;
+      db+=(i===0?"M":"L")+xAt(i).toFixed(1)+" "+yBw(bw).toFixed(1)+" ";
+      ds+=(i===0?"M":"L")+xAt(i).toFixed(1)+" "+ySnr(MODES[i].req).toFixed(1)+" ";
+    }
+    cbw.setAttribute("d",db);csnr.setAttribute("d",ds);
+  }
+  function upd(){
+    var rb=clamp(num(rbin,2000),100,10000);
+    var idx=Math.round(clamp(num(min,3),0,5));
+    var snr=clamp(num(snin,20),0,40);
+    var M=MODES[idx];
+    var bw=rb*1.25/M.m;
+    var eff=M.m/1.25;
+    var margin=snr-M.req;
+    lrb.textContent=String(Math.round(rb));
+    lm.textContent=M.n;
+    lsnr.textContent=String(Math.round(snr));
+    lbw.textContent=bwFmt(bw);
+    leff.textContent=eff.toFixed(2)+" bit/s/Hz";
+    lreq.textContent=M.req.toFixed(1)+" dB";
+    buildPaths(rb);
+    var xb=xAt(idx);
+    dotb.setAttribute("cx",xb.toFixed(1));dotb.setAttribute("cy",yBw(bw).toFixed(1));
+    dots.setAttribute("cx",xb.toFixed(1));dots.setAttribute("cy",ySnr(M.req).toFixed(1));
+    var base=M.n+" 需 SNR "+M.req.toFixed(1)+" dB，可用 "+Math.round(snr)+" dB，余量 "+margin.toFixed(1)+" dB：带宽 "+bwFmt(bw)+"（滚降 0.25），频谱效率 "+eff.toFixed(2)+" bit/s/Hz";
+    if(margin<0){
+      st.textContent="SNR 不足";
+      note.className="wgmo-note bad";
+      note.textContent=base+"——差 "+(-margin).toFixed(1)+" dB，解调会大量误码，降阶或提高发射功率。";
+      dots.setAttribute("fill","#be123c");
+    }else if(margin<6){
+      st.textContent="余量偏小";
+      note.className="wgmo-note warn";
+      note.textContent=base+"——余量偏小，多径一来就掉链。";
+      dots.setAttribute("fill","#b45309");
+    }else{
+      st.textContent="余量充足";
+      note.className="wgmo-note";
+      note.textContent=base+"——余量充足，还能再升一档调制。";
+      dots.setAttribute("fill","#0f766e");
+    }
+  }
+  rbin.addEventListener("input",upd);min.addEventListener("input",upd);snin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){rbin.value="2000";min.value="3";snin.value="20";upd();});
+  upd();
+})();
+</script>

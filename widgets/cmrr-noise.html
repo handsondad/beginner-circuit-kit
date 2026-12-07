@@ -1,0 +1,128 @@
+<!-- 交互组件：共模抑制比 CMRR · 第 24 课 -->
+<div class="wgt wgt-cmrr-noise" id="wg-cmrrnoise">
+  <div class="wgt-head"><span>交互实验：共模抑制比 CMRR</span><span class="wgt-badge">同样噪声，换颗芯片差多少倍</span></div>
+  <div class="wgt-body">
+    <div class="wgcm-grid">
+      <div class="wgcm-ctrl">
+        <label>共模噪声幅度 Vn = <b id="xcmrrnoise-vn">500</b> mV<input type="range" id="xcmrrnoise-ain" min="0" max="2000" step="10" value="500"></label>
+        <label>放大器 CMRR = <b id="xcmrrnoise-cmrr">60</b> dB<input type="range" id="xcmrrnoise-bin" min="20" max="120" step="1" value="60"></label>
+        <div class="wgcm-read">
+          <div><span>抑制倍数</span><b id="xcmrrnoise-gain">1000×</b></div>
+          <div><span>等效误差</span><b id="xcmrrnoise-err">0.50 mV</b></div>
+          <div><span>误差占比</span><b id="xcmrrnoise-pct">0.50 %</b></div>
+          <div><span>状态</span><b id="xcmrrnoise-st">安全</b></div>
+        </div>
+        <div id="xcmrrnoise-note" class="wgcm-note">CMRR 60 dB 抑制 1000 倍：500 mV 共模噪声只剩 0.50 mV（信号 100 mV 的 0.50 %），判决安全。</div>
+        <button type="button" id="xcmrrnoise-reset">重置</button>
+      </div>
+      <div class="wgcm-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="共模误差随噪声幅度变化曲线">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <path d="M46 15V138M46 138H312" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="46" y1="44" x2="312" y2="44" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="46" y1="66" x2="312" y2="66" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="50" y="40" fill="#be123c" font-size="10">50 mV（危险）</text>
+          <text x="50" y="62" fill="#b45309" font-size="10">10 mV（告警）</text>
+          <path id="xcmrrnoise-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <circle id="xcmrrnoise-dot" cx="46" cy="138" r="5" fill="#0f766e"/>
+          <text x="46" y="156" fill="#64748b" font-size="10">0</text>
+          <text x="286" y="156" fill="#64748b" font-size="10">2000 mV</text>
+          <text x="12" y="30" fill="#64748b" font-size="10">误差</text>
+          <text x="12" y="46" fill="#64748b" font-size="10">(对数)</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">误差 = Vn / 10^(CMRR/20)。差分信号固定 100 mV：误差 &gt; 10 mV 告警、&gt; 50 mV 危险。RS-485 接收器典型 CMRR ≥ 70 dB。</p>
+  </div>
+</div>
+<style>
+.wgcm-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgcm-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgcm-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgcm-ctrl b{color:#475569}
+.wgcm-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgcm-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgcm-read span{display:block;color:#66748a}
+.wgcm-read b{color:#b45309;font-family:Consolas,monospace}
+.wgcm-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgcm-note.warn{background:#fff4e5;color:#b45309}
+.wgcm-note.bad{background:#fdecef;color:#be123c}
+.wgcm-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xcmrrnoise-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgcm-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-cmrrnoise");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var ain=document.getElementById("xcmrrnoise-ain"),bin=document.getElementById("xcmrrnoise-bin");
+  var lvn=document.getElementById("xcmrrnoise-vn"),lcm=document.getElementById("xcmrrnoise-cmrr");
+  var lgain=document.getElementById("xcmrrnoise-gain"),lerr=document.getElementById("xcmrrnoise-err");
+  var lpct=document.getElementById("xcmrrnoise-pct"),st=document.getElementById("xcmrrnoise-st");
+  var note=document.getElementById("xcmrrnoise-note");
+  var curve=document.getElementById("xcmrrnoise-curve"),dot=document.getElementById("xcmrrnoise-dot");
+  var reset=document.getElementById("xcmrrnoise-reset");
+  var VS=100; // 差分信号幅度 mV
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function disp(e){
+    if(e<=0)return "0";
+    if(e>=10)return e.toFixed(1);
+    if(e>=1)return e.toFixed(2);
+    if(e>=0.01)return e.toFixed(3);
+    return e.toExponential(1);
+  }
+  /* y 映射：log10(err) 从 -6..2.5 → 138..20 */
+  function mapY(e){
+    var l=Math.log(Math.max(e,1e-9))/Math.LN10;
+    if(l<-6)l=-6; if(l>2.5)l=2.5;
+    return 138-((l+6)/8.5)*118;
+  }
+  function pathFor(gain){
+    var d="";
+    for(var i=0;i<=20;i++){
+      var vn=i*100;
+      var err=vn/gain;
+      var x=46+(vn/2000)*266;
+      d+=(i===0?"M":"L")+x.toFixed(1)+" "+mapY(err).toFixed(1)+" ";
+    }
+    return d;
+  }
+  function upd(){
+    var vn=num(ain,500),db=num(bin,60);
+    if(vn<0)vn=0;if(vn>2000)vn=2000;
+    if(db<20)db=20;if(db>120)db=120;
+    var gain=Math.pow(10,db/20);
+    var err=vn/gain;
+    var pct=err/VS*100;
+    lvn.textContent=String(Math.round(vn));
+    lcm.textContent=String(Math.round(db));
+    lgain.textContent=(gain>=100?Math.round(gain):gain.toFixed(gain<10?1:0))+"×";
+    lerr.textContent=disp(err)+" mV";
+    lpct.textContent=disp(pct)+" %";
+    curve.setAttribute("d",pathFor(gain));
+    dot.setAttribute("cx",(46+(vn/2000)*266).toFixed(1));
+    dot.setAttribute("cy",mapY(err).toFixed(1));
+    var base="CMRR "+Math.round(db)+" dB 抑制 "+(gain>=100?Math.round(gain):gain.toFixed(gain<10?1:0))+" 倍："+Math.round(vn)+" mV 共模噪声只剩 "+disp(err)+" mV（信号 100 mV 的 "+disp(pct)+" %）";
+    if(err>50){
+      st.textContent="危险";
+      note.className="wgcm-note bad";
+      note.textContent=base+"，超过信号一半——接收端会误判，必须提高 CMRR 或压低共模噪声。";
+      dot.setAttribute("fill","#be123c");
+    }else if(err>10){
+      st.textContent="裕量偏小";
+      note.className="wgcm-note warn";
+      note.textContent=base+"，裕量偏小：布局和电源纹波要再收一收。";
+      dot.setAttribute("fill","#b45309");
+    }else{
+      st.textContent="安全";
+      note.className="wgcm-note";
+      note.textContent=base+"，判决安全。";
+      dot.setAttribute("fill","#0f766e");
+    }
+  }
+  ain.addEventListener("input",upd);bin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){ain.value="500";bin.value="60";upd();});
+  upd();
+})();
+</script>

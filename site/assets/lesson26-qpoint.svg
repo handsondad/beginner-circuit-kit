@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="直流负载线与 Q 点：Q 决定输出波形削顶还是削底">
+  <defs>
+    <linearGradient id="g26q" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="14" fill="url(#g26q)"/>
+  <text x="28" y="42" fill="#0f172a" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">直流负载线：Q 点决定输出削哪边</text>
+  <text x="30" y="68" fill="#52667a" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vcc = 12 V、Rc = 6 kΩ：截止点与饱和点的连线，就是全部合法的直流工作点</text>
+
+  <!-- 左：负载线 -->
+  <text x="110" y="92" fill="#0f172a" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">① 直流负载线：Q 必须落在连线上</text>
+  <rect x="110" y="100" width="36" height="230" fill="#be123c" opacity="0.1"/>
+  <rect x="110" y="305" width="320" height="25" fill="#64748b" opacity="0.14"/>
+  <path d="M110 100v230h320" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <path d="M110 100L430 330" stroke="#0e7490" stroke-width="3"/>
+  <!-- Q 点与投影 -->
+  <path d="M110 215h160M270 215v115" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="270" cy="215" r="7" fill="#b45309" stroke="#fff" stroke-width="2.5"/>
+  <text x="284" y="210" fill="#b45309" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">Q (6 V, 1 mA)</text>
+  <text x="258" y="348" fill="#b45309" font-size="11">6 V</text>
+  <text x="78" y="219" fill="#b45309" font-size="11">1 mA</text>
+  <!-- 两端点 -->
+  <circle cx="112" cy="101" r="5" fill="#be123c"/>
+  <text x="122" y="118" fill="#be123c" font-size="11">饱和点 (≈0.2 V, 2 mA)</text>
+  <circle cx="429" cy="329" r="5" fill="#475569"/>
+  <text x="316" y="348" fill="#475569" font-size="11">截止点 (12 V, 0)</text>
+  <!-- 分区标注 -->
+  <text x="113" y="136" fill="#be123c" font-size="11" font-weight="700">饱和区</text>
+  <text x="344" y="322" fill="#475569" font-size="11">截止区</text>
+  <text x="322" y="150" fill="#0e7490" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">放大区</text>
+  <text x="436" y="334" fill="#64748b" font-size="12">Vce →</text>
+  <text x="80" y="112" fill="#64748b" font-size="12">Ic ↑</text>
+
+  <!-- 右上：无失真波形 -->
+  <text x="466" y="92" fill="#0f172a" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">② 输出波形：同一驱动，不同 Q 点</text>
+  <rect x="466" y="100" width="314" height="104" rx="8" fill="#fff" stroke="#d7e4ea"/>
+  <text x="476" y="118" fill="#0f766e" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">Q 居中：上下对称，无失真</text>
+  <path d="M474 152h298" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <path d="M474 152C492 114 530 114 549 152C567 190 605 190 623 152C641 114 679 114 698 152C716 190 754 190 772 152" fill="none" stroke="#0e7490" stroke-width="3"/>
+  <text x="476" y="216" fill="#64748b" font-size="11">摆幅还有余量，正弦完整进出</text>
+
+  <!-- 右下：削底波形 -->
+  <rect x="466" y="230" width="314" height="104" rx="8" fill="#fff" stroke="#fecdd3"/>
+  <text x="476" y="248" fill="#be123c" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">Q 贴近饱和：底部削平（饱和失真）</text>
+  <path d="M474 296h298" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <path d="M474 328h298" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="672" y="324" fill="#be123c" font-size="10">Vce(sat) ≈ 0.2 V</text>
+  <path d="M474 296C492 258 530 258 549 296C567 326 575 328 583 328L603 328C613 328 615 316 623 296C641 258 679 258 698 296C716 326 724 328 732 328L752 328C762 328 764 316 772 296" fill="none" stroke="#be123c" stroke-width="3"/>
+  <text x="476" y="348" fill="#64748b" font-size="11">vce 撞到 0.2 V 就上不去了；Q 太低则反过来削顶</text>
+
+  <!-- 底部结论条 -->
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="30" y="366" width="230" height="26" rx="7" fill="#fff" stroke="#d7e4ea"/>
+    <text x="44" y="384" fill="#be123c" font-size="13">Q 贴饱和 → 底部先削平</text>
+    <rect x="272" y="366" width="240" height="26" rx="7" fill="#fff" stroke="#d7e4ea"/>
+    <text x="286" y="384" fill="#475569" font-size="13">Q 贴截止 → 顶部先削平</text>
+    <rect x="524" y="366" width="246" height="26" rx="7" fill="#fff" stroke="#d7e4ea"/>
+    <text x="538" y="384" fill="#0e7490" font-size="13">设计目标：Q 居中，摆幅对称</text>
+  </g>
+</svg>

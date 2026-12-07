@@ -1,0 +1,166 @@
+<!-- 交互组件：传输线上的反射与台阶反弹 -->
+<div class="wgt wgt-tl-reflect" id="wg-tlreflect">
+  <div class="wgt-head"><span>交互实验：传输线反射台阶</span><span class="wgt-badge">Γ = (ZL−Z0)/(ZL+Z0) · 反弹图</span></div>
+  <div class="wgt-body">
+    <div class="wgtr-grid">
+      <div class="wgtr-ctrl">
+        <label>特征阻抗 Z0 = <b id="xtlreflect-z0">50</b> Ω<input type="range" id="xtlreflect-z0in" min="20" max="150" step="1" value="50"></label>
+        <label>负载阻抗 ZL = <b id="xtlreflect-zl">200</b> Ω<input type="range" id="xtlreflect-zlin" min="0" max="500" step="5" value="200"></label>
+        <label>源端阻抗 Rs = <b id="xtlreflect-rs">0</b> Ω<input type="range" id="xtlreflect-rsin" min="0" max="150" step="1" value="0"></label>
+        <div class="wgtr-read">
+          <div><span>Γ 负载</span><b id="xtlreflect-gl">—</b></div>
+          <div><span>Γ 源端</span><b id="xtlreflect-gs">—</b></div>
+          <div><span>首达负载</span><b id="xtlreflect-vl">—</b></div>
+          <div><span>稳态负载</span><b id="xtlreflect-vss">—</b></div>
+          <div><span>过冲</span><b id="xtlreflect-os">—</b></div>
+          <div><span>判定</span><b id="xtlreflect-st">—</b></div>
+        </div>
+        <div id="xtlreflect-note" class="wgtr-note">拖动滑块，看台阶怎么弹。</div>
+        <button type="button" id="xtlreflect-reset">重置</button>
+      </div>
+      <div class="wgtr-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="负载处电压台阶的反弹波形">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="18" x2="40" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="180" x2="320" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line id="xtlreflect-lbvss" x1="40" y1="90" x2="320" y2="90" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text id="xtlreflect-lbvssT" x="250" y="86" fill="#0f766e" font-size="10">稳态</text>
+          <line id="xtlreflect-lbvl" x1="40" y1="60" x2="320" y2="60" stroke="#be123c" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text id="xtlreflect-lbvlT" x="250" y="56" fill="#be123c" font-size="10">首达</text>
+          <path id="xtlreflect-stair" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <circle id="xtlreflect-dot" cx="0" cy="0" r="4.5" fill="#b45309"/>
+          <text x="46" y="30" fill="#475569" font-size="11">负载电压 V / Vin（t 单位 T = 线延时）</text>
+          <text x="44" y="196" fill="#64748b" font-size="10">t=0 出发 · T 到负载 · 每往返一次 ×ΓL·Γs</text>
+          <text x="284" y="196" fill="#64748b" font-size="10">5T</text>
+          <text x="150" y="196" fill="#64748b" font-size="10">3T</text>
+          <text x="80" y="196" fill="#64748b" font-size="10">T</text>
+        </svg>
+        <p class="wgtr-hint">首达 = Vin·Z0/(Rs+Z0)·(1+ΓL)；回波每往返一次乘 ΓL·Γs，台阶逐次逼近稳态 ZL/(Rs+ZL)。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgtr-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgtr-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgtr-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgtr-ctrl b{color:#173b4b}
+.wgtr-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgtr-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgtr-read span{display:block;color:#66748a}
+.wgtr-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgtr-note.warn{background:#fff4e5;color:#b45309}
+.wgtr-note.bad{background:#fdecef;color:#be123c}
+.wgtr-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgtr-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgtr-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-tlreflect");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var z0in=document.getElementById("xtlreflect-z0in"),
+      zlin=document.getElementById("xtlreflect-zlin"),
+      rsin=document.getElementById("xtlreflect-rsin");
+  var lz0=document.getElementById("xtlreflect-z0"),
+      lzl=document.getElementById("xtlreflect-zl"),
+      lrs=document.getElementById("xtlreflect-rs");
+  var eg=document.getElementById("xtlreflect-gl"),
+      es=document.getElementById("xtlreflect-gs"),
+      ev=document.getElementById("xtlreflect-vl"),
+      evs=document.getElementById("xtlreflect-vss"),
+      eo=document.getElementById("xtlreflect-os"),
+      st=document.getElementById("xtlreflect-st"),
+      note=document.getElementById("xtlreflect-note"),
+      stair=document.getElementById("xtlreflect-stair"),
+      dot=document.getElementById("xtlreflect-dot"),
+      lbvl=document.getElementById("xtlreflect-lbvl"),
+      lbvlT=document.getElementById("xtlreflect-lbvlT"),
+      lbvss=document.getElementById("xtlreflect-lbvss"),
+      lbvssT=document.getElementById("xtlreflect-lbvssT");
+  var reset=document.getElementById("xtlreflect-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function sgn(v,d){ return (v>=0?"+":"-")+Math.abs(v).toFixed(d); }
+  function y(v){ // Vin=1 → y 坐标，范围 0..2.2
+    var yy=180-(v/2.2)*162;
+    if(yy<18)yy=18; if(yy>180)yy=180;
+    return yy;
+  }
+  function draw(v1,v2,v3,vss){
+    var x0=80,x1=150,x2=220,x3=300;
+    var d="M40 "+y(0).toFixed(1)+" L"+x0+" "+y(0).toFixed(1)
+        +" L"+x0+" "+y(v1).toFixed(1)
+        +" L"+x1+" "+y(v1).toFixed(1)
+        +" L"+x1+" "+y(v2).toFixed(1)
+        +" L"+x2+" "+y(v2).toFixed(1)
+        +" L"+x2+" "+y(v3).toFixed(1)
+        +" L"+x3+" "+y(v3).toFixed(1);
+    stair.setAttribute("d",d);
+    dot.setAttribute("cx",String(x0));
+    dot.setAttribute("cy",y(v1).toFixed(1));
+    lbvl.setAttribute("y1",y(v1).toFixed(1));
+    lbvl.setAttribute("y2",y(v1).toFixed(1));
+    lbvlT.setAttribute("y",(y(v1)-4).toFixed(1));
+    lbvlT.textContent="首达 "+num(v1,2);
+    lbvss.setAttribute("y1",y(vss).toFixed(1));
+    lbvss.setAttribute("y2",y(vss).toFixed(1));
+    lbvssT.setAttribute("y",(y(vss)+12).toFixed(1));
+    lbvssT.textContent="稳态 "+num(vss,2);
+  }
+  function upd(){
+    var Z0=+z0in.value, ZL=+zlin.value, Rs=+rsin.value;
+    if(!isFinite(Z0)||Z0<20)Z0=20;
+    if(!isFinite(ZL)||ZL<0)ZL=0;
+    if(!isFinite(Rs)||Rs<0)Rs=0;
+    lz0.textContent=String(Z0); lzl.textContent=String(ZL); lrs.textContent=String(Rs);
+    var gl=(ZL-Z0)/(ZL+Z0);
+    var gs=(Rs-Z0)/(Rs+Z0);
+    var launch=Z0/(Rs+Z0);
+    var v1=launch*(1+gl);
+    var vss=(Rs+ZL)>0 ? ZL/(Rs+ZL) : 0;
+    var r=gl*gs;
+    var v2=v1+v1*r, v3=v2+v1*r*r;
+    var os=vss>1e-9 ? (v1-vss)/vss*100 : 0;
+    if(Math.abs(os)<0.05)os=0;
+    eg.textContent=sgn(gl,2);
+    es.textContent=sgn(gs,2);
+    ev.textContent=num(v1,2)+" ×Vin";
+    evs.textContent=num(vss,2)+" ×Vin";
+    eo.textContent=(os>=0?"+":"-")+num(Math.abs(os),1)+" %";
+    draw(v1,v2,v3,vss);
+    note.className="wgtr-note";
+    if(ZL===0){
+      st.textContent="短路"; st.style.color="#be123c";
+      note.className="wgtr-note bad";
+      note.textContent="ZL = 0 Ω 短路：ΓL = -1.00 全反射反相，负载被钳在 0.00 ×Vin——台阶打到头就被弹回零。";
+    }else if(Math.abs(r)<0.05 && Math.abs(os)<10){
+      st.textContent="匹配良好"; st.style.color="#0f766e";
+      if(Math.abs(gl)<0.05){
+        note.textContent="ΓL = "+sgn(gl,2)+"：负载就是 Z0，台阶一次到位（首达 "+num(v1,2)+" ×Vin），回波为 0——线的尽头没有可弹的台阶。";
+      }else if(Math.abs(gs)<0.05){
+        note.textContent="ΓL = "+sgn(gl,2)+" 有反射，但 Γs = "+sgn(gs,2)+" 在源端把回波全部吸收：首达 "+num(v1,2)+" ×Vin 后直接稳在 "+num(vss,2)+" ×Vin，不再振铃——串阻 Rs = Z0 的价值。";
+      }else{
+        note.textContent="ΓL·Γs = "+sgn(r,2)+"，回波每往返一次缩到原来的 "+num(Math.abs(r)*100,0)+"%，首达 "+num(v1,2)+" ×Vin，两级台阶就收敛。";
+      }
+    }else if(Math.abs(os)>=50){
+      st.textContent="严重失配"; st.style.color="#be123c";
+      note.className="wgtr-note bad";
+      note.textContent="ΓL = "+sgn(gl,2)+"、Γs = "+sgn(gs,2)+"：负载首达 "+num(v1,2)+" ×Vin（过冲 "+(os>=0?"+":"-")+num(Math.abs(os),1)+" %），回波残余 "+num(Math.abs(r),2)+" 在两端来回弹——把 Rs 调到 Z0 或把 ZL 调到 Z0 才能收敛。";
+    }else if(Math.abs(os)>=10){
+      st.textContent="失配"; st.style.color="#b45309";
+      note.className="wgtr-note warn";
+      note.textContent="首达 "+num(v1,2)+" ×Vin vs 稳态 "+num(vss,2)+" ×Vin，差 "+num(Math.abs(os),1)+"%：台阶要弹 "+(Math.abs(r)>0.01?num(1/Math.abs(r),0):"几")+" 个来回才贴住稳态，边沿快时就是示波器上的振铃。";
+    }else{
+      st.textContent="轻微失配"; st.style.color="#b45309";
+      note.className="wgtr-note warn";
+      note.textContent="首达 "+num(v1,2)+" ×Vin，与稳态只差 "+num(Math.abs(os),1)+"%（ΓL·Γs = "+sgn(r,2)+"）——肉眼几乎看不出台阶，可放心。";
+    }
+  }
+  z0in.addEventListener("input",upd);
+  zlin.addEventListener("input",upd);
+  rsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){z0in.value=50;zlin.value=200;rsin.value=0;upd();});
+  upd();
+})();
+</script>

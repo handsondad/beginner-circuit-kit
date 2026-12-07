@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="传感器到 MCU 五级链路与量程采样两块仪表">
+  <defs>
+    <linearGradient id="gh31" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fdf8f1"/>
+    </linearGradient>
+    <marker id="arr31a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#gh31)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">一条链走通，才算设计</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是五级链路与每级关卡，右边是量程、采样两块仪表的读数</text>
+
+  <!-- 左：五级链路 -->
+  <rect x="40" y="92" width="330" height="226" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="58" y="118" fill="#0f766e" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">传感 → 调理 → 保护 → ADC → MCU</text>
+  <rect x="58" y="134" width="132" height="34" rx="7" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="66" y="149" fill="#0f766e" font-size="11.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">① 传感器</text>
+  <text x="66" y="163" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">满量程 50 mV</text>
+  <rect x="58" y="176" width="132" height="34" rx="7" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="66" y="191" fill="#b45309" font-size="11.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">② 调理放大</text>
+  <text x="66" y="205" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">增益 ×66 → 3.300 V</text>
+  <rect x="58" y="218" width="132" height="34" rx="7" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="66" y="233" fill="#be123c" font-size="11.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">③ 保护</text>
+  <text x="66" y="247" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">TVS + 分压钳位</text>
+  <rect x="58" y="260" width="132" height="34" rx="7" fill="#eef2f7" stroke="#475569" stroke-width="1.5"/>
+  <text x="66" y="275" fill="#475569" font-size="11.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">④ ADC</text>
+  <text x="66" y="289" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">12 bit · LSB 805.7 µV</text>
+  <line x1="196" y1="151" x2="212" y2="151" stroke="#475569" stroke-width="2" marker-end="url(#arr31a)"/>
+  <line x1="196" y1="193" x2="212" y2="193" stroke="#475569" stroke-width="2" marker-end="url(#arr31a)"/>
+  <line x1="196" y1="235" x2="212" y2="235" stroke="#475569" stroke-width="2" marker-end="url(#arr31a)"/>
+  <line x1="196" y1="277" x2="212" y2="277" stroke="#475569" stroke-width="2" marker-end="url(#arr31a)"/>
+  <rect x="216" y="134" width="136" height="160" rx="7" fill="#f8fbfd" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="226" y="154" fill="#173b4b" font-size="11.5" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">⑤ MCU + 100 nF</text>
+  <text x="226" y="176" fill="#64748b" font-size="10.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">去耦贴电源脚</text>
+  <text x="226" y="196" fill="#64748b" font-size="10.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">回流不跨分割</text>
+  <text x="226" y="216" fill="#64748b" font-size="10.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">模拟地单点汇</text>
+  <text x="226" y="244" fill="#0f766e" font-size="10.5" font-family="Consolas, monospace">占用 100.0%</text>
+  <text x="226" y="264" fill="#0f766e" font-size="10.5" font-family="Consolas, monospace">fc 1.59 kHz 合格</text>
+  <text x="226" y="284" fill="#0f766e" font-size="10.5" font-family="Consolas, monospace">折算 12.2 µV/LSB</text>
+
+  <!-- 右上：量程表 -->
+  <rect x="390" y="92" width="370" height="106" rx="10" fill="#fff" stroke="#e8dcc8" stroke-width="2"/>
+  <text x="408" y="116" fill="#b45309" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">仪表一 · 量程占用</text>
+  <text x="408" y="140" fill="#0f766e" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">G = 66（推荐）</text>
+  <text x="524" y="140" fill="#475569" font-size="11.5" font-family="Consolas, monospace">100.0% 匹配良好</text>
+  <text x="408" y="162" fill="#be123c" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">G = 200（过猛）</text>
+  <text x="524" y="162" fill="#be123c" font-size="11.5" font-family="Consolas, monospace">303.0% 削顶</text>
+  <text x="408" y="184" fill="#b45309" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">G = 1（没放大）</text>
+  <text x="524" y="184" fill="#b45309" font-size="11.5" font-family="Consolas, monospace">1.5% 白丢 6.0 位</text>
+
+  <!-- 右下：采样窗口 -->
+  <rect x="390" y="212" width="370" height="106" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="408" y="236" fill="#7c3aed" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">仪表二 · 采样窗口</text>
+  <rect x="408" y="248" width="220" height="18" rx="5" fill="#d9f0ea" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="414" y="261" fill="#0f766e" font-size="10.5" font-family="Consolas, monospace">窗口 [200.0 Hz, 2.50 kHz]</text>
+  <line x1="470" y1="244" x2="470" y2="270" stroke="#b45309" stroke-width="2.5"/>
+  <text x="446" y="284" fill="#b45309" font-size="10.5" font-family="Consolas, monospace">fc 1.59 kHz 落窗</text>
+  <text x="640" y="261" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">带宽 ×15.9</text>
+  <text x="640" y="282" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">抗混叠 ×6.3</text>
+  <text x="640" y="303" fill="#0f766e" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">链路合格</text>
+
+  <text x="36" y="344" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：先量程、再窗口、后保护——每级都留下一个能复核的读数</text>
+</svg>

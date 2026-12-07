@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="二极管家族伏安特性对比">
+  <defs><linearGradient id="g8iv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdf7ef"/><stop offset="1" stop-color="#f4fafb"/></linearGradient></defs>
+  <rect width="800" height="400" rx="14" fill="url(#g8iv)"/>
+  <text x="36" y="46" fill="#b45309" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">二极管家族伏安曲线：门槛不同，陡度相似</text>
+  <text x="36" y="74" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">横轴是正向电压，纵轴是正向电流；四条曲线都在各自门槛后「抬头」，之后近乎竖直</text>
+
+  <rect x="70" y="100" width="660" height="240" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <path d="M70 340H730M70 100V340" stroke="#94a3b8" stroke-width="2"/>
+  <text x="736" y="336" fill="#64748b" font-size="13" font-family="monospace">Vf</text>
+  <text x="62" y="112" text-anchor="end" fill="#64748b" font-size="13" font-family="monospace">If</text>
+
+  <!-- 电压刻度 0 / 1 / 2 / 3 / 4 / 5 V -->
+  <path d="M202 340v6M334 340v6M466 340v6M598 340v6M730 340v6" stroke="#94a3b8" stroke-width="2"/>
+  <text x="202" y="362" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">1 V</text>
+  <text x="334" y="362" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">2 V</text>
+  <text x="466" y="362" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">3 V</text>
+  <text x="598" y="362" text-anchor="middle" fill="#52667a" font-size="13" font-family="monospace">4 V</text>
+
+  <!-- 肖特基 0.3V 起跳 -->
+  <path d="M70 340Q120 338 132 320T146 160T152 106" fill="none" stroke="#0e7490" stroke-width="3"/>
+  <!-- 硅 0.7V 起跳 -->
+  <path d="M70 340Q150 339 168 330T196 240T206 106" fill="none" stroke="#b45309" stroke-width="3"/>
+  <!-- 红 LED 2.0V 起跳 -->
+  <path d="M70 340Q300 339 330 334T356 250T366 106" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <!-- 白 LED 3.0V 起跳 -->
+  <path d="M70 340Q430 339 462 336T488 260T498 106" fill="none" stroke="#64748b" stroke-width="3"/>
+
+  <!-- 门槛标注 -->
+  <path d="M132 340V320M196 340V300M356 340V300M488 340V300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="132" cy="320" r="5" fill="#0e7490"/>
+  <circle cx="196" cy="300" r="5" fill="#b45309"/>
+  <circle cx="356" cy="300" r="5" fill="#dc2626"/>
+  <circle cx="488" cy="300" r="5" fill="#64748b"/>
+
+  <text x="140" y="290" fill="#0e7490" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">肖特基 ≈ 0.3 V</text>
+  <text x="204" y="272" fill="#b45309" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">硅 ≈ 0.7 V</text>
+  <text x="364" y="272" fill="#dc2626" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">红光 LED ≈ 2.0 V</text>
+  <text x="500" y="240" fill="#64748b" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">白光 LED ≈ 3.0 V</text>
+
+  <text x="96" y="130" fill="#0f766e" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">抬头之后近乎竖直：电压多 0.1 V，电流翻数倍</text>
+  <text x="96" y="154" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">所以必须串限流电阻，把「陡」交给电阻去管</text>
+
+  <text x="730" y="390" text-anchor="end" fill="#94a3b8" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">对应交互实验：二极管家族伏安对比</text>
+</svg>

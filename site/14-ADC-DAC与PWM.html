@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段四 · 数字与系统 · 第 14 / 25 课</span>
+  <span class="meta-pill">阶段四 · 数字与系统 · 第 14 / 31 课</span>
   <span class="quick-jump"><a href="13-%E9%80%BB%E8%BE%91%E9%97%A8%E4%B8%8E%E7%9C%9F%E5%80%BC%E8%A1%A8.html">‹ 上一课</a><a href="15-UART-I2C%E4%B8%8ESPI%E6%80%BB%E7%BA%BF.html">下一课 ›</a></span>
 </nav>
 <h1>第 14 课：ADC、DAC 与 PWM——模拟与数字之间的桥</h1>
@@ -161,9 +161,10 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><img src="assets/lesson14-hero.svg" alt="ADC 采样量化与 PWM"></p>
 <blockquote><p>学完这课，你能解释「12 位 ADC 读数是 2048 到底代表几伏」，也能理解为什么 PWM 能在只有开关的数字世界里调出一半亮度。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解采样、量化、分辨率和参考电压的关系</li><li>✅ 会换算 ADC 读数与电压，知道混叠是怎么回事</li><li>✅ 理解 PWM 占空比与平均电压的关系</li><li>✅ 认识 DAC 的常见实现方式与适用场景</li></ol>
+<ol><li>✅ 理解采样、量化、分辨率和参考电压的关系</li><li>✅ 会换算 ADC 读数与电压，知道混叠是怎么回事</li><li>✅ 理解 PWM 占空比与平均电压的关系</li><li>✅ 认识 DAC 的常见实现方式与适用场景</li><li>✅ 会用实验台验证采样定理，判断一个读数是真是假</li></ol>
 <hr>
 <h2>14.1 ADC：把连续电压切成台阶</h2>
+<p>上面的 hero 图就是本课的全景：左半边 <strong>ADC：连续 → 离散</strong>——紫色虚线是原始正弦，青色折线是量化后的台阶，标注「12 位：4096 级，量化台阶 ≈ Vref/4096」；右半边 <strong>PWM：开关骗出中间值</strong>——橙色方波配青色虚线平均线，标注「平均电压 = 占空比 × 高电平电压」。图底一行字点破两者关系：「<strong>ADC 把电压切成码值：V = 码值 / (2ⁿ−1) × Vref；PWM 把码值变回平均电压——互为逆过程</strong>」。</p>
 <p><strong>ADC（模数转换器）</strong>做三件事：</p>
 <ol><li><strong>采样</strong>：在某个瞬间抓住输入电压</li><li><strong>量化</strong>：把电压归到最近的离散等级</li><li><strong>编码</strong>：输出对应的二进制数</li></ol>
 <p>关键参数：</p>
@@ -173,6 +174,10 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><strong>算例</strong>：12 位 ADC，Vref = 3.3 V，读数是 2048。</p>
 <div class="formula">V<sub>in</sub> = <span class="frac"><span>2048</span><span>4095</span></span> × 3.3 ≈ 1.65 V</div>
 <p>正好是满量程的一半。</p>
+<h3>ADC 的三种常见架构</h3>
+<table><thead><tr><th>架构</th><th>原理</th><th>速度</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>逐次逼近 SAR</strong></td><td>二分查找：逐位试 1 还是 0</td><td>1 MSPS 级</td><td>单片机内置 ADC、传感器采集</td></tr><tr><td><strong>双积分</strong></td><td>先定时充电再放电计时</td><td>几次/秒</td><td>万用表（抗噪极强）</td></tr><tr><td><strong>Σ-Δ</strong></td><td>1 位高速量化 + 数字抽取滤波</td><td>高分辨率音频</td><td>音频、称重传感器</td></tr></tbody></table>
+<p><strong>算例（SAR 怎么「猜」出 2048）</strong>：12 位 SAR 从最高位开始逐位试——第 1 次试 2048：比输入 1.65 V 大，这一位记 0；第 2 次试 1024：小，记 1……<strong>12 次比较就能锁定 12 位码值</strong>，这就是它能跑到 MSPS 的原因。万用表的双积分反过来：不比大小，直接量「充电时间 = 放电时间」的节拍，噪声在一个积分周期内被平均掉，<strong>慢但皮实</strong>——两种架构的取舍和第 21 课「带宽换分辨率」是同一个哲学。</p>
+<p>下面这台实验台把 ADC 换算和 PWM 时间参数放在一起，四个滑块实时联动：</p>
 <!-- 交互组件：ADC 与 PWM · 第 14 课 -->
 <div class="wgt wgt-ap" id="wg-ap">
   <div class="wgt-head"><span>交互实验：ADC 量化与 PWM 占空比</span><span class="wgt-badge">改位数看台阶，改占空比看平均电压</span></div>
@@ -285,40 +290,198 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序拖一遍（先只看左半 ADC）：</strong></p>
+<ul><li><strong>默认（Vin 1.65 V、12 位、占空比 25%、1 kHz）</strong>：码值 <strong>2048</strong>、量化后电压 <strong>1.650 V</strong>、量化误差 <strong>0.4 mV</strong>、LSB <strong>0.81 mV</strong>——和上面公式算的一模一样。</li><li><strong>Vin 拖到 0.00 V</strong>：量化电压 <strong>0.000 V</strong>、误差 <strong>0.0 mV</strong>——码值 0，无误差。</li><li><strong>Vin 拖到 3.30 V</strong>：码值 <strong>4095</strong>（12 位最大值）、量化电压 <strong>3.300 V</strong>、误差 <strong>0.0 mV</strong>——<strong>满量程对应 2^N − 1 = 4095，不是 4096</strong>，这是新手最常踩的 off-by-one。</li><li><strong>位数拖到 4 位</strong>：码值掉到 <strong>8</strong>、量化电压 <strong>1.760 V</strong>、误差飙到 <strong>110.0 mV</strong>、LSB <strong>0.220 V</strong>——<strong>同一输入 1.65 V，4 位只切 16 级，误差是 12 位的近 300 倍</strong>，分辨率就是这么值钱。</li><li><strong>位数拖回 12 位</strong>：恢复 2048 / 1.650 V / 0.4 mV。</li></ul>
+<p><strong>再看右半 PWM：</strong></p>
+<ul><li><strong>占空比拖到 0%</strong>：导通时间 <strong>0.0000 ms</strong>、平均电压 <strong>0.00 V</strong>、亮度 <strong>0 %</strong>——全关。</li><li><strong>占空比拖到 100%</strong>：导通时间 <strong>1.000 ms</strong>（等于周期）、平均电压 <strong>3.30 V</strong>、亮度 <strong>100 %</strong>——全开。</li><li><strong>占空比回 25%</strong>：导通 <strong>0.2500 ms</strong>、周期 <strong>1.000 ms</strong>、平均 <strong>0.82 V</strong>、亮度 <strong>25 %</strong>——<strong>0.82 V ≈ 3.3 × 25%</strong>，平均电压公式现场验证。</li><li><strong>频率拖到 50 Hz</strong>：周期 <strong>20.000 ms</strong>、导通 <strong>5.000 ms</strong>——<strong>舵机控制正是这个量级</strong>（第 15 课前先混个眼熟）。</li><li><strong>频率拖到 20,000 Hz</strong>：周期 <strong>0.0500 ms</strong>、导通 <strong>0.0125 ms</strong>——<strong>20 kHz 以上人耳听不见，电机调速就躲在这里</strong>。</li><li><strong>极端角落</strong>（0 V / 4 位 / 0% / 50 Hz）：<strong>0.000 V / 0.220 V / 0.0000 ms / 20.000 ms / 0.00 V</strong>；另一角落（3.3 V / 12 位 / 100% / 20 kHz）：<strong>4095 / 3.300 V / 0.0500 ms / 0.0500 ms / 3.30 V</strong>——滑块推到两端没有 NaN、没有 undefined。</li></ul>
 <div class="quiz" data-answer="0">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>12 位 ADC、参考电压 3.3 V，读数 2048 对应约多少伏？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1.65 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 2.05 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 3.3 V</button></div>
   <div class="quiz-exp">2048/4095×3.3 ≈ 1.65 V，正好是满量程的一半。</div>
 </div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>同一 1.65 V 输入，ADC 从 12 位降到 4 位，量化误差变成多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0.4 mV</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 110.0 mV</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1.76 V</button></div>
+  <div class="quiz-exp">4 位只有 16 级，LSB = 3.3/16 = 0.22 V，最大误差约半个台阶 ≈ 110 mV——实验台读数 110.0 mV。</div>
+</div>
 <hr>
 <h2>14.2 采样定理与混叠</h2>
 <p>奈奎斯特准则：<strong>采样率必须大于信号最高频率的 2 倍</strong>，否则高频信号会被「伪装」成低频信号，这叫<strong>混叠</strong>。</p>
-<p><strong>典型例子</strong>：一个 900 kHz 的信号用 1 MHz 采样，重建出来会变成 100 kHz 的假信号。这个假信号在原信号里根本不存在。</p>
+<p><strong>典型例子</strong>：一个 900 kHz 的信号用 1 MHz 采样，重建出来会变成 100 kHz 的假信号。这个假信号在原信号里根本不存在。下面这台实验把这个例子做成了滑块：</p>
+<!-- 交互组件：采样与混叠 · 第 14 课 -->
+<div class="wgt wgt-aliasing" id="wg-aliasing">
+  <div class="wgt-head"><span>交互实验：采样与混叠</span><span class="wgt-badge">降采样率，看假频率出现</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>信号频率 f = <b id="xaliasing-fsig">900</b> Hz<input type="range" id="xaliasing-fsin" min="10" max="5000" step="10" value="900"></label>
+        <label>采样率 fs = <b id="xaliasing-fs">1000</b> Hz<input type="range" id="xaliasing-fsin2" min="100" max="20000" step="100" value="1000"></label>
+        <div class="wgx-read">
+          <div><span>过采样倍数 fs/f</span><b id="xaliasing-ratio">1.1 ×</b></div>
+          <div><span>奈奎斯特频率 fs/2</span><b id="xaliasing-nyq">500 Hz</b></div>
+          <div><span>重建频率（假信号）</span><b id="xaliasing-falias">100 Hz</b></div>
+          <div><span>状态</span><b id="xaliasing-st">混叠</b></div>
+        </div>
+        <div id="xaliasing-note" class="wgx-note bad">信号 900 Hz 超过 fs/2 = 500 Hz：被采样成 100 Hz 假信号，数字域无法分辨真假。</div>
+        <button type="button" id="xaliasing-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="原始波形、采样点与重建的混叠频率">
+          <rect width="320" height="170" fill="#f8fbfd"/>
+          <path d="M40 85V18M40 85H300" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xaliasing-orig" d="" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+          <path id="xaliasing-alias" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <g id="xaliasing-dots" fill="#0f766e"></g>
+          <text x="46" y="32" fill="#64748b" font-size="11">原始（虚线）</text>
+          <text x="46" y="160" fill="#b45309" font-size="11" id="xaliasing-lb">重建 100 Hz 假信号</text>
+          <text x="272" y="100" fill="#64748b" font-size="11">t</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">f &gt; fs/2 时出现混叠：重建频率 = |f − 最近的 fs 整数倍|；f 正好是 fs 整数倍时重建 0 Hz 直流。工程上取 fs ≥ 5–10 × fmax。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wgx-ctrl > button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-aliasing");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xaliasing-fsin"),fsin=document.getElementById("xaliasing-fsin2");
+  var lf=document.getElementById("xaliasing-fsig"),lfs=document.getElementById("xaliasing-fs");
+  var ratio=document.getElementById("xaliasing-ratio"),nyq=document.getElementById("xaliasing-nyq");
+  var falias=document.getElementById("xaliasing-falias"),st=document.getElementById("xaliasing-st");
+  var note=document.getElementById("xaliasing-note"),lb=document.getElementById("xaliasing-lb");
+  var orig=document.getElementById("xaliasing-orig"),aliasPath=document.getElementById("xaliasing-alias");
+  var dots=document.getElementById("xaliasing-dots");
+  var reset=document.getElementById("xaliasing-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function freq(v){return v>=1000?(v/1000).toFixed(v>=10000?0:1)+" kHz":Math.round(v)+" Hz";}
+  function wave(cycles,n){
+    var d="",x0=40,w=260/n;
+    for(var k=0;k<=n;k++){
+      var x=x0+k*w,y=85-45*Math.sin(2*Math.PI*cycles*k/n);
+      d+=(k?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    return d;
+  }
+  function upd(){
+    var f=num(fin,900),Fs=num(fsin,1000);
+    var half=Fs/2, r=Fs/f;
+    var alias, m=f%Fs;
+    if(m>half)alias=Fs-m;else alias=m;
+    lf.textContent=String(Math.round(f));lfs.textContent=String(Math.round(Fs));
+    ratio.textContent=r.toFixed(1)+" ×";
+    nyq.textContent=freq(half);
+    falias.textContent=freq(alias);
+    lb.textContent=alias===0?"重建 0 Hz 直流":(f>half?"重建 "+freq(alias)+" 假信号":"还原 "+freq(alias)+"（原频率）");
+    // SVG：原始波形固定 8 周期，重建波形按 alias/f 周期数
+    orig.setAttribute("d",wave(8,160));
+    var ca=alias/f*8;
+    aliasPath.setAttribute("d",wave(ca,160));
+    var ns=24,dd="";
+    for(var k=0;k<=ns;k++){
+      var x=40+k*260/ns,y=85-45*Math.sin(2*Math.PI*8*k/ns);
+      dd+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.5"/>';
+    }
+    dots.innerHTML=dd;
+    note.className="wgx-note";
+    if(f===Fs*Math.round(f/Fs)&&f%Fs===0&&alias===0&&f>0){
+      note.className="wgx-note bad";st.textContent="混叠";
+      note.textContent="信号 "+Math.round(f)+" Hz 正好是 fs 的整数倍：采样点全落同一相位，重建出 0 Hz 直流——最极端的混叠。";
+    }else if(f>half){
+      note.className="wgx-note bad";st.textContent="混叠";
+      note.textContent="信号 "+Math.round(f)+" Hz 超过 fs/2 = "+freq(half)+"：被采样成 "+freq(alias)+" 假信号，数字域无法分辨真假。";
+    }else if(f===half){
+      note.className="wgx-note warn";st.textContent="临界";
+      note.textContent="fs "+freq(Fs)+" 正好是信号的 2.0 倍：奈奎斯特边界，工程上取 5–10 倍才稳。";
+    }else{
+      st.textContent="满足奈奎斯特";
+      note.textContent="fs "+freq(Fs)+" 是信号 "+freq(f)+" 的 "+r.toFixed(1)+" 倍：采样点足够密，原波形可完整还原。";
+    }
+  }
+  fin.addEventListener("input",upd);fsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value="900";fsin.value="1000";upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（信号 900 Hz、采样率 1000 Hz）</strong>：过采样倍数 <strong>1.1 ×</strong>、奈奎斯特频率 <strong>500 Hz</strong>、重建频率 <strong>100 Hz</strong>、状态「<strong>混叠</strong>」，红色提示「信号 900 Hz 超过 fs/2 = 500 Hz：被采样成 100 Hz 假信号，数字域无法分辨真假。」——<strong>这就是正文例子里 900 kHz → 100 kHz 的等比缩小版</strong>，图上绿点（采样点）落在慢得多的橙色线上。</li><li><strong>信号拖到 10 Hz</strong>：倍数 <strong>100.0 ×</strong>、状态「<strong>满足奈奎斯特</strong>」，绿色提示「fs 1.0 kHz 是信号 10 Hz 的 100.0 倍：采样点足够密，原波形可完整还原。」，标签变「<strong>还原 10 Hz（原频率）</strong>」——<strong>采样率不变，只是信号变慢，混叠立刻消失</strong>。</li><li><strong>信号拖到 5000 Hz</strong>：倍数 <strong>0.2 ×</strong>、重建频率 <strong>0 Hz</strong>（标签变「<strong>重建 0 Hz 直流</strong>」）、混叠，提示「信号 5000 Hz 正好是 fs 的整数倍：采样点全落同一相位，重建出 0 Hz 直流——最极端的混叠。」——<strong>每个采样点都踩在正弦的同一个位置，看起来就像一条直线</strong>，这是混叠最直观的形态。</li><li><strong>采样率拖到 100 Hz</strong>：奈奎斯特 <strong>50 Hz</strong>、重建 <strong>0 Hz</strong>、混叠（900 Hz 又是 100 Hz 的整数倍），提示「信号 900 Hz 正好是 fs 的整数倍：采样点全落同一相位，重建出 0 Hz 直流——最极端的混叠。」</li><li><strong>采样率拖到 20,000 Hz</strong>：倍数 <strong>22.2 ×</strong>、奈奎斯特 <strong>10 kHz</strong>、重建 <strong>900 Hz</strong>、满足奈奎斯特，提示「fs 20 kHz 是信号 900 Hz 的 22.2 倍：采样点足够密，原波形可完整还原。」——<strong>同一个信号，采样率提上去就真假立辨</strong>。</li><li><strong>点「重置」</strong>：回到 900 Hz / 1000 Hz 的混叠默认档。</li><li><strong>极端角落</strong>（10 Hz / 100 Hz）：倍数 <strong>10.0 ×</strong>、奈奎斯特 <strong>50 Hz</strong>、重建 <strong>10 Hz</strong>、状态「满足奈奎斯特」，提示「fs 100 Hz 是信号 10 Hz 的 10.0 倍：采样点足够密，原波形可完整还原。」；另一角落（5000 Hz / 20,000 Hz）：<strong>4.0 × / 10 kHz / 5.0 kHz / 满足</strong>——两端都无坏值。</li></ul>
 <table><thead><tr><th>对策</th><th>做法</th></tr></thead><tbody><tr><td>提高采样率</td><td>至少 2 倍，工程上常取 5–10 倍</td></tr><tr><td>加抗混叠滤波</td><td>ADC 前加 RC 低通（第 7 课），fc 低于 fs/2</td></tr><tr><td>平均与过采样</td><td>多次采样取平均，提高有效位数</td></tr></tbody></table>
+<p><strong>算例（RC 抗混叠怎么选）</strong>：采样率 1 kSPS，按 fs/2 = 500 Hz 截止，取 fc = 0.2 × fs = <strong>200 Hz</strong>，则 <span class="math">C = 1/(2π f<sub>c</sub> R)</span>——选 R = 10 kΩ，C = 1/(2π × 200 × 10⁴) ≈ <strong>800 nF</strong>，取标准值 1 µF。<strong>代价是信号带宽也被砍到 200 Hz</strong>：这就是「采样率、带宽、噪声」三者互相绑架的开始，第 21 课频谱分析会正面拆这组矛盾。</p>
 <blockquote><p><strong>回收伏笔</strong>：第 7 课说 ADC 前必须加抗混叠滤波，现在你知道为什么了——混叠产生的假信号无法在数字域消除。</p></blockquote>
+<h3>过采样：用速度换分辨率</h3>
+<p>采样率提到信号带宽的 4 倍以上，再做数字平均，可以白赚有效位数——这叫<strong>过采样 + 抽取</strong>，规律是<strong>每过采样 4 倍，有效位数（ENOB）多 1 位</strong>。</p>
+<p><strong>算例</strong>：12 位 ADC 只有 100 Hz 带宽可采，把采样率从 1 kSPS 提到 400 kSPS（400 倍 ≈ 4⁴.₃），数字平均后约多 2 位，<strong>等效 14 位</strong>。代价呢？400 kSPS 的数据流要做 4000 点平均才能出一个点，<strong>输出速率反而降到 100 Hz</strong>——<strong>分辨率、带宽、速度三角里没有免费的边</strong>。称重仪表的 24 位 Σ-Δ ADC 就是这条路走到极致：1 位量化器狂奔几百 kHz，换 24 位慢慢输出。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>奈奎斯特要求采样率？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 等于信号频率</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 大于信号最高频率的两倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 任意即可</button></div>
+  <div class="quiz-exp">fs &gt; 2·fmax，否则会出现混叠假频率。</div>
+</div>
 <hr>
 <h2>14.3 PWM：只用开关得到中间值</h2>
 <p><strong>PWM（脉宽调制）</strong>保持频率不变，只改变高电平占空比：</p>
 <div class="formula">V<sub>平均</sub> = D × V<sub>高</sub>,  D = <span class="frac"><span>t<sub>on</sub></span><span>T</span></span></div>
 <p><strong>算例</strong>：5 V 方波，占空比 25%，平均电压 1.25 V。接上 LED 和合适的限流电阻，看起来就像「以 25% 的亮度」亮着。</p>
 <p>为什么看起来是渐变的？因为 LED 和人眼都有惯性：LED 的电流不能瞬间变化，人眼有视觉暂留。只要 PWM 频率高于约 100 Hz，就看不到闪烁。</p>
+<h3>频率为什么按应用分这么多档</h3>
+<ul><li><strong>低于 100 Hz</strong>：人眼能看出一明一暗（<strong>闪烁</strong>），只有效果灯、呼吸灯才故意用。</li><li><strong>500 Hz–几 kHz</strong>：LED 调光甜点区——频率越高电流越平滑，但开关损耗也越大。</li><li><strong>10–20 kHz</strong>：电机调速的下限。低于 10 kHz，电磁噪声正好落在人耳最敏感的 1–5 kHz，<strong>电机风扇会叫</strong>；高于 20 kHz 听不见了，再往上开关损耗开始吃效率（第 10 课 MOSFET 开关损耗的账在这里结）。</li><li><strong>几十 kHz–几 MHz</strong>：开关电源，电感和变压器能做小（第 12 课 Buck 的主场）。</li></ul>
+<p><strong>算例（舵机的 50 Hz 有多讲究）</strong>：舵机不看平均电压，只看<strong>高电平脉宽</strong>——1.0 ms 表示 0°、1.5 ms 中位、2.0 ms 满 180°。50 Hz 周期 20 ms，脉宽占 5%–10%，<strong>位置分辨率 = 0.5 ms / 20 ms = 2.5%</strong>，对应 180° 里约 4.5°。想更细？换 300 Hz 舵机协议（周期 3.3 ms），同样 0.5 µs 定时器精度下分辨率提高 6 倍——<strong>脉宽控制的精度由「定时器时钟 ÷ 脉宽」决定</strong>，又绕回第 23 课要讲的时钟源。</p>
 <table><thead><tr><th>应用</th><th>典型频率</th></tr></thead><tbody><tr><td>LED 调光</td><td>500 Hz – 几 kHz</td></tr><tr><td>舵机控制</td><td>50 Hz（靠脉宽而非平均电压）</td></tr><tr><td>直流电机调速</td><td>10–20 kHz（避开可听频段）</td></tr><tr><td>开关电源</td><td>几十 kHz – 几 MHz</td></tr><tr><td>音频 D 类放大</td><td>几百 kHz</td></tr></tbody></table>
 <h3>PWM 转真正的模拟电压</h3>
 <p>串联一个 RC 低通（第 7 课）把高频成分滤掉，就得到与占空比成比例直流电压。这是最简单的 DAC，但响应慢、纹波大。</p>
+<p><strong>算例（PWM 当 DAC 的纹波与代价）</strong>：1 kHz、3.3 V PWM 经 R = 10 kΩ、C = 10 µF 低通（<span class="math">f<sub>c</sub> = 1/(2π RC) ≈ 1.6 Hz</span>），25% 占空比时纹波约为 <span class="math">V<sub>pp</sub> ≈ V<sub>高</sub> × D(1-D) / (f<sub>PWM</sub> × RC)</span>，代入得 3.3 × 0.1875 / 100 ≈ <strong>6.2 mV</strong>——<strong>比 12 位 ADC 的 0.81 mV 台阶粗 7 倍</strong>；更糟的是时间常数 RC = 0.1 s，输入变化后输出要约半秒才稳定。<strong>低纹波与快响应不可兼得</strong>——这就是「PWM DAC 又慢又粗」的定量版，也是正经 DAC 存在的理由。</p>
+<h3>回收伏笔：亮度与占空比</h3>
+<p>第 13 课埋过一句「数字只有 0 和 1，怎么表达亮度」——现在答案齐了：<strong>0 和 1 不变，变的是 1 占多长时间</strong>。占空比 25% 时 LED 四分之三时间在休息，平均电流只有全亮的四分之一；MCU 的 PWM 寄存器写的就是这个百分比。</p>
+<p>再往深一层：<strong>MCU 的 PWM 是数字产生的，但 LED 需要的是模拟电流</strong>——中间没有数模转换芯片，靠的是「开关速度 + 器件惯性」两个物理事实：开关每秒切换几千次，而 LED 载流子复合时间、人眼视神经响应都在毫秒级，<strong>快到惯性来不及反应，0/1 的时间平均就变成了模拟量</strong>。第 12 课 Buck 用同一招骗出平稳直流，第 13 课的真值表管「对不对」，这节课管「多少」——数字与模拟之间的桥，其实架在时间轴上。</p>
 <hr>
 <h2>14.4 DAC：从数字回到模拟</h2>
 <p><strong>DAC（数模转换器）</strong>常见实现：</p>
 <table><thead><tr><th>类型</th><th>原理</th><th>特点</th></tr></thead><tbody><tr><td><strong>电阻串</strong></td><td>2^N 个电阻分压后选通</td><td>简单、单调，位多时电阻多</td></tr><tr><td><strong>R-2R 梯形</strong></td><td>二进制加权电流叠加</td><td>常用、精度高</td></tr><tr><td><strong>PWM + 滤波</strong></td><td>占空比转平均电压</td><td>最简，速度慢</td></tr><tr><td><strong>Σ-Δ</strong></td><td>高速 1 位流 + 数字滤波</td><td>高精度，音频常用</td></tr></tbody></table>
 <p>选型看：位数、输出范围、建立时间、是否带缓冲。MCU 内部 DAC 多为 8–12 位；音频 DAC 常见 16/24 位。</p>
-<hr>
-<h2>14.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>ADC 读数跳动几码</td><td>量化噪声 + 输入噪声</td><td>多次平均，加 RC 滤波，稳定 Vref</td></tr><tr><td>读了 4095 却算不出 3.3 V</td><td>Vref 实际偏低或输入超范围</td><td>实测 Vref 并校准</td></tr><tr><td>采样后波形频率不对</td><td>采样率不足发生混叠</td><td>提高采样率，加抗混叠滤波</td></tr><tr><td>舵机抖动</td><td>PWM 频率或脉宽不准</td><td>用硬件 PWM，稳定供电</td></tr><tr><td>PWM 调光能看见闪烁</td><td>频率太低</td><td>提高到 500 Hz 以上</td></tr><tr><td>PWM 驱动电机有啸叫</td><td>频率落在可听范围</td><td>提高到 20 kHz 以上</td></tr></tbody></table>
+<p><strong>算例（R-2R 怎么省电阻）</strong>：4 位二进制加权 DAC 要 R、2R、4R、8R 四种阻值，12 位就要 12 种——<strong>精度靠电阻比例，阻值种类越多越难修调</strong>；R-2R 只用 R 和 2R 两种，靠梯形网络的逐级分流得到 2^N 种电压，<strong>芯片上激光调一种比例就行</strong>。代价是每一位的电流都要精确对半分，所以 R-2R 对开关一致性敏感，位数上去后要靠片内修调保证单调性（码值加 1 输出必须也加 1，否则控制系统会打嗝——<strong>单调性比总误差更重要</strong>，这是闭环控制选 DAC 的铁律）。</p>
+<table><thead><tr><th>DAC 指标</th><th>量级举例</th><th>什么时候在乎</th></tr></thead><tbody><tr><td>分辨率</td><td>8 / 12 / 16 位</td><td>与 ADC 位数匹配</td></tr><tr><td>建立时间</td><td>100 ns–10 µs</td><td>波形发生、通信发送</td></tr><tr><td>INL/DNL</td><td>±1 LSB 内</td><td>闭环控制（要单调）</td></tr><tr><td>输出阻抗</td><td>带缓冲 &lt; 100 Ω</td><td>直接带负载</td></tr></tbody></table>
+<p><strong>算例（电阻串 DAC 的电阻个数）</strong>：8 位电阻串需要 2⁸ = <strong>256 个</strong>电阻，12 位就要 <strong>4096 个</strong>——芯片面积根本吃不消，所以高位数 DAC 几乎都改用 R-2R 梯形：<strong>只用 R 和 2R 两种电阻就能凑出 2^N 种分压</strong>，电阻种类少、激光修调容易。<strong>建立时间</strong>则是另一个维度：电压刚跳变到新码值，输出要晃多久才停在 ±0.5 LSB 内——音频 DAC 关心它（拖尾会失真），慢变的传感器读数不在乎。</p>
+<p><img src="assets/lesson14-quantize.svg" alt="量化与混叠"></p>
+<p>先看中插图把 14.1、14.2 两道坎钉在一起：左半边「<strong>量化：台阶越细越准</strong>」画了两条阶梯——灰色 <strong>4 位：16 级，LSB = 0.22 V</strong> 粗糙、青色 <strong>12 位：4096 级，LSB = 0.81 mV</strong> 细密，底下一行字给出代价：「<strong>误差最大半个台阶：4 位时 ±110 mV，12 位时 ±0.4 mV</strong>」；右半边「<strong>混叠：切太快切出假频率</strong>」里灰虚线是 <strong>原始 900 Hz</strong>，绿点是 <strong>fs = 1 kHz 采样点</strong>，橙色粗线是慢得多的重建波，红字惊呼「<strong>重建 = 100 Hz 假信号！</strong>」，下面一行是判决式：「<strong>奈奎斯特：fs &gt; 2 × fmax，否则真假不分</strong>」。图底对策把两半合起来：「<strong>位数不够就过采样平均，采样不够就先加抗混叠 RC 低通（第 7 课的 fc 用在这里）</strong>」。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>想用 1 kHz 采样率采集 800 Hz 信号，会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 正常还原 800 Hz</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 混叠成 200 Hz 假信号</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 过采样自动修正</button></div>
+  <div class="quiz-exp">800 Hz &gt; fs/2 = 500 Hz，重建频率 = 1000 − 800 = 200 Hz 假信号——必须先抗混叠滤波或提高采样率。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>3.3 V 供电、占空比 25% 的 PWM，平均电压约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0.82 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 1.65 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 2.48 V</button></div>
+  <div class="quiz-exp">V平均 = D × V高 = 0.25 × 3.3 ≈ 0.82 V——实验台默认档读数正是 0.82 V。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>ADC 三步骤：采样、量化、编码</strong>；<span class="math">V<sub>in</sub> = <span class="frac"><span>码值</span><span>2^N-1</span></span> × V<sub>ref</sub></span>。</li><li><strong>采样率必须大于信号最高频率 2 倍</strong>，否则混叠；ADC 前加抗混叠滤波。</li><li><strong>PWM 平均电压 = 占空比 × 高电平</strong>，加 RC 低通就是最简 DAC。</li><li>LED 调光、电机调速、舵机、开关电源都用 PWM，只是频率和目标不同。</li></ul>
+<ul><li><strong>ADC 三步骤：采样、量化、编码</strong>；<span class="math">V<sub>in</sub> = <span class="frac"><span>码值</span><span>2^N-1</span></span> × V<sub>ref</sub></span>，满量程是 2^N − 1。</li><li><strong>采样率必须大于信号最高频率 2 倍</strong>，否则混叠；ADC 前加抗混叠滤波（fc ≈ 0.2 fs）。</li><li><strong>PWM 平均电压 = 占空比 × 高电平</strong>，加 RC 低通就是最简 DAC，纹波与 PWM 频率成反比。</li><li>位数决定量化误差（半个 LSB），电阻串/R-2R/Σ-Δ 按位数与速度选型。</li><li>LED 调光、电机调速、舵机、开关电源都用 PWM，只是频率和目标不同。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在 ADC/PWM 实验台固定 Vin 1.65 V，把位数从 12 拖到 4 再拖回，记录码值 2048 → 8、误差 0.4 mV → 110.0 mV 四组读数；再算 4 位时 1 LSB 的电压，验证 0.220 V。</li><li><strong>动脑</strong>：在混叠实验里固定信号 900 Hz，把采样率从 100 Hz 拖到 20,000 Hz，找出重建频率从 0 Hz 变成「满足奈奎斯特」的临界点；按 fc = 0.2 fs 算出 1 kSPS 时抗混叠 RC 该取多大（R = 10 kΩ 时 C ≈ 1 µF）。</li><li><strong>伏笔</strong>：采样率靠什么产生？——单片机的 ADC 时钟和 PWM 都需要一个精确的「节拍」，第 23 课振荡器与 555 会讲这个节拍从哪来；到第 21 课频谱分析，混叠会以「频谱镜像」的面孔再次出现。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能把 12 位 ADC 的码值换算成电压</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释混叠和抗混叠滤波的必要性</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定占空比和频率的 PWM 平均电压与脉宽时间</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 PWM 与 DAC 的关系和各自局限</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里改分辨率，观察量化台阶变化</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能把 12 位 ADC 的码值换算成电压，并解释为什么满量程是 4095</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释混叠和抗混叠滤波的必要性（会判断 fs/2 与信号频率的关系）</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定占空比和频率的 PWM 平均电压与脉宽时间</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 PWM 与 DAC 的关系和各自局限（纹波 vs 位数）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里改分辨率与采样率，观察量化误差和重建频率的读数变化</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 LED 调光、电机调速、舵机各自该用哪段 PWM 频率</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>ADC 读数跳动几码</td><td>量化噪声 + 输入噪声</td><td>多次平均，加 RC 滤波，稳定 Vref</td></tr><tr><td>读了 4095 却算不出 3.3 V</td><td>Vref 实际偏低或输入超范围</td><td>实测 Vref 并校准</td></tr><tr><td>采样后波形频率不对</td><td>采样率不足发生混叠</td><td>提高采样率，加抗混叠滤波</td></tr><tr><td>舵机抖动</td><td>PWM 频率或脉宽不准</td><td>用硬件 PWM，稳定供电</td></tr><tr><td>PWM 调光能看见闪烁</td><td>频率太低</td><td>提高到 500 Hz 以上</td></tr><tr><td>PWM 驱动电机有啸叫</td><td>频率落在可听范围</td><td>提高到 20 kHz 以上</td></tr><tr><td>PWM 转出的电压带纹波</td><td>滤波时间常数太大或 PWM 太慢</td><td>加大 C 或提高 PWM 频率</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>现在单片机能采集和控制模拟量了。接下来让它和别的芯片「说话」：UART、I²C、SPI 三种总线，各自适合什么场合？</p>

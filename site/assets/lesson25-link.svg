@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="链路预算条形图与调制方式带宽效率对照图解">
+  <defs>
+    <linearGradient id="glesson25lk" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr25l" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson25lk)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">链路预算与调制：一边算 dB，一边换带宽</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是发射到接收的逐项加减，右边是同一条速率下各调制的带宽与代价</text>
+
+  <!-- 左：链路预算条 -->
+  <rect x="40" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">链路预算：逐项相加的 dB 账本</text>
+  <g font-family="Consolas, monospace" font-size="11">
+    <rect x="66" y="140" width="90" height="24" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="111" y="156" text-anchor="middle" fill="#0f766e" font-weight="600">TX 0 dBm</text>
+    <rect x="166" y="140" width="80" height="24" rx="4" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+    <text x="206" y="156" text-anchor="middle" fill="#be123c" font-weight="600">−140 dB</text>
+    <text x="256" y="156" fill="#64748b">路径损耗</text>
+    <rect x="66" y="174" width="90" height="24" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="111" y="190" text-anchor="middle" fill="#0f766e" font-weight="600">RX −136 dBm</text>
+    <rect x="166" y="174" width="80" height="24" rx="4" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+    <text x="206" y="190" text-anchor="middle" fill="#b45309" font-weight="600">灵敏度</text>
+    <text x="256" y="190" fill="#64748b">−90 dBm</text>
+    <line x1="66" y1="214" x2="316" y2="214" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="66" y="236" fill="#475569" font-weight="600">余量 = RX − 灵敏度</text>
+    <text x="66" y="258" fill="#be123c" font-weight="600">−46 dB → 链路不通</text>
+    <text x="66" y="280" fill="#0f766e">+10 dB → 才算安全</text>
+    <text x="66" y="304" fill="#64748b">每一步只做加减——这就是 dB 的意义</text>
+  </g>
+
+  <!-- 右：调制对照 -->
+  <rect x="420" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">同一 2 Mbps：阶数越高越省带宽</text>
+  <g font-family="Consolas, monospace" font-size="11">
+    <text x="440" y="152" fill="#475569">BPSK</text>
+    <rect x="500" y="140" width="200" height="16" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="708" y="152" fill="#0f766e">2.50 MHz</text>
+    <text x="440" y="184" fill="#475569">QPSK</text>
+    <rect x="500" y="172" width="100" height="16" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="608" y="184" fill="#0f766e">1.25 MHz</text>
+    <text x="440" y="216" fill="#475569">16QAM</text>
+    <rect x="500" y="204" width="50" height="16" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="558" y="216" fill="#7c3aed">625 kHz</text>
+    <text x="440" y="248" fill="#475569">256QAM</text>
+    <rect x="500" y="236" width="25" height="16" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="533" y="248" fill="#7c3aed">313 kHz</text>
+    <text x="440" y="278" fill="#be123c" font-weight="600">代价：所需 SNR 10.5 → 27.5 dB</text>
+    <text x="440" y="300" fill="#64748b">带宽省 8 倍，功率贵 17 dB——天下没有免费</text>
+  </g>
+
+  <text x="36" y="352" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：预算表告诉你能不能通，调制表告诉你通得多快——两头都要算</text>
+</svg>

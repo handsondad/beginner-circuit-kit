@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="555 无稳态充放电与晶振稳定度对照图解">
+  <defs>
+    <linearGradient id="glesson23as" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr23a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson23as)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">555 无稳态 vs 晶振：一个来回摆，一个钉死频率</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是电容在 1/3 与 2/3 Vcc 之间的锯齿摆动，右边是两种时钟随温度的漂移对比</text>
+
+  <!-- 左：555 无稳态 -->
+  <rect x="40" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#be123c" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">555 无稳态：电容来回充放电</text>
+  <line x1="66" y1="290" x2="356" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="66" y1="140" x2="66" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="66" y1="170" x2="356" y2="170" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="66" y1="250" x2="356" y2="250" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="72" y="165" fill="#b45309" font-size="11" font-weight="600">2/3 Vcc（阈值）</text>
+  <text x="72" y="264" fill="#0f766e" font-size="11" font-weight="600">1/3 Vcc（触发）</text>
+  <path d="M70 250 L110 170 L130 250 L170 170 L190 250 L230 170 L250 250 L290 170 L310 250 L350 170" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <text x="292" y="200" fill="#7c3aed" font-size="11" font-weight="600">Vc 锯齿</text>
+  <path d="M70 280 L110 280 L110 240 L170 240 L170 280 L230 280 L230 240 L290 240 L290 280 L350 280" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <text x="300" y="272" fill="#475569" font-size="11">OUT 方波</text>
+  <text x="60" y="312" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">f = 1.44 / [(RA + 2RB) × C]：R、C 温漂直接搬进频率</text>
+
+  <!-- 右：温漂对比 -->
+  <rect x="420" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">温度一变，谁的频率还站得住</text>
+  <line x1="460" y1="290" x2="740" y2="290" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr23a)"/>
+  <line x1="460" y1="140" x2="460" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M460 215 L740 145" fill="none" stroke="#be123c" stroke-width="3.5"/>
+  <path d="M460 215 L740 213" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+  <text x="640" y="152" fill="#be123c" font-size="12" font-weight="600">555：±300 ppm/℃</text>
+  <text x="640" y="230" fill="#0f766e" font-size="12" font-weight="600">晶振：±0.5 ppm/℃</text>
+  <text x="466" y="207" fill="#64748b" font-size="11">标称 1000 Hz</text>
+  <text x="700" y="306" fill="#64748b" font-size="11">ΔT →</text>
+  <text x="440" y="308" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">同温区下 555 漂 700 倍：通信时钟必须换晶振</text>
+
+  <text x="36" y="352" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：555 的频率长在 RC 元件上，晶振的频率长在晶体切片上——温漂差三个数量级</text>
+</svg>

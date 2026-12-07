@@ -1,0 +1,146 @@
+<!-- 交互组件：二极管家族伏安对比 · 第 8 课 -->
+<div class="wgt wgt-diodefam" id="wg-diodefamily">
+  <div class="wgt-head"><span>交互实验：二极管家族伏安对比</span><span class="wgt-badge">拖电压，看四颗器件谁先起跳</span></div>
+  <div class="wgt-body">
+    <div class="wg-df-grid">
+      <div class="wg-df-ctrl">
+        <label>正向电压 V = <b id="xdf-v">0.0 V</b><input type="range" id="xdf-vin" min="0" max="5" step="0.1" value="0"></label>
+        <div class="wg-df-read">
+          <div><span>肖特基 1N5819</span><b id="xdf-i1">0.00 mA</b></div>
+          <div><span>硅 1N4148</span><b id="xdf-i2">0.00 mA</b></div>
+          <div><span>红光 LED</span><b id="xdf-i3">0.00 mA</b></div>
+          <div><span>白光 LED</span><b id="xdf-i4">0.00 mA</b></div>
+        </div>
+        <div id="xdf-st" class="wg-df-state">状态：全部截止</div>
+        <div id="xdf-note" class="wg-df-note">0.0 V 时四颗都没起跳——门槛没到，门就不开。</div>
+        <button type="button" id="xdf-reset">重置</button>
+      </div>
+      <div class="wg-df-vis">
+        <svg viewBox="0 0 340 180" width="100%" role="img" aria-label="四颗二极管伏安曲线对比">
+          <rect width="340" height="180" fill="#f8fbfd"/>
+          <path d="M40 150V18M40 150H325" stroke="#94a3b8" stroke-width="2"/>
+          <text x="10" y="24" fill="#64748b" font-size="11">mA</text>
+          <text x="305" y="168" fill="#64748b" font-size="11">V</text>
+          <path id="xdf-c1" d="M40 150" fill="none" stroke="#0e7490" stroke-width="2.4"/>
+          <path id="xdf-c2" d="M40 150" fill="none" stroke="#b45309" stroke-width="2.4"/>
+          <path id="xdf-c3" d="M40 150" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <path id="xdf-c4" d="M40 150" fill="none" stroke="#64748b" stroke-width="2.4"/>
+          <path id="xdf-vline" d="M40 18V150" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle id="xdf-d1" cx="40" cy="150" r="4" fill="#0e7490"/>
+          <circle id="xdf-d2" cx="40" cy="150" r="4" fill="#b45309"/>
+          <circle id="xdf-d3" cx="40" cy="150" r="4" fill="#dc2626"/>
+          <circle id="xdf-d4" cx="40" cy="150" r="4" fill="#64748b"/>
+          <text x="46" y="30" fill="#0e7490" font-size="10">肖特基</text>
+          <text x="46" y="44" fill="#b45309" font-size="10">硅</text>
+          <text x="46" y="58" fill="#dc2626" font-size="10">红 LED</text>
+          <text x="46" y="72" fill="#64748b" font-size="10">白 LED</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">四条曲线共用同一坐标：门槛越低越先起跳，起跳后越陡。全部读数由指数模型 I = I_S(e^(V/nV_T) − 1) 实时计算。</p>
+  </div>
+</div>
+<style>
+.wg-df-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wg-df-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-df-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wg-df-ctrl b{color:#7c3aed}
+.wg-df-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-df-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wg-df-read span{display:block;color:#66748a}
+.wg-df-read b{font-family:Consolas,monospace;color:#0e7490}
+.wg-df-state{font-size:.85em;font-weight:700;color:#0f766e;margin-bottom:6px}
+.wg-df-state.warn{color:#b45309}
+.wg-df-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-df-note.warn{background:#fff4e5;color:#b45309}
+.wg-df-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wg-df-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-diodefamily');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('xdf-vin'), lv = document.getElementById('xdf-v');
+  var li = [document.getElementById('xdf-i1'), document.getElementById('xdf-i2'), document.getElementById('xdf-i3'), document.getElementById('xdf-i4')];
+  var st = document.getElementById('xdf-st'), note = document.getElementById('xdf-note'), reset = document.getElementById('xdf-reset');
+  var vline = document.getElementById('xdf-vline');
+  var cs = [document.getElementById('xdf-c1'), document.getElementById('xdf-c2'), document.getElementById('xdf-c3'), document.getElementById('xdf-c4')];
+  var ds = [document.getElementById('xdf-d1'), document.getElementById('xdf-d2'), document.getElementById('xdf-d3'), document.getElementById('xdf-d4')];
+  // 指数模型 + 管芯串联电阻 Rs：求 vd 使 (V−vd)/Rs = I_S(e^(vd/nV_T)−1)，对 vd 二分（f 单调减，必收敛）
+  var devs = [
+    { name: '肖特基', vf: 0.3, nv: 0.026, rs: 1, col: '#0e7490' },
+    { name: '硅', vf: 0.7, nv: 0.052, rs: 2, col: '#b45309' },
+    { name: '红 LED', vf: 2.0, nv: 0.052, rs: 8, col: '#dc2626' },
+    { name: '白 LED', vf: 3.0, nv: 0.052, rs: 12, col: '#64748b' }
+  ];
+  devs.forEach(function (d) { d.Is = 0.01 / Math.exp(d.vf / d.nv); });
+  function cur(d, V) {
+    if (V <= 0) return 0;
+    // f(vd) = (V−vd)/Rs − Is(e^(vd/nv)−1)，f(0)>0、f(V)<0，二分
+    var lo = 0, hi = V, i, mid, lhs, rhs;
+    for (i = 0; i < 40; i++) {
+      mid = (lo + hi) / 2;
+      lhs = (V - mid) / d.rs;
+      var x = mid / d.nv;
+      rhs = d.Is * (x > 700 ? Infinity : (Math.exp(x) - 1));
+      if (lhs > rhs) lo = mid; else hi = mid;
+    }
+    var vd = (lo + hi) / 2;
+    var I = (V - vd) / d.rs;
+    if (!isFinite(I) || I < 0) I = 0;
+    return Math.min(I * 1000, 100000); // mA
+  }
+  function fmtI(ma) {
+    if (ma < 0.005) return '0.00 mA';
+    if (ma < 1) return ma.toFixed(3) + ' mA';
+    if (ma < 1000) return ma.toFixed(1) + ' mA';
+    return '>1.0 A';
+  }
+  function upd() {
+    var V = parseFloat(vin.value);
+    if (!isFinite(V)) V = 0;
+    lv.textContent = V.toFixed(1) + ' V';
+    var is = devs.map(function (d) { return cur(d, V); });
+    for (var i = 0; i < 4; i++) li[i].textContent = fmtI(is[i]);
+    // 状态
+    var on = [];
+    if (is[0] > 0.05) on.push('肖特基');
+    if (is[1] > 0.05) on.push('硅管');
+    if (is[2] > 0.05) on.push('红 LED');
+    if (is[3] > 0.05) on.push('白 LED');
+    var cls = 'wg-df-note', scls = 'wg-df-state', msg;
+    if (on.length === 0) {
+      st.textContent = '状态：全部截止';
+      msg = V.toFixed(1) + ' V 时四颗都没起跳——门槛没到，门就不开。';
+    } else if (on.length < 4) {
+      scls += ' warn'; cls += ' warn';
+      st.textContent = '状态：' + on.length + '/4 导通';
+      msg = V.toFixed(1) + ' V 时 ' + on.join('、') + ' 已起跳，其余还在门槛下。同一电压，门槛低的先干活。';
+    } else {
+      st.textContent = '状态：全部导通';
+      msg = '四颗全部导通：肖特基 ' + fmtI(is[0]) + '、硅 ' + fmtI(is[1]) + '、红 LED ' + fmtI(is[2]) + '、白 LED ' + fmtI(is[3]) + '。曲线陡到电压只多一点点、电流就翻倍——限流电阻不能省。';
+    }
+    st.className = scls; note.className = cls; note.textContent = msg;
+    // 曲线：V 0..5 → x 40..320；I 0..50 mA → y 150..20
+    var N = 60, x0 = 40, x1 = 320, y0 = 150, y1 = 20, iMax = 50;
+    for (var k = 0; k < 4; k++) {
+      var pts = [];
+      for (var j = 0; j <= N; j++) {
+        var vv = j / N * 5;
+        var ii = Math.min(cur(devs[k], vv), iMax);
+        pts.push((x0 + vv / 5 * (x1 - x0)).toFixed(1) + ' ' + (y0 - ii / iMax * (y0 - y1)).toFixed(1));
+      }
+      cs[k].setAttribute('d', 'M' + pts.join('L'));
+      var xcur = x0 + V / 5 * (x1 - x0);
+      var ycur = y0 - Math.min(is[k], iMax) / iMax * (y0 - y1);
+      ds[k].setAttribute('cx', xcur.toFixed(1));
+      ds[k].setAttribute('cy', ycur.toFixed(1));
+    }
+    vline.setAttribute('d', 'M' + (x0 + V / 5 * (x1 - x0)).toFixed(1) + ' 18V150');
+  }
+  vin.addEventListener('input', upd);
+  reset.addEventListener('click', function () { vin.value = 0; upd(); });
+  upd();
+})();
+</script>

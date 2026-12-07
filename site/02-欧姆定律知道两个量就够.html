@@ -151,24 +151,29 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 2 / 25 课</span>
+  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 2 / 31 课</span>
   <span class="quick-jump"><a href="01-%E7%94%B5%E6%98%AF%E4%BB%80%E4%B9%88%E7%94%B5%E5%8E%8B%E7%94%B5%E6%B5%81%E4%B8%8E%E9%97%AD%E5%90%88%E5%9B%9E%E8%B7%AF.html">‹ 上一课</a><a href="03-%E4%B8%B2%E8%81%94%E5%B9%B6%E8%81%94%E4%B8%8E%E5%88%86%E5%8E%8B.html">下一课 ›</a></span>
 </nav>
 <h1>第 2 课：欧姆定律——知道两个量就够</h1>
-<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★☆☆☆☆ ｜ 预计用时：25–35 分钟</p></blockquote>
+<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★☆☆☆☆ ｜ 预计用时：40 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson02-hero.svg" alt="欧姆定律三角形与伏安特性曲线"></p>
-<blockquote><p>学完这课，你能算出「5 V 电源点亮一颗红色 LED 要串多大的电阻」，也能一眼看穿「220 Ω 是不是随便写的」。</p></blockquote>
+<blockquote><p>左边是<strong>欧姆定律三角形</strong>：遮住谁就求谁；右下角「例：5 V ÷ 220 Ω = 22.7 mA」就是学完要脱口而出的答案。本课做成三件事：<strong>知道两个量，5 秒算出第三个</strong>；算出点一颗红 LED 该串多大的电阻；结清第 1 课「5 V 短路 50 A」那笔账。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 熟练使用 V = I × R 及其两种变形，单位换算不出错</li><li>✅ 读懂伏安特性曲线，知道直线斜率代表什么</li><li>✅ 独立算出 LED 限流电阻，并选择标准阻值和功率</li><li>✅ 解释「为什么不能用导线直接接电池」</li></ol>
+<ol><li>✅ 写出 V = I × R 的三种形式，在 A / mA / µA 与 Ω / kΩ / MΩ 之间换算不出错</li><li>✅ 用四组真实算例，任意知道两个量都选对形式 5 秒算出第三个</li><li>✅ 读懂伏安特性曲线，说出斜率 1 ÷ R 的意义，分清线性与非线性元件</li><li>✅ 用一节电池、一块万用表和一颗 220 Ω 电阻，实测数据反推出阻值</li><li>✅ 算出 LED 限流电阻 (5 − 2) ÷ 220 ≈ 13.6 mA，并解释 LED 为什么绝不能直连电源</li></ol>
 <hr>
 <h2>2.1 一个三角形，装下整个欧姆定律</h2>
-<p>1827 年，乔治·欧姆发现：对多数导体，在温度不变时，<strong>电流跟电压成正比，跟电阻成反比</strong>。写成公式：</p>
+<p>1827 年，德国物理学家<strong>乔治·欧姆</strong>（Georg Ohm）用实验总结出一条简单到不像话的规律：<strong>温度不变时，流过导体的电流跟它两端的电压成正比，跟电阻成反比</strong>。写成公式只要三个字母：</p>
 <div class="formula">I = <span class="frac"><span>V</span><span>R</span></span></div>
-<p>三个量的单位和符号必须记牢：</p>
-<table><thead><tr><th>量</th><th>符号</th><th>单位</th><th>常用换算</th></tr></thead><tbody><tr><td>电压</td><td>V</td><td>伏特（V）</td><td>1 V = 1000 mV</td></tr><tr><td>电流</td><td>I</td><td>安培（A）</td><td>1 A = 1000 mA = 1,000,000 µA</td></tr><tr><td>电阻</td><td>R</td><td>欧姆（Ω）</td><td>1 kΩ = 1000 Ω，1 MΩ = 1,000,000 Ω</td></tr></tbody></table>
-<p>把三角形遮住一个量，剩下的就是公式：遮住 V 得 V = I × R，遮住 I 得 I = V ÷ R，遮住 R 得 R = V ÷ I。</p>
+<p>三个量、三个单位，先钉死，后面所有算例都以它们为准：</p>
+<table><thead><tr><th>量</th><th>符号</th><th>单位</th><th>换算关系</th></tr></thead><tbody><tr><td><strong>电压</strong> Voltage</td><td>V</td><td>伏特（V）</td><td>1 V = 1000 mV = 1,000,000 µV</td></tr><tr><td><strong>电流</strong> Current</td><td>I</td><td>安培（A）</td><td>1 A = 1000 mA；1 mA = 1000 µA</td></tr><tr><td><strong>电阻</strong> Resistance</td><td>R</td><td>欧姆（Ω）</td><td>1 kΩ = 1000 Ω；1 MΩ = 1000 kΩ</td></tr></tbody></table>
+<p>真正值钱的是这句串起三者的口诀：</p>
+<blockquote><p><strong>1 V ÷ 1 kΩ = 1 mA。</strong> 电压写成伏、电阻写成千欧，心算结果直接读毫安。</p></blockquote>
+<p>验一验：3.3 V 经 4.7 kΩ 上拉 → <strong>0.70 mA</strong>；5 V 加 220 Ω → <strong>22.7 mA</strong>，正是头图右下角那行例子。</p>
+<p>把三角形遮住一个量，就得到三个等价形式：</p>
+<table><thead><tr><th>要算的量</th><th>形式</th><th>什么时候用</th></tr></thead><tbody><tr><td>电流 I</td><td>I = V ÷ R</td><td>已知电压和电阻，求电流</td></tr><tr><td>电压 V</td><td>V = I × R</td><td>已知电流和电阻，求某段导体上的压降</td></tr><tr><td>电阻 R</td><td>R = V ÷ I</td><td>量出电压电流，反推电阻（万用表电阻档就是这么干的）</td></tr></tbody></table>
+<p>动手前记住本课第一个易错点：<strong>公式里的 V 是「这个元件两端的电压」</strong>，不是笼统的电源电压——2.5 节还会再考你一次。</p>
 <!-- 交互组件：欧姆定律实验台 · 第 2 课 -->
 <div class="wgt wgt-ohm" id="wg-ohm">
   <div class="wgt-head"><span>交互实验：欧姆定律实验台</span><span class="wgt-badge">拖 V 和 R，看电流、曲线、LED 一起变</span></div>
@@ -182,6 +187,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
         <div class="wg-ohm-formula">I = V ÷ R = <span id="wg-ohm-vf">6.0</span> ÷ <span id="wg-ohm-rf">220</span> = <b id="wg-ohm-i">27.3</b> mA</div>
         <div class="wg-ohm-stats"><span>电阻功率 P = V × I<br><b id="wg-ohm-p">164</b> mW</span><span>LED 状态<br><b id="wg-ohm-ledtxt">过亮</b></span></div>
         <div id="wg-ohm-note" class="wg-ohm-note">电流超过 LED 的 20 mA 上限，会烧毁。</div>
+        <button type="button" id="wg-ohm-reset">重置</button>
       </div>
       <div class="wg-ohm-right">
         <svg viewBox="0 0 300 155" width="100%" role="img" aria-label="电池电阻 LED 串联电路">
@@ -249,7 +255,10 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
     sv.textContent = V.toFixed(1); sr.textContent = Math.round(R);
     lt.textContent = I < 0.5 ? '熄灭' : (I <= 20 ? '正常发光' : '严重过流');
     note.className = 'wg-ohm-note';
-    if (I < 0.5) note.textContent = '电流太小，LED 几乎不亮。';
+    if (I < 0.5) {
+      note.classList.add('warn');
+      note.textContent = '电流 ' + I.toFixed(1) + ' mA 太小（低于 0.5 mA），LED 几乎不亮。';
+    }
     else if (I <= 20) {
       note.textContent = '安全区：电流 ' + I.toFixed(1) + ' mA，LED 可正常发光。';
       lamp.setAttribute('fill', '#fbbf24'); lamp.setAttribute('stroke', '#d97706');
@@ -282,52 +291,314 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
     }
     requestAnimationFrame(frame);
   }
+  var btn = document.getElementById('wg-ohm-reset');
+  function reset() {
+    vin.value = '6';
+    rin.value = '220';
+    update();
+  }
   vin.addEventListener('input', update); rin.addEventListener('input', update);
+  if (btn) btn.addEventListener('click', reset);
   update(); requestAnimationFrame(frame);
 })();
 </script>
 
-<h3>一个必须会的手算例子</h3>
-<p>问题是：<strong>5 V 电源，点亮一颗红色 LED，想让电流是 10 mA，串多大电阻？</strong></p>
-<p>关键在 LED 不是电阻：它导通后两端电压几乎是固定的，红色 LED 约 <strong>2 V</strong>。所以电阻不是分掉 5 V，而是分掉剩下的 3 V：</p>
-<div class="formula">R = <span class="frac"><span>V<sub>电源</sub> - V<sub>LED</sub></span><span>I</span></span> = <span class="frac"><span>5 - 2</span><span>0.01</span></span> = 300 Ω</div>
-<p>标准 E12 系列里没有 300 Ω，就近选 <strong>330 Ω</strong>。实际电流变成 <span class="math">3 / 330 = 9.1 mA</span>，亮度足够，还有余量。</p>
+<p><strong>推荐玩法</strong>（左列 V 滑块量程 0–12 V、R 滑块量程 10–1000 Ω；右上是回路，右下是 I–V 曲线）：</p>
+<ul><li><strong>默认值本身就带警报</strong>：V = 6.0 V、R = 220 Ω，公式行显示 <strong>I = V ÷ R = 6.0 ÷ 220 = 27.3 mA</strong>，电阻功率 164 mW，LED 状态是红字「<strong>严重过流</strong>」，提示条变红：「电流 27.3 mA 超过 LED 的 20 mA 上限，实际会烧毁。」</li><li><strong>把 R 拖到 1000 Ω</strong>：电流掉到 <strong>6.0 mA</strong>，提示转绿：「安全区：电流 6.0 mA，LED 可正常发光。」灯泡图标由红转暖黄——电压没动，电阻大 4.5 倍电流就小 4.5 倍。</li><li><strong>把 V 拖到 0</strong>：电流 <strong>0.0 mA</strong>、LED 状态「熄灭」，提示转黄：「电流 0.0 mA 太小（低于 0.5 mA），LED 几乎不亮。」电压归零，一切都归零。</li><li><strong>拖到极限组合</strong>：V = 12.0 V、R = 10 Ω，电流冲到 <strong>1200.0 mA</strong>、功率 14400 mW，红色告警常亮——1.2 A 是小 LED 上限（20 mA）的 <strong>60 倍</strong>。</li><li>每拖一下，右下角的橙色工作点都沿青色直线滑动，而直线陡度只由 R 决定、与 V 无关。</li></ul>
 <div class="quiz" data-answer="0">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>纯电阻回路：5 V 直接加在 330 Ω 电阻两端，电流约是多少？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 约 15 mA</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 约 9.1 mA</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 约 66 mA</button></div>
-  <div class="quiz-exp">I = V ÷ R = 5 ÷ 330 ≈ 0.0152 A = 15.2 mA。若回路里还有 LED，要先减去 LED 的压降。</div>
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>5 V 加在 220 Ω 电阻两端，流过的电流最接近多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 22.7 mA</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 45.5 mA</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 0.227 mA</button></div>
+  <div class="quiz-exp">I = V ÷ R = 5 ÷ 220 ≈ 0.0227 A，换算成毫安是 22.7 mA。安培与毫安差 1000 倍，0.0227 A 绝不是 0.0227 mA。</div>
 </div>
-<p>注意区别<strong>有没有 LED</strong>：</p>
-<ul><li>5 V 直接加在 330 Ω 电阻上：<span class="math">I = 5 / 330 ≈ 15.2 mA</span></li><li>5 V 加在「330 Ω 电阻 + 2 V 压降的 LED」上：电阻只分到 3 V，<span class="math">I = 3 / 330 ≈ 9.1 mA</span></li></ul>
-<p>所以<strong>欧姆定律里的 V 永远是「该元件两端的电压」</strong>，不是电源电压。这是新手第一大错，也是第 8 课二极管伏安曲线要彻底讲清的事。</p>
 <hr>
-<h2>2.2 伏安特性曲线：斜率就是电阻</h2>
-<p>把电压放在横轴、电流放在纵轴，逐点测量一个电阻，画出来是一条过原点的直线。这条线叫<strong>伏安特性曲线</strong>：</p>
-<ul><li>线越陡（同样电压下电流越大），电阻越小</li><li>线越平（同样电压下电流越小），电阻越大</li><li>斜率 <span class="math">I/V = 1/R</span>，也就是<strong>电导</strong></li></ul>
-<p>电阻的伏安特性是直线，所以叫<strong>线性元件</strong>。二极管和 LED 的曲线是弯的，叫<strong>非线性元件</strong>——它们不适用于简单的 <span class="math">I = V/R</span>，必须先把压降扣掉。</p>
-<blockquote><p><strong>埋个伏笔</strong>：LED 的曲线在约 2 V 之后几乎竖直往上冲，所以串电阻是唯一实用的限流手段。到第 8 课你会亲手看这条曲线怎么变。</p></blockquote>
+<h2>2.2 知道两个量，算第三个：四组真实算例</h2>
+<p>真到动手时，三个量是打乱给的。解法永远三步：<strong>认出已知的两个量 → 选对形式 → 下笔前统一单位</strong>。下表五行覆盖日常九成的提问方式，每一行都该能口算：</p>
+<table><thead><tr><th>已知</th><th>求</th><th>用哪个形式</th><th>算式</th><th>结果与用途</th></tr></thead><tbody><tr><td>V = 5 V，R = 220 Ω</td><td>I</td><td>I = V ÷ R</td><td>5 ÷ 220</td><td>0.0227 A = <strong>22.7 mA</strong>（头图例子）</td></tr><tr><td>I = 10 mA，R = 330 Ω</td><td>V</td><td>V = I × R</td><td>0.010 × 330</td><td><strong>3.3 V</strong>：这颗电阻吃掉了 3.3 V</td></tr><tr><td>V = 9 V，I = 15 mA</td><td>R</td><td>R = V ÷ I</td><td>9 ÷ 0.015</td><td>600 Ω，E12 就近取 <strong>560 Ω</strong> → 实际 16.1 mA</td></tr><tr><td>V = 5 V，回路总阻 0.1 Ω</td><td>I</td><td>I = V ÷ R</td><td>5 ÷ 0.1</td><td><strong>50 A</strong>——第 1 课的短路伏笔，本课结清</td></tr></tbody></table>
+<p>三个提醒：<strong>单位先统一</strong>（0.010 A = 10 mA、4.7 kΩ = 4700 Ω）；<strong>V 永远是「那一段」的电压</strong>（表中 3.3 V 是电阻自己的压降，第 3 课你会看到 5 V 电源被切成好几段）；<strong>反过来用就是测量</strong>（万用表电阻档正是加已知小电压、量电流、用 R = V ÷ I 显示阻值）。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>流过 4.7 kΩ 电阻的电流是 0.7 mA，它两端的电压约是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 14.7 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 3.3 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 0.00015 V</button></div>
+  <div class="quiz-exp">V = I × R = 0.7 mA × 4.7 kΩ ≈ 3.3 V。用口诀「毫安 × 千欧 = 伏特」：0.7 × 4.7 ≈ 3.3，连小数点都不用挪。</div>
+</div>
 <hr>
-<h2>2.3 电源也不是理想的</h2>
-<p>真实电池和稳压电源内部都有一点电阻，叫<strong>内阻</strong>。接上重负载时，内阻上会分掉一部分电压，于是你测到的输出电压会下降：</p>
+<h2>2.3 伏安特性曲线：斜率就是电阻</h2>
+<p>还是那颗电阻，电压从 0 起每次加 1 V、逐点记下电流，画在横轴 V、纵轴 I 的坐标里，得到<strong>伏安特性曲线</strong>。220 Ω 的五个点连成一条<strong>过原点的直线</strong>，这就是欧姆定律的图像版本：</p>
+<ul><li><strong>斜率 = ΔI ÷ ΔV = 1 ÷ R</strong>，单位是西门子（S），这个量有个专门的名字叫<strong>电导</strong>；</li><li>换算成数字：220 Ω → 1 ÷ 220 ≈ <strong>4.55 mS</strong>；1 kΩ → <strong>1 mS</strong>；50 Ω → <strong>20 mS</strong>——同样 1 V 下 50 Ω 灌 20 mA、1 kΩ 只有 1 mA，相差 20 倍；</li><li><strong>直线的含义</strong>：斜率处处相同，电压翻倍电流翻倍，电阻是不随工作点变的常数——这类<strong>线性元件</strong>是第 3 课串并联、第 11 课运放计算的地基。</li></ul>
+<p>对照中插图逐格读：</p>
+<p><img src="assets/lesson02-iv-compare.svg" alt="电阻与 LED 伏安对比"></p>
+<ul><li><strong>整图标题</strong>：「同样是「电阻」？伏安曲线完全不同」；</li><li><strong>左格「线性电阻」</strong>：坐标系里一条过原点的青色直线，橙色虚线把工作点垂直投向两轴，格底写着「过原点的直线 · I = V / R」——电压翻一倍，电流也翻一倍；</li><li><strong>右格「LED 非线性」</strong>：橙色曲线在横轴上贴地爬行，到青色虚线标出的 <strong>~2 V</strong> 膝点才拐头，之后几乎竖直上冲，格底写着「膝点后几乎竖直上升」；</li><li><strong>底部一行小字</strong>是全图结论：「电阻适用欧姆定律；LED 必须先扣掉压降再算限流电阻（第 8 课展开）」。</li></ul>
+<p>两条工程推论，现在埋进脑子里：</p>
+<ol><li><strong>温度不变欧姆定律才严格成立。</strong> 220 V 60 W 灯丝热态电阻 220² ÷ 60 ≈ <strong>807 Ω</strong>，冷态仅约 <strong>80 Ω</strong>——开灯瞬间电流近 10 倍，灯泡总在这一下烧掉：灯丝会变温度，不算线性元件。</li><li><strong>曲线越竖直，元件压住电流的能力越差。</strong> LED 过膝点后电压多 0.1 V 电流可能翻一番，所以点 LED 问的不是「给几伏」而是「串多大电阻」——2.5 节算给你看。</li></ol>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>同一个 220 Ω 电阻，两端电压从 2 V 提到 4 V，电流会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 保持 9.1 mA 不变</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 大约翻倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 变成原来的四倍</button></div>
+  <div class="quiz-exp">伏安曲线是过原点的直线：2 V 对应 9.1 mA，4 V 对应 18.2 mA——电压翻倍电流翻倍，这就是线性元件。</div>
+</div>
+<hr>
+<h2>2.4 动手验证：一节电池、一块表、一颗电阻</h2>
+<p>欧姆定律是<strong>实验定律</strong>，值得亲手证一遍。器材：可调电源或几节干电池（1–5 V）、一颗 220 Ω 碳膜电阻（色环「红红棕金」，末环金色代表 ±5% 公差）、数字万用表。</p>
+<ol><li><strong>断电先量电阻</strong>：旋到 Ω 档测这颗电阻，读数应落在 <strong>209–231 Ω</strong>（220 Ω 的 ±5%）；</li><li><strong>电流表串联、电压表并联</strong>：断开回路按第 1 课的接法接入，电流表串进去、电压表搭在电阻两端；</li><li><strong>从 1 V 起步</strong>：电源每次加 1 V，稳定后同时记下 V 和 I，记满 5 组；</li><li><strong>画点连线</strong>：横轴 V、纵轴 I 描点，用直尺连一条过原点的直线；</li><li><strong>求斜率反推阻值</strong>：取首尾两点算 ΔI ÷ ΔV，取倒数就是电阻。</li></ol>
+<p>理论值与实测应该这样对号：</p>
+<table><thead><tr><th>加在电阻上的 V</th><th>理论 I = V ÷ 220</th><th>备注</th></tr></thead><tbody><tr><td>1 V</td><td>4.5 mA</td><td>起步点</td></tr><tr><td>2 V</td><td>9.1 mA</td><td></td></tr><tr><td>3 V</td><td>13.6 mA</td><td>和下节 LED 算例同源</td></tr><tr><td>4 V</td><td>18.2 mA</td><td></td></tr><tr><td>5 V</td><td>22.7 mA</td><td>头图那行例子</td></tr></tbody></table>
+<p>斜率校验：(22.7 − 4.5) mA ÷ (5 − 1) V = 18.2 ÷ 4 = <strong>4.55 mA/V = 4.55 mS</strong>，取倒数 1 ÷ 0.00455 ≈ <strong>220 Ω</strong>——和电阻档读数应该只差百分之几。</p>
+<p>对不上时按这三条排查，覆盖新手绝大多数困惑：</p>
+<ul><li><strong>表的内阻</strong>：电流表内阻约 0.1 Ω（各表相差一个量级），串进 220 Ω 回路只占 0.05%，可忽略——第 1 课「电流表内阻极小」的定量版；</li><li><strong>电阻公差</strong>：±5% 意味着真值本来就在 209–231 Ω 之间，差 5% 以内都算测对；</li><li><strong>电源内阻</strong>：电流越大、内阻压降越大，实测点会比理论值略低——这正是 2.6 节的主题。</li></ul>
+<hr>
+<h2>2.5 LED 限流电阻：5 V 点亮一颗红 LED，到底串多大</h2>
+<p>先认领三个数字（来自器件手册与教材）：</p>
+<table><thead><tr><th>事实</th><th>数字</th><th>出处</th></tr></thead><tbody><tr><td>红色 LED 导通后的正向压降 Vf</td><td>约 <strong>2 V</strong>（绿/黄约 2.0–2.2 V，蓝/白约 3.0 V）</td><td>器件手册，第 8 课展开</td></tr><tr><td>小功率 LED 典型工作电流</td><td><strong>20 mA</strong></td><td>教材与 5 mm LED 手册</td></tr><tr><td>货架上的阻值系列</td><td>E12：10 12 15 18 22 27 33 39 47 56 68 82</td><td>买到手的就是这些档</td></tr></tbody></table>
+<p>关键认知：<strong>LED 不是电阻</strong>。它一导通，两端电压就被钉在 Vf 附近几乎不动（2.3 节右格那条竖直曲线说的就是这件事），于是 5 V 电源里多出来的 3 V 必须由另一颗元件吃掉——这颗元件叫<strong>限流电阻</strong>：</p>
+<div class="formula">R = <span class="frac"><span>V<sub>电源</sub> - V<sub>LED</sub></span><span>I</span></span></div>
+<p><strong>头条算例</strong>：5 V 电源、红色 LED（Vf ≈ 2 V）、串 220 Ω：</p>
+<ul><li>电阻上的压差 = 5 − 2 = <strong>3 V</strong>；</li><li>电流 I = 3 ÷ 220 ≈ <strong>13.6 mA</strong>；</li><li>电阻功耗 P = 3 V × 13.6 mA ≈ <strong>41 mW</strong>，不到 1/4 W（250 mW）额定的六分之一，安安稳稳。</li></ul>
+<p><strong>为什么绝不能直连电源</strong>：把 220 Ω 换成导线，3 V 压差全落到「导线 + 电源内阻」约 0.15 Ω 上，I = 3 ÷ 0.15 = <strong>20 A</strong>——20 mA 上限的 <strong>1000 倍</strong>，毫秒级烧毁。原因见 2.3 节右图：膝点后曲线几乎竖直，LED 自己压不住电流，<strong>串一颗电阻是唯一实用的限流手段</strong>。</p>
+<p>换几档阻值看看（3 V 压差不变，I = 3 ÷ R）：</p>
+<table><thead><tr><th>串入的电阻</th><th>电流 I = 3 ÷ R</th><th>结果</th></tr></thead><tbody><tr><td>不串（回路总阻约 0.15 Ω）</td><td>≈ 20 A</td><td>毫秒级烧毁</td></tr><tr><td><strong>220 Ω</strong></td><td><strong>13.6 mA</strong></td><td>亮度足够、留 30% 电流余量，最常用</td></tr><tr><td>470 Ω</td><td>6.4 mA</td><td>偏暗但省电，指示灯够用</td></tr></tbody></table>
+<p>三步选料法：<strong>① 查 Vf 和目标电流 → ② 算理想阻值 → ③ 就近取 E12 再反算实际电流与功率</strong>。货架上没有理想值，取整多数偏大（300 Ω 取 330 Ω、200 Ω 取 220 Ω），个别偏小（500 Ω 取 470 Ω → 21.3 mA 略超目标）——第 ③ 步的反算不能省。</p>
+<!-- 交互组件：LED 限流电阻计算器 · 第 2 课 -->
+<div class="wgt wgt-ballast" id="wg-ballast">
+  <div class="wgt-head"><span>交互实验：LED 限流电阻计算器</span><span class="wgt-badge">拖 Vs、Vf、I，实时算 R 与功率</span></div>
+  <div class="wgt-body">
+    <div class="wg-bal-grid">
+      <div class="wg-bal-left">
+        <label>电源电压 Vs = <b id="wg-bal-vs">5.0</b> V
+          <input type="range" id="wg-bal-vsin" min="3" max="24" step="0.1" value="5"></label>
+        <label>LED 压降 Vf = <b id="wg-bal-vf">2.0</b> V
+          <input type="range" id="wg-bal-vfin" min="1.8" max="3.3" step="0.1" value="2"></label>
+        <label>目标电流 Itarget = <b id="wg-bal-it">10</b> mA
+          <input type="range" id="wg-bal-itin" min="1" max="20" step="0.5" value="10"></label>
+        <div class="wg-bal-formula">R = (Vs − Vf) ÷ I = (<span id="wg-bal-fvs">5.0</span> − <span id="wg-bal-fvf">2.0</span>) ÷ <span id="wg-bal-fi">0.010</span> = <b id="wg-bal-rcalc">300</b> Ω</div>
+        <div class="wg-bal-stats">
+          <span>就近 E12<br><b id="wg-bal-re12">330</b> Ω</span>
+          <span>实际电流<br><b id="wg-bal-iact">9.1</b> mA</span>
+          <span>电阻功率<br><b id="wg-bal-p">27</b> mW</span>
+        </div>
+        <div id="wg-bal-note" class="wg-bal-note">选用 330 Ω，实际约 9.1 mA，功率安全。</div>
+        <button type="button" id="wg-bal-reset">重置</button>
+      </div>
+      <div class="wg-bal-right">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="电池、限流电阻与 LED 串联原理图">
+          <!-- 电池符号 -->
+          <path d="M28 70h22" stroke="#334155" stroke-width="3"/>
+          <path d="M50 55v30" stroke="#0e7490" stroke-width="4"/>
+          <path d="M58 62v16" stroke="#0e7490" stroke-width="3"/>
+          <path d="M58 70h42" stroke="#334155" stroke-width="3"/>
+          <text x="32" y="48" fill="#0e7490" font-size="12">+ Vs</text>
+          <text x="30" y="108" fill="#64748b" font-size="11">−</text>
+          <!-- 电阻 -->
+          <rect x="100" y="58" width="90" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="145" y="75" text-anchor="middle" fill="#b45309" font-size="12">R=<tspan id="wg-bal-sr">330</tspan>Ω</text>
+          <path d="M190 70h30" stroke="#334155" stroke-width="3"/>
+          <!-- LED（IEC 二极管 + 光箭头） -->
+          <path d="M220 55l28 15-28 15Z" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+          <path d="M248 55v30" stroke="#b45309" stroke-width="3"/>
+          <path d="M248 70h32" stroke="#334155" stroke-width="3"/>
+          <path d="M258 48l12-10M266 50l12-10" stroke="#b45309" stroke-width="2" fill="none"/>
+          <path d="M268 40l4 6 6-2" fill="#b45309"/>
+          <path d="M276 42l4 6 6-2" fill="#b45309"/>
+          <text x="234" y="108" fill="#64748b" font-size="12">LED</text>
+          <text x="234" y="122" fill="#94a3b8" font-size="10">Vf</text>
+          <!-- 回到地 -->
+          <path d="M280 70v50H28V70" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M20 128h16M23 134h10M26 140h4" stroke="#64748b" stroke-width="2.5"/>
+          <text x="40" y="148" fill="#64748b" font-size="12">GND</text>
+          <text x="145" y="40" fill="#0e7490" font-size="12" text-anchor="middle">Vs = <tspan id="wg-bal-svs">5.0</tspan> V</text>
+          <text x="145" y="162" fill="#64748b" font-size="11" text-anchor="middle">I ≈ <tspan id="wg-bal-si">9.1</tspan> mA</text>
+          <g id="wg-bal-dots"></g>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">公式里的电压是电阻两端压差 <code>Vs − Vf</code>，不是电源电压。把 Vs 拖到低于 Vf，或把电流拉大看功率告警——第 8 课会用伏安曲线解释「Vf 几乎不变」。</p>
+  </div>
+</div>
+<style>
+.wg-bal-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start; }
+.wg-bal-left label { display: block; font-size: .94em; margin-bottom: 11px; }
+.wg-bal-left input[type=range] { width: 100%; margin-top: 5px; accent-color: #0e7490; }
+.wg-bal-left b { color: #0e7490; font-size: 1.08em; }
+.wg-bal-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .92em; text-align: center; line-height: 1.45; }
+.wg-bal-formula b { color: #b45309; }
+.wg-bal-stats { display: flex; gap: 8px; margin: 10px 0; }
+.wg-bal-stats span { flex: 1; font-size: .8em; color: #52667a; background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .5em; }
+.wg-bal-stats b { font-size: 1.12em; color: #0e7490; display: block; margin-top: 2px; }
+.wg-bal-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.5; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wg-bal-note.warn { background: #fff4e5; color: #b45309; }
+.wg-bal-note.bad { background: #fdecef; color: #be123c; }
+.wg-bal-right svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-bal-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ballast');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vsin = document.getElementById('wg-bal-vsin');
+  var vfin = document.getElementById('wg-bal-vfin');
+  var itin = document.getElementById('wg-bal-itin');
+  var lvs = document.getElementById('wg-bal-vs');
+  var lvf = document.getElementById('wg-bal-vf');
+  var lit = document.getElementById('wg-bal-it');
+  var fvs = document.getElementById('wg-bal-fvs');
+  var fvf = document.getElementById('wg-bal-fvf');
+  var fi = document.getElementById('wg-bal-fi');
+  var rcalc = document.getElementById('wg-bal-rcalc');
+  var re12 = document.getElementById('wg-bal-re12');
+  var iact = document.getElementById('wg-bal-iact');
+  var lp = document.getElementById('wg-bal-p');
+  var note = document.getElementById('wg-bal-note');
+  var sr = document.getElementById('wg-bal-sr');
+  var svs = document.getElementById('wg-bal-svs');
+  var si = document.getElementById('wg-bal-si');
+  var btn = document.getElementById('wg-bal-reset');
+  var g = document.getElementById('wg-bal-dots');
+  var E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+  var dots = [], phase = 0, last = 0;
+  for (var j = 0; j < 10; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '3.2');
+    c.setAttribute('fill', '#0284c7');
+    g.appendChild(c);
+    dots.push(c);
+  }
+  function nearestE12(r) {
+    if (!(r > 0) || !isFinite(r)) return NaN;
+    var best = 10, bestDiff = Infinity;
+    for (var decade = 1; decade <= 100000; decade *= 10) {
+      for (var i = 0; i < E12.length; i++) {
+        var v = E12[i] * decade / 10;
+        var d = Math.abs(v - r);
+        // 等距时取更大阻值，LED 电流更保守
+        if (d < bestDiff || (d === bestDiff && v > best)) {
+          bestDiff = d;
+          best = v;
+        }
+      }
+    }
+    return best;
+  }
+  function update() {
+    var Vs = parseFloat(vsin.value);
+    var Vf = parseFloat(vfin.value);
+    var ImA = parseFloat(itin.value);
+    var I = ImA / 1000;
+    lvs.textContent = Vs.toFixed(1);
+    lvf.textContent = Vf.toFixed(1);
+    lit.textContent = String(ImA);
+    fvs.textContent = Vs.toFixed(1);
+    fvf.textContent = Vf.toFixed(1);
+    fi.textContent = I.toFixed(3);
+    svs.textContent = Vs.toFixed(1);
+    note.className = 'wg-bal-note';
+    if (Vs <= Vf) {
+      rcalc.textContent = '—';
+      re12.textContent = '—';
+      iact.textContent = '0.0';
+      lp.textContent = '0';
+      sr.textContent = '—';
+      si.textContent = '0.0';
+      note.classList.add('warn');
+      note.textContent = 'Vs ≤ Vf：电源电压压不过 LED 门槛，LED 不会亮，限流电阻无意义。';
+      return;
+    }
+    var Rideal = (Vs - Vf) / I;
+    var Rpick = nearestE12(Rideal);
+    var Iact = (Vs - Vf) / Rpick;
+    var PmW = (Vs - Vf) * Iact * 1000;
+    rcalc.textContent = Math.round(Rideal);
+    re12.textContent = String(Math.round(Rpick));
+    iact.textContent = (Iact * 1000).toFixed(1);
+    lp.textContent = String(Math.round(PmW));
+    sr.textContent = String(Math.round(Rpick));
+    si.textContent = (Iact * 1000).toFixed(1);
+    if (PmW > 250) {
+      note.classList.add('bad');
+      note.textContent = '电阻功率 ' + Math.round(PmW) + ' mW 超过常见 1/4 W（250 mW）额定，需换更大功率电阻或降低电流。';
+    } else {
+      note.textContent = '选用 ' + Math.round(Rpick) + ' Ω，实际约 ' + (Iact * 1000).toFixed(1) + ' mA，电阻功率 ' + Math.round(PmW) + ' mW，安全。';
+    }
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    var Vs = parseFloat(vsin.value);
+    var Vf = parseFloat(vfin.value);
+    var Rpick = 330;
+    var flowing = Vs > Vf;
+    if (flowing) {
+      var Rideal = (Vs - Vf) / (parseFloat(itin.value) / 1000);
+      Rpick = nearestE12(Rideal);
+    }
+    var Iact = flowing ? (Vs - Vf) / Rpick : 0;
+    var speed = Math.min(Iact * 40, 0.85);
+    phase = (phase + dt * speed) % 1;
+    for (var j = 0; j < dots.length; j++) {
+      var p = (j / dots.length + phase) % 1;
+      var x, y;
+      if (p < 0.18) { x = 28 + p / 0.18 * 72; y = 70; }
+      else if (p < 0.42) { x = 100 + (p - 0.18) / 0.24 * 90; y = 70; }
+      else if (p < 0.58) { x = 190 + (p - 0.42) / 0.16 * 90; y = 70; }
+      else if (p < 0.72) { x = 280; y = 70 + (p - 0.58) / 0.14 * 50; }
+      else { x = 280 - (p - 0.72) / 0.28 * 252; y = 120; }
+      dots[j].setAttribute('cx', x.toFixed(1));
+      dots[j].setAttribute('cy', y.toFixed(1));
+      dots[j].setAttribute('opacity', flowing ? '0.9' : '0.12');
+    }
+    requestAnimationFrame(frame);
+  }
+  function reset() {
+    vsin.value = '5';
+    vfin.value = '2';
+    itin.value = '10';
+    update();
+  }
+  vsin.addEventListener('input', update);
+  vfin.addEventListener('input', update);
+  itin.addEventListener('input', update);
+  btn.addEventListener('click', reset);
+  update();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<p><strong>推荐玩法</strong>（三个滑块量程：Vs 3–24 V、Vf 1.8–3.3 V、目标电流 1–20 mA）：</p>
+<ul><li><strong>默认值就是头条算例的前一半</strong>：Vs = 5.0 V、Vf = 2.0 V、目标 10 mA，公式行显示 <strong>R = (5.0 − 2.0) ÷ 0.010 = 300 Ω</strong>，就近 E12 取 <strong>330 Ω</strong>，实际电流 <strong>9.1 mA</strong>、功率 <strong>27 mW</strong>，绿色提示「选用 330 Ω，实际约 9.1 mA，电阻功率 27 mW，安全。」</li><li><strong>把目标电流拖到 15 mA</strong>：理想值变成 <strong>200 Ω</strong>，E12 就近取 <strong>220 Ω</strong>，实际 <strong>13.6 mA</strong>、<strong>41 mW</strong>——头条算例在组件里原样出现，提示仍是绿的：「选用 220 Ω，实际约 13.6 mA，电阻功率 41 mW，安全。」</li><li><strong>把 Vs 拖到 3.0 V、Vf 拖到 3.3 V</strong>：公式行变成 <strong>—</strong>，提示转黄：「Vs ≤ Vf：电源电压压不过 LED 门槛，LED 不会亮，限流电阻无意义。」压不出压差就没有电流，欧姆定律照样成立。</li><li><strong>Vs = 12 V、Vf = 2.0 V、目标 20 mA</strong>：理想 <strong>500 Ω</strong> → E12 取 <strong>470 Ω</strong> → 实际 <strong>21.3 mA</strong>，功率 <strong>213 mW</strong>。提示还是绿的，但 213 mW 已贴 1/4 W（250 mW）额定，实战该改用 560 Ω（17.9 mA、179 mW）或换 1/2 W 电阻。</li><li><strong>把 Vs 拖到 24 V</strong>（Vf 3.3 V、目标 20 mA）：理想 <strong>1035 Ω</strong> → 取 <strong>1000 Ω</strong> → 实际 <strong>20.7 mA</strong>，功率 <strong>428 mW</strong>，提示变红：「电阻功率 428 mW 超过常见 1/4 W（250 mW）额定，需换更大功率电阻或降低电流。」同一颗 LED，供电从 5 V 换成 24 V，限流电阻就从「随手选」变成「必须选 1/2 W」。</li></ul>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>5 V 电源、红色 LED 压降约 2 V，串 220 Ω，流过 LED 的电流约是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 22.7 mA</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 9.1 mA</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 13.6 mA</button></div>
+  <div class="quiz-exp">电阻上只有 5 − 2 = 3 V，I = 3 ÷ 220 ≈ 13.6 mA。忘了扣 Vf 才会算出 22.7 mA——那是把 LED 当成了普通导线。</div>
+</div>
+<hr>
+<h2>2.6 短路、内阻与第 1 课那笔 50 A 的账</h2>
+<p>第 1 课那个吓人的数字 <strong>5 V 短路约 50 A</strong>，当时只能假设「回路总阻约 0.1 Ω」，现在公式在手，这笔账可以结了：</p>
+<div class="formula">I = 5  V ÷ 0.1 Ω = 50  A</div>
+<p>真实电源还会再落井下石一层：<strong>内阻</strong>。电池和稳压电源内部都有一点电阻，电流一流过它就分掉一截电压，你量到的端电压跟着塌：</p>
 <div class="formula">V<sub>端</sub> = V<sub>电源</sub> - I × R<sub>内阻</sub></div>
-<p>一个 9 V 电池接上大电流负载后端电压掉到 7 V，不是电池「坏了」，是内阻在分压。这也是为什么电机启动的瞬间，同一块板上的单片机可能复位——瞬间大电流把供电电压拉垮了。解决办法是给电机和逻辑电路分开供电，或者在局部加大电容（第 5 课）。</p>
-<hr>
-<h2>2.4 为什么不能用导线直接接电池</h2>
-<p>现在你能算清楚了：假设 1.5 V 电池内阻 0.1 Ω，导线电阻 0.05 Ω，直接短接：</p>
-<div class="formula">I = <span class="frac"><span>1.5</span><span>0.1 + 0.05</span></span> = 10 A</div>
-<p>10 A 流过细导线，功率 <span class="math">P = I<sup>2</sup>R</span> 已经相当可观，电池会在几分钟内发烫漏液。这不是「电流太大不好」这种模糊说法，而是能算出来的具体数字。（功率公式下一课展开。）</p>
-<hr>
-<h2>2.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>算出来 300 Ω 却买了 330 Ω，担心不对</td><td>E12/E24 是标准阻值，就近选且偏大更安全</td><td>用 330 Ω，亮度差异肉眼几乎看不出</td></tr><tr><td>算 LED 电阻时直接用 5 ÷ 0.01</td><td>忘了扣 LED 压降</td><td>先用 <span class="math">V<sub>电源</sub> - V<sub>LED</sub></span></td></tr><tr><td>电流算出来是 0.01，误以为 0.01 mA</td><td>A 和 mA 换算错</td><td>0.01 A = 10 mA，写单位！</td></tr><tr><td>电阻发烫冒烟</td><td>功率超额定（第 4 课）</td><td>算功率并选 1/4 W 以上的电阻</td></tr><tr><td>电源一接负载电压就掉</td><td>电源内阻或导线电阻分压</td><td>加粗导线、独立供电、加去耦电容</td></tr></tbody></table>
+<p>算例：一节 9 V 电池（新电池内阻约 1.5 Ω）带动堵转电流约 1.3 A 的小电机，内阻压降 = 1.3 × 1.5 ≈ <strong>1.95 V</strong>，端电压只剩 9 − 1.95 ≈ <strong>7.05 V</strong>——排线上的单片机跟着复位，不是中邪，是供电被拉垮。对策（电机与逻辑分开供电、就近加去耦电容）第 5、12 课展开。</p>
+<p>把短路电流一个个算清楚，才知道该怕什么：</p>
+<table><thead><tr><th>场景</th><th>回路总电阻</th><th>I = V ÷ R</th><th>后果 / 第一道防线</th></tr></thead><tbody><tr><td>1.5 V 电池两极直接短接</td><td>0.15 Ω</td><td>10 A</td><td>电池几分钟内发烫漏液——别做这个实验</td></tr><tr><td>5 V USB 口短路（线阻约 0.1 Ω）</td><td>0.1 Ω</td><td>50 A</td><td>线缆秒级发烫熔化，靠保险丝 / PTC（第 19 课）</td></tr><tr><td>3.7 V 锂电池短路（保护板之前，内阻约 50 mΩ）</td><td>0.05 Ω</td><td>74 A</td><td>高温、鼓包甚至起火，靠电池保护板 PCM</td></tr><tr><td>5 V + 220 Ω + 红 LED（扣 2 V）</td><td>220 Ω</td><td>13.6 mA</td><td>正常发光，电阻把电流钉得死死的</td></tr></tbody></table>
+<blockquote><p><strong>动手安全线</strong>：上表前三行不要亲手去试。第一次搭电路先断电、查极性（LED 和电解电容别接反），确认回路里<strong>有负载</strong>再上电；电源两端永远不要用裸导线直连。</p></blockquote>
+<p>发热的账现在也能算了（预告第 4 课）：50 A 灌过 0.1 Ω 导线，P = I²R = 50² × 0.1 = <strong>250 W</strong>——电熨斗的功率全挤在一段细导线上，几秒熔掉外皮。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>第 1 课假设短路总阻 0.1 Ω 算出 50 A。若总阻变成 0.2 Ω，电流会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 100 A</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 25 A</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 保持 50 A</button></div>
+  <div class="quiz-exp">I = V ÷ R = 5 ÷ 0.2 = 25 A：电压不变时电流跟电阻成反比，电阻翻倍电流减半。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>欧姆定律 <span class="math">I = V/R</span></strong> 中的 V 是该元件两端的电压，不一定是电源电压。</li><li><strong>伏安曲线的斜率是 1/R</strong>；电阻是直线，二极管/LED 是弯的。</li><li><strong>LED 限流电阻</strong>按 <span class="math">R = (V<sub>电源</sub> - V<sub>LED</sub>) / I</span> 算，再就近取标准值。</li><li><strong>真实电源有内阻</strong>，大电流会导致端电压下跌；短路电流可以用欧姆定律算出来，非常危险。</li></ul>
+<ul><li><strong>I = V ÷ R，知道任意两个量，第三个必能求出</strong>；口诀「1 V ÷ 1 kΩ = 1 mA」比计算器还快。</li><li><strong>公式里的 V 永远是「该元件两端」的电压</strong>：LED 回路要先扣掉 2 V，电阻上真正拿到的只有 3 V。</li><li><strong>伏安曲线的斜率是 1 ÷ R</strong>：电阻是过原点的直线（线性），LED 过膝点后几乎竖直（非线性），所以 I = V ÷ R 对整颗 LED 无效。</li><li><strong>LED 限流三步走</strong>：定 Vf 与目标电流 → R = (Vs − Vf) ÷ I → 就近取 E12 再反算功率。5 V、2 V、220 Ω → 13.6 mA、41 mW。</li><li><strong>短路电流算得出也躲得开</strong>：5 ÷ 0.1 = 50 A，其发热 P = I²R = 250 W——第 4 课的主角公式已经在门口了。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>手算 + 组件对答案</strong>：12 V 驱红色 LED（Vf ≈ 2 V）、目标 20 mA，算出理想值、E12 值、实际电流与功率（500 Ω → 470 Ω → 21.3 mA → 213 mW），再到组件核对；最后回答：为什么实战常改用 560 Ω？（213 mW 已贴 1/4 W 额定，560 Ω → 17.9 mA → 179 mW，余量舒服，亮度差别肉眼看不出。）</li><li><strong>在组件里做破坏性实验</strong>：把 Vs 拖到 3.0 V、Vf 拖到 3.3 V，抄下黄牌文案；再把 Vs 拖到 24 V、Vf 3.3 V、目标 20 mA，抄下红色功率告警的数字。各用一句话解释原因。</li><li><strong>跨课埋雷（第 8 课）</strong>：记下「220 Ω → 13.6 mA、470 Ω → 6.4 mA」这对数字，以及中插右图那条膝点后几乎竖直的曲线——第 8 课要用二极管的指数型伏安特性回答：为什么 LED 压降几乎不随电流变？为什么电阻减半而亮度只暗一点点？</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能把 V = IR 写出三种形式，并正确换算 mA 与 A</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出「3.3 V 驱动蓝色 LED（压降 3 V）、目标 5 mA」的限流电阻</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释为什么欧姆定律里的 V 要减去 LED 压降</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出伏安曲线斜率与电阻的关系</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里把电阻拖到最小，观察到电流超限警告</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能写出 V = I × R 的三种形式，并把 0.0227 A 正确读成 22.7 mA、算出 0.7 mA × 4.7 kΩ ≈ 3.3 V</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出伏安曲线斜率 = 1 ÷ R，220 Ω 对应 4.55 mS，并分清线性与非线性元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 能按五步流程实测 220 Ω 电阻，用斜率反推的阻值与电阻档读数相差在 5% 以内</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 (5 − 2) ÷ 220 ≈ 13.6 mA，并解释 LED 为什么绝不能直连 5 V 电源</li><li class="task-item"><input type="checkbox" class="task-cb"> 在欧姆定律实验台把 R 拖到 10 Ω、V 拖到 12.0 V，读出 1200.0 mA 且红色告警常亮，全程无 NaN</li><li class="task-item"><input type="checkbox" class="task-cb"> 在 LED 限流计算器把目标电流拖到 15 mA 看到 220 Ω / 13.6 mA；把 Vs 拖到 3.0 V 看到黄牌；拖到 24 V 看到 428 mW 红牌</li><li class="task-item"><input type="checkbox" class="task-cb"> 点两个组件的「重置」按钮，读数分别回到 6.0 V / 220 Ω / 27.3 mA 和 5.0 V / 2.0 V / 10 mA</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>算 LED 电阻直接 5 ÷ 0.01 = 500 Ω</td><td>忘了扣 LED 约 2 V 的压降</td><td>先算电阻上的真实压差 5 − 2 = 3 V，再除以电流</td></tr><tr><td>算出 0.01 就当成 0.01 mA</td><td>A 和 mA 差着 1000 倍</td><td>0.01 A = 10 mA；每道题结尾把单位再写一遍</td></tr><tr><td>220 Ω 在 10 V 下冒烟</td><td>P = V² ÷ R = 100 ÷ 220 ≈ 455 mW，超过 1/4 W（250 mW）额定</td><td>先算功率再选型，超 250 mW 换 1/2 W 电阻（第 4 课）</td></tr><tr><td>电源一接负载读数就塌</td><td>电池内阻与导线电阻分压（9 V 带 1.3 A 负载 → 端压只剩约 7 V）</td><td>换新电池、加粗导线；电机与逻辑分开供电</td></tr><tr><td>Vs 只比 Vf 高一点点，LED 不亮</td><td>压差太小，电流上不去</td><td>提高电源电压或换 Vf 更低的 LED；组件里会直接亮黄牌</td></tr><tr><td>把 LED 当固定欧姆值硬套 I = V ÷ R</td><td>LED 是非线性元件，「阻值」随电流剧变</td><td>扣掉 Vf 用限流电阻公式，第 8 课看指数型曲线</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>现在你会算单个电阻了。但真实电路里往往有一堆电阻，它们<strong>串联</strong>或<strong>并联</strong>在一起。下一课教你把它们合并成一个等效电阻，并搞清楚串联为什么分压、并联为什么分流。</p>
+<p>单个电阻你会算了，下一课把它们排成队：<strong>串联为什么分压</strong>（2.2 节那行 10 mA × 330 Ω = 3.3 V 就是预演）、<strong>并联为什么分流</strong>，以及「一挂负载电压就被拉低」这个新手最困惑的现象从哪来——第 3 课见。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

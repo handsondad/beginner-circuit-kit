@@ -116,6 +116,30 @@
       { "org": "Wikipedia", "title": "Antenna (radio)", "url": "https://en.wikipedia.org/wiki/Antenna_(radio)", "use": "增益、极化、λ/4 天线与谐振长度" },
       { "org": "Wikipedia", "title": "Transmission line", "url": "https://en.wikipedia.org/wiki/Transmission_line", "use": "特性阻抗、反射与驻波比" },
       { "org": "Wikipedia", "title": "Radio frequency modulation", "url": "https://en.wikipedia.org/wiki/Frequency_modulation", "use": "调制方式与频谱占用" }
+    ],
+    "26": [
+      { "org": "All About Circuits", "title": "The Common-emitter Amplifier", "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/", "use": "共射放大、Q 点与电压增益近似" },
+      { "org": "Wikipedia", "title": "Transconductance", "url": "https://en.wikipedia.org/wiki/Transconductance", "use": "gm≈Ic/VT 的定义与单位" }
+    ],
+    "27": [
+      { "org": "Analog Devices", "title": "Op Amp Stability and Cap Load Drive", "url": "https://www.analog.com/en/resources/technical-articles/ask-the-applications-engineer-25.html", "use": "容性负载与相位裕度的工程讨论" },
+      { "org": "Texas Instruments", "title": "Stability Analysis of Op-Amp Circuits", "url": "https://www.ti.com/lit/an/sloa020/sloa020.pdf", "use": "环路增益与补偿入门" }
+    ],
+    "28": [
+      { "org": "Texas Instruments", "title": "Basic Calculation of a Boost Converter's Power Stage (SLVA372)", "url": "https://www.ti.com/lit/an/slva372/slva372.pdf", "use": "Boost 占空比与电感电流纹波估算" },
+      { "org": "Wikipedia", "title": "Boost converter", "url": "https://en.wikipedia.org/wiki/Boost_converter", "use": "升压拓扑与 CCM/DCM 概念" }
+    ],
+    "29": [
+      { "org": "Wikipedia", "title": "Electromagnetic compatibility", "url": "https://en.wikipedia.org/wiki/Electromagnetic_compatibility", "use": "EMI/EMC 基本定义与差模共模" },
+      { "org": "Analog Devices", "title": "EMI, RFI, and Shielding Concepts", "url": "https://www.analog.com/en/resources/technical-articles/emi-rfi-and-shielding-concepts.html", "use": "环路面积与屏蔽直觉" }
+    ],
+    "30": [
+      { "org": "Wikipedia", "title": "Transmission line", "url": "https://en.wikipedia.org/wiki/Transmission_line", "use": "特征阻抗、反射系数与端接" },
+      { "org": "Texas Instruments", "title": "High-Speed Layout Guidelines", "url": "https://www.ti.com/lit/an/scaa082/scaa082.pdf", "use": "高速布线与端接实践入口" }
+    ],
+    "31": [
+      { "org": "National Instruments", "title": "Sensor Fundamentals", "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/", "use": "传感器到数据采集链的系统视角" },
+      { "org": "Analog Devices", "title": "Sensor Signal Conditioning", "url": "https://www.analog.com/en/resources/technical-articles/sensor-signal-conditioning.html", "use": "放大、滤波与 ADC 接口要点" }
     ]
   }
 }

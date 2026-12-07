@@ -2,7 +2,7 @@
   "name": "circuit-zero-to-expert",
   "version": "1.0.0",
   "private": true,
-  "description": "电路从零到专家 · 18 课交互式电路学堂（离线可用）",
+  "description": "电路从零到专家 · 31 课交互式电路学堂（离线可用）",
   "scripts": {
     "build": "node tools/render.js",
     "validate": "node tools/validate.js",

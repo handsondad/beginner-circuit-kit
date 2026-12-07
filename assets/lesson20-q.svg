@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="相量旋转图与阻抗三角形图解">
+  <defs>
+    <linearGradient id="glesson20q" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr20v" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+    <marker id="arr20i" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#0f766e"/></marker>
+    <marker id="arr20z" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson20q)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">箭头转起来，三角形勾出来</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是电感上电压电流的相位差，右边是串联 RLC 的阻抗怎么合成</text>
+
+  <!-- 左：相量旋转 -->
+  <rect x="40" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#be123c" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">相量图：电感上 u 超前 i 90°</text>
+  <circle cx="175" cy="225" r="78" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="175" cy="225" r="40" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="85" y1="225" x2="265" y2="225" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="175" y1="135" x2="175" y2="305" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="175" y1="225" x2="253" y2="225" stroke="#0f766e" stroke-width="3.5" marker-end="url(#arr20i)"/>
+  <line x1="175" y1="225" x2="175" y2="147" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr20v)"/>
+  <path d="M175 185 A40 40 0 0 1 215 225" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="182" y="205" fill="#b45309" font-size="12" font-weight="600">90°</text>
+  <text x="258" y="222" fill="#0f766e" font-size="13" font-weight="600">i</text>
+  <text x="164" y="140" fill="#be123c" font-size="13" font-weight="600">u</text>
+  <path d="M282 178 A56 56 0 0 1 282 272" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr20z)"/>
+  <text x="272" y="170" fill="#64748b" font-size="11">同向转</text>
+  <text x="60" y="308" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">j 就是转 90°：Z_L = jωL，Z_C = 1/(jωC)</text>
+
+  <!-- 右：阻抗三角形 -->
+  <rect x="420" y="92" width="340" height="228" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">阻抗三角形：R、X、Z 勾股合成</text>
+  <line x1="470" y1="280" x2="640" y2="280" stroke="#475569" stroke-width="3.5" marker-end="url(#arr20z)"/>
+  <line x1="640" y1="280" x2="640" y2="170" stroke="#7c3aed" stroke-width="3.5"/>
+  <line x1="470" y1="280" x2="640" y2="170" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr20v)"/>
+  <path d="M490 280 L490 260 L510 260 L510 280" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="540" y="298" fill="#475569" font-size="13" font-weight="600">R = 100 Ω</text>
+  <text x="650" y="230" fill="#7c3aed" font-size="13" font-weight="600">X = XL − XC</text>
+  <text x="530" y="212" fill="#be123c" font-size="13" font-weight="600">|Z| = √(R² + X²)</text>
+  <path d="M505 280 A35 35 0 0 0 500 253" fill="none" stroke="#b45309" stroke-width="2"/>
+  <text x="508" y="266" fill="#b45309" font-size="12" font-weight="600">φ</text>
+  <text x="440" y="308" fill="#475569" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">X = 0 时 φ = 0、|Z| 最小 → 这就是谐振</text>
+
+  <text x="36" y="352" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：相量把微分变乘法，阻抗三角形把串联通分——谐振就是三角形的竖边塌成零的那一刻</text>
+</svg>

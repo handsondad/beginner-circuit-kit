@@ -1,0 +1,127 @@
+<!-- 交互组件：计数器链 · 第 22 课 -->
+<div class="wgt wgt-counter-chain" id="wg-counterchain">
+  <div class="wgt-head"><span>交互实验：计数器链</span><span class="wgt-badge">单步看二进制进位与回绕</span></div>
+  <div class="wgt-body">
+    <div class="wgcc-grid">
+      <div class="wgcc-ctrl">
+        <label>级联级数 N = <b id="xcounterchai-n">2</b> 级（每级 4 bit）<input type="range" id="xcounterchai-ain" min="1" max="4" step="1" value="2"></label>
+        <label>时钟频率 f = <b id="xcounterchai-f">500</b> Hz<input type="range" id="xcounterchai-bin" min="1" max="100" step="1" value="50"></label>
+        <div class="wgcc-read">
+          <div><span>当前计数</span><b id="xcounterchai-count">0</b></div>
+          <div><span>十六进制</span><b id="xcounterchai-hex">0x00</b></div>
+          <div><span>位宽 / 模</span><b id="xcounterchai-mod">8 bit / 256</b></div>
+          <div><span>回绕频率</span><b id="xcounterchai-wrap">1.95 Hz</b></div>
+          <div><span>进位链延迟</span><b id="xcounterchai-chain">4 ns</b></div>
+          <div><span>状态</span><b id="xcounterchai-st">初始 0</b></div>
+        </div>
+        <div id="xcounterchai-note" class="wgcc-note">2 级级联 = 8 bit，模 256：时钟 500 Hz，每 0.512 s 回绕一次；进位链 4 ns，理论上限 250 MHz。</div>
+        <div class="wgcc-btns">
+          <button type="button" id="xcounterchai-step">单步 +1</button>
+          <button type="button" id="xcounterchai-carry">快进到进位</button>
+          <button type="button" id="xcounterchai-reset">重置</button>
+        </div>
+      </div>
+      <div class="wgcc-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="计数器位状态">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <g id="xcounterchai-bits"></g>
+          <text x="14" y="30" fill="#475569" font-size="12" font-weight="600">输出位（左高位 → 右低位）</text>
+          <text id="xcounterchai-carries" x="14" y="150" fill="#b45309" font-size="11">进位：—</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">模 = 16^N：2 级 8 bit 数到 255 再 +1 回到 0，溢出位就是进位。进位链每级 2 ns，级数越多允许的时钟越低。</p>
+  </div>
+</div>
+<style>
+.wgcc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgcc-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgcc-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgcc-ctrl b{color:#475569}
+.wgcc-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgcc-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgcc-read span{display:block;color:#66748a}
+.wgcc-read b{color:#b45309;font-family:Consolas,monospace}
+.wgcc-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgcc-note.warn{background:#fff4e5;color:#b45309}
+.wgcc-btns{display:flex;gap:7px;flex-wrap:wrap}
+.wgcc-btns button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+.wgcc-btns button:hover{background:#f1f5f9}
+.wgcc-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgcc-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-counterchain");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var ain=document.getElementById("xcounterchai-ain"),bin=document.getElementById("xcounterchai-bin");
+  var ln=document.getElementById("xcounterchai-n"),lf=document.getElementById("xcounterchai-f");
+  var lcount=document.getElementById("xcounterchai-count"),lhex=document.getElementById("xcounterchai-hex");
+  var lmod=document.getElementById("xcounterchai-mod"),lwrap=document.getElementById("xcounterchai-wrap");
+  var lchain=document.getElementById("xcounterchai-chain"),st=document.getElementById("xcounterchai-st");
+  var note=document.getElementById("xcounterchai-note"),bitsG=document.getElementById("xcounterchai-bits");
+  var carries=document.getElementById("xcounterchai-carries");
+  var stepBtn=document.getElementById("xcounterchai-step"),carryBtn=document.getElementById("xcounterchai-carry");
+  var resetBtn=document.getElementById("xcounterchai-reset");
+  var count=0,wrapped=false;
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function wrapHz(x){return x>=100?x.toFixed(1):x>=1?x.toFixed(2):x>=0.01?x.toFixed(4):x.toFixed(6);}
+  function pad(v,w){var s=v.toString(16).toUpperCase();while(s.length<w)s="0"+s;return s;}
+  function drawBits(bits){
+    var html="",i,per=Math.min(bits,16);
+    var bw=per<=8?26:per<=16?15:12;
+    for(i=0;i<bits;i++){
+      var bit=(count>>i)&1;
+      var col=bits-1-i;
+      var x=14+col*(bw+3),y=44;
+      var group=Math.floor(i/4);
+      html+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="24" rx="4" fill="'+(bit?"#0f766e":"#e2e8f0")+'" stroke="'+(bit?"#0f766e":"#cbd5e1")+'" stroke-width="1.5"/>';
+      html+='<text x="'+(x+bw/2)+'" y="'+(y+16)+'" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="'+(bit?"#fff":"#64748b")+'">'+bit+'</text>';
+      if(i%4===0&&i>0){
+        var gx=x-1;
+        html+='<line x1="'+gx+'" y1="40" x2="'+gx+'" y2="74" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>';
+      }
+    }
+    bitsG.innerHTML=html;
+  }
+  function upd(){
+    var N=Math.round(num(ain,2));if(N<1)N=1;if(N>4)N=4;
+    var f=Math.round(num(bin,50))*10;if(f<10)f=10;if(f>1000)f=1000;
+    var bits=4*N,MOD=Math.pow(16,N);
+    if(count>=MOD)count=count%MOD;
+    ln.textContent=String(N);lf.textContent=String(f);
+    lcount.textContent=String(count);
+    lhex.textContent="0x"+pad(count,Math.ceil(bits/4));
+    lmod.textContent=bits+" bit / "+MOD;
+    lwrap.textContent=wrapHz(f/MOD)+" Hz";
+    lchain.textContent=(N*2)+" ns";
+    var period=MOD/f;
+    var periodS=period>=1?period.toFixed(3)+" s":period>=0.001?(period*1000).toFixed(1)+" ms":(period*1e6).toFixed(0)+" µs";
+    st.textContent=count===0?(wrapped?"已回绕":"初始 0"):"计数中";
+    note.className="wgcc-note"+(wrapped?" warn":"");
+    note.textContent=N+" 级级联 = "+bits+" bit，模 "+MOD+"：时钟 "+f+" Hz，每 "+periodS+" 回绕一次（"+wrapHz(f/MOD)+" Hz）；进位链 "+(N*2)+" ns，理论上限 "+(1000/(N*2))+" MHz。当前 0x"+pad(count,Math.ceil(bits/4))+"（"+count+"），距回绕 "+(MOD-count)+" 个时钟。";
+    drawBits(bits);
+    var c=count,carryTxt=[];
+    for(var g=0;g<N;g++){
+      var lo=(count>>(4*g))&15;
+      carryTxt.push("Q"+(g+1)+":0x"+lo.toString(16).toUpperCase());
+    }
+    carries.textContent="进位链："+carryTxt.join(" ");
+  }
+  ain.addEventListener("input",upd);bin.addEventListener("input",upd);
+  stepBtn.addEventListener("click",function(){
+    var MOD=Math.pow(16,Math.round(num(ain,2)));
+    count=(count+1)%MOD;if(count===0)wrapped=true;
+    upd();
+  });
+  carryBtn.addEventListener("click",function(){
+    var MOD=Math.pow(16,Math.round(num(ain,2)));
+    var next=(Math.floor(count/16)+1)*16;
+    count=next>=MOD?0:next;if(count===0)wrapped=true;
+    upd();
+  });
+  resetBtn.addEventListener("click",function(){count=0;wrapped=false;upd();});
+  upd();
+})();
+</script>

@@ -1,0 +1,174 @@
+<!-- 交互组件：分压器负载效应 · 第 3 课 -->
+<div class="wgt wgt-dl" id="wg-dl">
+  <div class="wgt-head"><span>交互实验：分压器负载效应</span><span class="wgt-badge">拖动负载 RL，看分压比被拖垮</span></div>
+  <div class="wgt-body">
+    <div class="wgdl-bar">
+      <span class="wgdl-chip">工程法则：分压电流 ≥ 10 × 负载电流</span>
+      <button type="button" id="wgdl-reset">重置</button>
+    </div>
+    <div class="wgdl-grid">
+      <div class="wgdl-ctrl">
+        <label>电源 Vcc = <b id="wgdl-v">5.0</b> V<input type="range" id="wgdl-vin" min="0" max="24" step="0.5" value="5"></label>
+        <label>上臂 R1 = <b id="wgdl-r1">10</b> kΩ<input type="range" id="wgdl-r1in" min="1" max="100" step="1" value="10"></label>
+        <label>下臂 R2 = <b id="wgdl-r2">10</b> kΩ<input type="range" id="wgdl-r2in" min="1" max="100" step="1" value="10"></label>
+        <label>负载 RL = <b id="wgdl-rl">100</b> kΩ<input type="range" id="wgdl-rlin" min="1" max="1000" step="1" value="100"></label>
+        <div class="wgdl-read">
+          <div><span>空载 Vout</span><b id="wgdl-noload">2.50 V</b></div>
+          <div><span>带载 Vout</span><b id="wgdl-load">2.38 V</b></div>
+          <div><span>分压比 空载 → 带载</span><b id="wgdl-ratio">50.0% → 47.6%</b></div>
+          <div><span>加载误差</span><b id="wgdl-err">4.8%</b></div>
+        </div>
+        <div id="wgdl-state" class="wgdl-state ok">状态：正常</div>
+        <div id="wgdl-note" class="wgdl-note ok">负载很轻：RL 是 R2 的 10.0 倍，输出只比空载低 4.8%——分压比基本保住了。</div>
+      </div>
+      <div class="wgdl-vis">
+        <svg viewBox="0 0 340 200" width="100%" role="img" aria-label="分压器与负载原理图">
+          <rect width="340" height="200" fill="#fbfdfe"/>
+          <defs><marker id="wgdl-ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8z" fill="#0e7490"/></marker></defs>
+          <path d="M40 30H190M40 30V90M40 112V170M190 30V44M190 84V110M190 126V166M190 166V170M240 110V126M240 166V170M40 170H240" fill="none" stroke="#173b4b" stroke-width="3"/>
+          <path d="M190 110H305" fill="none" stroke="#0e7490" stroke-width="3" marker-end="url(#wgdl-ar)"/>
+          <rect x="182" y="44" width="16" height="40" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <rect x="182" y="126" width="16" height="40" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <rect x="232" y="126" width="16" height="40" fill="#fff" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5 3"/>
+          <circle cx="190" cy="110" r="4.5" fill="#173b4b"/>
+          <circle cx="240" cy="110" r="4.5" fill="#173b4b"/>
+          <path d="M28 90H52" stroke="#173b4b" stroke-width="3"/>
+          <path d="M34 112H46" stroke="#173b4b" stroke-width="5"/>
+          <path d="M30 176H50M34 181H46M37 186H43" stroke="#64748b" stroke-width="2.5"/>
+          <text x="56" y="20" fill="#0e7490" font-size="12" id="wgdl-svcc">Vcc = 5.0 V</text>
+          <text x="24" y="86" fill="#0e7490" font-size="13">+</text>
+          <text x="24" y="122" fill="#64748b" font-size="13">−</text>
+          <text x="56" y="189" fill="#64748b" font-size="11">GND</text>
+          <text x="176" y="68" text-anchor="end" fill="#b45309" font-size="12" id="wgdl-sr1">R1 10 kΩ</text>
+          <text x="176" y="150" text-anchor="end" fill="#b45309" font-size="12" id="wgdl-sr2">R2 10 kΩ</text>
+          <text x="254" y="150" fill="#7c3aed" font-size="12" id="wgdl-srl">RL 100 kΩ</text>
+          <text x="305" y="100" text-anchor="end" fill="#0e7490" font-size="12">Vout</text>
+          <text x="305" y="134" text-anchor="end" fill="#b45309" font-size="13" font-weight="700" id="wgdl-svout">2.38 V</text>
+        </svg>
+        <svg viewBox="0 0 340 160" width="100%" role="img" aria-label="空载与带载输出电压对比">
+          <rect width="340" height="160" fill="#fbfdfe"/>
+          <path d="M56 14V128H330" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wgdl-refline" d="M56 73H330" fill="none" stroke="#0e7490" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect id="wgdl-bn" x="96" y="73" width="56" height="55" rx="3" fill="#0e7490"/>
+          <rect id="wgdl-bl" x="206" y="75" width="56" height="53" rx="3" fill="#b45309"/>
+          <text id="wgdl-tn" x="124" y="66" text-anchor="middle" fill="#0e7490" font-size="13" font-weight="700">2.50 V</text>
+          <text id="wgdl-tl" x="234" y="68" text-anchor="middle" fill="#b45309" font-size="13" font-weight="700">2.38 V</text>
+          <text id="wgdl-tdrop" x="178" y="40" text-anchor="middle" fill="#be123c" font-size="13" font-weight="700">低 4.8%</text>
+          <text x="60" y="20" fill="#64748b" font-size="11">Vcc</text>
+          <text x="124" y="146" text-anchor="middle" fill="#64748b" font-size="12">空载</text>
+          <text x="234" y="146" text-anchor="middle" fill="#64748b" font-size="12">带载</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">默认是 10 kΩ + 10 kΩ 分压带 100 kΩ 负载。把 RL 拖到 10 kΩ（和 R2 一样大），输出会从 2.50 V 掉到 1.67 V 并翻红；再把 R1、R2 都改成 1 kΩ，同样的负载又回到 2.38 V。</p>
+  </div>
+</div>
+<style>
+.wgdl-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.wgdl-chip { font-family: Consolas, monospace; font-size: .85em; color: #0e7490; background: #f1f7f9; border: 1px solid #d7e9ee; padding: .3em .7em; border-radius: 99px; }
+.wgdl-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wgdl-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wgdl-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wgdl-ctrl b { color: #0e7490; }
+.wgdl-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+.wgdl-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .6em; font-size: .84em; }
+.wgdl-read span { display: block; color: #66748a; }
+.wgdl-read b { font-family: Consolas, monospace; font-size: 1.1em; color: #b45309; }
+.wgdl-state { font-size: .86em; font-weight: 700; border-radius: 8px; padding: .4em .7em; margin-bottom: 7px; }
+.wgdl-state.ok { background: #e8f5f2; color: #0f766e; }
+.wgdl-state.warn { background: #fff4e5; color: #b45309; }
+.wgdl-state.bad { background: #fdecef; color: #be123c; }
+.wgdl-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; }
+.wgdl-note.ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+.wgdl-note.warn { background: #fffaf0; color: #b45309; border: 1px solid #f5d9a8; }
+.wgdl-note.bad { background: #fff5f7; color: #be123c; border: 1px solid #fecdd3; }
+.wgdl-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wgdl-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-dl');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wgdl-vin'), r1in = document.getElementById('wgdl-r1in'),
+      r2in = document.getElementById('wgdl-r2in'), rlin = document.getElementById('wgdl-rlin');
+  var lv = document.getElementById('wgdl-v'), lr1 = document.getElementById('wgdl-r1'),
+      lr2 = document.getElementById('wgdl-r2'), lrl = document.getElementById('wgdl-rl');
+  var lNo = document.getElementById('wgdl-noload'), lLo = document.getElementById('wgdl-load'),
+      lRa = document.getElementById('wgdl-ratio'), lEr = document.getElementById('wgdl-err');
+  var state = document.getElementById('wgdl-state'), note = document.getElementById('wgdl-note');
+  var svcc = document.getElementById('wgdl-svcc'), sr1 = document.getElementById('wgdl-sr1'),
+      sr2 = document.getElementById('wgdl-sr2'), srl = document.getElementById('wgdl-srl'),
+      svout = document.getElementById('wgdl-svout');
+  var bn = document.getElementById('wgdl-bn'), bl = document.getElementById('wgdl-bl'),
+      ref = document.getElementById('wgdl-refline'), tn = document.getElementById('wgdl-tn'),
+      tl = document.getElementById('wgdl-tl'), tdrop = document.getElementById('wgdl-tdrop');
+  var reset = document.getElementById('wgdl-reset');
+
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+
+  function upd() {
+    var V = num(vin);
+    var k1 = num(r1in), k2 = num(r2in), kl = num(rlin);
+    if (k1 <= 0) k1 = 1; if (k2 <= 0) k2 = 1; if (kl <= 0) kl = 1;
+    var r1 = k1 * 1000, r2 = k2 * 1000, rl = kl * 1000;
+
+    var vn = V * r2 / (r1 + r2);
+    var r2p = r2 * rl / (r2 + rl);
+    var vl = V * r2p / (r1 + r2p);
+    var ratioN = r2 / (r1 + r2) * 100;
+    var ratioL = r2p / (r1 + r2p) * 100;
+    var err = vn > 0 ? (vn - vl) / vn * 100 : 0;
+
+    lv.textContent = V.toFixed(1);
+    lr1.textContent = String(k1); lr2.textContent = String(k2); lrl.textContent = String(kl);
+    lNo.textContent = vn.toFixed(2) + ' V';
+    lLo.textContent = vl.toFixed(2) + ' V';
+    lRa.textContent = ratioN.toFixed(1) + '% → ' + ratioL.toFixed(1) + '%';
+    lEr.textContent = err.toFixed(1) + '%';
+    svcc.textContent = 'Vcc = ' + V.toFixed(1) + ' V';
+    sr1.textContent = 'R1 ' + k1 + ' kΩ';
+    sr2.textContent = 'R2 ' + k2 + ' kΩ';
+    srl.textContent = 'RL ' + kl + ' kΩ';
+    svout.textContent = vl.toFixed(2) + ' V';
+
+    var lvl, label;
+    if (V <= 0) { lvl = 'ok'; label = '正常'; }
+    else if (err < 10) { lvl = 'ok'; label = '正常'; }
+    else if (err < 30) { lvl = 'warn'; label = '警告'; }
+    else { lvl = 'bad'; label = '危险'; }
+    state.className = 'wgdl-state ' + lvl;
+    state.textContent = '状态：' + label;
+    note.className = 'wgdl-note ' + lvl;
+    if (V <= 0) {
+      note.textContent = '电源 Vcc = 0 V：分压器只重新分配已有的电压，不会凭空造电——把 Vcc 拖回 5 V 以上再看。';
+    } else if (lvl === 'ok') {
+      note.textContent = '负载很轻：RL 是 R2 的 ' + (rl / r2).toFixed(1) + ' 倍，输出只比空载低 ' + err.toFixed(1) + '%——分压比基本保住了。';
+    } else if (lvl === 'warn') {
+      note.textContent = '负载开始分走电流：输出从 ' + vn.toFixed(2) + ' V 掉到 ' + vl.toFixed(2) + ' V，低了 ' + err.toFixed(1) + '%。把 R1、R2 按同比例改小，误差还能压回去。';
+    } else {
+      note.textContent = '负载把分压比拖垮了：输出从 ' + vn.toFixed(2) + ' V 掉到 ' + vl.toFixed(2) + ' V，低了 ' + err.toFixed(1) + '%。R2 要远小于 RL——分压电流至少是负载电流的 10 倍。';
+    }
+
+    var scale = V > 0 ? 110 / V : 0;
+    var hN = Math.max(0, Math.min(110, vn * scale));
+    var hL = Math.max(0, Math.min(110, vl * scale));
+    var yN = 128 - hN, yL = 128 - hL;
+    bn.setAttribute('y', yN.toFixed(1)); bn.setAttribute('height', hN.toFixed(1));
+    bl.setAttribute('y', yL.toFixed(1)); bl.setAttribute('height', hL.toFixed(1));
+    ref.setAttribute('d', 'M56 ' + yN.toFixed(1) + 'H330');
+    tn.setAttribute('y', Math.max(12, yN - 7).toFixed(1)); tn.textContent = vn.toFixed(2) + ' V';
+    tl.setAttribute('y', Math.max(12, yL - 7).toFixed(1)); tl.textContent = vl.toFixed(2) + ' V';
+    tdrop.textContent = '低 ' + err.toFixed(1) + '%';
+    bl.setAttribute('fill', lvl === 'bad' ? '#be123c' : (lvl === 'warn' ? '#b45309' : '#0e7490'));
+  }
+
+  vin.addEventListener('input', upd); r1in.addEventListener('input', upd);
+  r2in.addEventListener('input', upd); rlin.addEventListener('input', upd);
+  reset.addEventListener('click', function () {
+    vin.value = '5'; r1in.value = '10'; r2in.value = '10'; rlin.value = '100';
+    upd();
+  });
+  upd();
+})();
+</script>

@@ -15,5 +15,6 @@
     <path d="M25 150V60M25 150H325" stroke="#8aa0b0" stroke-width="2"/>
     <path d="M25 110C55 105 75 115 105 110S165 105 195 110 255 115 285 110 310 110 325 110" fill="none" stroke="#0e7490" stroke-width="4"/>
     <text x="175" y="185" text-anchor="middle" fill="#0e7490" font-size="16" font-family="monospace">fc = 1 / (2πRC)</text>
+    <text x="175" y="166" text-anchor="middle" fill="#52667a" font-size="13">截止点 = 输出降到 70.7%</text>
   </g>
 </svg>

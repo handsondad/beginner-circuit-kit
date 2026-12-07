@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="TVS 钳位原理与按键消抖波形对比图解">
+  <defs><linearGradient id="glesson19tvs" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#glesson19tvs)"/>
+  <text x="36" y="46" fill="#be123c" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">浪涌怎么按下去，弹跳怎么抹平</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是 TVS 在浪涌来的一瞬做了什么，右边是按键那几毫秒发生了什么</text>
+
+  <!-- 左：TVS 钳位 -->
+  <rect x="40" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="122" fill="#be123c" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">TVS 钳位：把浪涌按在耐受线以下</text>
+  <line x1="70" y1="270" x2="355" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="70" y1="270" x2="70" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="70" y1="185" x2="355" y2="185" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="288" y="180" fill="#b45309" font-size="11" font-family="monospace">芯片耐受 6 V</text>
+  <path d="M70 262 L120 262 L150 148 L185 156 L215 150 L250 155 L355 258" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="128" y="140" fill="#94a3b8" font-size="11">原始浪涌 60 V</text>
+  <path d="M70 262 L120 262 L150 172 L185 178 L215 174 L250 177 L355 258" fill="none" stroke="#be123c" stroke-width="3"/>
+  <text x="222" y="192" fill="#be123c" font-size="11" font-family="monospace">钳到 9 V，仍超标</text>
+  <text x="74" y="158" fill="#64748b" font-size="10">灰：没装 TVS</text>
+  <text x="74" y="286" fill="#64748b" font-size="10">时间 →</text>
+  <text x="60" y="302" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">VC ≤ 耐受 6 V 才算保护成功，否则芯片照样坏</text>
+
+  <!-- 右：消抖波形 -->
+  <rect x="420" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="122" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">按键消抖：一次按下只算一次</text>
+  <line x1="450" y1="270" x2="745" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="450" y1="270" x2="450" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- 原始弹跳 -->
+  <path d="M450 262 L480 262 L492 155 L504 262 L516 155 L528 262 L540 155 L552 160 L564 155 L745 155" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <text x="456" y="252" fill="#be123c" font-size="11">红：触点弹跳 5 次</text>
+  <!-- RC 消抖 -->
+  <path d="M450 262 C490 260 520 240 550 205 C580 175 640 158 745 155" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <text x="614" y="228" fill="#0f766e" font-size="11">绿：RC 抹平，1 次</text>
+  <line x1="450" y1="208" x2="745" y2="208" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="668" y="203" fill="#b45309" font-size="11">50% 阈值</text>
+  <text x="454" y="286" fill="#64748b" font-size="10">时间 →（前 10 ms 是弹跳区）</text>
+  <text x="440" y="302" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">τ ≥ 弹跳时长才认得出 1 次，否则被数成 25 次</text>
+
+  <text x="36" y="338" fill="#be123c" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">保护器件的分工：保险丝管过流（串联）、TVS 管过压（并联）、RC 管弹跳（滤波）——先想清楚谁先动作</text>
+</svg>

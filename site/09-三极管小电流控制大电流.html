@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 9 / 25 课</span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 9 / 31 课</span>
   <span class="quick-jump"><a href="08-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8ELED%E7%94%B5%E6%B5%81%E7%9A%84%E5%8D%95%E5%90%91%E9%98%80.html">‹ 上一课</a><a href="10-MOSFET%E7%94%B5%E5%8E%8B%E6%8E%A7%E5%88%B6%E7%9A%84%E5%BC%80%E5%85%B3.html">下一课 ›</a></span>
 </nav>
 <h1>第 9 课：三极管——小电流控制大电流</h1>
@@ -159,18 +159,19 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson09-hero.svg" alt="NPN 三极管示意"></p>
-<blockquote><p>学完这课，你能用单片机 3.3 V 的引脚驱动 12 V 的继电器，也能解释「三极管放大」到底放大了什么。</p></blockquote>
+<blockquote><p>学完这课，你能用单片机 3.3 V 的引脚驱动 12 V 的继电器，也能解释「三极管放大」到底放大了什么——以及为什么同一个三极管，换个电阻就从功臣变烧管凶手。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 认识 NPN / PNP 三极管的三个极和导通条件</li><li>✅ 区分截止、放大、饱和三个工作状态</li><li>✅ 会算基极电阻，让三极管可靠饱和导电</li><li>✅ 知道放大区与开关区的不同用途</li></ol>
+<ol><li>✅ 认识 NPN / PNP 三极管的三个极和导通条件</li><li>✅ 区分截止、放大、饱和三个工作状态，并会用负载线判断 Q 点位置</li><li>✅ 会算基极电阻，用强制 β 法让三极管可靠饱和</li><li>✅ 解释 β 为什么不可靠，以及它离散时电路会出什么问题</li><li>✅ 画出三极管驱动继电器的完整电路（含续流二极管）</li></ol>
 <hr>
 <h2>9.1 三极管是什么：一个小阀门控制大水管</h2>
 <p><strong>双极型三极管（BJT）</strong>有三条腿：</p>
-<table><thead><tr><th>极</th><th>符号</th><th>作用</th><th>类比</th></tr></thead><tbody><tr><td><strong>基极</strong></td><td>B（Base）</td><td>控制端</td><td>阀门手柄</td></tr><tr><td><strong>集电极</strong></td><td>C（Collector）</td><td>接负载和较高电压</td><td>进水管</td></tr><tr><td><strong>发射极</strong></td><td>E（Emitter）</td><td>接低电位</td><td>出水管</td></tr></tbody></table>
-<p><strong>NPN</strong> 的导通条件：基极电压比发射极高约 0.7 V，且基极有电流流入。箭头在发射极上<strong>朝外</strong>（「NPN 不外流」的反向记忆：箭头指向 N 方向）。<strong>PNP</strong> 正好相反：基极比发射极低 0.7 V，电流从发射极流向集电极。</p>
-<blockquote><p><strong>快速记忆</strong>：NPN 做低边开关（负载接在 C 侧，E 接地），最常用；PNP 做高边开关（E 接正电源，负载接在 C 侧）。</p></blockquote>
+<table><thead><tr><th>极</th><th>符号</th><th>作用</th><th>类比</th></tr></thead><tbody><tr><td><strong>基极</strong></td><td>B（Base）</td><td>控制端，吃小电流</td><td>阀门手柄</td></tr><tr><td><strong>集电极</strong></td><td>C（Collector）</td><td>接负载和较高电压</td><td>进水管</td></tr><tr><td><strong>发射极</strong></td><td>E（Emitter）</td><td>接低电位，流出大电流</td><td>出水管</td></tr></tbody></table>
+<p><strong>NPN</strong> 的导通条件：基极电压比发射极高约 0.7 V，且基极有电流流入。符号上箭头在发射极上<strong>朝外</strong>（记忆：NPN 的箭头指向 N 型，电流从 E 流出）。<strong>PNP</strong> 正好相反：基极比发射极低 0.7 V，电流从发射极流向集电极，箭头朝内。</p>
+<blockquote><p><strong>快速记忆</strong>：NPN 做低边开关（负载接在 C 侧，E 接地），最常用；PNP 做高边开关（E 接正电源，负载接在 C 侧）。第 12 课的高边驱动会同时用到这两种。</p></blockquote>
 <p>核心关系：</p>
 <div class="formula">I<sub>C</sub> = β × I<sub>B</sub>,  I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub></div>
-<p>β（hFE）是电流放大倍数，典型值 50–300。注意 β 随温度、电流和器件离散性大幅变化，<strong>设计不能依赖精确 β 值</strong>——这是新手常犯的错。</p>
+<p>β（hFE）是电流放大倍数，典型值 50–300。<strong>但 β 随温度、电流和器件离散性大幅变化</strong>：同一型号、同一批次的两颗管子，β 可能一个是 80、一个是 200；温度从 25 °C 升到 100 °C，β 还可能再涨 50%。<strong>设计不能依赖精确 β 值</strong>——这是新手常犯的错，9.3 节会给出不依赖 β 的工程算法。</p>
+<p><strong>算例（先建立量级感）</strong>：基极灌入 100 µA（0.1 mA），β = 100，集电极就能流 10 mA；β = 200 就是 20 mA。<strong>输入电流放大 100–200 倍去控制输出</strong>，这就是「小电流控制大电流」。但注意放大的是<strong>电流</strong>，不是功率——功率从电源 VCC 来，三极管只是个受控阀门。</p>
 <!-- 交互组件：三极管开关 · 第 9 课 -->
 <div class="wgt wgt-bjt" id="wg-bjt">
   <div class="wgt-head"><span>交互实验：三极管开关分析台</span><span class="wgt-badge">调基极电阻，看截止 / 放大 / 饱和</span></div>
@@ -287,44 +288,250 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
-<hr>
-<h2>9.2 三个工作状态，用途完全不同</h2>
-<table><thead><tr><th>状态</th><th>条件</th><th>CE 间表现</th><th>用途</th></tr></thead><tbody><tr><td><strong>截止</strong></td><td><span class="math">V<sub>BE</sub> < 0.7 V</span>，<span class="math">I<sub>B</sub> ≈ 0</span></td><td>近似开路</td><td>开关「关」</td></tr><tr><td><strong>放大</strong></td><td><span class="math">V<sub>BE</sub> ≈ 0.7 V</span>，β 关系成立</td><td>电流受 IB 控制</td><td>模拟放大（第 11 课前后）</td></tr><tr><td><strong>饱和</strong></td><td>IB 足够大，IC 不再随 IB 增长</td><td>近似短路，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span></td><td>开关「开」</td></tr></tbody></table>
-<p>判断是不是饱和的方法：<strong>假设处于放大区算出 IC，再算 RC 上的压降；如果 <span class="math">V<sub>CE</sub></span> 降到 0.2 V 以下，说明实际已经饱和</strong>。</p>
-<p><strong>算例</strong>：5 V 电源，集电极接 220 Ω 负载，β = 100，基极串 1 kΩ 接 5 V。</p>
-<div class="formula">I<sub>B</sub> ≈ <span class="frac"><span>5 - 0.7</span><span>1000</span></span> = 4.3 mA Rightarrow I<sub>C</sub> = 100 × 4.3 = 430 mA</div>
-<p>但负载最多只能提供 <span class="math">5 / 220 ≈ 23 mA</span>。显然三极管进入饱和，实际 IC 约 22 mA，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span>。</p>
+<p><strong>按顺序拖一遍，读数和课文逐字对得上：</strong></p>
+<ul><li><strong>默认状态</strong>（驱动 3.3 V、RB 10.0 kΩ、RC 220 Ω、β 100）：基极电流 <strong>0.260 mA</strong>、集电极电流 <strong>22.73 mA</strong>、VCE <strong>0.00 V</strong>、状态「<strong>饱和</strong>」、负载电流条 <strong>100%</strong>，提示「基极电流足够，三极管饱和，VCE 只剩约 0.2 V，负载获得几乎全部电源电压。」</li><li><strong>RB 拖到 100 kΩ</strong>：IB 降到 <strong>0.026 mA</strong>、IC <strong>2.60 mA</strong>、VCE 升到 <strong>4.43 V</strong>、状态变「<strong>放大</strong>」、负载条只有 <strong>11%</strong>，提示变橙：「处于放大区：IC = β × IB。做开关时基极电流偏小，应减小 RB 让它饱和。」——<strong>同一个 5 V 电源，负载只拿到 11% 的电压，三极管自己却要扛 4.43 V × 2.60 mA ≈ 11.5 mW 发热</strong>，两头不讨好。</li><li><strong>RB 拖到 50 kΩ</strong>：IB <strong>0.052 mA</strong>、IC <strong>5.20 mA</strong>、VCE <strong>3.86 V</strong>、<strong>23%</strong>——还是放大区。</li><li><strong>RB 拖到 20 kΩ</strong>：IB <strong>0.130 mA</strong>、IC <strong>13.00 mA</strong>、VCE <strong>2.14 V</strong>、<strong>57%</strong>——临界边缘。</li><li><strong>RB 拖回 10 kΩ</strong>：重新饱和，负载条回到 <strong>100%</strong>。</li><li><strong>驱动电压拖到 0.0 V</strong>：IB <strong>0.000 mA</strong>、IC <strong>0.00 mA</strong>、VCE <strong>5.00 V</strong>、状态「<strong>截止</strong>」、负载条 <strong>0%</strong>，提示「基极电压不足以让 VBE 达到 0.7 V，三极管截止，负载无电流。」——<strong>这就是单片机拉低引脚关闭负载</strong>。</li><li><strong>RB 继续拖到 5 kΩ</strong>：IB <strong>0.520 mA</strong>、IC 仍是 <strong>22.73 mA</strong>、VCE <strong>0.00 V</strong>——<strong>电流不再随 IB 增长</strong>，这就是饱和的定义。</li><li><strong>极端角落</strong>（驱动 5.0 V、RB 1.0 kΩ、RC 50 Ω、β 300）：IB <strong>4.300 mA</strong>、IC <strong>100.00 mA</strong>、VCE <strong>0.00 V</strong>——四个滑块全推到头，读数依然是有限值，没有任何 NaN。</li></ul>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>三极管用作开关时，我们希望它工作在哪个状态？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 放大区</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 饱和区和截止区</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 击穿区</button></div>
   <div class="quiz-exp">开关只需要「全开」和「全关」两个状态，对应饱和与截止；放大区用于模拟信号。</div>
 </div>
 <hr>
+<h2>9.2 三个工作状态，用途完全不同</h2>
+<table><thead><tr><th>状态</th><th>条件</th><th>CE 间表现</th><th>用途</th></tr></thead><tbody><tr><td><strong>截止</strong></td><td><span class="math">V<sub>BE</sub> < 0.7 V</span>，<span class="math">I<sub>B</sub> ≈ 0</span></td><td>近似开路，VCE ≈ VCC</td><td>开关「关」</td></tr><tr><td><strong>放大</strong></td><td><span class="math">V<sub>BE</sub> ≈ 0.7 V</span>，β 关系成立</td><td>电流受 IB 控制，VCE 在中间</td><td>模拟放大（第 11、26 课）</td></tr><tr><td><strong>饱和</strong></td><td>IB 足够大，IC 不再随 IB 增长</td><td>近似短路，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span></td><td>开关「开」</td></tr></tbody></table>
+<p>判断是不是饱和的<strong>两步法</strong>：</p>
+<ol><li><strong>假设处于放大区</strong>算出 <span class="math">I<sub>C</sub> = β I<sub>B</sub></span></li><li><strong>算负载能给的最大电流</strong> <span class="math">I<sub>C,max</sub> = (V<sub>CC</sub> - 0.2)/R<sub>C</sub></span>。如果第 1 步的结果 ≥ 第 2 步，说明负载先把电流钳住了——实际已经饱和，真实 IC 取第 2 步的值</li></ol>
+<p><strong>算例</strong>：5 V 电源，集电极接 220 Ω 负载，β = 100，基极串 1 kΩ 接 5 V。</p>
+<div class="formula">I<sub>B</sub> = <span class="frac"><span>5 - 0.7</span><span>1000</span></span> = 4.3 mA Rightarrow I<sub>C</sub>(假设) = 100 × 4.3 = 430 mA</div>
+<p>但负载最多只能提供 <span class="math">I<sub>C,max</sub> = (5 - 0.2)/220 ≈ 21.8 mA</span>。430 mA ≫ 21.8 mA，<strong>显然三极管进入饱和</strong>，实际 IC 被钳在约 21.8 mA，<span class="math">V<sub>CE</sub> ≈ 0.2 V</span>。这也解释了上面实验里 IC 为什么停在 22.73 mA：<strong>5 V / 220 Ω ≈ 22.7 mA 就是这条负载线的天花板</strong>，β 再大也顶不破。</p>
+<p><strong>反例（真·放大区）</strong>：同样电路但 RB = 100 kΩ，则 <span class="math">I<sub>B</sub> = (5-0.7)/100k = 43 µA</span>，假设 IC = 4.3 mA &lt; 21.8 mA——假设成立，三极管在放大区，VCE = 5 − 4.3 × 0.22 ≈ <strong>4.05 V</strong>。<strong>两步法在 10 秒内就能判断，务必练成本能。</strong></p>
+<p><strong>算例（饱和压降去哪了）</strong>：饱和时 VCE ≈ 0.2 V，负载拿到 4.8 V，三极管只分走 0.2 V 却流过全部 21.8 mA——管耗 <span class="math">P = 0.2 × 21.8 ≈ 4.4 mW</span>。同一只管子卡在放大区中点（VCE = 2.5 V、IC ≈ 11 mA）时管耗 <span class="math">2.5 × 11 ≈ 27.5 mW</span>，<strong>是饱和时的 6 倍</strong>，而负载还只拿到一半电压。<strong>开关追求饱和，不只为「开得彻底」，也为了「管子不烫」</strong>——第 10 课算 MOSFET 损耗时这条结论会原样再现。</p>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>5 V 供电、220 Ω 负载，三极管饱和时流过负载的电流约为多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 22.7 mA</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 430 mA</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 100 mA</button></div>
+  <div class="quiz-exp">饱和时 VCE ≈ 0.2 V，IC ≈ (5 − 0.2)/220 ≈ 21.8 mA；430 mA 是「假设放大区」的值，被负载天花板钳住了。</div>
+</div>
+<h3>输出特性曲线：三个区长什么样</h3>
+<p><img src="assets/lesson09-regions.svg" alt="BJT 三个工作区"></p>
+<p>上面这张图是数据手册里最常见的<strong>输出特性曲线</strong>：横轴 VCE、纵轴 IC，一族细灰线是不同 IB 下的曲线，紫色虚线是接上 1 kΩ 负载后的<strong>负载线</strong>。</p>
+<ul><li><strong>左侧粉色竖带是饱和区</strong>：VCE &lt; 1 V，所有 IB 曲线在这里挤在一起——IB 再大，IC 也上不去，因为电源和 RC 已经把电流钳死了。图上标注的「饱和端 11.80 mA」就是 <span class="math">(12 - 0.2)/1000</span>。</li><li><strong>中间大片是放大区</strong>：曲线近乎水平、间隔均匀——<strong>IC 只由 IB 决定，与 VCE 几乎无关</strong>，这正是 <span class="math">I<sub>C</sub> = β I<sub>B</sub></span> 的图像化表达。</li><li><strong>底部灰带是截止区</strong>：IB = 0 曲线以下，IC ≈ 0，VCE 顶到电源电压。</li><li><strong>橙色 Q 点默认在 0.55 mA / 11.45 V</strong>，落在放大区右下角；负载线连接「饱和端 11.80 mA」与「截止端 12 V」两个极端，<strong>Q 点只能在这条线上滑</strong>——换 RB 或 VD，就是把 Q 点沿这条线推来推去。</li></ul>
+<h3>亲手把 Q 点推进三个区</h3>
+<!-- 交互组件：BJT 静态工作点与负载线 · 第 9 课 -->
+<div class="wgt wgt-bjt-qpoint" id="wg-bjtqpoint">
+  <div class="wgt-head"><span>交互实验：静态工作点与负载线</span><span class="wgt-badge">调偏置，看 Q 点滑进哪个区</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>驱动电压 VD = <b id="xbjtqpoint-vd">3.3</b> V<input type="range" id="xbjtqpoint-vdin" min="0" max="5" step="0.1" value="3.3"></label>
+        <label>基极电阻 RB = <b id="xbjtqpoint-rb">470</b> kΩ<input type="range" id="xbjtqpoint-rbin" min="10" max="1000" step="10" value="470"></label>
+        <label>集电极电阻 RC = <b id="xbjtqpoint-rc">1000</b> Ω<input type="range" id="xbjtqpoint-rcin" min="100" max="4700" step="100" value="1000"></label>
+        <label>电流放大系数 β = <b id="xbjtqpoint-beta">100</b><input type="range" id="xbjtqpoint-betain" min="20" max="300" step="10" value="100"></label>
+        <div class="wgx-read">
+          <div><span>基极电流 IB</span><b id="xbjtqpoint-ib">5.5 µA</b></div>
+          <div><span>集电极电流 IC</span><b id="xbjtqpoint-ic">0.55 mA</b></div>
+          <div><span>VCE（Q 点横坐标）</span><b id="xbjtqpoint-vce">11.45 V</b></div>
+          <div><span>强制 β</span><b id="xbjtqpoint-bf">100.0</b></div>
+          <div><span>工作状态</span><b id="xbjtqpoint-st">放大</b></div>
+          <div><span>负载线饱和端</span><b id="xbjtqpoint-imax">11.80 mA</b></div>
+        </div>
+        <div id="xbjtqpoint-note" class="wgx-note">Q 点在放大区：IC = β × IB。把 RB 拖小或把 VD 拖大，看 Q 点沿负载线滑向饱和。</div>
+        <button type="button" id="xbjtqpoint-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 340 190" width="100%" role="img" aria-label="输出特性曲线与负载线上的 Q 点">
+          <rect width="340" height="190" fill="#f8fbfd"/>
+          <path id="xbjtqpoint-satband" d="M44 20H70V160H44Z" fill="#fdecef" opacity="0.7"/>
+          <path d="M44 160V20M44 160H325" stroke="#94a3b8" stroke-width="2"/>
+          <text x="8" y="26" fill="#64748b" font-size="11">IC mA</text>
+          <text x="308" y="176" fill="#64748b" font-size="11">VCE V</text>
+          <g id="xbjtqpoint-curves"></g>
+          <path id="xbjtqpoint-load" d="M44 40L325 160" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+          <path id="xbjtqpoint-gh" d="M44 100H180" stroke="#0e7490" stroke-width="1" stroke-dasharray="3 3"/>
+          <path id="xbjtqpoint-gv" d="M180 160V100" stroke="#0e7490" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle id="xbjtqpoint-dot" cx="180" cy="100" r="6" fill="#b45309" stroke="#fff" stroke-width="2"/>
+          <text id="xbjtqpoint-lblq" x="186" y="94" fill="#b45309" font-size="11" font-weight="700">Q</text>
+          <text x="50" y="34" fill="#be123c" font-size="10">饱和区</text>
+          <text x="150" y="40" fill="#0f766e" font-size="10">放大区</text>
+          <text x="262" y="152" fill="#64748b" font-size="10">截止区</text>
+          <text x="250" y="176" fill="#7c3aed" font-size="10">负载线</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">紫色虚线是负载线（VCC = 12 V 固定），彩色细线是不同 IB 的输出特性曲线，橙点是 Q 点。VD 拖到 0 进截止，RB 拖到 10 kΩ 进饱和。全部读数由公式实时计算。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgx-ctrl b{color:#b45309}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{font-family:Consolas,monospace;color:#0e7490}
+.wgx-note{font-size:.85em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-bjtqpoint');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var VCC = 12, VCESAT = 0.2;
+  var vd = document.getElementById('xbjtqpoint-vdin'), rb = document.getElementById('xbjtqpoint-rbin');
+  var rc = document.getElementById('xbjtqpoint-rcin'), be = document.getElementById('xbjtqpoint-betain');
+  var lvd = document.getElementById('xbjtqpoint-vd'), lrb = document.getElementById('xbjtqpoint-rb');
+  var lrc = document.getElementById('xbjtqpoint-rc'), lbe = document.getElementById('xbjtqpoint-beta');
+  var lib = document.getElementById('xbjtqpoint-ib'), lic = document.getElementById('xbjtqpoint-ic');
+  var lvce = document.getElementById('xbjtqpoint-vce'), lbf = document.getElementById('xbjtqpoint-bf');
+  var st = document.getElementById('xbjtqpoint-st'), limax = document.getElementById('xbjtqpoint-imax');
+  var note = document.getElementById('xbjtqpoint-note'), reset = document.getElementById('xbjtqpoint-reset');
+  var load = document.getElementById('xbjtqpoint-load'), dot = document.getElementById('xbjtqpoint-dot');
+  var gh = document.getElementById('xbjtqpoint-gh'), gv = document.getElementById('xbjtqpoint-gv');
+  var lblq = document.getElementById('xbjtqpoint-lblq'), band = document.getElementById('xbjtqpoint-satband');
+  var gCur = document.getElementById('xbjtqpoint-curves');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var X0 = 44, X1 = 325, Y0 = 160, Y1 = 20, VMAX = 12;
+  var ibCurves = []; // 预建特性曲线路径
+  [10, 25, 50, 100, 250, 500].forEach(function (uA) {
+    var p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#94a3b8');
+    p.setAttribute('stroke-width', '1.3'); p.setAttribute('opacity', '0.85');
+    var t = document.createElementNS(SVGNS, 'text');
+    t.setAttribute('fill', '#94a3b8'); t.setAttribute('font-size', '9');
+    t.textContent = uA + 'µA';
+    gCur.appendChild(p); gCur.appendChild(t);
+    ibCurves.push({ uA: uA, path: p, text: t });
+  });
+  function xOf(v) { return X0 + Math.max(0, Math.min(v, VMAX)) / VMAX * (X1 - X0); }
+  function yOf(i, imax) { return Y0 - Math.max(0, Math.min(i, imax * 1.25)) / (imax * 1.25) * (Y0 - Y1); }
+  function fmtI(ibMa) {
+    if (ibMa <= 0) return '0.0 µA';
+    if (ibMa < 1) return (ibMa * 1000).toFixed(1) + ' µA';
+    return ibMa.toFixed(3) + ' mA';
+  }
+  function calc() {
+    var VD = parseFloat(vd.value), RB = parseFloat(rb.value) * 1000, RC = parseFloat(rc.value), beta = parseFloat(be.value);
+    if (!isFinite(VD)) VD = 0; if (!isFinite(RB)) RB = 1e6; if (!isFinite(RC)) RC = 1000; if (!isFinite(beta)) beta = 100;
+    var ibMa = VD > 0.7 ? (VD - 0.7) / RB * 1000 : 0;          // mA
+    var imax = (VCC - VCESAT) / RC * 1000;                       // mA，负载线饱和端
+    var icIdeal = ibMa * beta;
+    var ic = Math.min(icIdeal, imax);
+    var vce = VCC - ic * RC / 1000;                              // V（ic 单位 mA → ×RC/1000）
+    var state = ibMa <= 0 ? '截止' : (icIdeal >= imax * 0.98 ? '饱和' : '放大');
+    var bf = ibMa > 0 ? ic / ibMa : 0;
+    return { VD: VD, RB: RB, RC: RC, beta: beta, ibMa: ibMa, imax: imax, ic: ic, vce: vce, state: state, bf: bf };
+  }
+  function update() {
+    var s = calc();
+    lvd.textContent = s.VD.toFixed(1);
+    lrb.textContent = String(Math.round(s.RB / 1000));
+    lrc.textContent = String(Math.round(s.RC));
+    lbe.textContent = String(s.beta);
+    lib.textContent = fmtI(s.ibMa);
+    lic.textContent = s.ic.toFixed(2) + ' mA';
+    lvce.textContent = s.vce.toFixed(2) + ' V';
+    lbf.textContent = s.bf > 0 ? s.bf.toFixed(1) : '—';
+    st.textContent = s.state;
+    limax.textContent = s.imax.toFixed(2) + ' mA';
+    // 负载线：(0, imax) → (VCC, 0)
+    load.setAttribute('d', 'M' + xOf(0).toFixed(1) + ' ' + yOf(s.imax, s.imax).toFixed(1) + 'L' + xOf(VMAX).toFixed(1) + ' ' + yOf(0, s.imax).toFixed(1));
+    // 饱和带：VCE < 1 V 的左侧竖带
+    band.setAttribute('d', 'M' + X0 + ' 20H' + xOf(1).toFixed(1) + 'V160H' + X0 + 'Z');
+    // 特性曲线：IC = β·IB，VCE < 0.2 V 段线性爬升，顶端截断
+    ibCurves.forEach(function (c) {
+      var icSatCurve = c.uA / 1000 * s.beta; // mA
+      var pts = [];
+      for (var k = 0; k <= 40; k++) {
+        var v = k / 40 * VMAX;
+        var i = v < VCESAT ? icSatCurve * (v / VCESAT) : icSatCurve;
+        pts.push(xOf(v).toFixed(1) + ' ' + yOf(i, s.imax).toFixed(1));
+      }
+      c.path.setAttribute('d', 'M' + pts.join('L'));
+      var iEnd = icSatCurve;
+      var ye = yOf(iEnd, s.imax);
+      c.text.setAttribute('x', String(X1 - 46));
+      c.text.setAttribute('y', String(Math.max(Y1 + 9, Math.min(Y0 - 3, ye - 3))));
+      c.text.setAttribute('text-anchor', 'end');
+      c.path.setAttribute('opacity', icSatCurve > s.imax * 1.25 ? '0.25' : '0.85');
+      c.text.setAttribute('opacity', icSatCurve > s.imax * 1.25 ? '0.3' : '1');
+    });
+    // Q 点与投影线
+    var qx = xOf(s.vce), qy = yOf(s.ic, s.imax);
+    dot.setAttribute('cx', qx.toFixed(1)); dot.setAttribute('cy', qy.toFixed(1));
+    gh.setAttribute('d', 'M' + X0 + ' ' + qy.toFixed(1) + 'H' + qx.toFixed(1));
+    gv.setAttribute('d', 'M' + qx.toFixed(1) + ' ' + Y0 + 'V' + qy.toFixed(1));
+    lblq.setAttribute('x', String(Math.min(qx + 6, X1 - 30)));
+    lblq.setAttribute('y', String(Math.max(qy - 8, Y1 + 10)));
+    // 提示
+    note.className = 'wgx-note';
+    if (s.state === '截止') {
+      note.className = 'wgx-note bad';
+      note.textContent = 'VD = ' + s.VD.toFixed(1) + ' V 不足以让 VBE 达到 0.7 V，IB = 0，Q 点落在截止区，VCE = ' + s.vce.toFixed(2) + ' V 等于电源电压——开关「关」。';
+    } else if (s.state === '饱和') {
+      note.textContent = 'IB = ' + fmtI(s.ibMa) + ' 足够大，IC 被负载钳在 ' + s.imax.toFixed(2) + ' mA，VCE 只剩 ' + s.vce.toFixed(2) + ' V，强制 β 掉到 ' + s.bf.toFixed(1) + '（设计值 10–20）——Q 点贴在饱和区，开关「开」。';
+    } else {
+      note.className = 'wgx-note warn';
+      note.textContent = 'Q 点在放大区：IC = β × IB = ' + s.ic.toFixed(2) + ' mA，VCE = 12.00 − IC × RC = ' + s.vce.toFixed(2) + ' V。把 RB 拖到 10 kΩ 或 VD 拖大，看 Q 点沿负载线滑向饱和。';
+    }
+  }
+  vd.addEventListener('input', update); rb.addEventListener('input', update);
+  rc.addEventListener('input', update); be.addEventListener('input', update);
+  reset.addEventListener('click', function () {
+    vd.value = 3.3; rb.value = 470; rc.value = 1000; be.value = 100; update();
+  });
+  update();
+})();
+</script>
+
+<p>这个实验台固定 VCC = 12 V，四个滑块：驱动电压 VD、基极电阻 RB、集电极电阻 RC、β。<strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认</strong>（3.3 V、470 kΩ、1 kΩ、β 100）：IB <strong>5.5 µA</strong>、IC <strong>0.55 mA</strong>、VCE <strong>11.45 V</strong>、强制 β <strong>100.0</strong>、状态「放大」、负载线饱和端 <strong>11.80 mA</strong>，提示「Q 点在放大区：IC = β × IB = 0.55 mA，VCE = 12.00 − IC × RC = 11.45 V。」——Q 点高高挂在右下，三极管基本没干活。</li><li><strong>VD 拖到 0.0 V（或 0.7 V）</strong>：IB <strong>0.0 µA</strong>、IC <strong>0.00 mA</strong>、VCE <strong>12.00 V</strong>、强制 β 显示「<strong>—</strong>」、状态「<strong>截止</strong>」，提示「VD = 0.0 V 不足以让 VBE 达到 0.7 V，IB = 0，Q 点落在截止区，VCE = 12.00 V 等于电源电压——开关『关』。」<strong>注意 0.7 V 仍然截止</strong>：VBE 要「超过」0.7 V 才起跳，正好等于门槛时净驱动为零。</li><li><strong>VD 拖到 1.0 V</strong>：IB <strong>0.6 µA</strong>、IC <strong>0.06 mA</strong>、VCE <strong>11.94 V</strong>——刚过门槛，微弱导通。</li><li><strong>RB 拖到 100 kΩ</strong>：IB <strong>26.0 µA</strong>、IC <strong>2.60 mA</strong>、VCE <strong>9.40 V</strong>，还在放大区。</li><li><strong>RB 拖到 40 kΩ</strong>：IB <strong>65.0 µA</strong>、IC <strong>6.50 mA</strong>、VCE <strong>5.50 V</strong>——Q 点滑到负载线中段，<strong>这正是共射放大器静态工作点该待的位置</strong>（第 26 课小信号放大就从这里起步）。</li><li><strong>RB 拖到 20 kΩ</strong>：IB <strong>130.0 µA</strong>、IC <strong>11.80 mA</strong>、VCE <strong>0.20 V</strong>、强制 β 从 100 掉到 <strong>90.8</strong>、状态变「<strong>饱和</strong>」——<strong>刚进饱和，强制 β 还很高，属于「勉强饱和」</strong>，β 掉一点就退回放大区，不可靠。</li><li><strong>RB 拖到 10 kΩ</strong>：IB <strong>260.0 µA</strong>、IC 仍是 <strong>11.80 mA</strong>、VCE <strong>0.20 V</strong>、强制 β <strong>45.4</strong>——<strong>IB 翻倍，IC 一动不动</strong>，饱和的标志。</li><li><strong>RB 保持 10 kΩ，RC 拖到 4.7 kΩ</strong>：饱和端掉到 <strong>2.51 mA</strong>，IC <strong>2.51 mA</strong>、强制 β <strong>9.7</strong>——<strong>正好落在工程推荐的强制 β ≈ 10 附近</strong>，这是最经济的可靠饱和点。</li><li><strong>RC 拖回 100 Ω</strong>：饱和端升到 <strong>118.00 mA</strong>，IB 260 µA × β 100 = 26 mA &lt; 118 mA——<strong>退回放大区</strong>，IC <strong>26.00 mA</strong>、VCE <strong>9.40 V</strong>。<strong>同一个 RB，负载变轻反而不饱和了</strong>，因为需要的基极电流随负载电流同步涨。</li><li><strong>β 拖到 20</strong>（RB 10 kΩ、RC 1 kΩ）：IC <strong>5.20 mA</strong>、VCE <strong>6.80 V</strong>、强制 β 显示 <strong>20.0</strong>、状态「放大」——<strong>β 掉到原来的 1/5，电路直接从饱和跌回放大</strong>。这就是 9.1 节说的「不能信 β」。</li><li><strong>β 拖回 300</strong>：IC <strong>11.80 mA</strong>、VCE <strong>0.20 V</strong>、强制 β <strong>45.4</strong>、饱和。</li><li><strong>极端角落</strong>（5.0 V、10 kΩ、100 Ω、β 300）：IB <strong>430.0 µA</strong>、IC <strong>118.00 mA</strong>、VCE <strong>0.20 V</strong>、强制 β <strong>274.4</strong>——饱和端与假设值恰好重合。</li><li><strong>另一角落</strong>（0.0 V、1000 kΩ、4.7 kΩ、β 20）：IB <strong>0.0 µA</strong>、IC <strong>0.00 mA</strong>、VCE <strong>12.00 V</strong>、强制 β「—」、截止——滑块全推到端点，读数依然干净，没有 NaN 或 undefined。</li><li><strong>角落三</strong>（5.0 V、1000 kΩ、4.7 kΩ、β 20）：IB <strong>4.3 µA</strong>、IC <strong>0.09 mA</strong>、VCE <strong>11.60 V</strong>、强制 β <strong>20.0</strong>——基极给了电流，但 β 小、负载重，Q 点仍趴在截止区边上，<strong>「有基极电流」不等于「开到位」</strong>。- <strong>点「重置」</strong>：回到 3.3 V、470 kΩ、1 kΩ、β 100，默认的放大区 Q 点。</li></ul>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>做开关时希望 BJT 进入？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 截止与饱和</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 放大区中点</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 只留在截止</button></div>
+  <div class="quiz-exp">开关在截止（开路）与饱和（近似短路）间切换；放大区用于线性放大。</div>
+</div>
+<hr>
 <h2>9.3 基极电阻怎么算：强制 β 法</h2>
-<p>设计开关电路时，不要让三极管「勉强饱和」。工程做法是取一个<strong>保守的强制 β</strong>（ROHM 的设计指南给出 βforced = 10–20，约为数据手册 hFE(min) 的 1/5～1/10），确保即使器件离散、温度变化也能可靠导通。<strong>不要直接拿手册里的 hFE(min) 当强制 β 用</strong>，那是放大区的参数：</p>
+<p>设计开关电路时，<strong>不要让三极管「勉强饱和」</strong>。工程做法是取一个<strong>保守的强制 β</strong>（ROHM 设计指南给出 βforced = 10–20，约为数据手册 hFE(min) 的 1/5～1/10），确保器件离散、温度变化、负载漂移时都能可靠导通。<strong>不要直接拿手册里的 hFE(min) 当强制 β 用</strong>——那是放大区的参数，饱和区的真实 β 是被负载逼出来的：</p>
 <div class="formula">R<sub>B</sub> = <span class="frac"><span>V<sub>驱动</sub> - 0.7</span><span>I<sub>B,needed</sub></span></span>,  I<sub>B,needed</sub> = <span class="frac"><span>I<sub>C,max</sub></span><span>β<sub>强制</sub></span></span></div>
-<p><strong>算例</strong>：3.3 V 单片机引脚驱动 12 V 继电器，线圈 100 mA。</p>
+<p><strong>算例一（3.3 V 引脚驱 12 V 继电器，线圈 100 mA）</strong>：</p>
 <div class="formula">I<sub>B,needed</sub> = <span class="frac"><span>100 mA</span><span>10</span></span> = 10 mA,  R<sub>B</sub> = <span class="frac"><span>3.3 - 0.7</span><span>0.01</span></span> = 260 Ω Rightarrow 选  220 Ω</div>
-<p>不过 10 mA 对很多单片机引脚偏重。更好的方案是换 <strong>MOSFET</strong>（第 10 课），它几乎不消耗驱动电流。</p>
-<blockquote><p><strong>回收伏笔</strong>：第 6 课讲的续流二极管现在有用了——继电器线圈必须由三极管驱动，线圈两端必须反并二极管，否则断电高压会击穿三极管。</p></blockquote>
+<p>选 220 Ω（E12 标准值）后实际 IB = 2.6/220 ≈ <strong>11.8 mA</strong>，强制 β = 100/11.8 ≈ <strong>8.5</strong>，比 10 还保守。</p>
+<p><strong>算例二（引脚电流超预算怎么办）</strong>：很多单片机 IO 单脚只许 20 mA（STM32 的 TTa 脚是 25 mA），11.8 mA 太重。把强制 β 放宽到 20：IB_needed = 5 mA，RB = 2.6/0.005 = <strong>520 Ω</strong>，取 E24 的 <strong>510 Ω</strong>，实际 IB = 5.1 mA、强制 β ≈ 19.6——仍在推荐区间，引脚负载减半。<strong>如果连 5 mA 都给不起，就该换 MOSFET（第 10 课），栅极几乎不吃电流。</strong></p>
+<p><strong>算例三（验算饱和深度）</strong>：12 V 电源、220 Ω 线圈（12/220 ≈ 54.5 mA），RB = 510 Ω：IB = 5.1 mA，假设 IC = 5.1 × 100 = 510 mA ≫ 54.5 mA——<strong>饱和深度 9.4 倍</strong>，就算 β 从 100 跌到 15，76.5 mA 仍 &gt; 54.5 mA，依然饱和。<strong>这就是强制 β 留的余量</strong>。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 6 课讲的续流二极管现在有用了——继电器线圈必须由三极管驱动，线圈两端必须反并二极管，否则断电瞬间的高压（可达上百伏）会击穿三极管的 VCE。<strong>没有续流二极管的感性开关电路，第一次关断就可能损坏</strong>。</p></blockquote>
 <hr>
 <h2>9.4 放大区：模拟电路的基础</h2>
-<p>三极管工作在放大区时，IC 与 IB 成比例，这是放大器的本质：输入一个小电流变化，输出一个成比例的大电流变化。</p>
-<p>经典的<strong>共射放大电路</strong>还需要：</p>
-<ol><li><strong>偏置电路</strong>：把静态工作点（Q 点）设在放大区中部，否则波形会削顶</li><li><strong>集电极电阻</strong>：把电流变化转换成电压变化</li><li><strong>耦合电容</strong>：只让交流信号进入，不影响直流偏置</li></ol>
-<blockquote><p><strong>埋伏笔</strong>：第 11 课讲运放时，你会发现运放内部就是把一堆三极管组合成一个「理想的放大器」。第 16 课传感器调理也会用到三极管和运放构成的前级。</p></blockquote>
-<hr>
-<h2>9.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>三极管一直不导通</td><td>基极电压不到 0.7 V 或没共地</td><td>测 VBE，确认两端接到同一个 GND</td></tr><tr><td>三极管发烫但负载不工作</td><td>工作在放大区而非饱和区</td><td>减小基极电阻，按强制 β = 10 设计</td></tr><tr><td>继电器动作但单片机复位</td><td>线圈反向高压窜入</td><td>加续流二极管，电源加去耦</td></tr><tr><td>β 换一颗三极管就不一样</td><td>β 离散性极大</td><td>开关电路按强制 β 设计，不依赖具体 β</td></tr><tr><td>PNP 接法总是接反</td><td>发射极必须接高电位侧</td><td>画电路时先标 E 极，再连负载</td></tr></tbody></table>
+<p>三极管工作在放大区时，IC 与 IB 成比例，这是放大器的本质：<strong>输入一个小电流变化，输出一个成比例的大电流变化</strong>。</p>
+<p>共射放大电路的三个必修件：</p>
+<ol><li><strong>偏置电路</strong>：把静态工作点（Q 点）设在放大区中部（比如上面实验 RB = 40 kΩ 时的 6.50 mA / 5.50 V），否则波形上下都会削顶</li><li><strong>集电极电阻 RC</strong>：把电流变化转换成电压变化——<span class="math">v<sub>out</sub> = V<sub>CC</sub> - i<sub>C</sub> R<sub>C</sub></span>，<strong>电流涨，输出电压反而跌</strong>，所以共射放大是反相的</li><li><strong>耦合电容</strong>：只让交流信号进入，不影响直流偏置</li></ol>
+<p><strong>算例（电压增益）</strong>：Q 点 IC = 2 mA，RC = 2.2 kΩ，发射极串 1 kΩ 电阻（带电流负反馈）。跨导 <span class="math">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> = 2 mA/26 mV ≈ 77 mA/V</span>，带射极电阻的增益约为 <span class="math">A<sub>v</sub> ≈ -R<sub>C</sub>/R<sub>E</sub> = -2.2</span>（当 <span class="math">R<sub>E</sub> gg 1/g<sub>m</sub></span> 时）。输入 100 mV 正弦，输出约 220 mV 反相正弦——<strong>这就是「放大」：幅度变大、形状不变、相位翻转</strong>。第 26 课会把这套算法完整展开。</p>
+<p><strong>算例（为什么不能拿 β 当增益）</strong>：有人以为共射增益 = β = 100，直接把 10 mV 输入乘 100 得 1 V 输出——错。<strong>β 是电流增益，电压增益由 RC 和射极电阻决定</strong>，算错这一步是模拟入门最常见的翻车点。</p>
+<p><strong>算例（Q 点漂移）</strong>：偏置在 IC = 2 mA 的放大器，温度升高让 β 涨 30%、VBE 每 °C 掉 2 mV，两件事叠加会让 IC 漂到 2.8 mA——Q 点向饱和区挪了 40%，输入稍大的信号负半周就削在饱和区上。<strong>射极电阻 <span class="math">R<sub>E</sub></span> 的直流负反馈正是为此而生</strong>：IC 涨 → <span class="math">R<sub>E</sub></span> 压降涨 → VBE 被迫降 → IC 回落，把 Q 点钉住。第 26 课会定量算这个反馈有多强。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>共射放大电路的输出电压与输入电压相位关系是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 同相</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 反相</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 差 90°</button></div>
+  <div class="quiz-exp">IC 增大时 RC 压降增大，输出 = VCC − IC·RC 反而减小，所以共射放大是反相的。</div>
+</div>
+<blockquote><p><strong>埋伏笔</strong>：第 11 课讲运放时，你会发现运放内部就是把一堆三极管组合成「理想的放大器」；第 16 课传感器调理也会用三极管和运放构成前级；第 26 课专家轨会回到这张输出特性曲线上做小信号分析。</p></blockquote>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>NPN</strong> 基极比发射极高约 0.7 V 且有电流时导通；<strong>PNP</strong> 相反。</li><li>三个状态：<strong>截止 = 关，饱和 = 开，放大 = 线性控制</strong>。</li><li><strong>β 不可靠</strong>，开关设计用强制 β = 10–20 算基极电阻，不直接用 hFE(min)。</li><li>感性负载必须配<strong>续流二极管</strong>；大电流负载优先考虑 MOSFET。</li></ul>
+<ul><li><strong>NPN</strong> 基极比发射极高约 0.7 V 且有电流时导通；<strong>PNP</strong> 相反。</li><li>三个状态：<strong>截止 = 关（VCE ≈ VCC），饱和 = 开（VCE ≈ 0.2 V），放大 = 线性控制（IC = β × IB）</strong>。</li><li><strong>两步法判断饱和</strong>：先按放大区算 IC，再与负载天花板 (VCC − 0.2)/RC 比，超了就是饱和。</li><li><strong>β 不可靠</strong>：开关设计用强制 β = 10–20 算基极电阻，不直接用 hFE(min)；负载变轻后要重新验算。</li><li>感性负载必须配<strong>续流二极管</strong>；驱动电流不够时优先考虑 MOSFET。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在开关分析台里把驱动固定 3.3 V、负载 220 Ω，取 RB = 100 kΩ、20 kΩ、10 kΩ，记录三个状态的 IB / IC / VCE，再用「两步法」手算对账。</li><li><strong>动脑</strong>：用强制 β = 10 给「5 V 逻辑驱 24 V、300 mA 负载」算 RB，选 E12 标准值；再验算：如果实际 β 只有 20（低温、离散），还饱和吗？写出验算过程。</li><li><strong>伏笔</strong>：第 10 课 MOSFET 用<strong>电压</strong>而不是电流控制栅极——查一颗 2N7000 的 Vgs(th) 和 Rds(on)，想想它凭什么让引脚「几乎不花力气」；专家轨第 26 课会回到本课 RB = 40 kΩ 那个 Q 点做小信号放大。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 NPN/PNP 的导通条件和典型接法</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 β 和强制 β 分别计算基极电流，并解释差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 能判断三极管处于截止、放大还是饱和</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出三极管驱动继电器的完整电路（含续流二极管）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调小基极电阻，观察进入饱和</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 NPN/PNP 的导通条件和典型接法</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用两步法判断截止/放大/饱和，并手算负载天花板 (VCC − 0.2)/RC</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用强制 β = 10–20 计算基极电阻，并解释为什么不直接用 hFE(min)</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 β 离散的后果：同一个 RB，β 从 100 跌到 20 时电路从饱和跌回放大</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出三极管驱动继电器的完整电路（含续流二极管）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在 Q 点实验里把 RB 拖到 20 kΩ 和 10 kΩ，说出强制 β 从 90.8 掉到 45.4 说明了什么</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>三极管一直不导通</td><td>基极电压不到 0.7 V 或没共地</td><td>测 VBE，确认两端接到同一个 GND</td></tr><tr><td>三极管发烫但负载只有一半电压</td><td>工作在放大区而非饱和区</td><td>减小基极电阻，按强制 β = 10 重新算 RB</td></tr><tr><td>继电器动作但单片机复位</td><td>线圈反向高压窜入电源</td><td>加续流二极管，电源加 100 nF 去耦</td></tr><tr><td>换一批三极管电路就不稳</td><td>β 离散性极大，按精确 β 设计</td><td>开关电路一律按强制 β = 10–20 设计</td></tr><tr><td>PNP 接法总是接反</td><td>发射极必须接高电位侧</td><td>画电路时先标 E 极，再连负载</td></tr><tr><td>驱动电流把单片机引脚拉垮</td><td>强制 β 取太小，IB 超过 IO 上限</td><td>放宽到 β = 20，或改用第 10 课的 MOSFET</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>三极管是<strong>电流控制</strong>的器件，基极要持续吃电流。有没有一种开关，栅极几乎不吃电流就能控制大电流？下一课：MOSFET。</p>
+<p>三极管是<strong>电流控制</strong>的器件，基极要持续吃电流（本课默认就要 5.5 µA，饱和时 260 µA）。有没有一种开关，栅极几乎不吃电流就能控制大电流？下一课：MOSFET——电压控制的开关。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

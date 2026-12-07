@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="BJT 输出特性曲线三区与负载线">
+  <defs><linearGradient id="g9reg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdf7ef"/><stop offset="1" stop-color="#f4fafb"/></linearGradient></defs>
+  <rect width="800" height="400" rx="14" fill="url(#g9reg)"/>
+  <text x="36" y="46" fill="#b45309" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">输出特性曲线：三个工作区与负载线</text>
+  <text x="36" y="74" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">同一条负载线穿过三个区：Q 点落在哪，决定三极管是开关还是放大器</text>
+
+  <rect x="80" y="100" width="640" height="240" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <!-- 饱和带 VCE < 1 V -->
+  <rect x="80" y="100" width="54" height="240" fill="#fdecef"/>
+  <!-- 截止区：IB=0 曲线下方 -->
+  <path d="M134 316H720V340H80V316Z" fill="#f1f5f9"/>
+  <path d="M80 340H720M80 100V340" stroke="#94a3b8" stroke-width="2"/>
+  <text x="726" y="336" fill="#64748b" font-size="13" font-family="monospace">VCE</text>
+  <text x="72" y="112" text-anchor="end" fill="#64748b" font-size="13" font-family="monospace">IC</text>
+
+  <!-- 输出特性曲线 IB = 10 / 25 / 50 / 100 / 200 µA -->
+  <path d="M80 340L96 300H720" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M80 340L96 268H720" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M80 340L96 232H720" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M80 340L96 188H720" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M80 340L96 132H720" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <text x="714" y="296" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">IB = 10 µA</text>
+  <text x="714" y="264" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">IB = 25 µA</text>
+  <text x="714" y="228" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">IB = 50 µA</text>
+  <text x="714" y="184" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">IB = 100 µA</text>
+  <text x="714" y="128" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">IB = 200 µA</text>
+
+  <!-- 负载线 VCC=12V, RC=1kΩ：(0V, 11.8mA) → (12V, 0) -->
+  <path d="M80 136L720 340" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="150" y="146" fill="#7c3aed" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">负载线 RC = 1 kΩ</text>
+  <circle cx="80" cy="136" r="5" fill="#7c3aed"/>
+  <text x="90" y="130" fill="#7c3aed" font-size="11" font-family="monospace">11.80 mA 饱和端</text>
+  <circle cx="720" cy="340" r="5" fill="#7c3aed"/>
+  <text x="712" y="332" text-anchor="end" fill="#7c3aed" font-size="11" font-family="monospace">12 V 截止端</text>
+
+  <!-- Q 点默认位置（IB=5.5µA→曲线下方，取负载线上 IC=0.55mA） -->
+  <circle cx="677" cy="323" r="7" fill="#b45309" stroke="#fff" stroke-width="2"/>
+  <text x="668" y="312" text-anchor="end" fill="#b45309" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">Q 点 0.55 mA / 11.45 V</text>
+
+  <!-- 三区标注 -->
+  <text x="107" y="122" fill="#be123c" font-size="14" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">饱和区</text>
+  <text x="380" y="160" fill="#0f766e" font-size="14" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">放大区</text>
+  <text x="480" y="332" fill="#64748b" font-size="14" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">截止区</text>
+
+  <text x="36" y="374" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">判断口诀：Q 点贴左边（VCE ≈ 0.2 V）是饱和开关闭合，贴下边是截止开关断开，落在中间斜坡上才在放大区</text>
+  <text x="764" y="392" text-anchor="end" fill="#94a3b8" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">对应交互实验：静态工作点与负载线</text>
+</svg>

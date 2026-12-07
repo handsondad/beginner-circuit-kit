@@ -1,0 +1,166 @@
+<!-- 交互组件：Boost 占空比、纹波与 CCM/DCM 边界 -->
+<div class="wgt wgt-boost-converter" id="wg-boostconverter">
+  <div class="wgt-head"><span>交互实验：Boost 升压计算</span><span class="wgt-badge">占空比 · 纹波 · CCM/DCM</span></div>
+  <div class="wgt-body">
+    <div class="wgbc-grid">
+      <div class="wgbc-ctrl">
+        <label>输入电压 Vin = <b id="xboostconver-vin">5</b> V<input type="range" id="xboostconver-vinin" min="3" max="24" step="1" value="5"></label>
+        <label>输出电压 Vout = <b id="xboostconver-vout">12</b> V<input type="range" id="xboostconver-voutin" min="6" max="40" step="1" value="12"></label>
+        <label>电感 L = <b id="xboostconver-l">10</b> µH<input type="range" id="xboostconver-lin" min="1" max="100" step="1" value="10"></label>
+        <label>开关频率 fsw = <b id="xboostconver-fsw">500</b> kHz<input type="range" id="xboostconver-fswin" min="100" max="2000" step="50" value="500"></label>
+        <label>负载电流 Iout = <b id="xboostconver-io">0.50</b> A<input type="range" id="xboostconver-ioin" min="0.05" max="2" step="0.05" value="0.5"></label>
+        <div class="wgbc-read">
+          <div><span>占空比 D</span><b id="xboostconver-d">—</b></div>
+          <div><span>纹波 ΔI</span><b id="xboostconver-di">—</b></div>
+          <div><span>平均电感电流</span><b id="xboostconver-il">—</b></div>
+          <div><span>工作模式</span><b id="xboostconver-st">—</b></div>
+        </div>
+        <div id="xboostconver-note" class="wgbc-note">拖动滑块，看占空比与纹波怎么变。</div>
+        <button type="button" id="xboostconver-reset">重置</button>
+      </div>
+      <div class="wgbc-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="Boost 开关驱动与电感电流波形">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="20" x2="40" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="95" x2="320" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+          <path id="xboostconver-sw" d="" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <text x="46" y="34" fill="#be123c" font-size="11">SW 驱动（占空比 D）</text>
+          <line x1="40" y1="120" x2="40" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="195" x2="320" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="175" x2="320" y2="175" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="46" y="171" fill="#64748b" font-size="10">0 A</text>
+          <path id="xboostconver-il" d="" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <line id="xboostconver-avg" x1="40" y1="150" x2="320" y2="150" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="248" y="146" fill="#b45309" font-size="10">IL 平均</text>
+          <text x="46" y="134" fill="#0f766e" font-size="11">电感电流 iL(t)</text>
+          <text id="xboostconver-lbmode" x="210" y="34" fill="#475569" font-size="11" font-weight="600">CCM</text>
+        </svg>
+        <p class="wgbc-hint">理想 CCM：D = 1 − Vin/Vout，ΔI = Vin·D/(fsw·L)，IL 平均 = Iout/(1−D)。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgbc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgbc-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgbc-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgbc-ctrl b{color:#173b4b}
+.wgbc-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgbc-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgbc-read span{display:block;color:#66748a}
+.wgbc-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgbc-note.warn{background:#fff4e5;color:#b45309}
+.wgbc-note.bad{background:#fdecef;color:#be123c}
+.wgbc-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgbc-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgbc-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-boostconverter");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vinin=document.getElementById("xboostconver-vinin"),
+      voutin=document.getElementById("xboostconver-voutin"),
+      lin=document.getElementById("xboostconver-lin"),
+      fswin=document.getElementById("xboostconver-fswin"),
+      ioin=document.getElementById("xboostconver-ioin");
+  var lvin=document.getElementById("xboostconver-vin"),
+      lvout=document.getElementById("xboostconver-vout"),
+      ll=document.getElementById("xboostconver-l"),
+      lfsw=document.getElementById("xboostconver-fsw"),
+      lio=document.getElementById("xboostconver-io");
+  var ed=document.getElementById("xboostconver-d"),
+      edi=document.getElementById("xboostconver-di"),
+      eil=document.getElementById("xboostconver-il"),
+      est=document.getElementById("xboostconver-st"),
+      note=document.getElementById("xboostconver-note"),
+      lbmode=document.getElementById("xboostconver-lbmode");
+  var swp=document.getElementById("xboostconver-sw"),
+      ilp=document.getElementById("xboostconver-il"),
+      avg=document.getElementById("xboostconver-avg");
+  var reset=document.getElementById("xboostconver-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function fmtA(v){ return v<0.1?num(v,3)+" A":num(v,2)+" A"; }
+  function draw(D,ilAvg,di,ccm){
+    var x0=40, w=280, i, x, d1, d2="";
+    d1="";
+    for(i=0;i<3;i++){
+      var bx=x0+i*w/3;
+      d1+=(i?" L":"M")+bx.toFixed(1)+" 88 L"+(bx+w/3*D).toFixed(1)+" 88 L"+(bx+w/3*D).toFixed(1)+" 34 L"+(bx+w/3).toFixed(1)+" 34";
+    }
+    d1+=" L"+(x0+w).toFixed(1)+" 88";
+    swp.setAttribute("d",d1);
+    var top=ilAvg+di/2, bot=ilAvg-di/2;
+    var iMax=Math.max(top,0.1)*1.2;
+    function y(v){ var yy=190-(v/iMax)*65; if(yy<122)yy=122; if(yy>194)yy=194; return yy; }
+    var d3="";
+    if(ccm){
+      for(i=0;i<3;i++){
+        var bx2=x0+i*w/3, half=w/3*D, seg=w/3;
+        d3+=(i?" L":"M")+bx2.toFixed(1)+" "+y(bot).toFixed(1);
+        d3+=" L"+(bx2+half).toFixed(1)+" "+y(top).toFixed(1);
+        d3+=" L"+(bx2+seg).toFixed(1)+" "+y(bot).toFixed(1);
+      }
+    }else{
+      var zeroY=y(0);
+      for(i=0;i<3;i++){
+        var bx3=x0+i*w/3, half2=w/3*D, seg2=w/3;
+        var pk=Math.min(top,iMax*0.92);
+        d3+=(i?" L":"M")+bx3.toFixed(1)+" "+zeroY.toFixed(1);
+        d3+=" L"+(bx3+half2).toFixed(1)+" "+y(pk).toFixed(1);
+        var fall=half2*(pk/Math.max(top,0.0001));
+        d3+=" L"+(bx3+half2+fall).toFixed(1)+" "+zeroY.toFixed(1);
+        d3+=" L"+(bx3+seg2).toFixed(1)+" "+zeroY.toFixed(1);
+      }
+    }
+    ilp.setAttribute("d",d3);
+    avg.setAttribute("y1",y(ilAvg).toFixed(1));
+    avg.setAttribute("y2",y(ilAvg).toFixed(1));
+  }
+  function upd(){
+    var vin=+vinin.value, vout=+voutin.value, L=+lin.value, fsw=+fswin.value, io=+ioin.value;
+    if(!isFinite(vin)||vin<3)vin=3;
+    if(!isFinite(vout)||vout<6)vout=6;
+    if(!isFinite(L)||L<1)L=1;
+    if(!isFinite(fsw)||fsw<100)fsw=100;
+    if(!isFinite(io)||io<0.05)io=0.05;
+    lvin.textContent=String(vin); lvout.textContent=String(vout);
+    ll.textContent=String(L); lfsw.textContent=String(fsw); lio.textContent=num(io,2);
+    if(vout<=vin){
+      ed.textContent="—"; edi.textContent="—"; eil.textContent="—";
+      est.textContent="无法升压"; est.style.color="#be123c";
+      note.className="wgbc-note bad";
+      note.textContent="Vout（"+vout+" V）必须大于 Vin（"+vin+" V）才叫升压——把 Vout 拖高或 Vin 拖低再看。";
+      lbmode.textContent="无效"; lbmode.setAttribute("fill","#be123c");
+      draw(0,0,0,false);
+      return;
+    }
+    var D=1-vin/vout;
+    var di=vin*D/(fsw*1000*L*1e-6);
+    var il=io/(1-D);
+    var ccm=il>di/2;
+    ed.textContent=num(D*100,1)+" %";
+    edi.textContent=fmtA(di);
+    eil.textContent=fmtA(il);
+    est.textContent=ccm?"CCM":"DCM";
+    est.style.color=ccm?"#0f766e":"#b45309";
+    lbmode.textContent=ccm?"CCM":"DCM";
+    lbmode.setAttribute("fill",ccm?"#0f766e":"#b45309");
+    draw(D,il,di,ccm);
+    note.className="wgbc-note"+(ccm?"":" warn");
+    if(ccm){
+      note.textContent="D = "+num(D*100,1)+"%，纹波峰峰 "+fmtA(di)+"（半纹波 "+fmtA(di/2)+"）小于平均电流 "+fmtA(il)+"——CCM：电流不归零，环路好控制。";
+    }else{
+      note.textContent="平均电流 "+fmtA(il)+" 已低于半纹波 "+fmtA(di/2)+"——DCM：电感电流归零一截，轻载效率高，但公式要按 DCM 重算。";
+    }
+  }
+  vinin.addEventListener("input",upd);
+  voutin.addEventListener("input",upd);
+  lin.addEventListener("input",upd);
+  fswin.addEventListener("input",upd);
+  ioin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vinin.value=5;voutin.value=12;lin.value=10;fswin.value=500;ioin.value=0.5;upd();});
+  upd();
+})();
+</script>

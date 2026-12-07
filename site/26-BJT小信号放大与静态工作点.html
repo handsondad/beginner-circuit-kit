@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 26 课：BJT 小信号放大与静态工作点 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段七 · 专家轨 · 第 26 / 31 课</span>
+  <span class="quick-jump"><a href="25-%E5%B0%84%E9%A2%91%E4%B8%8E%E6%97%A0%E7%BA%BF%E5%9F%BA%E7%A1%80.html">‹ 上一课</a><a href="27-%E8%BF%90%E6%94%BE%E5%8F%8D%E9%A6%88%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%9B%B4%E8%A7%89.html">下一课 ›</a></span>
+</nav>
+<h1>第 26 课：BJT 小信号放大与静态工作点</h1>
+<blockquote><p><strong>阶段七 · 专家轨</strong> ｜ 难度：★★★★★ ｜ 预计用时：50–60 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson26-hero.svg" alt="共射小信号放大：微弱正弦进，大幅反相正弦出"></p>
+<blockquote><p>学完这课，你能把「算出共射放大器的增益」变成可动手验证的能力：手算跨导 gm 与增益 Av、在负载线上定住 Q 点、看到削波波形时一眼判断是饱和还是截止、并学会用分压偏置把 Q 点从 β 与温度漂移里「钉住」。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 写出并解释 <span class="math">g<sub>m</sub> = I<sub>C</sub> / V<sub>T</sub></span>，能心算常用偏置点的 gm</li><li>✅ 推导共射电压增益 <span class="math">A<sub>v</sub> = -g<sub>m</sub> × (R<sub>C</sub> ∥ R<sub>L</sub>)</span>，说明负号与 dB 换算</li><li>✅ 在直流负载线上标出截止点、饱和点与 Q 点，算出可用摆幅</li><li>✅ 看到削波波形能判断是饱和失真还是截止失真，并给出调法</li><li>✅ 用分压 + Re 偏置让 Q 点不随 β 和温度漂移</li></ol>
+<hr>
+<h2>26.1 从「开关」回到「放大」：先认领第 9 课的伏笔</h2>
+<p>第 9 课你把三极管当开关用：<strong>截止区</strong>（Ib = 0，集电极无电流）和<strong>饱和区</strong>（Ib 足够大，Vce 压到 0.2 V 左右，管子像闭合的开关）。当时我们故意跳过了中间那块地——<strong>放大区</strong>。本课全部内容都发生在那里：</p>
+<table><thead><tr><th>工作区</th><th>偏置条件</th><th>特征</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>截止区</strong></td><td>发射结反偏或零偏</td><td>Ic ≈ 0，管子断开</td><td>开关的「关」</td></tr><tr><td><strong>放大区</strong></td><td>发射结正偏、集电结反偏</td><td>Ic ≈ β × Ib，且随 Ib 连续变化</td><td>音频、传感器小信号放大</td></tr><tr><td><strong>饱和区</strong></td><td>发射结正偏、集电结也正偏</td><td>Vce 压到约 0.2 V，Ic 由外电路决定</td><td>开关的「通」</td></tr></tbody></table>
+<p>开关应用只用两端，放大应用停在中间——这是本课第一个思维转变。第二个转变是视角：第 9 课你问「Ib 够不够把管子打开」，本课你要问的是「<strong>静态电流 IcQ 停在哪、围绕它能摆多远</strong>」。前者是数字问题，后者是模拟问题。</p>
+<hr>
+<h2>26.2 跨导 gm：把「微小电压」翻译成「电流」</h2>
+<h3>直觉先行</h3>
+<p>在放大区，集电极电流几乎只受基极-发射极电压控制：基极电压升一点点，Ic 就大一点点。把这条控制关系画成曲线（Ic 对 Vbe），它的<strong>斜率</strong>就是<strong>跨导</strong> transconductance——字面意思「跨过去导通的电导」，衡量「输入电压每变化 1 V，输出电流变化多少安培」。</p>
+<p>斜率不是常数：曲线是指数型的，偏置点越靠上（Ic 越大），曲线越陡，gm 越大。这个关系简单得出人意料——只和静态电流有关：</p>
+<div class="formula">g<sub>m</sub> = <span class="frac"><span>I<sub>C</sub></span><span>V<sub>T</sub></span></span></div>
+<p>其中 <span class="math">V<sub>T</sub></span> 是<strong>热电压</strong>，由物理常数决定：<span class="math">V<sub>T</sub> = kT / q</span>，玻尔兹曼常数 k = 1.38 × 10⁻²³ J/K，电子电荷 q = 1.6 × 10⁻¹⁹ C，室温 T ≈ 300 K，代入得 <strong>VT ≈ 25.9 mV，工程上取 26 mV</strong>。</p>
+<h3>算例：四个常用偏置点的 gm</h3>
+<div class="formula">g<sub>m</sub> = <span class="frac"><span>I<sub>C</sub></span><span>26  mV</span></span></div>
+<table><thead><tr><th>静态电流 Ic</th><th>gm = Ic ÷ 26 mV</th><th>直觉</th></tr></thead><tbody><tr><td>0.1 mA</td><td>3.85 mS</td><td>微功耗偏置，跨导很小</td></tr><tr><td><strong>1 mA</strong></td><td><strong>38.5 mS</strong></td><td>本课默认工作点</td></tr><tr><td>5 mA</td><td>192 mS</td><td>跨导大，但功耗也上去了</td></tr><tr><td>10 mA</td><td>385 mS</td><td>再往上收益被摆幅和功耗卡住</td></tr></tbody></table>
+<p>注意单位换算：1 mA ÷ 26 mV = 1/26 A/V ≈ 0.0385 S = <strong>38.5 mS</strong>（毫西门子），也常写作 38.5 mA/V——两种写法等价，混用时别把 mS 当成 mΩ 的倒数硬算。</p>
+<h3>和第 9 课的 β 划清界限</h3>
+<table><thead><tr><th></th><th>β（直流电流放大倍数）</th><th>gm（跨导）</th></tr></thead><tbody><tr><td>描述什么</td><td>Ib 静态放大到 Ic 的倍数</td><td>输入电压微变引起 Ic 微变的能力</td></tr><tr><td>属于</td><td>直流量、大信号</td><td>小信号量、交流量</td></tr><tr><td>和偏置的关系</td><td>随 Ic、温度、批次漂移</td><td><strong>只由 Ic 决定</strong>（gm = Ic / VT）</td></tr><tr><td>用在哪</td><td>开关驱动、静态估算</td><td>增益计算</td></tr></tbody></table>
+<h3>跨导的孪生兄弟：输入电阻 rπ</h3>
+<p>增益算完，输入端也得交账。从基极看进去的动态电阻叫 <strong>rπ</strong>（读「派」），它和 gm 是同一件事的两面：</p>
+<div class="formula">r<sub>π</sub> = <span class="frac"><span>β</span><span>g<sub>m</sub></span></span> = <span class="frac"><span>β × V<sub>T</sub></span><span>I<sub>C</sub></span></span></div>
+<p>代入 β = 200、Ic = 1 mA：rπ = 200 ÷ 38.5 mS ≈ <strong>5.2 kΩ</strong>。这给你两条实用结论：</p>
+<ul><li><strong>放大器不是不耗电，只是把消耗挪到了输入端</strong>：前级要驱动它，至少得把 5.2 kΩ 的输入阻抗推得动；</li><li><strong>Ic 是输入阻抗的旋钮</strong>：Ic 翻倍、gm 翻倍，rπ 反而减半——0.5 mA 时是 10.4 kΩ，5 mA 时只剩 1.04 kΩ。想让输入好推就降偏置，想让输入不抢前级电流就升偏置，这条权衡第 27 课分析运放反馈时会再遇到。</li></ul>
+<!-- 交互组件：共射小信号放大实验台 · 第 26 课 -->
+<div class="wgt wgt-ba" id="wg-ba">
+  <div class="wgt-head"><span>交互实验：共射小信号放大实验台</span><span class="wgt-badge">调偏置 Ic 与 Rc，看 gm、增益和 Q 点一起变</span></div>
+  <div class="wgt-body">
+    <div class="wba-grid">
+      <div class="wba-ctrl">
+        <label>静态集电极电流 Ic = <b id="wba-ic">1.0</b> mA
+          <input type="range" id="wba-icin" min="0.1" max="10" step="0.1" value="1"></label>
+        <label>集电极电阻 Rc = <b id="wba-rc">6.0</b> kΩ
+          <input type="range" id="wba-rcin" min="0.5" max="10" step="0.1" value="6"></label>
+        <label>电源 Vcc = <b id="wba-vcc">12</b> V
+          <input type="range" id="wba-vccin" min="5" max="24" step="1" value="12"></label>
+        <div class="wba-formula" id="wba-formula">gm = Ic ÷ VT = 1.0 mA ÷ 26 mV = 38.5 mS</div>
+        <div class="wba-read">
+          <div><span>跨导 gm</span><b id="wba-gm">38.5 mS</b></div>
+          <div><span>电压增益 Av</span><b id="wba-av">−231</b></div>
+          <div><span>增益（分贝）</span><b id="wba-db">47.3 dB</b></div>
+          <div><span>Q 点 Vceq</span><b id="wba-vceq">6.0 V</b></div>
+        </div>
+        <div id="wba-note" class="wba-note">Q 点居中，放大区工作正常。</div>
+        <button type="button" id="wba-reset">重置</button>
+      </div>
+      <div class="wba-vis">
+        <svg class="wba-svg" viewBox="0 0 330 175" role="img" aria-label="共射放大电路原理图">
+          <rect width="330" height="175" fill="#fbfdfe"/>
+          <path d="M40 30h180" stroke="#334155" stroke-width="3"/>
+          <text x="44" y="22" fill="#0f172a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vcc = <tspan id="wba-svcc">12</tspan> V</text>
+          <path d="M178 30v22M178 74v24" stroke="#334155" stroke-width="3"/>
+          <rect x="167" y="52" width="22" height="22" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="196" y="68" fill="#b45309" font-size="12">Rc <tspan id="wba-src">6.0</tspan> kΩ</text>
+          <circle cx="160" cy="118" r="30" fill="#fff" stroke="#334155" stroke-width="3"/>
+          <path d="M148 98v40" stroke="#334155" stroke-width="4"/>
+          <path d="M118 118h30" stroke="#334155" stroke-width="3"/>
+          <path d="M148 107l30-9" stroke="#334155" stroke-width="3"/>
+          <path d="M148 129l30 9" stroke="#334155" stroke-width="3"/>
+          <path d="M167 133l11 5-7 6" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M178 138v20" stroke="#334155" stroke-width="3"/>
+          <path d="M164 158h28M168 164h20M172 170h12" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <g stroke="#0e7490" stroke-width="2.5" fill="none">
+            <path d="M178 44v-8" marker-end="url(#wba-ar)"/>
+            <path d="M60 118h56" marker-end="url(#wba-ar)"/>
+            <path d="M178 84h68" marker-end="url(#wba-ar)"/>
+          </g>
+          <defs><marker id="wba-ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8z" fill="#0e7490"/></marker></defs>
+          <text x="184" y="44" fill="#0e7490" font-size="11">Ic</text>
+          <text x="66" y="110" fill="#0e7490" font-size="11">vin</text>
+          <text x="216" y="78" fill="#0e7490" font-size="11">vout</text>
+          <text x="96" y="146" fill="#64748b" font-size="11">共射组态：输出与输入反相</text>
+        </svg>
+        <svg class="wba-svg" viewBox="0 0 330 150" role="img" aria-label="增益随静态电流变化的曲线">
+          <rect width="330" height="150" fill="#fbfdfe"/>
+          <path d="M46 14v102H310" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <path id="wba-curve" d="M46 112L310 24" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wba-dot" cx="72" cy="105" r="5.5" fill="#b45309"/>
+          <text id="wba-ymax" x="8" y="22" fill="#64748b" font-size="10">—</text>
+          <text x="312" y="132" fill="#64748b" font-size="11">Ic</text>
+          <text x="36" y="12" fill="#64748b" font-size="11">|Av|</text>
+          <text x="40" y="132" fill="#64748b" font-size="10">0</text>
+          <text x="292" y="132" fill="#64748b" font-size="10">10 mA</text>
+          <text x="120" y="30" fill="#0e7490" font-size="11">Rc 固定时，增益与 Ic 成正比</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">室温下热电压 <code>VT ≈ 26 mV</code>，所以 <code>gm = Ic / VT</code>：偏置电流翻倍，跨导翻倍，增益也翻倍。把 Vcc 拖低或 Rc 拖大，Vceq 会先掉进饱和告警——那正是下一个实验台（负载线与削波）要可视化的事。</p>
+  </div>
+</div>
+<style>
+.wba-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+.wba-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wba-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wba-ctrl b { color: #0e7490; font-size: 1.06em; }
+.wba-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .9em; text-align: center; margin: 10px 0; }
+.wba-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.wba-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .42em .6em; font-size: .8em; }
+.wba-read span { display: block; color: #66748a; }
+.wba-read b { font-family: Consolas, monospace; font-size: 1.08em; }
+.wba-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wba-note.warn { background: #fff4e5; color: #b45309; }
+.wba-note.bad { background: #fdecef; color: #be123c; }
+.wba-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wba-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ba');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var icin = document.getElementById('wba-icin');
+  var rcin = document.getElementById('wba-rcin');
+  var vccin = document.getElementById('wba-vccin');
+  var lic = document.getElementById('wba-ic');
+  var lrc = document.getElementById('wba-rc');
+  var lvcc = document.getElementById('wba-vcc');
+  var formula = document.getElementById('wba-formula');
+  var lgm = document.getElementById('wba-gm');
+  var lav = document.getElementById('wba-av');
+  var ldb = document.getElementById('wba-db');
+  var lvceq = document.getElementById('wba-vceq');
+  var note = document.getElementById('wba-note');
+  var svcc = document.getElementById('wba-svcc');
+  var src = document.getElementById('wba-src');
+  var curve = document.getElementById('wba-curve');
+  var dot = document.getElementById('wba-dot');
+  var ymax = document.getElementById('wba-ymax');
+  var reset = document.getElementById('wba-reset');
+  var VT = 0.026;
+  function num(el, def) { var v = parseFloat(el.value); return isFinite(v) ? v : def; }
+  function state() {
+    var Ic = num(icin, 1), Rc = num(rcin, 6), Vcc = num(vccin, 12);
+    if (!(Ic > 0)) Ic = 0.1;
+    if (!(Rc > 0)) Rc = 0.5;
+    var gm = Ic / VT;                       // mA / V = mS
+    var av = -(gm * Rc);                    // mS × kΩ = V/V
+    var vceRaw = Vcc - Ic * Rc;
+    var vceq = Math.max(vceRaw, 0.2);
+    var pd = vceq * Ic;                     // V × mA = mW
+    return { Ic: Ic, Rc: Rc, Vcc: Vcc, gm: gm, av: av, vceRaw: vceRaw, vceq: vceq, pd: pd };
+  }
+  function fmtAv(a) {
+    var m = Math.abs(a);
+    if (m >= 10) return m.toFixed(0);
+    if (m >= 1) return m.toFixed(1);
+    if (m >= 0.01) return m.toFixed(2);
+    if (m > 0) return m.toExponential(1);
+    return '0';
+  }
+  function update() {
+    var s = state();
+    lic.textContent = s.Ic.toFixed(1);
+    lrc.textContent = s.Rc.toFixed(1);
+    lvcc.textContent = String(s.Vcc);
+    svcc.textContent = String(s.Vcc);
+    src.textContent = s.Rc.toFixed(1);
+    lgm.textContent = s.gm.toFixed(1) + ' mS';
+    lav.textContent = '−' + fmtAv(s.av);
+    ldb.textContent = (20 * Math.log10(Math.max(Math.abs(s.av), 0.001))).toFixed(1) + ' dB';
+    lvceq.textContent = s.vceq.toFixed(1) + ' V';
+    formula.textContent = 'gm = ' + s.Ic.toFixed(1) + ' mA ÷ 26 mV = ' + s.gm.toFixed(1) +
+      ' mS；Av = −gm × Rc = −' + s.gm.toFixed(1) + ' × ' + s.Rc.toFixed(1) + ' = −' + fmtAv(s.av);
+    note.className = 'wba-note';
+    if (s.vceRaw < 0.2) {
+      note.className = 'wba-note bad';
+      note.textContent = '物理上不可能：Ic × Rc 已超过 Vcc，管子会深度饱和，电流根本到不了设定值。调大 Vcc 或调小 Ic / Rc。';
+    } else if (s.vceRaw < 1) {
+      note.className = 'wba-note bad';
+      note.textContent = 'Vceq 只剩 ' + s.vceq.toFixed(2) + ' V，Q 点贴进饱和区：输出会削底。切下方「负载线与削波」看波形。';
+    } else if (s.vceq > 0.9 * s.Vcc) {
+      note.className = 'wba-note warn';
+      note.textContent = 'Vceq = ' + s.vceq.toFixed(1) + ' V 太靠近 Vcc，Q 点贴近截止：动态范围浪费，大信号会先削顶。';
+    } else if (s.pd > 150) {
+      note.className = 'wba-note warn';
+      note.textContent = '静态功耗 Pd = ' + s.pd.toFixed(0) + ' mW：TO-92 无散热时壳温会明显升高（625 mW 是 25 °C 理想散热下的数字，实际要按热阻降额），管子会烫手。';
+    } else {
+      note.textContent = 'Q 点在放大区：Vceq = ' + s.vceq.toFixed(1) + ' V，距饱和 ' + (s.vceq - 0.2).toFixed(1) +
+        ' V、距截止 ' + (s.Vcc - s.vceq).toFixed(1) + ' V，两边都有余量。';
+    }
+    updateCurve(s);
+  }
+  function updateCurve(s) {
+    // |Av| = (Ic / 26 mV) × Rc，Ic 从 0.1 到 10 mA 线性变化
+    var x0 = 46, y0 = 116, w = 264, h = 102;
+    var avAt = function (ic) { return (ic / 26) * s.Rc; };
+    var top = avAt(10);
+    if (!(top > 0)) top = 1;
+    var yTop = y0 - (avAt(10) / top) * h;
+    curve.setAttribute('d', 'M' + x0 + ' ' + y0.toFixed(1) + 'L' + (x0 + w) + ' ' + yTop.toFixed(1));
+    var dx = x0 + ((s.Ic - 0.1) / 9.9) * w;
+    var dy = y0 - (avAt(s.Ic) / top) * h;
+    if (!isFinite(dx)) dx = x0;
+    if (!isFinite(dy)) dy = y0;
+    dot.setAttribute('cx', dx.toFixed(1));
+    dot.setAttribute('cy', dy.toFixed(1));
+    ymax.textContent = '|Av| = ' + (top >= 10 ? top.toFixed(0) : top.toFixed(1));
+  }
+  reset.addEventListener('click', function () {
+    icin.value = 1; rcin.value = 6; vccin.value = 12;
+    update();
+  });
+  icin.addEventListener('input', update);
+  rcin.addEventListener('input', update);
+  vccin.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<p>实验台默认就是本课的主线参数：<strong>Ic = 1 mA、Rc = 6 kΩ、Vcc = 12 V</strong>。你应该读到 gm = 38.5 mS、Av = −231（47.3 dB）、Vceq = 6.0 V。试着把 Ic 拖到 0.1 mA 和 10 mA——gm 相差 100 倍，增益曲线上的工作点跟着上下移动；再把 Vcc 拖到 5 V，红色告警会直接告诉你「Ic × Rc 已超过 Vcc，管子会深度饱和」——那正是 Q 点被压穿饱和区的信号，第 26.4 节教你用负载线看它。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>室温下静态电流 Ic = 1 mA 时，跨导 gm 约为多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 mS</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 38.5 mS</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1000 mS</button></div>
+  <div class="quiz-exp">gm = Ic ÷ VT = 1 mA ÷ 26 mV ≈ 38.5 mS，也等价于 38.5 mA/V。</div>
+</div>
+<hr>
+<h2>26.3 电压增益：为什么是负号，为什么不是无穷大</h2>
+<h3>三步推导</h3>
+<ol><li>输入微变 <span class="math">v<sub>in</sub></span> 加在发射结上，产生跨导电流 <span class="math">i<sub>c</sub> = g<sub>m</sub> × v<sub>in</sub></span>；</li><li>这个电流全部流过集电极电阻（负载并联后为 <span class="math">R<sub>C</sub> ∥ R<sub>L</sub></span>），产生压降；</li><li>集电极电压 = 电源减去压降，<strong>电流增加时集电极电压反而下降</strong>：</li></ol>
+<div class="formula">A<sub>v</sub> = <span class="frac"><span>v<sub>out</sub></span><span>v<sub>in</sub></span></span> = -g<sub>m</sub> × (R<sub>C</sub> ∥ R<sub>L</sub>)</div>
+<p>负号就是这么来的：<strong>共射放大器是反相放大器</strong>，输出波形与输入倒相 180°。这不是缺陷，第 11 课的反相运放、第 27 课的反馈分析都会再遇到它——先记住「共射 = 反相」。</p>
+<h3>算例：主线参数 + 接上负载</h3>
+<ul><li>空载（不接 RL）：<span class="math">A<sub>v</sub> = -38.5  mS × 6  kΩ = -231</span>，换算成分贝 20 × lg 231 ≈ <strong>47.3 dB</strong>；</li><li>接上 RL = 10 kΩ：<span class="math">R<sub>C</sub> ∥ R<sub>L</sub> = 6 ∥ 10 = 3.75  kΩ</span>，<span class="math">A<sub>v</sub> = -38.5 × 3.75 ≈ -144</span>（43.2 dB）——<strong>负载一挂，增益掉了 4 dB</strong>，这是工程师嘴上「带载能力」的量化版本；</li><li>输入 20 mV 峰值：输出 20 × 231 ≈ 4.6 V 峰值，和头图上那条大正弦对上了。</li></ul>
+<h3>为什么要换成分贝？</h3>
+<p>工程师嘴上说「47 dB」而不是「231 倍」，是因为分贝把<strong>乘除变成加减</strong>：两级各 47 dB 的放大器串起来，直接相加得 94 dB（约 5 万倍 = 231 × 231），不用再乘一次。换算规则只有两条：</p>
+<ul><li>电压比换分贝：dB = 20 × lg(倍数)，<strong>每 ×10 就是 +20 dB</strong>，×100 是 +40 dB，×1000 是 +60 dB；</li><li>反过来 0 dB = 1 倍（不放大），−6 dB 才是幅度腰斩，−20 dB 是砍到十分之一。</li></ul>
+<p>主线的 231 倍：20 × lg 231 ≈ <strong>47.3 dB</strong>，记成「不到 50 dB」；接上 10 kΩ 负载后 144 倍 ≈ 43.2 dB，掉的 4 dB 换算回去是降到原来的 <strong>63%</strong>——一听「掉了 4 dB」就该知道负载吃掉了三分之一还多的增益。</p>
+<h3>增益为什么不是无穷大：两个天花板</h3>
+<p><strong>天花板一：输出电阻 ro。</strong> 三极管的集电结其实也有一个有限的输出电阻（<strong>Early 效应</strong>），记作 ro ≈ VA / Ic，小功率管的 Early 电压 VA 大约 60–100 V。取 VA = 100 V、Ic = 1 mA 时 ro = 100 kΩ，它和 Rc 并联后实际增益是 −38.5 × (6 ∥ 100) ≈ <strong>−218</strong>，比理想值略低。仿真和实测的「增益总是差一点」，第一个原因就在这。</p>
+<p><strong>天花板二：摆幅。</strong> 增益再高，输出电压也翻不过 Vcc、跌不破 0.2 V——下一节的负载线就是给这个天花板画地图的。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>共射放大器的电压增益带负号，这个负号表示什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 输出比输入小</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 输出与输入反相 180°</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 存在直流偏移</button></div>
+  <div class="quiz-exp">电流增加时集电极压降增大，vout 反而下降：波形倒相 180°。幅值由 gm × (Rc ∥ RL) 决定。</div>
+</div>
+<hr>
+<h2>26.4 直流负载线与 Q 点：给摆幅画一张地图</h2>
+<p><img src="assets/lesson26-qpoint.svg" alt="直流负载线与 Q 点：Q 决定输出波形削哪边"></p>
+<h3>两点确定一条线</h3>
+<p>放大器的直流状态不是随便停的：集电极电压和电流必须同时满足「电源方程」<span class="math">V<sub>CE</sub> = V<sub>CC</sub> - I<sub>C</sub> × R<sub>C</sub></span>。这是一条直线，两个端点都有物理含义：</p>
+<ul><li><strong>截止点</strong>：Ic = 0 → Vce = Vcc = 12 V，坐标 (12 V, 0 mA)——管子完全不导通；</li><li><strong>饱和点</strong>：Vce 压到最小 ≈ 0.2 V → Ic ≈ Vcc / Rc = 12 V ÷ 6 kΩ = 2 mA，坐标 (≈0.2 V, 2 mA)——管子完全导通。</li></ul>
+<p>两点连线就是<strong>直流负载线</strong>：任何稳定工作状态都必须落在这条线上。<strong>Q 点</strong>（quiescent，静态工作点）就是其中那个不动的点。本课主线把它定在中点：</p>
+<div class="formula">V<sub>CEQ</sub> = V<sub>CC</sub> - I<sub>CQ</sub> × R<sub>C</sub> = 12  V - 1  mA × 6  kΩ = 6  V</div>
+<h3>设计流程：先定电流，再选电阻</h3>
+<ol><li><strong>定 IcQ</strong>：太小 gm 小增益差；太大功耗高、ro 小。1 mA 是小信号管的常用起点；</li><li><strong>定 Q 位置</strong>：中点最平衡，Vceq ≈ Vcc / 2；</li><li><strong>反推 Rc</strong>：<span class="math">R<sub>C</sub> = (V<sub>CC</sub> - V<sub>CEQ</sub>) / I<sub>CQ</sub> = 6  V / 1  mA = 6  kΩ</span>；</li><li><strong>算摆幅</strong>：向下最多摆 Vceq − 0.2 = <strong>5.8 V</strong>（撞饱和），向上最多摆 IcQ × Rc = <strong>6 V</strong>（撞截止），可用峰值摆幅取小者 = <strong>5.8 V</strong>。输入需要多大？5.8 V ÷ 231 ≈ <strong>25 mV 峰值</strong>——超过它就开始削波。</li></ol>
+<p>注意第 4 步里藏着一个关键事实：Q 点居中时，向下的饱和边界（25 mV）和向上的截止边界（26 mV）<strong>几乎重合</strong>。所以默认 Q 点下只要驱动稍大，两边会一起撞墙——这正是「Q 点居中最平衡、但也最不经折腾」的含义。</p>
+<h3>Rc 的两难：增益和摆幅互相抢</h3>
+<p>固定 Vcc = 12 V、IcQ = 1 mA，只改 Rc，账就变成这样：</p>
+<table><thead><tr><th>Rc</th><th>增益 <span class="math">A<sub>v</sub> = -g<sub>m</sub> × R<sub>C</sub></span></th><th>Q 点 Vceq</th><th>可用峰值摆幅</th><th>评价</th></tr></thead><tbody><tr><td>2.2 kΩ</td><td>−85（38.5 dB）</td><td>9.8 V</td><td>2.2 V</td><td>增益低，但离饱和很远、余量足</td></tr><tr><td><strong>6 kΩ</strong></td><td><strong>−231（47.3 dB）</strong></td><td><strong>6.0 V</strong></td><td><strong>5.8 V</strong></td><td><strong>本课主线：增益与摆幅两全</strong></td></tr><tr><td>10 kΩ</td><td>−385（51.7 dB）</td><td>2.0 V</td><td>1.8 V</td><td>增益最高，可一点余量都没有</td></tr></tbody></table>
+<p><strong>Rc 越大增益越高，可 Q 点被拽着往饱和区跑，摆幅反而塌了。</strong> 把设计流程反过来推还有一个意外收获：Q 居中时 <span class="math">I<sub>CQ</sub> × R<sub>C</sub> ≈ V<sub>CEQ</sub></span>，于是</p>
+<div class="formula">|A<sub>v</sub>| = g<sub>m</sub> × R<sub>C</sub> = <span class="frac"><span>I<sub>CQ</sub> × R<sub>C</sub></span><span>V<sub>T</sub></span></span> ≈ <span class="frac"><span>V<sub>CEQ</sub></span><span>V<sub>T</sub></span></span></div>
+<p>主线参数代入：6 V ÷ 26 mV ≈ <strong>231</strong>，和直接算的分毫不差。结论是一条硬约束：<strong>增益上限 ≈ 可用摆幅 ÷ 26 mV</strong>。想在低压下拿到 1000 倍增益，先问自己有没有 26 V 的摆幅空间——没有就得削波。工程上要么多级串联各分一半摆幅，要么用第 27 课的负反馈，拿一点增益去换稳定。</p>
+<!-- 交互组件：负载线与削波实验台 · 第 26 课 -->
+<div class="wgt wgt-ll" id="wg-ll">
+  <div class="wgt-head"><span>交互实验：负载线与削波实验台</span><span class="wgt-badge">拖 Q 点和输入幅度，看波形先削哪边</span></div>
+  <div class="wgt-body">
+    <div class="wll-grid">
+      <div class="wll-ctrl">
+        <label>电源 Vcc = <b id="wll-vcc">12</b> V
+          <input type="range" id="wll-vccin" min="5" max="24" step="1" value="12"></label>
+        <label>集电极电阻 Rc = <b id="wll-rc">6.0</b> kΩ
+          <input type="range" id="wll-rcin" min="0.5" max="10" step="0.1" value="6"></label>
+        <label>静态电流 IcQ = <b id="wll-icq">1.00</b> mA
+          <input type="range" id="wll-icqin" min="0.05" max="1.92" step="0.05" value="1"></label>
+        <label>输入正弦峰值 Vin = <b id="wll-vin">20</b> mV
+          <input type="range" id="wll-vinin" min="0" max="200" step="5" value="20"></label>
+        <div class="wll-formula" id="wll-formula">Vceq = Vcc − IcQ × Rc = 12 − 1.00 × 6 = 6.0 V</div>
+        <div class="wll-read">
+          <div><span>Q 点</span><b id="wll-q">6.0 V / 1.0 mA</b></div>
+          <div><span>可用峰值摆幅</span><b id="wll-swing">5.8 V</b></div>
+          <div><span>实际输出峰值</span><b id="wll-out">4.6 V</b></div>
+          <div><span>状态</span><b id="wll-state">无失真</b></div>
+        </div>
+        <div id="wll-note" class="wll-note">Q 点居中，摆幅上下都有余量。</div>
+        <button type="button" id="wll-reset">重置</button>
+      </div>
+      <div class="wll-vis">
+        <svg class="wll-svg" viewBox="0 0 330 210" role="img" aria-label="直流负载线与 Q 点">
+          <rect width="330" height="210" fill="#fbfdfe"/>
+          <rect x="56" y="26" width="14" height="150" fill="#be123c" opacity="0.1"/>
+          <rect x="56" y="166" width="260" height="10" fill="#64748b" opacity="0.14"/>
+          <path d="M56 26v150h260" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <path d="M56 26L316 176" stroke="#0e7490" stroke-width="3"/>
+          <path id="wll-projh" d="M56 100h130" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5"/>
+          <path id="wll-projv" d="M186 100v76" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle id="wll-qdot" cx="186" cy="100" r="7" fill="#b45309" stroke="#fff" stroke-width="2.5"/>
+          <text id="wll-qlabel" x="196" y="94" fill="#b45309" font-size="12" font-weight="700">Q</text>
+          <text x="60" y="44" fill="#be123c" font-size="10">饱和</text>
+          <text x="270" y="174" fill="#475569" font-size="10">截止</text>
+          <text x="320" y="180" fill="#64748b" font-size="11">Vce</text>
+          <text x="30" y="34" fill="#64748b" font-size="11">Ic</text>
+          <text id="wll-vccmark" x="300" y="196" fill="#64748b" font-size="10">12 V</text>
+          <text x="76" y="40" fill="#0e7490" font-size="11">负载线</text>
+        </svg>
+        <svg class="wll-svg" viewBox="0 0 330 170" role="img" aria-label="集电极输出波形与削波">
+          <rect width="330" height="170" fill="#fbfdfe"/>
+          <path d="M40 16v134h280" fill="none" stroke="#475569" stroke-width="2"/>
+          <path id="wll-railvcc" d="M40 16h280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="wll-railsat" d="M40 148h280" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="wll-railq" d="M40 82h280" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.7"/>
+          <text x="324" y="20" fill="#64748b" font-size="10">Vcc</text>
+          <text id="wll-satlabel" x="324" y="152" fill="#be123c" font-size="10">0.2 V</text>
+          <text id="wll-qlabel2" x="324" y="86" fill="#b45309" font-size="10">Q</text>
+          <path id="wll-wave" d="M40 82L320 82" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <text x="44" y="164" fill="#64748b" font-size="10">t →</text>
+          <text x="44" y="30" fill="#64748b" font-size="10">vce</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">把 <b>Vin 拖大</b>先看双向削波，再<b>把 IcQ 拖到最小或最大</b>，观察失真如何从单边开始——这正是「Q 点决定削哪边」的含义。滑块端点与动态量程都不会出现 <code>NaN</code>。</p>
+  </div>
+</div>
+<style>
+.wll-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+.wll-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wll-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wll-ctrl b { color: #0e7490; font-size: 1.06em; }
+.wll-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .86em; text-align: center; margin: 10px 0; }
+.wll-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.wll-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .42em .6em; font-size: .8em; }
+.wll-read span { display: block; color: #66748a; }
+.wll-read b { font-family: Consolas, monospace; font-size: 1.02em; }
+.wll-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wll-note.warn { background: #fff4e5; color: #b45309; }
+.wll-note.bad { background: #fdecef; color: #be123c; }
+.wll-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wll-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ll');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vccin = document.getElementById('wll-vccin');
+  var rcin = document.getElementById('wll-rcin');
+  var icqin = document.getElementById('wll-icqin');
+  var vinin = document.getElementById('wll-vinin');
+  var lvcc = document.getElementById('wll-vcc');
+  var lrc = document.getElementById('wll-rc');
+  var licq = document.getElementById('wll-icq');
+  var lvin = document.getElementById('wll-vin');
+  var formula = document.getElementById('wll-formula');
+  var lq = document.getElementById('wll-q');
+  var lswing = document.getElementById('wll-swing');
+  var lout = document.getElementById('wll-out');
+  var lstate = document.getElementById('wll-state');
+  var note = document.getElementById('wll-note');
+  var projh = document.getElementById('wll-projh');
+  var projv = document.getElementById('wll-projv');
+  var qdot = document.getElementById('wll-qdot');
+  var qlabel = document.getElementById('wll-qlabel');
+  var vccmark = document.getElementById('wll-vccmark');
+  var railvcc = document.getElementById('wll-railvcc');
+  var railsat = document.getElementById('wll-railsat');
+  var railq = document.getElementById('wll-railq');
+  var satlabel = document.getElementById('wll-satlabel');
+  var qlabel2 = document.getElementById('wll-qlabel2');
+  var wave = document.getElementById('wll-wave');
+  var reset = document.getElementById('wll-reset');
+  var VT_MV = 26;
+  function num(el, def) { var v = parseFloat(el.value); return isFinite(v) ? v : def; }
+  function syncIcqMax() {
+    var Vcc = num(vccin, 12), Rc = num(rcin, 6);
+    if (!(Vcc > 0)) Vcc = 5;
+    if (!(Rc > 0)) Rc = 0.5;
+    var max = (Vcc - 0.5) / Rc;
+    if (!(max > 0.05)) max = 0.05;
+    icqin.max = max.toFixed(2);
+    var v = parseFloat(icqin.value);
+    if (!isFinite(v)) v = 1;
+    if (v > max) v = max;
+    if (v < 0.05) v = 0.05;
+    icqin.value = String(Math.round(v * 100) / 100);
+  }
+  function state() {
+    syncIcqMax();
+    var Vcc = num(vccin, 12), Rc = num(rcin, 6), IcQ = num(icqin, 1), Vin = num(vinin, 20);
+    if (!(Vcc > 0)) Vcc = 12;
+    if (!(Rc > 0)) Rc = 6;
+    if (!(IcQ > 0)) IcQ = 0.05;
+    if (!(Vin >= 0)) Vin = 0;
+    var Imax = Vcc / Rc;                       // 负载线顶端 (mA)
+    var Iclip = (Vcc - 0.2) / Rc;              // 物理最大 Ic (mA)
+    if (IcQ > Iclip) IcQ = Iclip;
+    var Vceq = Vcc - IcQ * Rc;
+    if (!isFinite(Vceq) || Vceq < 0.2) Vceq = 0.2;
+    var gm = IcQ / (VT_MV / 1000);             // mA / V = mS
+    var icPeak = IcQ * Vin / VT_MV;            // mA
+    var outPeak = icPeak * Rc;                 // V
+    var marginDown = Vceq - 0.2;
+    var marginUp = IcQ * Rc;
+    var swing = Math.max(0, Math.min(marginDown, marginUp));
+    var satClip = (icPeak > 0) && (IcQ + icPeak > Iclip);
+    var cutClip = (icPeak > 0) && (IcQ - icPeak < 0);
+    return { Vcc: Vcc, Rc: Rc, IcQ: IcQ, Vin: Vin, Imax: Imax, Iclip: Iclip, Vceq: Vceq,
+      gm: gm, icPeak: icPeak, outPeak: outPeak, swing: swing, satClip: satClip, cutClip: cutClip };
+  }
+  function update() {
+    var s = state();
+    lvcc.textContent = String(s.Vcc);
+    lrc.textContent = s.Rc.toFixed(1);
+    licq.textContent = s.IcQ.toFixed(2);
+    lvin.textContent = String(s.Vin);
+    formula.textContent = 'Vceq = Vcc − IcQ × Rc = ' + s.Vcc + ' − ' + s.IcQ.toFixed(2) + ' × ' +
+      s.Rc.toFixed(1) + ' = ' + s.Vceq.toFixed(1) + ' V';
+    lq.textContent = s.Vceq.toFixed(1) + ' V / ' + s.IcQ.toFixed(2) + ' mA';
+    lswing.textContent = s.swing.toFixed(1) + ' V';
+    lout.textContent = s.outPeak.toFixed(1) + ' V';
+    var st = (s.satClip && s.cutClip) ? '双向削波' : (s.satClip ? '底部削波' : (s.cutClip ? '顶部削波' : '无失真'));
+    lstate.textContent = st;
+    // 提示
+    note.className = 'wll-note';
+    if (s.satClip && s.cutClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '上下同时被削：输入峰值 ' + s.Vin + ' mV 过猛。先把 Vin 拖小，或提高 Vcc 扩大动态范围。';
+    } else if (s.satClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '底部削平 = 饱和失真：IcQ + 摆幅撞上 ' + s.Iclip.toFixed(1) + ' mA 的饱和边界。降 IcQ、降 Rc 或升 Vcc，把 Q 往中间挪。';
+    } else if (s.cutClip) {
+      note.className = 'wll-note bad';
+      note.textContent = '顶部削平 = 截止失真：IcQ 摆到了 0（Q 太低或 Vin 太大）。升 IcQ，让 Q 回到负载线中段。';
+    } else {
+      note.textContent = '无失真：可用峰值摆幅 ' + s.swing.toFixed(1) + ' V，实际用掉 ' + s.outPeak.toFixed(1) +
+        ' V，余量 ' + Math.max(0, s.swing - s.outPeak).toFixed(1) + ' V。';
+    }
+    drawQ(s);
+    drawWave(s);
+  }
+  function drawQ(s) {
+    // 负载线坐标系：x 0..Vcc 映射 56..316，y Imax..0 映射 26..176
+    var x = 56 + (s.Vceq / s.Vcc) * 260;
+    var y = 176 - (s.IcQ / s.Imax) * 150;
+    if (!isFinite(x)) x = 56;
+    if (!isFinite(y)) y = 176;
+    qdot.setAttribute('cx', x.toFixed(1));
+    qdot.setAttribute('cy', y.toFixed(1));
+    projh.setAttribute('d', 'M56 ' + y.toFixed(1) + 'h' + (x - 56).toFixed(1));
+    projv.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'v' + (176 - y).toFixed(1));
+    qlabel.setAttribute('x', (x + 10).toFixed(1));
+    qlabel.setAttribute('y', (y - 6).toFixed(1));
+    vccmark.textContent = s.Vcc + ' V';
+  }
+  function drawWave(s) {
+    // 波形区：x 40..320，y 16(Vcc)..150(0 V)
+    var yOf = function (v) { return 16 + (s.Vcc - v) / s.Vcc * 134; };
+    var yVcc = yOf(s.Vcc);
+    var ySat = yOf(0.2);
+    var yQ = yOf(s.Vceq);
+    railvcc.setAttribute('d', 'M40 ' + yVcc.toFixed(1) + 'h280');
+    railsat.setAttribute('d', 'M40 ' + ySat.toFixed(1) + 'h280');
+    railq.setAttribute('d', 'M40 ' + yQ.toFixed(1) + 'h280');
+    satlabel.setAttribute('y', (ySat + 4).toFixed(1));
+    qlabel2.setAttribute('y', (yQ + 4).toFixed(1));
+    var N = 160, pts = [];
+    for (var k = 0; k <= N; k++) {
+      var t = k / N;
+      var ic = s.IcQ + s.icPeak * Math.sin(t * Math.PI * 4);
+      var v = s.Vcc - s.Rc * ic;
+      if (!isFinite(v)) v = s.Vceq;
+      if (v < 0.2) v = 0.2;
+      if (v > s.Vcc) v = s.Vcc;
+      var px = 40 + t * 280;
+      var py = yOf(v);
+      pts.push((k ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1));
+    }
+    wave.setAttribute('d', pts.join(''));
+    var clipped = s.satClip || s.cutClip;
+    wave.setAttribute('stroke', clipped ? '#be123c' : '#0e7490');
+  }
+  reset.addEventListener('click', function () {
+    vccin.value = 12; rcin.value = 6; icqin.value = 1; vinin.value = 20;
+    update();
+  });
+  vccin.addEventListener('input', update);
+  rcin.addEventListener('input', update);
+  icqin.addEventListener('input', update);
+  vinin.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<p>实验台把上面所有数字变成了可拖的量，建议按这个顺序玩：</p>
+<ol><li>默认状态（Vin = 20 mV、IcQ = 1 mA）：正弦完整，状态显示「无失真」，可用摆幅 5.8 V、实际用掉 4.6 V；</li><li><strong>Vin 拖到 30 mV</strong>：需求峰值越过 25 mV 的饱和边界，而截止边界（26 mV）几乎同时到达——状态变「<strong>双向削波</strong>」，红色波形上下一起被削平；</li><li><strong>Vin 退回 20 mV，IcQ 拖到 1.5 mA 以上</strong>：Q 点沿负载线爬向上端，Vceq 掉到 3 V 附近，下余量只剩 2.8 V 而上余量还有 9 V——现在只有<strong>底部</strong>削平，告警变「底部削波（饱和失真）」；</li><li><strong>IcQ 拖回 1 mA，Vin 拖到 60 mV，再把 IcQ 拖到 0.5 mA 附近</strong>：Q 点滑向截止端，上余量枯竭——只有<strong>顶部</strong>削平，「顶部削波（截止失真）」；</li><li>观察左侧负载线：Q 点的橙色投影随滑块上下移动，它离哪条边界近，波形就先削哪边——这就是「Q 点决定削哪边」的几何解释。</li></ol>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>Q 点太靠近饱和区，输入信号一大容易出现什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 增益变无穷大</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 底部削平的饱和失真</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 完全无失真</button></div>
+  <div class="quiz-exp">动态范围撞到 Vce(sat) ≈ 0.2 V 边界，vce 跌不下去，波形底部被削平，即饱和失真。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>输出波形上下都被削平，最合适的补救是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 换一颗更大的三极管</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 提高 Vcc 或减小输入幅度，让摆幅回到可用范围</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把 Rc 无限加大</button></div>
+  <div class="quiz-exp">双向削波说明需求摆幅超出动态范围：升 Vcc 拉长负载线，或减小驱动幅度。单换管子不解决摆幅问题。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>Q 点居中在 Vceq = 6 V 时，共射放大器的电压增益上限大约是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 6 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 约 230 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 理论上无穷大</button></div>
+  <div class="quiz-exp">居中时 IcQ × Rc ≈ Vceq，所以增益幅值 = IcQ × Rc ÷ VT ≈ Vceq ÷ VT = 6 V ÷ 26 mV ≈ 231——摆幅定增益上限。</div>
+</div>
+<hr>
+<h2>26.5 三个真实的 Q 点杀手（工程现场）</h2>
+<p>仿真里 Q 点设好就不动了，真板子上它时刻在漂。看懂这张表，你就能理解为什么商品电路的偏置总比课本复杂：</p>
+<table><thead><tr><th>Q 点杀手</th><th>机理</th><th>数字</th><th>后果</th><th>对策</th></tr></thead><tbody><tr><td><strong>温度漂移</strong></td><td>Vbe 具有负温度系数</td><td>约 <strong>−2 mV/°C</strong>，管子升温 50 °C 就「便宜」了 0.1 V</td><td>Ic 被推高 → 更热 → Ic 更高，正反馈可能<strong>热失控</strong></td><td>发射极串 Re 做直流负反馈</td></tr><tr><td><strong>β 离散</strong></td><td>同一批管子 β 大散差</td><td>2N3904 的 hFE 典型 <strong>100–300</strong></td><td>换批次后 Q 点面目全非，量产不一致</td><td>分压偏置让 Ic 与 β 脱钩</td></tr><tr><td><strong>电源与负载变化</strong></td><td>Vcc 波动、挂载不同 RL</td><td>Vcc ±10% 直接平移负载线</td><td>增益和摆幅跟着变</td><td>稳压供电，增益靠 Re 反馈稳定</td></tr></tbody></table>
+<h3>顺手查一笔功耗账</h3>
+<p>Q 点定完别急着画板，先算静态功耗：<span class="math">P<sub>d</sub> = V<sub>CEQ</sub> × I<sub>CQ</sub> = 6  V × 1  mA = 6  mW</span>，对 2N3904 的 625 mW 额定值来说九牛一毛。但这个额定值是 <strong>25 °C、理想散热</strong>下的数字——TO-92 封装焊在 PCB 上的热阻 θJA 约 200–350 °C/W，190 mW 就能把壳温顶高 40–70 °C，摸上去烫手。所以分立管设计习惯<strong>按 2 倍以上降额</strong>，把长期功耗压在 200 mW 以内；温度升高还要再打折扣（第 12 课选电源芯片时用的是同一条规则）。实验台里 Pd 超过 150 mW 就会变黄提醒，拖到 Vcc = 24 V、Ic = 10 mA、Rc = 0.5 kΩ 就能看到它。</p>
+<h3>分压 + Re 偏置：把 Q 点「钉住」</h3>
+<p>给基极接一个电阻分压（R1、R2），发射极串一个电阻 Re，是分立电路里最经典的偏置方案：</p>
+<ul><li><strong>基极电位被分压器钉住</strong>：<span class="math">V<sub>TH</sub> = V<sub>CC</sub> × R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span>，取 R1 = 62 kΩ、R2 = 10 kΩ、Vcc = 12 V → VTH = 12 × 10 ÷ 72 ≈ <strong>1.67 V</strong>；</li><li><strong>发射极电压跟随基极</strong>：VE ≈ VTH − Vbe ≈ 1.67 − 0.7 ≈ 0.97 V；</li><li><strong>Ic ≈ VE / Re</strong>：取 Re = 1 kΩ → <strong>Ic ≈ 0.97 mA</strong>——公式里根本没有 β！</li></ul>
+<p>这就是「与 β 无关」的含义：β 从 100 变到 300，Ic 几乎不动。温度想推高 Ic 时，Re 上的压降 VE 变大，Vbe 被迫减小，Ic 又被压回来——<strong>Re 是 Q 点的自动稳定器</strong>。代价是 Re 也消耗了一部分摆幅（Vceq 降到 12 − 0.97 × (6 + 1) ≈ <strong>5.2 V</strong>），而且它对交流信号同样起负反馈作用，会拉低增益——给 Re 并一颗旁路电容就能「直流稳、交流不损增益」，这条线索留给后面课程回收。</p>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>gm = Ic / VT</strong>：偏置电流决定跨导，1 mA → 38.5 mS；gm 是小信号量，和第 9 课的直流 β 是两回事。</li><li><strong>共射增益 <span class="math">A<sub>v</sub> = -g<sub>m</sub> × (R<sub>C</sub> ∥ R<sub>L</sub>)</span></strong>：主线参数下 −231（47.3 dB），负号 = 反相 180°；带载后降到 −144。</li><li><strong>输入端也要交账</strong>：rπ = β ÷ gm ≈ 5.2 kΩ，Ic 翻倍 rπ 减半——偏置电流同时是增益和输入阻抗的旋钮。</li><li><strong>摆幅定增益上限</strong>：Q 居中时增益幅值 ≈ Vceq ÷ VT = 6 V ÷ 26 mV ≈ 231；想拿 1000 倍增益，先问自己有没有 26 V 的摆幅空间。</li><li><strong>负载线两点定线</strong>：截止点 (Vcc, 0)、饱和点 (≈0.2 V, Vcc/Rc)，Q 点必须落在线上；可用峰值摆幅 = min(Vceq − 0.2, IcQ × Rc) = 5.8 V。</li><li><strong>削波看边界</strong>：底部削平 = 饱和失真（Q 偏高），顶部削平 = 截止失真（Q 偏低），双向削波 = 驱动过猛。</li><li><strong>分压 + Re 偏置</strong>用 VTH ≈ 1.67 V、Re = 1 kΩ 把 Ic 钉在约 0.97 mA，与 β 无关，并靠 Re 的直流负反馈抵消 −2 mV/°C 的温漂。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>换一组数手算</strong>：Ic = 2 mA、Rc = 3.3 kΩ、Vcc = 12 V，算出 gm、Av、Vceq 和可用峰值摆幅（答案：77 mS、−254、5.4 V、5.2 V），再到实验台输入同样的参数互相验证。</li><li><strong>探索量程保护</strong>：把 Vcc 拖到 5 V、Rc 拖到 10 kΩ，观察 IcQ 滑块的上限如何自动收缩——用一句话解释为什么它停在那里（提示：(Vcc − 0.5) / Rc）。</li><li><strong>跨课埋雷</strong>：本课的增益公式只算了电阻负载，还没问「频率高了会怎样」——第 27 课会用<strong>密勒电容</strong>和<strong>相位裕度</strong>回答：为什么增益做得越高，电路反而越容易自己振起来。</li></ol>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能写出并解释 gm = Ic / VT，代入 Ic = 1 mA 算出 38.5 mS</li><li class="task-item"><input type="checkbox" class="task-cb"> 能推导共射增益 Av = −gm × (Rc ∥ RL)，并说清负号与 dB 含义</li><li class="task-item"><input type="checkbox" class="task-cb"> 能在负载线图上标出截止点、饱和点和 Q 点，说出坐标怎么来</li><li class="task-item"><input type="checkbox" class="task-cb"> 在实验台把 Vin 拖到出现削波，并正确判断是饱和失真还是截止失真</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出分压 + Re 偏置为什么能让 Q 点不随 β 和温度漂移</li><li class="task-item"><input type="checkbox" class="task-cb"> 拖动实验台所有滑块到端点，确认无 NaN，告警文案随状态正确切换</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>实测增益比 gm × Rc 低一截</td><td>没算负载 RL 和管子输出电阻 ro，实际是 gm × (Rc ∥ RL ∥ ro)</td><td>计算时把负载与 ro 一起并进去</td></tr><tr><td>一上电波形就单边削平</td><td>偏置电阻取值不对，IcQ 太高或太低</td><td>先测 Vceq，调分压电阻让它接近 Vcc / 2</td></tr><tr><td>换一批管子增益全变了</td><td>β 批次离散（100–300）影响基极回路</td><td>改用分压 + Re 偏置，让 Ic 与 β 脱钩</td></tr><tr><td>手摸管子波形慢慢漂</td><td>Vbe 每升温 1 °C 降 2 mV，Ic 正反馈上升</td><td>加 Re 直流负反馈，大功率管加散热</td></tr><tr><td>波形上叠加不该有的毛刺甚至自激</td><td>布线电感与密勒电容形成额外反馈路径</td><td>缩短走线、加补偿——第 27 课展开</td></tr><tr><td>增益算对了但输出幅度不够</td><td>摆幅被 min(Vceq − 0.2, IcQ × Rc) 卡住</td><td>提高 Vcc，或重新把 Q 点挪回中点</td></tr></tbody></table>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>你已经能让增益跑到 47 dB，但<strong>第 27 课会给你一个反直觉的警告：增益越高，电路越容易自己振起来</strong>。我们会从运放的两条黄金法则出发，看环路增益和相位裕度如何决定「放大」与「振荡」的边界，学会给容性负载踩刹车。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">All About Circuits</span><b>The Common-emitter Amplifier</b>
+  <span class="ref-use">共射放大、Q 点与电压增益近似</span></a><a class="ref-card" href="https://en.wikipedia.org/wiki/Transconductance" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Transconductance</b>
+  <span class="ref-use">gm≈Ic/VT 的定义与单位</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="25-%E5%B0%84%E9%A2%91%E4%B8%8E%E6%97%A0%E7%BA%BF%E5%9F%BA%E7%A1%80.html"><span class="dir">← 上一课</span><span class="ttl">第 25 课：射频与无线基础</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="27-%E8%BF%90%E6%94%BE%E5%8F%8D%E9%A6%88%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%9B%B4%E8%A7%89.html"><span class="dir">下一课 →</span><span class="ttl">第 27 课：运放反馈与稳定性直觉</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "26";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!-- 交互组件：断电尖峰与续流钳位对比 · 第 6 课 -->
+<div class="wgt wgt-fc" id="wg-flybackclamp">
+  <div class="wgt-head"><span>交互实验：断电尖峰 vs 续流钳位</span><span class="wgt-badge">拖 L / I / V，双波形实时对比</span></div>
+  <div class="wgt-body">
+    <div class="wg-fc-bar">
+      <button type="button" id="wfc-sw">开关：断开</button>
+      <button type="button" id="wfc-dio">续流二极管：关</button>
+      <button type="button" id="wfc-reset">重置</button>
+      <span class="wg-fc-badge">切断时间 Δt = 1 µs（固定）</span>
+    </div>
+    <div class="wg-fc-grid">
+      <div class="wg-fc-ctrl">
+        <label>电感 L = <b id="wfc-l">100</b> µH<input type="range" id="wfc-lin" min="10" max="1000" step="10" value="100"></label>
+        <label>关断前电流 I = <b id="wfc-i">2.0</b> A<input type="range" id="wfc-iin" min="0.1" max="5" step="0.1" value="2"></label>
+        <label>电源电压 V = <b id="wfc-v">12</b> V<input type="range" id="wfc-vin" min="3" max="48" step="1" value="12"></label>
+        <div class="wg-fc-read">
+          <div><span>电流变化率 di/dt</span><b id="wfc-didi">2.0 A/µs</b></div>
+          <div><span>感应电压 L × di/dt</span><b id="wfc-vl">200 V</b></div>
+          <div><span>无钳位尖峰（V + L·di/dt）</span><b id="wfc-free">212 V</b></div>
+          <div><span>钳位后尖峰（V + 0.7 V）</span><b id="wfc-clamp">12.7 V</b></div>
+          <div><span>储能 ½ × L × I²</span><b id="wfc-e">0.2 mJ</b></div>
+          <div><span>续流 τ = L ÷ R</span><b id="wfc-tau">16.7 µs</b></div>
+          <div><span>钳位削掉</span><b id="wfc-cut">94.0%</b></div>
+          <div><span>状态</span><b id="wfc-state" class="bad">危险</b></div>
+        </div>
+        <div id="wfc-note" class="wg-fc-note bad">开关断开且无续流：节点尖峰 212 V，是 60 V 耐压的 3.5 倍——电流被强行切断，200 V 感应电压无处可去，只能打火放掉。必须反并联续流二极管或 TVS！</div>
+      </div>
+      <div class="wg-fc-vis">
+        <svg viewBox="0 0 340 200" width="100%" role="img" aria-label="断开瞬间开关节点电压：无钳位尖峰与有钳位对比">
+          <rect width="340" height="200" fill="#f8fbfd"/>
+          <path d="M46 24V160H318" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wfc-l60" d="M46 126H318" fill="none" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="228" y="122" fill="#b45309" font-size="10">60 V 器件耐压</text>
+          <path id="wfc-ip" d="M46 160" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+          <path id="wfc-freep" d="M46 160" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <path id="wfc-clampp" d="M46 160" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle id="wfc-dot" cx="81" cy="40" r="4.5" fill="#be123c"/>
+          <text id="wfc-pk" x="88" y="36" fill="#be123c" font-size="11" font-weight="700">尖峰 212 V</text>
+          <text id="wfc-cl" x="196" y="148" fill="#7c3aed" font-size="11">钳位 12.7 V</text>
+          <text x="248" y="42" fill="#66748a" font-size="10">iL（按比例）</text>
+          <text x="36" y="32" fill="#64748b" font-size="10">V</text>
+          <text x="40" y="176" fill="#64748b" font-size="10">t = 0</text>
+          <text x="150" y="188" text-anchor="middle" fill="#64748b" font-size="10">开关节点电压 · 前 3 µs 放大显示</text>
+        </svg>
+        <div class="wg-fc-legend">
+          <span><i class="dot red"></i>无续流：感应电压叠上电源</span>
+          <span><i class="dot purple"></i>有续流：被二极管钳在 V + 0.7 V</span>
+          <span><i class="dot gray"></i>iL：线圈电流（按比例画）</span>
+        </div>
+      </div>
+    </div>
+    <p class="wgt-hint">所有读数由公式实时计算：感应电压 = L × I ÷ Δt（Δt 固定 1 µs），无钳位尖峰 = V + 感应电压，钳位后尖峰 = V + 0.7 V，储能 = ½ × L × I²，续流时间常数 τ = L ÷ R，其中线圈电阻按 R = V ÷ I 估算。拖到任意端点都不会出现 NaN。</p>
+  </div>
+</div>
+<style>
+.wg-fc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.wg-fc-badge { margin-left: auto; font-family: Consolas, monospace; font-size: .82em; color: #0e7490; background: #e3f4f7; border-radius: 7px; padding: .3em .7em; }
+.wg-fc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-fc-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-fc-ctrl input { width: 100%; margin-top: 4px; accent-color: #be123c; }
+.wg-fc-ctrl b { color: #0f766e; }
+.wg-fc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-fc-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .8em; }
+.wg-fc-read span { display: block; color: #66748a; }
+.wg-fc-read b { font-family: Consolas, monospace; font-size: 1.04em; color: #b45309; }
+.wg-fc-read b.ok { color: #0f766e; }
+.wg-fc-read b.warn { color: #b45309; }
+.wg-fc-read b.bad { color: #be123c; }
+.wg-fc-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.55; }
+.wg-fc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-fc-note.bad { background: #fdecef; color: #be123c; }
+.wg-fc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-fc-legend { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; font-size: .8em; color: #52667a; }
+.wg-fc-legend .dot { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: .18em; }
+.wg-fc-legend .dot.red { background: #be123c; }
+.wg-fc-legend .dot.purple { background: #7c3aed; }
+.wg-fc-legend .dot.gray { background: #94a3b8; }
+@media (max-width: 620px) { .wg-fc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-flybackclamp');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  function g(id) { return document.getElementById(id); }
+  var sw = g('wfc-sw'), dio = g('wfc-dio'), rst = g('wfc-reset');
+  var lin = g('wfc-lin'), iin = g('wfc-iin'), vin = g('wfc-vin');
+  var lL = g('wfc-l'), lI = g('wfc-i'), lV = g('wfc-v');
+  var eDi = g('wfc-didi'), eVl = g('wfc-vl'), eFree = g('wfc-free'), eClamp = g('wfc-clamp');
+  var eE = g('wfc-e'), eTau = g('wfc-tau'), eCut = g('wfc-cut'), eState = g('wfc-state');
+  var note = g('wfc-note');
+  var pFree = g('wfc-freep'), pClamp = g('wfc-clampp'), pCur = g('wfc-ip'), p60 = g('wfc-l60');
+  var dot = g('wfc-dot'), tPk = g('wfc-pk'), tCl = g('wfc-cl');
+  var closed = false, diode = false;
+  var DEF = { L: 100, I: 2, V: 12 };
+
+  function num(inp, dflt) { var v = parseFloat(inp.value); return isFinite(v) ? v : dflt; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function params() {
+    return { L: clamp(num(lin, DEF.L), 10, 1000), I: clamp(num(iin, DEF.I), 0.1, 5), V: clamp(num(vin, DEF.V), 3, 48) };
+  }
+  function fmtE(x) {           // x 单位 mJ，太小换成 µJ，避免显示成「0 mJ」
+    if (!isFinite(x) || x < 0) x = 0;
+    if (x < 0.01) return (x * 1000).toFixed(2).replace(/0+$/, '').replace(/\.$/, '') + ' µJ';
+    var s = x.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return s + ' mJ';
+  }
+  function fmtTau(us) {        // µs，小于 1 µs 换成 ns
+    if (!isFinite(us) || us <= 0) return '0 ns';
+    if (us < 1) return Math.max(Math.round(us * 1000), 1) + ' ns';
+    return us.toFixed(1) + ' µs';
+  }
+
+  function upd() {
+    var p = params();
+    var vL = p.L * p.I;                 // µH × A ÷ µs = V（Δt = 1 µs）
+    var vFree = p.V + vL;
+    var vCl = p.V + 0.7;
+    var E = 0.5 * (p.L * 1e-6) * p.I * p.I * 1000;   // mJ
+    var R = p.V / p.I;                  // Ω，线圈直流电阻按稳态估算
+    var tau = (p.L * 1e-6) / R * 1e6;   // µs
+    var cut = (1 - vCl / vFree) * 100;
+
+    lL.textContent = String(Math.round(p.L));
+    lI.textContent = p.I.toFixed(1);
+    lV.textContent = String(Math.round(p.V));
+    eDi.textContent = p.I.toFixed(1) + ' A/µs';
+    eVl.textContent = Math.round(vL) + ' V';
+    eFree.textContent = Math.round(vFree) + ' V';
+    eClamp.textContent = vCl.toFixed(1) + ' V';
+    eE.textContent = fmtE(E);
+    eTau.textContent = fmtTau(tau);
+    eCut.textContent = cut.toFixed(1) + '%';
+
+    sw.textContent = '开关：' + (closed ? '通' : '断开');
+    sw.className = closed ? 'active' : '';
+    dio.textContent = '续流二极管：' + (diode ? '开' : '关');
+    dio.className = diode ? 'active' : '';
+
+    var st, cls = '', txt;
+    if (closed) {
+      st = '正常';
+      txt = '开关闭合：电流稳定在 ' + p.I.toFixed(1) + ' A，线圈两端电压约 0 V；但断开的一瞬间会感应 ' + Math.round(vL) + ' V（见读数），磁场里还存着 ' + fmtE(E) + ' 能量。';
+    } else if (diode) {
+      st = '正常';
+      txt = '开关断开：续流二极管导通，线圈电压被钳在 0.7 V，开关节点只升到 ' + vCl.toFixed(1) + ' V（V + 0.7 V）——' + Math.round(vL) + ' V 感应电压被旁路成热，远低于 60 V 耐压，安全。';
+    } else if (vFree <= 60) {
+      st = '警告'; cls = 'warn';
+      txt = '开关断开且无续流：节点尖峰 ' + Math.round(vFree) + ' V，距 60 V 耐压还剩 ' + Math.round(60 - vFree) + ' V 余量——但没有钳位，关断瞬间仍可能在触点或管脚间打火，加续流二极管更稳妥。';
+    } else {
+      st = '危险'; cls = 'bad';
+      txt = '开关断开且无续流：节点尖峰 ' + Math.round(vFree) + ' V，是 60 V 耐压的 ' + (vFree / 60).toFixed(1) + ' 倍——电流被强行切断，' + Math.round(vL) + ' V 感应电压无处可去，只能打火放掉。必须反并联续流二极管或 TVS！';
+    }
+    eState.textContent = st;
+    eState.className = st === '正常' ? 'ok' : (st === '警告' ? 'warn' : 'bad');
+    note.className = 'wg-fc-note' + (cls ? ' ' + cls : '');
+    note.textContent = txt;
+
+    // —— 波形 ——
+    var yMax = Math.max(vFree, 70) * 1.12;
+    var x0 = 46, base = 160, h = 136, t1 = 3;
+    var span2 = Math.max(5 * tau, 1);
+    function xOf(t) {
+      if (!isFinite(t)) t = 0;
+      if (t <= t1) return x0 + (t / t1) * 104;
+      return 150 + clamp((t - t1) / span2, 0, 1) * 168;
+    }
+    function yOf(v) { return base - clamp(v, 0, yMax) / yMax * h; }
+
+    var ts = [];
+    for (var t = 0; t <= t1 + 1e-9; t += 0.1) ts.push(t);
+    for (var k = 1; k <= 24; k++) ts.push(t1 + span2 * k / 24);
+    var df = '', dc = '', di = '';
+    for (var i = 0; i < ts.length; i++) {
+      var u = ts[i];
+      var vf = u < 1 ? vFree * u : vFree * Math.exp(-(u - 1) / 3);
+      var vcf = u < 1 ? vCl * u : (u < 1 + 5 * tau ? vCl : vCl * clamp(1 - (u - 1 - 5 * tau) / 0.4, 0, 1));
+      var fr = u < 1 ? u : Math.exp(-u / Math.max(tau, 1e-6));
+      df += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + yOf(vf).toFixed(1);
+      dc += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + yOf(vcf).toFixed(1);
+      di += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + (base - clamp(fr, 0, 1) * 70).toFixed(1);
+    }
+    pFree.setAttribute('d', df);
+    pClamp.setAttribute('d', dc);
+    pCur.setAttribute('d', di);
+    p60.setAttribute('d', 'M46 ' + yOf(60).toFixed(1) + 'H318');
+    dot.setAttribute('cx', xOf(1).toFixed(1));
+    dot.setAttribute('cy', yOf(vFree).toFixed(1));
+    tPk.setAttribute('x', (xOf(1) + 7).toFixed(1));
+    tPk.setAttribute('y', Math.max(yOf(vFree) - 6, 16).toFixed(1));
+    tPk.textContent = '尖峰 ' + Math.round(vFree) + ' V';
+    tCl.setAttribute('y', Math.max(yOf(vCl) - 5, 16).toFixed(1));
+    tCl.textContent = '钳位 ' + vCl.toFixed(1) + ' V';
+  }
+
+  sw.addEventListener('click', function () { closed = !closed; upd(); });
+  dio.addEventListener('click', function () { diode = !diode; upd(); });
+  rst.addEventListener('click', function () {
+    lin.value = String(DEF.L); iin.value = String(DEF.I); vin.value = String(DEF.V);
+    closed = false; diode = false; upd();
+  });
+  lin.addEventListener('input', upd);
+  iin.addEventListener('input', upd);
+  vin.addEventListener('input', upd);
+  upd();
+})();
+</script>

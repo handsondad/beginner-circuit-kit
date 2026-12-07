@@ -1,0 +1,184 @@
+<!-- 交互组件：共射小信号放大实验台 · 第 26 课 -->
+<div class="wgt wgt-ba" id="wg-ba">
+  <div class="wgt-head"><span>交互实验：共射小信号放大实验台</span><span class="wgt-badge">调偏置 Ic 与 Rc，看 gm、增益和 Q 点一起变</span></div>
+  <div class="wgt-body">
+    <div class="wba-grid">
+      <div class="wba-ctrl">
+        <label>静态集电极电流 Ic = <b id="wba-ic">1.0</b> mA
+          <input type="range" id="wba-icin" min="0.1" max="10" step="0.1" value="1"></label>
+        <label>集电极电阻 Rc = <b id="wba-rc">6.0</b> kΩ
+          <input type="range" id="wba-rcin" min="0.5" max="10" step="0.1" value="6"></label>
+        <label>电源 Vcc = <b id="wba-vcc">12</b> V
+          <input type="range" id="wba-vccin" min="5" max="24" step="1" value="12"></label>
+        <div class="wba-formula" id="wba-formula">gm = Ic ÷ VT = 1.0 mA ÷ 26 mV = 38.5 mS</div>
+        <div class="wba-read">
+          <div><span>跨导 gm</span><b id="wba-gm">38.5 mS</b></div>
+          <div><span>电压增益 Av</span><b id="wba-av">−231</b></div>
+          <div><span>增益（分贝）</span><b id="wba-db">47.3 dB</b></div>
+          <div><span>Q 点 Vceq</span><b id="wba-vceq">6.0 V</b></div>
+        </div>
+        <div id="wba-note" class="wba-note">Q 点居中，放大区工作正常。</div>
+        <button type="button" id="wba-reset">重置</button>
+      </div>
+      <div class="wba-vis">
+        <svg class="wba-svg" viewBox="0 0 330 175" role="img" aria-label="共射放大电路原理图">
+          <rect width="330" height="175" fill="#fbfdfe"/>
+          <path d="M40 30h180" stroke="#334155" stroke-width="3"/>
+          <text x="44" y="22" fill="#0f172a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vcc = <tspan id="wba-svcc">12</tspan> V</text>
+          <path d="M178 30v22M178 74v24" stroke="#334155" stroke-width="3"/>
+          <rect x="167" y="52" width="22" height="22" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="196" y="68" fill="#b45309" font-size="12">Rc <tspan id="wba-src">6.0</tspan> kΩ</text>
+          <circle cx="160" cy="118" r="30" fill="#fff" stroke="#334155" stroke-width="3"/>
+          <path d="M148 98v40" stroke="#334155" stroke-width="4"/>
+          <path d="M118 118h30" stroke="#334155" stroke-width="3"/>
+          <path d="M148 107l30-9" stroke="#334155" stroke-width="3"/>
+          <path d="M148 129l30 9" stroke="#334155" stroke-width="3"/>
+          <path d="M167 133l11 5-7 6" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M178 138v20" stroke="#334155" stroke-width="3"/>
+          <path d="M164 158h28M168 164h20M172 170h12" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <g stroke="#0e7490" stroke-width="2.5" fill="none">
+            <path d="M178 44v-8" marker-end="url(#wba-ar)"/>
+            <path d="M60 118h56" marker-end="url(#wba-ar)"/>
+            <path d="M178 84h68" marker-end="url(#wba-ar)"/>
+          </g>
+          <defs><marker id="wba-ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8z" fill="#0e7490"/></marker></defs>
+          <text x="184" y="44" fill="#0e7490" font-size="11">Ic</text>
+          <text x="66" y="110" fill="#0e7490" font-size="11">vin</text>
+          <text x="216" y="78" fill="#0e7490" font-size="11">vout</text>
+          <text x="96" y="146" fill="#64748b" font-size="11">共射组态：输出与输入反相</text>
+        </svg>
+        <svg class="wba-svg" viewBox="0 0 330 150" role="img" aria-label="增益随静态电流变化的曲线">
+          <rect width="330" height="150" fill="#fbfdfe"/>
+          <path d="M46 14v102H310" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <path id="wba-curve" d="M46 112L310 24" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wba-dot" cx="72" cy="105" r="5.5" fill="#b45309"/>
+          <text id="wba-ymax" x="8" y="22" fill="#64748b" font-size="10">—</text>
+          <text x="312" y="132" fill="#64748b" font-size="11">Ic</text>
+          <text x="36" y="12" fill="#64748b" font-size="11">|Av|</text>
+          <text x="40" y="132" fill="#64748b" font-size="10">0</text>
+          <text x="292" y="132" fill="#64748b" font-size="10">10 mA</text>
+          <text x="120" y="30" fill="#0e7490" font-size="11">Rc 固定时，增益与 Ic 成正比</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">室温下热电压 <code>VT ≈ 26 mV</code>，所以 <code>gm = Ic / VT</code>：偏置电流翻倍，跨导翻倍，增益也翻倍。把 Vcc 拖低或 Rc 拖大，Vceq 会先掉进饱和告警——那正是下一个实验台（负载线与削波）要可视化的事。</p>
+  </div>
+</div>
+<style>
+.wba-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+.wba-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wba-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wba-ctrl b { color: #0e7490; font-size: 1.06em; }
+.wba-formula { background: #f1f7f9; border-radius: 8px; padding: .5em .7em; font-family: Consolas, monospace; font-size: .9em; text-align: center; margin: 10px 0; }
+.wba-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.wba-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .42em .6em; font-size: .8em; }
+.wba-read span { display: block; color: #66748a; }
+.wba-read b { font-family: Consolas, monospace; font-size: 1.08em; }
+.wba-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; background: #e8f5f2; color: #0f766e; margin-bottom: 10px; }
+.wba-note.warn { background: #fff4e5; color: #b45309; }
+.wba-note.bad { background: #fdecef; color: #be123c; }
+.wba-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wba-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-ba');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var icin = document.getElementById('wba-icin');
+  var rcin = document.getElementById('wba-rcin');
+  var vccin = document.getElementById('wba-vccin');
+  var lic = document.getElementById('wba-ic');
+  var lrc = document.getElementById('wba-rc');
+  var lvcc = document.getElementById('wba-vcc');
+  var formula = document.getElementById('wba-formula');
+  var lgm = document.getElementById('wba-gm');
+  var lav = document.getElementById('wba-av');
+  var ldb = document.getElementById('wba-db');
+  var lvceq = document.getElementById('wba-vceq');
+  var note = document.getElementById('wba-note');
+  var svcc = document.getElementById('wba-svcc');
+  var src = document.getElementById('wba-src');
+  var curve = document.getElementById('wba-curve');
+  var dot = document.getElementById('wba-dot');
+  var ymax = document.getElementById('wba-ymax');
+  var reset = document.getElementById('wba-reset');
+  var VT = 0.026;
+  function num(el, def) { var v = parseFloat(el.value); return isFinite(v) ? v : def; }
+  function state() {
+    var Ic = num(icin, 1), Rc = num(rcin, 6), Vcc = num(vccin, 12);
+    if (!(Ic > 0)) Ic = 0.1;
+    if (!(Rc > 0)) Rc = 0.5;
+    var gm = Ic / VT;                       // mA / V = mS
+    var av = -(gm * Rc);                    // mS × kΩ = V/V
+    var vceRaw = Vcc - Ic * Rc;
+    var vceq = Math.max(vceRaw, 0.2);
+    var pd = vceq * Ic;                     // V × mA = mW
+    return { Ic: Ic, Rc: Rc, Vcc: Vcc, gm: gm, av: av, vceRaw: vceRaw, vceq: vceq, pd: pd };
+  }
+  function fmtAv(a) {
+    var m = Math.abs(a);
+    if (m >= 10) return m.toFixed(0);
+    if (m >= 1) return m.toFixed(1);
+    if (m >= 0.01) return m.toFixed(2);
+    if (m > 0) return m.toExponential(1);
+    return '0';
+  }
+  function update() {
+    var s = state();
+    lic.textContent = s.Ic.toFixed(1);
+    lrc.textContent = s.Rc.toFixed(1);
+    lvcc.textContent = String(s.Vcc);
+    svcc.textContent = String(s.Vcc);
+    src.textContent = s.Rc.toFixed(1);
+    lgm.textContent = s.gm.toFixed(1) + ' mS';
+    lav.textContent = '−' + fmtAv(s.av);
+    ldb.textContent = (20 * Math.log10(Math.max(Math.abs(s.av), 0.001))).toFixed(1) + ' dB';
+    lvceq.textContent = s.vceq.toFixed(1) + ' V';
+    formula.textContent = 'gm = ' + s.Ic.toFixed(1) + ' mA ÷ 26 mV = ' + s.gm.toFixed(1) +
+      ' mS；Av = −gm × Rc = −' + s.gm.toFixed(1) + ' × ' + s.Rc.toFixed(1) + ' = −' + fmtAv(s.av);
+    note.className = 'wba-note';
+    if (s.vceRaw < 0.2) {
+      note.className = 'wba-note bad';
+      note.textContent = '物理上不可能：Ic × Rc 已超过 Vcc，管子会深度饱和，电流根本到不了设定值。调大 Vcc 或调小 Ic / Rc。';
+    } else if (s.vceRaw < 1) {
+      note.className = 'wba-note bad';
+      note.textContent = 'Vceq 只剩 ' + s.vceq.toFixed(2) + ' V，Q 点贴进饱和区：输出会削底。切下方「负载线与削波」看波形。';
+    } else if (s.vceq > 0.9 * s.Vcc) {
+      note.className = 'wba-note warn';
+      note.textContent = 'Vceq = ' + s.vceq.toFixed(1) + ' V 太靠近 Vcc，Q 点贴近截止：动态范围浪费，大信号会先削顶。';
+    } else if (s.pd > 150) {
+      note.className = 'wba-note warn';
+      note.textContent = '静态功耗 Pd = ' + s.pd.toFixed(0) + ' mW：TO-92 无散热时壳温会明显升高（625 mW 是 25 °C 理想散热下的数字，实际要按热阻降额），管子会烫手。';
+    } else {
+      note.textContent = 'Q 点在放大区：Vceq = ' + s.vceq.toFixed(1) + ' V，距饱和 ' + (s.vceq - 0.2).toFixed(1) +
+        ' V、距截止 ' + (s.Vcc - s.vceq).toFixed(1) + ' V，两边都有余量。';
+    }
+    updateCurve(s);
+  }
+  function updateCurve(s) {
+    // |Av| = (Ic / 26 mV) × Rc，Ic 从 0.1 到 10 mA 线性变化
+    var x0 = 46, y0 = 116, w = 264, h = 102;
+    var avAt = function (ic) { return (ic / 26) * s.Rc; };
+    var top = avAt(10);
+    if (!(top > 0)) top = 1;
+    var yTop = y0 - (avAt(10) / top) * h;
+    curve.setAttribute('d', 'M' + x0 + ' ' + y0.toFixed(1) + 'L' + (x0 + w) + ' ' + yTop.toFixed(1));
+    var dx = x0 + ((s.Ic - 0.1) / 9.9) * w;
+    var dy = y0 - (avAt(s.Ic) / top) * h;
+    if (!isFinite(dx)) dx = x0;
+    if (!isFinite(dy)) dy = y0;
+    dot.setAttribute('cx', dx.toFixed(1));
+    dot.setAttribute('cy', dy.toFixed(1));
+    ymax.textContent = '|Av| = ' + (top >= 10 ? top.toFixed(0) : top.toFixed(1));
+  }
+  reset.addEventListener('click', function () {
+    icin.value = 1; rcin.value = 6; vccin.value = 12;
+    update();
+  });
+  icin.addEventListener('input', update);
+  rcin.addEventListener('input', update);
+  vccin.addEventListener('input', update);
+  update();
+})();
+</script>

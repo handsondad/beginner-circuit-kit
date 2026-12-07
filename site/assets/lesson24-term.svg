@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="RS-485 差分总线终端电阻与共模噪声抵消图解">
+  <defs>
+    <linearGradient id="glesson24tm" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr24t" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr24r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#glesson24tm)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">差分总线：两头各一个 120 Ω，中间一个都不许接</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">上面是总线拓扑与终端接法，下面是共模噪声如何在相减中被抵消</text>
+
+  <!-- 上：总线拓扑 -->
+  <rect x="40" y="92" width="720" height="140" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="118" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">RS-485 总线拓扑（A / B 双绞线）</text>
+  <!-- A 线 -->
+  <line x1="90" y1="160" x2="710" y2="160" stroke="#0f766e" stroke-width="3"/>
+  <text x="64" y="165" fill="#0f766e" font-size="13" font-weight="600">A</text>
+  <!-- B 线 -->
+  <line x1="90" y1="200" x2="710" y2="200" stroke="#7c3aed" stroke-width="3"/>
+  <text x="64" y="205" fill="#7c3aed" font-size="13" font-weight="600">B</text>
+  <!-- 终端电阻 -->
+  <rect x="78" y="152" width="26" height="56" rx="4" fill="#fdecef" stroke="#be123c" stroke-width="2"/>
+  <text x="91" y="184" text-anchor="middle" font-size="10" fill="#be123c" font-weight="600">120</text>
+  <text x="76" y="232" fill="#be123c" font-size="11" font-weight="600">左端终端</text>
+  <rect x="696" y="152" width="26" height="56" rx="4" fill="#fdecef" stroke="#be123c" stroke-width="2"/>
+  <text x="709" y="184" text-anchor="middle" font-size="10" fill="#be123c" font-weight="600">120</text>
+  <text x="672" y="232" fill="#be123c" font-size="11" font-weight="600">右端终端</text>
+  <!-- 节点 -->
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11">
+    <rect x="230" y="146" width="58" height="68" rx="6" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+    <text x="259" y="176" text-anchor="middle" fill="#0f766e" font-weight="600">节点1</text>
+    <text x="259" y="194" text-anchor="middle" fill="#64748b">MCU</text>
+    <rect x="400" y="146" width="58" height="68" rx="6" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+    <text x="429" y="176" text-anchor="middle" fill="#0f766e" font-weight="600">节点2</text>
+    <text x="429" y="194" text-anchor="middle" fill="#64748b">传感器</text>
+    <rect x="570" y="146" width="58" height="68" rx="6" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+    <text x="599" y="176" text-anchor="middle" fill="#0f766e" font-weight="600">节点3</text>
+    <text x="599" y="194" text-anchor="middle" fill="#64748b">HMI</text>
+  </g>
+  <text x="330" y="136" fill="#b45309" font-size="11">中间节点：只挂不接终端</text>
+  <text x="560" y="136" fill="#64748b" font-size="11">两端之间最多 1200 m</text>
+
+  <!-- 下左：噪声注入 -->
+  <rect x="40" y="244" width="340" height="94" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="58" y="268" fill="#7c3aed" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">共模噪声：两根线一起挨打</text>
+  <line x1="60" y1="300" x2="360" y2="300" stroke="#0f766e" stroke-width="3"/>
+  <line x1="60" y1="322" x2="360" y2="322" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M150 274 L160 296" stroke="#be123c" stroke-width="2.5" marker-end="url(#arr24r)"/>
+  <path d="M150 274 L160 318" stroke="#be123c" stroke-width="2.5" marker-end="url(#arr24r)"/>
+  <text x="140" y="272" fill="#be123c" font-size="11" font-weight="600">Vn（马达/继电器）</text>
+  <text x="230" y="296" fill="#0f766e" font-size="11">A + Vn</text>
+  <text x="230" y="332" fill="#7c3aed" font-size="11">B + Vn</text>
+
+  <!-- 下右：相减抵消 -->
+  <rect x="420" y="244" width="340" height="94" rx="10" fill="#fff" stroke="#e1e7ee" stroke-width="2"/>
+  <text x="438" y="268" fill="#475569" font-size="14" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">接收端相减：Vn − Vn = 0</text>
+  <text x="438" y="296" fill="#0f766e" font-size="12" font-family="Consolas, monospace">(A + Vn) − (B + Vn) = A − B</text>
+  <text x="438" y="318" fill="#b45309" font-size="12" font-family="Consolas, monospace">Vdiff 保持不变 → 判决正确</text>
+  <text x="438" y="334" fill="#64748b" font-size="11">前提是 Vn 没大到把接收器推翻</text>
+
+  <text x="36" y="366" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：终端电阻吃掉反射，差分相减吃掉噪声——两件事缺一不可</text>
+</svg>

@@ -1,0 +1,165 @@
+<!-- 交互组件：MOSFET 开关损耗 vs 导通损耗 · 第 10 课 -->
+<div class="wgt wgt-ml" id="wg-mosfetloss">
+  <div class="wgt-head"><span>交互实验：开关损耗 vs 导通损耗</span><span class="wgt-badge">拖频率、栅压、电流，看两种损耗此消彼长</span></div>
+  <div class="wgt-body">
+    <div class="wg-ml-grid">
+      <div class="wg-ml-ctrl">
+        <label>开关频率 f = <b id="xmosfetloss-f">10.0</b> kHz<input type="range" id="xmosfetloss-fin" min="0" max="100" step="1" value="50"></label>
+        <label>栅极电压 Vgs = <b id="xmosfetloss-v">3.3</b> V<input type="range" id="xmosfetloss-vin" min="3" max="10" step="0.1" value="3.3"></label>
+        <label>负载电流 Id = <b id="xmosfetloss-i">2.0</b> A<input type="range" id="xmosfetloss-iin" min="0.1" max="5" step="0.1" value="2"></label>
+        <div class="wg-ml-read">
+          <div><span>导通电阻 Rds(on)</span><b id="xmosfetloss-rds">27.0 mΩ</b></div>
+          <div><span>开关时间 tr+tf</span><b id="xmosfetloss-ts">109.1 ns</b></div>
+          <div><span>导通损耗 P_cond</span><b id="xmosfetloss-pc">54.0 mW</b></div>
+          <div><span>开关损耗 P_sw</span><b id="xmosfetloss-ps">13.1 mW</b></div>
+          <div><span>总损耗 P_total</span><b id="xmosfetloss-pt">67.1 mW</b></div>
+          <div><span>温升 ΔT / 结温 Tj</span><b id="xmosfetloss-dt">4.0 °C</b></div>
+          <div><span>主导损耗</span><b id="xmosfetloss-st">导通损耗主导</b></div>
+          <div><span>开关占比</span><b id="xmosfetloss-share">20%</b></div>
+        </div>
+        <div id="xmosfetloss-note" class="wg-ml-note">导通损耗 54.0 mW 大于开关损耗 13.1 mW：电流大、频率低时先抠 Rds(on)。</div>
+        <button type="button" id="xmosfetloss-reset">重置</button>
+      </div>
+      <div class="wg-ml-vis">
+        <svg viewBox="0 0 340 176" width="100%" role="img" aria-label="MOSFET 损耗构成与温升">
+          <rect width="340" height="176" fill="#fbfdfe"/>
+          <text x="10" y="18" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">损耗构成（Vds = 12 V，占空比 D = 0.5）</text>
+          <rect x="40" y="30" width="260" height="22" rx="4" fill="#e9eef2"/>
+          <rect id="xmosfetloss-barc" x="40" y="30" width="208" height="22" rx="4" fill="#0f766e"/>
+          <rect id="xmosfetloss-bars" x="248" y="30" width="52" height="22" rx="4" fill="#b45309"/>
+          <text x="40" y="66" fill="#0f766e" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">■ 导通损耗</text>
+          <text id="xmosfetloss-labc" x="112" y="66" fill="#0f766e" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">54.0 mW</text>
+          <text x="180" y="66" fill="#b45309" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">■ 开关损耗</text>
+          <text id="xmosfetloss-labs" x="256" y="66" fill="#b45309" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">13.1 mW</text>
+          <path d="M40 84H300" stroke="#e1e7ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="10" y="106" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">温升 ΔT（RthJA = 60 °C/W）</text>
+          <rect x="40" y="114" width="260" height="16" rx="4" fill="#e9eef2"/>
+          <rect id="xmosfetloss-temp" x="40" y="114" width="17" height="16" rx="4" fill="#0f766e"/>
+          <path d="M213.3 110V134" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="213.3" y="148" text-anchor="middle" fill="#be123c" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif">告警 40 °C</text>
+          <text x="40" y="148" fill="#66748a" font-size="10">0</text>
+          <text x="300" y="148" text-anchor="end" fill="#66748a" font-size="10">60 °C</text>
+          <text id="xmosfetloss-tmplab" x="170" y="170" text-anchor="middle" fill="#164e63" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">ΔT = 4.0 °C，结温约 29.0 °C</text>
+        </svg>
+        <p class="wgt-hint">Rds(on) 按 Vgs = 3 V / 30 mΩ、4.5 V / 15 mΩ、10 V / 10 mΩ 分段插值；tr、tf 取 20 ns / 40 ns 并随栅压按 6 V/Vgs 缩放；P_cond = Id²·Rds·D，P_sw = ½·Vds·Id·(tr+tf)·f。所有读数实时计算，拖到两端不会出现 NaN。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wg-ml-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wg-ml-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-ml-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wg-ml-ctrl b{color:#0f766e}
+.wg-ml-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-ml-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wg-ml-read span{display:block;color:#66748a}
+.wg-ml-read b{font-family:Consolas,monospace;font-size:1.02em;color:#b45309}
+.wg-ml-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-ml-note.warn{background:#fff4e5;color:#b45309}
+.wg-ml-note.bad{background:#fdecef;color:#be123c}
+.wg-ml-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wg-ml-vis .wgt-hint{margin-top:8px}
+@media(max-width:620px){.wg-ml-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-mosfetloss');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var VDS = 12, DUTY = 0.5, RTH = 60, TAMBIENT = 25;
+  var TR0 = 20e-9, TF0 = 40e-9, VREF = 6;
+  var RDS_PTS = [[3, 0.030], [4.5, 0.015], [10, 0.010]];
+  var $ = function (id) { return document.getElementById(id); };
+  var fin = $('xmosfetloss-fin'), vin = $('xmosfetloss-vin'), iin = $('xmosfetloss-iin');
+  var lf = $('xmosfetloss-f'), lv = $('xmosfetloss-v'), li = $('xmosfetloss-i');
+  var lrds = $('xmosfetloss-rds'), lts = $('xmosfetloss-ts'), lpc = $('xmosfetloss-pc'), lps = $('xmosfetloss-ps');
+  var lpt = $('xmosfetloss-pt'), ldt = $('xmosfetloss-dt'), lst = $('xmosfetloss-st'), lsh = $('xmosfetloss-share');
+  var note = $('xmosfetloss-note'), reset = $('xmosfetloss-reset');
+  var barc = $('xmosfetloss-barc'), bars = $('xmosfetloss-bars'), temp = $('xmosfetloss-temp');
+  var labc = $('xmosfetloss-labc'), labs = $('xmosfetloss-labs'), tmplab = $('xmosfetloss-tmplab');
+  function num(v, d) { return isFinite(v) ? v : d; }
+  function rdsOf(vgs) {
+    vgs = num(vgs, 3);
+    if (vgs <= RDS_PTS[0][0]) return RDS_PTS[0][1];
+    for (var k = 1; k < RDS_PTS.length; k++) {
+      if (vgs <= RDS_PTS[k][0]) {
+        var a = RDS_PTS[k - 1], b = RDS_PTS[k];
+        var t = (vgs - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * t;
+      }
+    }
+    return RDS_PTS[RDS_PTS.length - 1][1];
+  }
+  function fmtP(p) {
+    if (!isFinite(p) || p <= 0) return '0.0 µW';
+    var mw = p * 1000;
+    if (mw >= 1) return mw.toFixed(1) + ' mW';
+    return (p * 1e6).toFixed(1) + ' µW';
+  }
+  function calc() {
+    var fHz = Math.pow(10, 3 + num(+fin.value, 50) / 100 * 2);
+    var vgs = num(+vin.value, 3.3);
+    var id = num(+iin.value, 2);
+    if (!isFinite(fHz) || fHz <= 0) fHz = 1000;
+    var rds = rdsOf(vgs);
+    var scale = VREF / Math.max(vgs, 0.1);
+    var tr = Math.min(60e-9, Math.max(10e-9, TR0 * scale));
+    var tf = Math.min(120e-9, Math.max(20e-9, TF0 * scale));
+    var ts = tr + tf;
+    var pcond = id * id * rds * DUTY;
+    var psw = 0.5 * VDS * id * ts * fHz;
+    var ptot = pcond + psw;
+    var dt = ptot * RTH;
+    if (!isFinite(dt)) dt = 0;
+    var share = ptot > 0 ? psw / ptot : 0;
+    return { fHz: fHz, vgs: vgs, id: id, rds: rds, ts: ts, pcond: pcond, psw: psw, ptot: ptot, dt: dt, share: share };
+  }
+  function upd() {
+    var s = calc();
+    var fTxt = s.fHz >= 1000 ? (s.fHz / 1000).toFixed(1) : (s.fHz / 1000).toFixed(2);
+    lf.textContent = fTxt;
+    lv.textContent = s.vgs.toFixed(1);
+    li.textContent = s.id.toFixed(1);
+    lrds.textContent = (s.rds * 1000).toFixed(1) + ' mΩ';
+    lts.textContent = (s.ts * 1e9).toFixed(1) + ' ns';
+    lpc.textContent = fmtP(s.pcond);
+    lps.textContent = fmtP(s.psw);
+    lpt.textContent = fmtP(s.ptot);
+    ldt.textContent = s.dt.toFixed(1) + ' °C';
+    var dom = s.psw > s.pcond;
+    lst.textContent = dom ? '开关损耗主导' : '导通损耗主导';
+    lsh.textContent = Math.round(s.share * 100) + '%';
+    tmplab.textContent = 'ΔT = ' + s.dt.toFixed(1) + ' °C，结温约 ' + (TAMBIENT + s.dt).toFixed(1) + ' °C';
+    var cls = s.dt > 40 ? 'bad' : (s.dt > 20 ? 'warn' : '');
+    var msg;
+    if (s.dt > 40) {
+      msg = '总损耗 ' + fmtP(s.ptot) + ' 让温升冲到 ' + s.dt.toFixed(1) + ' °C（结温约 ' + (TAMBIENT + s.dt).toFixed(1) + ' °C）：先降频、降电流，或换更低 Rds(on) 的封装。';
+    } else if (dom) {
+      var times = s.pcond > 0 ? (s.psw / s.pcond).toFixed(1) : '—';
+      msg = '开关损耗 ' + fmtP(s.psw) + ' 是导通损耗 ' + fmtP(s.pcond) + ' 的 ' + times + ' 倍：这一档降频率或加快开关（提高 Vgs、减小 Rg）才有效，抠 Rds(on) 收益很小。';
+    } else {
+      msg = '导通损耗 ' + fmtP(s.pcond) + ' 大于开关损耗 ' + fmtP(s.psw) + '：电流大、频率低时先抠 Rds(on)。';
+    }
+    note.className = 'wg-ml-note' + (cls ? ' ' + cls : '');
+    note.textContent = msg;
+    var total = s.ptot > 0 ? s.ptot : 1;
+    var wc = Math.max(0, Math.min(260, 260 * s.pcond / total));
+    barc.setAttribute('width', wc.toFixed(1));
+    bars.setAttribute('x', (40 + wc).toFixed(1));
+    bars.setAttribute('width', (260 - wc).toFixed(1));
+    labc.textContent = fmtP(s.pcond);
+    labs.textContent = fmtP(s.psw);
+    var tw = Math.max(2, Math.min(260, 260 * Math.min(s.dt, 60) / 60));
+    temp.setAttribute('width', tw.toFixed(1));
+    temp.setAttribute('fill', s.dt > 40 ? '#be123c' : (s.dt > 20 ? '#b45309' : '#0f766e'));
+  }
+  fin.addEventListener('input', upd);
+  vin.addEventListener('input', upd);
+  iin.addEventListener('input', upd);
+  reset.addEventListener('click', function () {
+    fin.value = '50'; vin.value = '3.3'; iin.value = '2'; upd();
+  });
+  upd();
+})();
+</script>

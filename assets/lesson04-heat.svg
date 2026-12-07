@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="电流平方发热柱状对比与电阻功率降额曲线">
+  <defs>
+    <linearGradient id="g04heat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+    <marker id="ar04teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5 0 9z" fill="#0e7490"/></marker>
+    <marker id="ar04red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5 0 9z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#g04heat)"/>
+  <text x="24" y="42" fill="#164e63" font-size="23" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">电流 ×2，发热 ×4：P = I²R 与额定功率降额曲线</text>
+  <text x="24" y="66" fill="#52667a" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">左：同一根 1 Ω 导线的发热柱状对比 · 右：贴片电阻可用功率随环境温度线性折减</text>
+
+  <!-- 左面板：P = I²R 柱状对比 -->
+  <g>
+    <rect x="24" y="84" width="360" height="200" rx="12" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+    <text x="40" y="100" fill="#0e7490" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">P = I²R（R 固定 = 1 Ω）</text>
+    <!-- 回路：长线为 +，约定电流顺时针从正极出发 -->
+    <g stroke="#173b4b" stroke-width="2.5" fill="none">
+      <path d="M70 118v6M70 132v12M70 144h260M330 144V118M245 118h85M70 118h115"/>
+    </g>
+    <path d="M56 124h28" stroke="#173b4b" stroke-width="3"/>
+    <path d="M63 132h14" stroke="#173b4b" stroke-width="6"/>
+    <text x="54" y="120" text-anchor="end" fill="#0e7490" font-size="12">+</text>
+    <text x="54" y="142" text-anchor="end" fill="#64748b" font-size="12">−</text>
+    <rect x="185" y="111" width="60" height="14" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
+    <text x="215" y="106" text-anchor="middle" fill="#b45309" font-size="11">R = 1 Ω</text>
+    <path d="M100 118h32" stroke="#0e7490" stroke-width="2.5" fill="none" marker-end="url(#ar04teal)"/>
+    <text x="116" y="113" fill="#0e7490" font-size="12" font-weight="700">I</text>
+    <!-- 柱：基线 y=262，比例 6.5 px/W（1 W、4 W、16 W） -->
+    <path d="M44 262H356" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="62" y="255.5" width="56" height="6.5" rx="2" fill="#93c5fd"/>
+    <rect x="152" y="236" width="56" height="26" rx="2" fill="#fbbf24"/>
+    <rect x="242" y="158" width="56" height="104" rx="2" fill="#ef4444"/>
+    <text x="90" y="249" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">1 W</text>
+    <text x="180" y="230" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">4 W</text>
+    <text x="270" y="176" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">16 W</text>
+    <text x="90" y="278" text-anchor="middle" fill="#52667a" font-size="12">I = 1 A</text>
+    <text x="180" y="278" text-anchor="middle" fill="#52667a" font-size="12">I = 2 A</text>
+    <text x="270" y="278" text-anchor="middle" fill="#52667a" font-size="12">I = 4 A</text>
+  </g>
+
+  <!-- 右面板：降额曲线 -->
+  <g>
+    <rect x="416" y="84" width="360" height="200" rx="12" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+    <text x="432" y="102" fill="#7c3aed" font-size="13" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">降额曲线：70 °C 以下 100%，150 °C 归零</text>
+    <path d="M450 112V250H756" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M450 118H560L756 250" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M450 176H634" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M634 176V250" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <circle cx="634" cy="176" r="5.5" fill="#be123c"/>
+    <text x="446" y="122" text-anchor="end" fill="#64748b" font-size="11">100%</text>
+    <text x="446" y="254" text-anchor="end" fill="#64748b" font-size="11">0%</text>
+    <text x="456" y="134" fill="#7c3aed" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">≤70 °C 全额可用</text>
+    <text x="754" y="168" text-anchor="end" fill="#be123c" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">100 °C → 只剩 78 mW</text>
+    <text x="450" y="266" text-anchor="middle" fill="#64748b" font-size="11">25 °C</text>
+    <text x="560" y="266" text-anchor="middle" fill="#64748b" font-size="11">70 °C</text>
+    <text x="756" y="266" text-anchor="end" fill="#64748b" font-size="11">150 °C</text>
+    <text x="756" y="280" text-anchor="end" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">环境温度 →</text>
+    <text x="456" y="160" fill="#52667a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">0805 额定 125 mW</text>
+  </g>
+
+  <!-- 底部：第 1 课伏笔回收 -->
+  <g>
+    <rect x="24" y="296" width="752" height="48" rx="10" fill="#fff4e5" stroke="#f59e0b" stroke-width="2"/>
+    <text x="42" y="317" fill="#92400e" font-size="14" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">第 1 课伏笔回收：0.1 Ω 短路线流过 50 A，每秒产生多少热？</text>
+    <text x="42" y="337" fill="#b45309" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">P = I²R = 50² × 0.1 Ω = 250 W，即每秒 250 J —— 电流 ×10，发热 ×100</text>
+    <path d="M640 326h110" stroke="#be123c" stroke-width="4" stroke-linecap="round" marker-end="url(#ar04red)"/>
+    <circle cx="640" cy="326" r="5" fill="#be123c"/>
+    <text x="700" y="316" text-anchor="middle" fill="#be123c" font-size="13" font-weight="700">50 A</text>
+  </g>
+</svg>

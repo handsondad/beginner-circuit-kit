@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 30 课：信号完整性与传输线入门 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段七 · 专家轨 · 第 30 / 31 课</span>
+  <span class="quick-jump"><a href="29-EMC%E5%85%B1%E6%A8%A1%E6%89%BC%E6%B5%81%E4%B8%8E%E5%B8%83%E5%B1%80%E9%9B%B7%E5%8C%BA.html">‹ 上一课</a><a href="31-%E7%BB%BC%E5%90%88%E8%AE%BE%E8%AE%A1%E4%BC%A0%E6%84%9F%E5%99%A8%E5%88%B0MCU%E6%8E%A5%E5%8F%A3.html">下一课 ›</a></span>
+</nav>
+<h1>第 30 课：信号完整性与传输线入门</h1>
+<blockquote><p><strong>阶段七 · 专家轨</strong> ｜ 难度：★★★★★ ｜ 预计用时：50–60 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson30-hero.svg" alt="信号完整性与传输线入门"></p>
+<blockquote><p>学完这课，你能把「理解特征阻抗 Z0 直觉」变成可动手验证的能力。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 会用边沿线长判据判断什么时候必须当传输线</li><li>✅ 会算反射系数 Γ、首达台阶与过冲百分比</li><li>✅ 看懂反弹图，解释台阶为什么会来回弹</li><li>✅ 会选串阻 / 并阻 / 戴维南三种端接并说清各自代价</li><li>✅ 在两台实验台里复现反射与端接的全部关键读数</li></ol>
+<p>先看 hero 图：标题「<strong>线还是那根线，快了就变传输线</strong>」，副标题「<strong>左边是「要不要端接」的判据，右边是台阶怎么弹、端接怎么收</strong>」。左框「<strong>什么时候当传输线</strong>」给出判据「<strong>线延时 t_pd &gt; 边沿 tr / 6 → 必须端接</strong>」，下面三行是真实数字：「<strong>FR4 传播 ≈ 15 cm/ns</strong>」「<strong>tr = 1 ns → 线长 &gt; 2.5 cm</strong>」「<strong>tr = 100 ps → 线长 &gt; 2.5 mm</strong>」，框底两行点明适用范围「<strong>短线 + 慢边沿 = 可忽略；</strong>」「<strong>时钟、高速差分 = 当线设计</strong>」。中框「<strong>台阶反弹图</strong>」画了坐标系与一条先冲高、再逐级回落的橙色台阶线，两条虚线分别标「<strong>首达 1.60</strong>」「<strong>稳态 1.00</strong>」，框底「<strong>ΓL=+0.60 → +60.0%</strong>」。右框「<strong>端接三兄弟</strong>」是三张卡片：「<strong>① 不端接</strong>」标「<strong>首达 2.00 · +100.0%</strong>」，「<strong>② 源端串阻 Rs = Z0</strong>」标「<strong>首达 1.00 · +0.0%</strong>」，「<strong>③ 远端并阻 Rt = Z0</strong>」标「<strong>首达 1.00 · +0.0%</strong>」。图底公式一行：「<strong>Γ = (ZL−Z0)/(ZL+Z0)，残余反射 = ΓL·Γs——两端都闭嘴，台阶才听话</strong>」。</p>
+<hr>
+<h2>30.1 判据与反射：台阶从哪来</h2>
+<p>第 29 课修好了回流，这课管「快」：<strong>边沿越快、线越长，导线就越不再是导线</strong>。经验判据只有一行——<strong>线延时 t_pd 大于边沿时间 tr 的 1/6，就必须按传输线设计</strong>。</p>
+<p><strong>算例（判据）</strong>：FR4 板上信号传播速度约 15 cm/ns。边沿 tr = 1 ns 时，t_pd = 线长/15 &gt; 1/6 ns → <strong>线长超过 2.5 cm 就要端接</strong>；换 100 ps 的快边沿，门槛掉到 <strong>2.5 mm</strong>——现代 MCU 的 SPI、USB 差分对，整根线都在门槛之上。反过来，50 kHz 的慢 PWM 走 20 cm 也无所谓：tr 以微秒计，t_pd 远小于 tr/6，<strong>短线 + 慢边沿可以忽略</strong>。</p>
+<p>线不够长时你推我挡没事，线够长后问题来了：<strong>阻抗突变处会把台阶的一部分弹回去</strong>，这就是<strong>反射</strong>。弹多少，由<strong>反射系数</strong>说了算：</p>
+<div class="formula">Gamma = <span class="frac"><span>Z<sub>L</sub> - Z<sub>0</sub></span><span>Z<sub>L</sub> + Z<sub>0</sub></span></span></div>
+<ul><li>Γ = 0：负载与线同阻，<strong>一口吃掉，不弹</strong>；</li><li>Γ = +1：负载开路（ZL → ∞），<strong>原样弹回、同相</strong>，电压翻倍；</li><li>Γ = −1：负载短路（ZL = 0），<strong>原样弹回、反相</strong>，电压归零。</li></ul>
+<p>弹回去的波回到源端，源端也不是理想的：<strong>源端反射系数 Γs = (Rs−Z0)/(Rs+Z0)</strong>。两端各弹一次的乘积 <strong>ΓL·Γs 就是残余反射</strong>，它决定台阶要弹几个来回才停。首达负载的电压则是 <strong>Vin·Z0/(Rs+Z0)·(1+ΓL)</strong>，稳态由直流分压 <strong>ZL/(Rs+ZL)</strong> 决定，两者之差就是过冲。</p>
+<p><strong>算例（默认工况）</strong>：Z0 = 50 Ω、ZL = 200 Ω、Rs = 0 Ω、Vin = 1 V。ΓL = (200−50)/(200+50) = <strong>+0.60</strong>；首达 = 1×50/(0+50)×(1+0.60) = <strong>1.60 ×Vin</strong>；稳态 = 200/(0+200) = <strong>1.00 ×Vin</strong>；过冲 = (1.60−1.00)/1.00 = <strong>+60.0%</strong>；Γs = (0−50)/(0+50) = <strong>−1.00</strong>，残余 = −0.60——<strong>每往返一圈台阶就缩到原来的 60%，朝 1.00 一路跌下去</strong>，示波器上就是衰减振铃。</p>
+<p>下面这台传输线反射实验台，三根滑块是 Z0（20–150 Ω）、ZL（0–500 Ω）和 Rs（0–150 Ω），实时输出 ΓL、Γs、首达、稳态、过冲与判定，并画出负载处的反弹台阶：</p>
+<!-- 交互组件：传输线上的反射与台阶反弹 -->
+<div class="wgt wgt-tl-reflect" id="wg-tlreflect">
+  <div class="wgt-head"><span>交互实验：传输线反射台阶</span><span class="wgt-badge">Γ = (ZL−Z0)/(ZL+Z0) · 反弹图</span></div>
+  <div class="wgt-body">
+    <div class="wgtr-grid">
+      <div class="wgtr-ctrl">
+        <label>特征阻抗 Z0 = <b id="xtlreflect-z0">50</b> Ω<input type="range" id="xtlreflect-z0in" min="20" max="150" step="1" value="50"></label>
+        <label>负载阻抗 ZL = <b id="xtlreflect-zl">200</b> Ω<input type="range" id="xtlreflect-zlin" min="0" max="500" step="5" value="200"></label>
+        <label>源端阻抗 Rs = <b id="xtlreflect-rs">0</b> Ω<input type="range" id="xtlreflect-rsin" min="0" max="150" step="1" value="0"></label>
+        <div class="wgtr-read">
+          <div><span>Γ 负载</span><b id="xtlreflect-gl">—</b></div>
+          <div><span>Γ 源端</span><b id="xtlreflect-gs">—</b></div>
+          <div><span>首达负载</span><b id="xtlreflect-vl">—</b></div>
+          <div><span>稳态负载</span><b id="xtlreflect-vss">—</b></div>
+          <div><span>过冲</span><b id="xtlreflect-os">—</b></div>
+          <div><span>判定</span><b id="xtlreflect-st">—</b></div>
+        </div>
+        <div id="xtlreflect-note" class="wgtr-note">拖动滑块，看台阶怎么弹。</div>
+        <button type="button" id="xtlreflect-reset">重置</button>
+      </div>
+      <div class="wgtr-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="负载处电压台阶的反弹波形">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="18" x2="40" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="180" x2="320" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line id="xtlreflect-lbvss" x1="40" y1="90" x2="320" y2="90" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text id="xtlreflect-lbvssT" x="250" y="86" fill="#0f766e" font-size="10">稳态</text>
+          <line id="xtlreflect-lbvl" x1="40" y1="60" x2="320" y2="60" stroke="#be123c" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text id="xtlreflect-lbvlT" x="250" y="56" fill="#be123c" font-size="10">首达</text>
+          <path id="xtlreflect-stair" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <circle id="xtlreflect-dot" cx="0" cy="0" r="4.5" fill="#b45309"/>
+          <text x="46" y="30" fill="#475569" font-size="11">负载电压 V / Vin（t 单位 T = 线延时）</text>
+          <text x="44" y="196" fill="#64748b" font-size="10">t=0 出发 · T 到负载 · 每往返一次 ×ΓL·Γs</text>
+          <text x="284" y="196" fill="#64748b" font-size="10">5T</text>
+          <text x="150" y="196" fill="#64748b" font-size="10">3T</text>
+          <text x="80" y="196" fill="#64748b" font-size="10">T</text>
+        </svg>
+        <p class="wgtr-hint">首达 = Vin·Z0/(Rs+Z0)·(1+ΓL)；回波每往返一次乘 ΓL·Γs，台阶逐次逼近稳态 ZL/(Rs+ZL)。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgtr-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgtr-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgtr-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgtr-ctrl b{color:#173b4b}
+.wgtr-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgtr-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgtr-read span{display:block;color:#66748a}
+.wgtr-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgtr-note.warn{background:#fff4e5;color:#b45309}
+.wgtr-note.bad{background:#fdecef;color:#be123c}
+.wgtr-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgtr-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgtr-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-tlreflect");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var z0in=document.getElementById("xtlreflect-z0in"),
+      zlin=document.getElementById("xtlreflect-zlin"),
+      rsin=document.getElementById("xtlreflect-rsin");
+  var lz0=document.getElementById("xtlreflect-z0"),
+      lzl=document.getElementById("xtlreflect-zl"),
+      lrs=document.getElementById("xtlreflect-rs");
+  var eg=document.getElementById("xtlreflect-gl"),
+      es=document.getElementById("xtlreflect-gs"),
+      ev=document.getElementById("xtlreflect-vl"),
+      evs=document.getElementById("xtlreflect-vss"),
+      eo=document.getElementById("xtlreflect-os"),
+      st=document.getElementById("xtlreflect-st"),
+      note=document.getElementById("xtlreflect-note"),
+      stair=document.getElementById("xtlreflect-stair"),
+      dot=document.getElementById("xtlreflect-dot"),
+      lbvl=document.getElementById("xtlreflect-lbvl"),
+      lbvlT=document.getElementById("xtlreflect-lbvlT"),
+      lbvss=document.getElementById("xtlreflect-lbvss"),
+      lbvssT=document.getElementById("xtlreflect-lbvssT");
+  var reset=document.getElementById("xtlreflect-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function sgn(v,d){ return (v>=0?"+":"-")+Math.abs(v).toFixed(d); }
+  function y(v){ // Vin=1 → y 坐标，范围 0..2.2
+    var yy=180-(v/2.2)*162;
+    if(yy<18)yy=18; if(yy>180)yy=180;
+    return yy;
+  }
+  function draw(v1,v2,v3,vss){
+    var x0=80,x1=150,x2=220,x3=300;
+    var d="M40 "+y(0).toFixed(1)+" L"+x0+" "+y(0).toFixed(1)
+        +" L"+x0+" "+y(v1).toFixed(1)
+        +" L"+x1+" "+y(v1).toFixed(1)
+        +" L"+x1+" "+y(v2).toFixed(1)
+        +" L"+x2+" "+y(v2).toFixed(1)
+        +" L"+x2+" "+y(v3).toFixed(1)
+        +" L"+x3+" "+y(v3).toFixed(1);
+    stair.setAttribute("d",d);
+    dot.setAttribute("cx",String(x0));
+    dot.setAttribute("cy",y(v1).toFixed(1));
+    lbvl.setAttribute("y1",y(v1).toFixed(1));
+    lbvl.setAttribute("y2",y(v1).toFixed(1));
+    lbvlT.setAttribute("y",(y(v1)-4).toFixed(1));
+    lbvlT.textContent="首达 "+num(v1,2);
+    lbvss.setAttribute("y1",y(vss).toFixed(1));
+    lbvss.setAttribute("y2",y(vss).toFixed(1));
+    lbvssT.setAttribute("y",(y(vss)+12).toFixed(1));
+    lbvssT.textContent="稳态 "+num(vss,2);
+  }
+  function upd(){
+    var Z0=+z0in.value, ZL=+zlin.value, Rs=+rsin.value;
+    if(!isFinite(Z0)||Z0<20)Z0=20;
+    if(!isFinite(ZL)||ZL<0)ZL=0;
+    if(!isFinite(Rs)||Rs<0)Rs=0;
+    lz0.textContent=String(Z0); lzl.textContent=String(ZL); lrs.textContent=String(Rs);
+    var gl=(ZL-Z0)/(ZL+Z0);
+    var gs=(Rs-Z0)/(Rs+Z0);
+    var launch=Z0/(Rs+Z0);
+    var v1=launch*(1+gl);
+    var vss=(Rs+ZL)>0 ? ZL/(Rs+ZL) : 0;
+    var r=gl*gs;
+    var v2=v1+v1*r, v3=v2+v1*r*r;
+    var os=vss>1e-9 ? (v1-vss)/vss*100 : 0;
+    if(Math.abs(os)<0.05)os=0;
+    eg.textContent=sgn(gl,2);
+    es.textContent=sgn(gs,2);
+    ev.textContent=num(v1,2)+" ×Vin";
+    evs.textContent=num(vss,2)+" ×Vin";
+    eo.textContent=(os>=0?"+":"-")+num(Math.abs(os),1)+" %";
+    draw(v1,v2,v3,vss);
+    note.className="wgtr-note";
+    if(ZL===0){
+      st.textContent="短路"; st.style.color="#be123c";
+      note.className="wgtr-note bad";
+      note.textContent="ZL = 0 Ω 短路：ΓL = -1.00 全反射反相，负载被钳在 0.00 ×Vin——台阶打到头就被弹回零。";
+    }else if(Math.abs(r)<0.05 && Math.abs(os)<10){
+      st.textContent="匹配良好"; st.style.color="#0f766e";
+      if(Math.abs(gl)<0.05){
+        note.textContent="ΓL = "+sgn(gl,2)+"：负载就是 Z0，台阶一次到位（首达 "+num(v1,2)+" ×Vin），回波为 0——线的尽头没有可弹的台阶。";
+      }else if(Math.abs(gs)<0.05){
+        note.textContent="ΓL = "+sgn(gl,2)+" 有反射，但 Γs = "+sgn(gs,2)+" 在源端把回波全部吸收：首达 "+num(v1,2)+" ×Vin 后直接稳在 "+num(vss,2)+" ×Vin，不再振铃——串阻 Rs = Z0 的价值。";
+      }else{
+        note.textContent="ΓL·Γs = "+sgn(r,2)+"，回波每往返一次缩到原来的 "+num(Math.abs(r)*100,0)+"%，首达 "+num(v1,2)+" ×Vin，两级台阶就收敛。";
+      }
+    }else if(Math.abs(os)>=50){
+      st.textContent="严重失配"; st.style.color="#be123c";
+      note.className="wgtr-note bad";
+      note.textContent="ΓL = "+sgn(gl,2)+"、Γs = "+sgn(gs,2)+"：负载首达 "+num(v1,2)+" ×Vin（过冲 "+(os>=0?"+":"-")+num(Math.abs(os),1)+" %），回波残余 "+num(Math.abs(r),2)+" 在两端来回弹——把 Rs 调到 Z0 或把 ZL 调到 Z0 才能收敛。";
+    }else if(Math.abs(os)>=10){
+      st.textContent="失配"; st.style.color="#b45309";
+      note.className="wgtr-note warn";
+      note.textContent="首达 "+num(v1,2)+" ×Vin vs 稳态 "+num(vss,2)+" ×Vin，差 "+num(Math.abs(os),1)+"%：台阶要弹 "+(Math.abs(r)>0.01?num(1/Math.abs(r),0):"几")+" 个来回才贴住稳态，边沿快时就是示波器上的振铃。";
+    }else{
+      st.textContent="轻微失配"; st.style.color="#b45309";
+      note.className="wgtr-note warn";
+      note.textContent="首达 "+num(v1,2)+" ×Vin，与稳态只差 "+num(Math.abs(os),1)+"%（ΓL·Γs = "+sgn(r,2)+"）——肉眼几乎看不出台阶，可放心。";
+    }
+  }
+  z0in.addEventListener("input",upd);
+  zlin.addEventListener("input",upd);
+  rsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){z0in.value=50;zlin.value=200;rsin.value=0;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（50 Ω / 200 Ω / 0 Ω）</strong>：Γ 负载 <strong>+0.60</strong>、Γ 源端 <strong>−1.00</strong>、首达 <strong>1.60 ×Vin</strong>、稳态 <strong>1.00 ×Vin</strong>、过冲 <strong>+60.0 %</strong>、判定「<strong>严重失配</strong>」，红色提示「ΓL = +0.60、Γs = -1.00：负载首达 1.60 ×Vin（过冲 +60.0 %），回波残余 0.60 在两端来回弹——把 Rs 调到 Z0 或把 ZL 调到 Z0 才能收敛。」——<strong>与上面算例逐字一致</strong>。</li><li><strong>ZL 拖到 50</strong>：Γ 负载变 <strong>+0.00</strong>、首达 <strong>1.00 ×Vin</strong>、<strong>+0.0 %</strong>、判定「<strong>匹配良好</strong>」，绿色提示「ΓL = +0.00：负载就是 Z0，台阶一次到位（首达 1.00 ×Vin），回波为 0——线的尽头没有可弹的台阶。」——<strong>负载匹配，一发入魂</strong>。</li><li><strong>ZL 拖回 200，Rs 拖到 50</strong>：Γ 负载还是 <strong>+0.60</strong>，但 Γ 源端变 <strong>+0.00</strong>、首达 <strong>0.80 ×Vin</strong>、稳态 <strong>0.80 ×Vin</strong>、<strong>+0.0 %</strong>、判定「<strong>匹配良好</strong>」，提示「ΓL = +0.60 有反射，但 Γs = +0.00 在源端把回波全部吸收：首达 0.80 ×Vin 后直接稳在 0.80 ×Vin，不再振铃——串阻 Rs = Z0 的价值。」——<strong>负载照样反射，但回波到了源头被一口吃掉</strong>，这就是串阻端接的全部秘密。</li><li><strong>ZL 拖到 100</strong>：Γ 负载 <strong>+0.33</strong>、首达 <strong>1.33 ×Vin</strong>、<strong>+33.3 %</strong>、判定「<strong>失配</strong>」，橙色提示「首达 1.33 ×Vin vs 稳态 1.00 ×Vin，差 33.3%：台阶要弹 3 个来回才贴住稳态，边沿快时就是示波器上的振铃。」——<strong>弹几个来回能算出来：1/|ΓL·Γs| ≈ 3</strong>。</li><li><strong>ZL 拖到 500</strong>：Γ 负载 <strong>+0.82</strong>、首达 <strong>1.82 ×Vin</strong>、<strong>+81.8 %</strong>、判定「<strong>严重失配</strong>」——<strong>负载越接近开路，首达越接近 2.00 ×Vin，100% 过冲是上限</strong>。</li><li><strong>ZL 拖到 0</strong>：Γ 负载 <strong>−1.00</strong>、首达 <strong>0.00 ×Vin</strong>、判定「<strong>短路</strong>」，红色提示「ZL = 0 Ω 短路：ΓL = -1.00 全反射反相，负载被钳在 0.00 ×Vin——台阶打到头就被弹回零。」——<strong>开路翻倍、短路归零，是 Γ 的两个极端</strong>。</li><li><strong>改 Z0 验证「匹配是相对的」</strong>：Z0 拖到 75、ZL 也拖到 75 → <strong>+0.00</strong>「匹配良好」；Z0 保持 75、ZL 拖到 100 → Γ 负载 <strong>+0.14</strong>、首达 <strong>1.14 ×Vin</strong>、<strong>+14.3 %</strong>「失配」，提示里「台阶要弹 7 个来回」——<strong>同一根线换个负载就失配，匹配永远是两头的事</strong>。</li><li><strong>组合角落</strong>（Z0 150、ZL 500、Rs 150）：Γ 负载 <strong>+0.54</strong>、Γ 源端 <strong>+0.00</strong>、首达 <strong>0.77 ×Vin</strong>、稳态 <strong>0.77 ×Vin</strong>、<strong>+0.0 %</strong>「匹配良好」——<strong>源端与 Z0 同步走高，照样收得干干净净</strong>。</li><li><strong>端点检查</strong>：Z0 拖到 20 与 150、ZL 拖到 0 与 500、Rs 拖到 0 与 150，读数全部有限、无 NaN。</li><li><strong>点「重置」</strong>：回到 50 Ω / 200 Ω / 0 Ω。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>负载开路时（ZL → ∞），反射系数 Γ 是多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> +1</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> −1</button></div>
+  <div class="quiz-exp">ZL 远大于 Z0 时 Γ = (ZL−Z0)/(ZL+Z0) → +1，原样同相全反射，负载电压冲到 2 倍。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>「线延时 t_pd &gt; tr/6」这个判据想说什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 线太细要换粗</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 边沿快到线延时不可忽略时必须按传输线设计</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 线太长电阻变大</button></div>
+  <div class="quiz-exp">台阶在上传播的延时已接近边沿时间，反射会落进边沿里，必须端接；反之短线慢边沿可忽略。</div>
+</div>
+<hr>
+<h2>30.2 端接三兄弟：让两端都闭嘴</h2>
+<p>既然残余反射 = ΓL·Γs，<strong>治法就有两个方向：把负载那头的 ΓL 按下去，或者把源端的 Γs 按下去</strong>，由此长出三种经典端接：</p>
+<ul><li><strong>源端串阻</strong>（Series）：在驱动器旁边串一个 Rs = Z0 的电阻，<strong>Γs = 0，回波在源头被吸收</strong>。静态不耗电，代价是<strong>驱动电流翻倍、边沿被 Rs×线电容拖慢</strong>；</li><li><strong>远端并阻</strong>（Parallel）：在接收端接一个 Rt = Z0 到地，<strong>ΓL = 0，台阶一口吃住</strong>。波形最干净，代价是<strong>持续耗电</strong>：3.3 V 系统挂 50 Ω，静态就是 3.3²/50 ≈ <strong>217.6 mW</strong>；</li><li><strong>戴维南端接</strong>（Thevenin）：两个电阻分压到 Vin/2，交流看进去 R1∥R2 = Z0，<strong>和并阻一样消灭 ΓL，还把空闲电平钉在半压</strong>——开漏总线（I²C 这类）最爱。静态功耗 3.3²/(R1+R2)，R1 = R2 = 100 Ω 时约 <strong>54.5 mW</strong>，只有并阻的四分之一。</li></ul>
+<p><strong>算例</strong>：50 Ω 线、开路负载、不接任何端接（Rs = 0）→ 首达 = 2×50/(0+50) = <strong>2.00 ×Vin</strong>，过冲 <strong>+100.0%</strong>，Γs = −1.00 让台阶在 2 与 0 之间来回跳；改成源端串阻 Rs = 50 Ω → 首达 = 2×50/(50+50) = <strong>1.00 ×Vin</strong>、Γs = <strong>+0.00</strong>、过冲 <strong>+0.0%</strong>——<strong>一个电阻换回一条平线</strong>。</p>
+<p>下面这台端接策略实验台，两根滑块是端接方式（不端接 / 源端串阻 / 远端并阻 / 戴维南）和阻值比例（0–200% ×Z0），Z0 固定 50 Ω，实时输出端接电阻、ΓL、首达、稳态、过冲与判定，并把电路图与台阶电平画在一起：</p>
+<!-- 交互组件：端接策略对比（不端接 / 源端串阻 / 远端并阻 / 戴维南） -->
+<div class="wgt wgt-termination" id="wg-termination">
+  <div class="wgt-head"><span>交互实验：端接策略</span><span class="wgt-badge">Z0 = 50 Ω · 串阻 / 并阻 / 戴维南</span></div>
+  <div class="wgt-body">
+    <div class="wgte-grid">
+      <div class="wgte-ctrl">
+        <label>端接方式 = <b id="xtermination-mode">不端接</b><input type="range" id="xtermination-modein" min="0" max="3" step="1" value="0"></label>
+        <label>阻值比例 = <b id="xtermination-pct">100</b>% × Z0（<b id="xtermination-rv">50</b> Ω）<input type="range" id="xtermination-pctin" min="0" max="200" step="5" value="100"></label>
+        <div class="wgte-read">
+          <div><span>端接电阻</span><b id="xtermination-r">—</b></div>
+          <div><span>Γ 负载</span><b id="xtermination-gl">—</b></div>
+          <div><span>首达负载</span><b id="xtermination-vl">—</b></div>
+          <div><span>稳态负载</span><b id="xtermination-vss">—</b></div>
+          <div><span>过冲</span><b id="xtermination-os">—</b></div>
+          <div><span>判定</span><b id="xtermination-st">—</b></div>
+        </div>
+        <div id="xtermination-note" class="wgte-note">先看默认「不端接」的 100% 过冲，再把方式拨到源端串阻。</div>
+        <button type="button" id="xtermination-reset">重置</button>
+      </div>
+      <div class="wgte-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="端接方式电路与台阶电平对比">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <!-- 源 -->
+          <circle cx="40" cy="70" r="13" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <text x="34" y="74" fill="#0f172a" font-size="10">Vin</text>
+          <line x1="53" y1="70" x2="86" y2="70" stroke="#475569" stroke-width="2"/>
+          <rect id="xtermination-srs" x="86" y="60" width="34" height="20" rx="3" fill="#fff" stroke="#475569" stroke-width="2"/>
+          <text id="xtermination-srsT" x="88" y="56" fill="#475569" font-size="10">Rs 0 Ω</text>
+          <line x1="120" y1="70" x2="238" y2="70" stroke="#475569" stroke-width="2"/>
+          <text x="150" y="62" fill="#0f766e" font-size="10">传输线 Z0 = 50 Ω</text>
+          <!-- 负载：开路 -->
+          <g id="xtermination-ldopen">
+            <line x1="238" y1="70" x2="252" y2="56" stroke="#475569" stroke-width="2"/>
+            <line x1="238" y1="70" x2="252" y2="84" stroke="#475569" stroke-width="2"/>
+            <text x="258" y="60" fill="#be123c" font-size="10">开路</text>
+            <text x="258" y="74" fill="#be123c" font-size="10">ΓL = +1</text>
+            <text x="258" y="88" fill="#64748b" font-size="10">首达 2.00</text>
+          </g>
+          <!-- 负载：并阻 -->
+          <g id="xtermination-ldshunt" style="display:none">
+            <line x1="238" y1="70" x2="268" y2="70" stroke="#475569" stroke-width="2"/>
+            <rect x="262" y="70" width="18" height="34" rx="3" fill="#fff" stroke="#b45309" stroke-width="2"/>
+            <text id="xtermination-shuntT" x="286" y="84" fill="#b45309" font-size="10">Rt</text>
+            <line x1="271" y1="104" x2="271" y2="120" stroke="#475569" stroke-width="2"/>
+            <line x1="261" y1="120" x2="281" y2="120" stroke="#475569" stroke-width="2"/>
+            <line x1="265" y1="125" x2="277" y2="125" stroke="#475569" stroke-width="2"/>
+            <line x1="268" y1="130" x2="274" y2="130" stroke="#475569" stroke-width="2"/>
+            <text x="286" y="112" fill="#64748b" font-size="10">到地</text>
+          </g>
+          <!-- 负载：戴维南 -->
+          <g id="xtermination-ldth" style="display:none">
+            <line x1="238" y1="70" x2="256" y2="70" stroke="#475569" stroke-width="2"/>
+            <line x1="256" y1="70" x2="256" y2="34" stroke="#475569" stroke-width="2"/>
+            <rect x="248" y="14" width="16" height="24" rx="3" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+            <text x="268" y="26" fill="#0f766e" font-size="10">R1</text>
+            <line x1="256" y1="70" x2="256" y2="110" stroke="#475569" stroke-width="2"/>
+            <rect x="248" y="110" width="16" height="24" rx="3" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+            <text x="268" y="126" fill="#0f766e" font-size="10">R2</text>
+            <circle cx="256" cy="70" r="3.5" fill="#0f172a"/>
+            <text x="282" y="74" fill="#0f766e" font-size="10">中点</text>
+            <text x="282" y="88" fill="#64748b" font-size="10">Vin/2</text>
+          </g>
+          <!-- 台阶电平条 -->
+          <line x1="30" y1="146" x2="310" y2="146" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="30" y="164" fill="#66748a" font-size="10">首达</text>
+          <rect id="xtermination-barvl" x="66" y="154" width="100" height="12" rx="3" fill="#b45309"/>
+          <text id="xtermination-barvlT" x="172" y="164" fill="#b45309" font-size="10">2.00 ×Vin</text>
+          <text x="30" y="186" fill="#66748a" font-size="10">稳态</text>
+          <rect id="xtermination-barvss" x="66" y="176" width="50" height="12" rx="3" fill="#0f766e"/>
+          <text id="xtermination-barvssT" x="122" y="186" fill="#0f766e" font-size="10">1.00 ×Vin</text>
+          <text x="216" y="196" fill="#475569" font-size="10">每格 0.5 ×Vin</text>
+        </svg>
+        <p class="wgte-hint">串阻吃回波（源端），并阻吃正波（远端），戴维南多给一个半压偏置；残余反射 = ΓL·Γs。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgte-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgte-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgte-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgte-ctrl b{color:#173b4b}
+.wgte-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgte-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgte-read span{display:block;color:#66748a}
+.wgte-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgte-note.warn{background:#fff4e5;color:#b45309}
+.wgte-note.bad{background:#fdecef;color:#be123c}
+.wgte-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgte-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgte-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-termination");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var modein=document.getElementById("xtermination-modein"),
+      pctin=document.getElementById("xtermination-pctin");
+  var lmode=document.getElementById("xtermination-mode"),
+      lpct=document.getElementById("xtermination-pct"),
+      lrv=document.getElementById("xtermination-rv");
+  var er=document.getElementById("xtermination-r"),
+      eg=document.getElementById("xtermination-gl"),
+      ev=document.getElementById("xtermination-vl"),
+      evs=document.getElementById("xtermination-vss"),
+      eo=document.getElementById("xtermination-os"),
+      st=document.getElementById("xtermination-st"),
+      note=document.getElementById("xtermination-note"),
+      srsT=document.getElementById("xtermination-srsT"),
+      ldopen=document.getElementById("xtermination-ldopen"),
+      ldshunt=document.getElementById("xtermination-ldshunt"),
+      ldth=document.getElementById("xtermination-ldth"),
+      shuntT=document.getElementById("xtermination-shuntT"),
+      barvl=document.getElementById("xtermination-barvl"),
+      barvlT=document.getElementById("xtermination-barvlT"),
+      barvss=document.getElementById("xtermination-barvss"),
+      barvssT=document.getElementById("xtermination-barvssT");
+  var reset=document.getElementById("xtermination-reset");
+  var NAMES=["不端接","源端串阻","远端并阻","戴维南"];
+  var Z0=50;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function sgn(v,d){ return (v>=0?"+":"-")+Math.abs(v).toFixed(d); }
+  function bar(el,txtEl,v,color){
+    var w=v*50; if(w<0)w=0; if(w>140)w=140;
+    el.setAttribute("width",w.toFixed(1));
+    el.setAttribute("fill",color);
+    txtEl.setAttribute("x",(66+w+6).toFixed(1));
+    txtEl.textContent=num(v,2)+" ×Vin";
+  }
+  function upd(){
+    var mode=+modein.value, pct=+pctin.value;
+    if(!isFinite(mode)||mode<0)mode=0; if(mode>3)mode=3;
+    if(!isFinite(pct)||pct<0)pct=0; if(pct>200)pct=200;
+    var R=Math.round(Z0*pct/100);
+    lmode.textContent=NAMES[mode];
+    lpct.textContent=String(pct);
+    lrv.textContent=String(R);
+    srsT.textContent="Rs "+(mode===1?R:0)+" Ω";
+    ldopen.style.display=(mode===0)?"":"none";
+    ldshunt.style.display=(mode===2)?"":"none";
+    ldth.style.display=(mode===3)?"":"none";
+    shuntT.textContent="Rt "+R+" Ω";
+    var Rs=(mode===1)?R:0;
+    var gl,v1,vss,gs;
+    if(mode===0){ gl=1; v1=2; vss=1; gs=-1; }
+    else if(mode===1){ gl=1; v1=2*Z0/(Rs+Z0); vss=1; gs=(Rs-Z0)/(Rs+Z0); }
+    else { // 远端并阻 / 戴维南：Rs=0，负载 = R
+      gl=(R-Z0)/(R+Z0); v1=1+gl; vss=(R>0)?1:0; gs=-1;
+    }
+    var r=gl*gs;
+    var os=vss>1e-9?(v1-vss)/vss*100:0;
+    if(Math.abs(os)<0.05)os=0;
+    er.textContent=(mode===0)?"未接":num(R,0)+" Ω";
+    eg.textContent=sgn(gl,2);
+    ev.textContent=num(v1,2)+" ×Vin";
+    evs.textContent=num(vss,2)+" ×Vin";
+    eo.textContent=(os>=0?"+":"-")+num(Math.abs(os),1)+" %";
+    bar(barvl,barvlT,v1,"#b45309");
+    bar(barvss,barvssT,vss,"#0f766e");
+    note.className="wgte-note";
+    if(mode>=2&&R===0){
+      st.textContent="短路"; st.style.color="#be123c";
+      note.className="wgte-note bad";
+      note.textContent=(mode===3?"戴维南下臂":"并阻 Rt")+" = 0 Ω 等于把线对地短路：ΓL = -1.00，负载恒 0.00 ×Vin——端接电阻最小也得贴近 Z0 才有意义。";
+    }else if(Math.abs(r)<0.05&&Math.abs(os)<10){
+      st.textContent="匹配良好"; st.style.color="#0f766e";
+      if(mode===1){
+        note.textContent="源端串阻 Rs = "+num(R,0)+" Ω = Z0：Γs = "+sgn(gs,2)+"，回波在源端被吃掉，首达 "+num(v1,2)+" ×Vin 后一动不动——0% 过冲，代价是驱动电流翻倍。";
+      }else if(mode===0){
+        note.textContent="ΓL·Γs = "+sgn(r,2)+"，残余为 0，台阶一次贴住 "+num(vss,2)+" ×Vin。";
+      }else{
+        note.textContent=(mode===3?"戴维南":"并阻")+" Rt = "+num(R,0)+" Ω = Z0：ΓL = "+sgn(gl,2)+"，远端把台阶一口吃住，首达即稳态 "+num(vss,2)+" ×Vin"+(mode===3?"，且中点偏置在 Vin/2——开漏总线最爱":"")+"。";
+      }
+    }else if(Math.abs(os)>=50){
+      st.textContent="严重失配"; st.style.color="#be123c";
+      note.className="wgte-note bad";
+      note.textContent=NAMES[mode]+"：首达 "+num(v1,2)+" ×Vin vs 稳态 "+num(vss,2)+" ×Vin，过冲 "+(os>=0?"+":"-")+num(Math.abs(os),1)+"%，残余反射 "+num(Math.abs(r),2)+"——先把阻值拨回 100% ×Z0 再看。";
+    }else if(Math.abs(os)>=10){
+      st.textContent="失配"; st.style.color="#b45309";
+      note.className="wgte-note warn";
+      note.textContent="阻值 = "+num(pct,0)+"% ×Z0（"+num(R,0)+" Ω），首达 "+num(v1,2)+" 与稳态 "+num(vss,2)+" 差 "+num(Math.abs(os),1)+"%，ΓL·Γs = "+sgn(r,2)+"——台阶要弹几个来回，边沿快就是振铃。";
+    }else{
+      st.textContent="轻微失配"; st.style.color="#b45309";
+      note.className="wgte-note warn";
+      note.textContent="阻值 = "+num(pct,0)+"% ×Z0（"+num(R,0)+" Ω），首达 "+num(v1,2)+" 与稳态只差 "+num(Math.abs(os),1)+"%——已接近匹配，可再微调到 100%。";
+    }
+  }
+  modein.addEventListener("input",upd);
+  pctin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){modein.value=0;pctin.value=100;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（不端接）</strong>：端接「<strong>未接</strong>」、Γ 负载 <strong>+1.00</strong>、首达 <strong>2.00 ×Vin</strong>、稳态 <strong>1.00 ×Vin</strong>、过冲 <strong>+100.0 %</strong>、判定「<strong>严重失配</strong>」，红色提示「不端接：首达 2.00 ×Vin vs 稳态 1.00 ×Vin，过冲 +100.0%，残余反射 1.00——先把阻值拨回 100% ×Z0 再看。」——<strong>翻倍是反射的上限，也是你板子上时钟过冲的来源</strong>。</li><li><strong>方式拖到 1（源端串阻）、比例 100%</strong>：端接「<strong>50 Ω</strong>」、Γ 负载 <strong>+1.00</strong>（开路照样反射）、首达 <strong>1.00 ×Vin</strong>、稳态 <strong>1.00 ×Vin</strong>、<strong>+0.0 %</strong>、「<strong>匹配良好</strong>」，绿色提示「源端串阻 Rs = 50 Ω = Z0：Γs = +0.00，回波在源端被吃掉，首达 1.00 ×Vin 后一动不动——0% 过冲，代价是驱动电流翻倍。」——<strong>负载还在弹，但源头不陪它弹了</strong>。</li><li><strong>串阻比例拨 0%</strong>：端接「<strong>0 Ω</strong>」，读数退回首达 <strong>2.00 ×Vin</strong>、<strong>+100.0 %</strong>「严重失配」——<strong>串阻不接，就退回不端接</strong>。</li><li><strong>串阻比例拨 50%（25 Ω）</strong>：首达 <strong>1.33 ×Vin</strong>、<strong>+33.3 %</strong>「失配」，提示「阻值 = 50% ×Z0（25 Ω），首达 1.33 与稳态 1.00 差 33.3%，ΓL·Γs = -0.33——台阶要弹几个来回，边沿快就是振铃。」；<strong>拨 150%（75 Ω）</strong>：首达 <strong>0.80 ×Vin</strong>、<strong>−20.0 %</strong>「失配」，ΓL·Γs = <strong>+0.20</strong>；<strong>拨 200%（100 Ω）</strong>：首达 <strong>0.67 ×Vin</strong>、<strong>−33.3 %</strong>「失配」，ΓL·Γs = <strong>+0.33</strong>——<strong>串阻偏小冲高、偏大塌陷，两边都是振铃，只有 100% 那一格是平的</strong>。</li><li><strong>方式拖到 2（远端并阻）、比例 100%</strong>：端接「<strong>50 Ω</strong>」、Γ 负载 <strong>+0.00</strong>、首达 <strong>1.00 ×Vin</strong>、<strong>+0.0 %</strong>、「<strong>匹配良好</strong>」，提示「并阻 Rt = 50 Ω = Z0：ΓL = +0.00，远端把台阶一口吃住，首达即稳态 1.00 ×Vin。」——<strong>正波在远端就被吃掉，源头根本不知道有反射这回事</strong>。</li><li><strong>并阻比例拨 0%</strong>：判定「<strong>短路</strong>」，红色提示「并阻 Rt = 0 Ω 等于把线对地短路：ΓL = -1.00，负载恒 0.00 ×Vin——端接电阻最小也得贴近 Z0 才有意义。」；<strong>拨 50%（25 Ω）</strong>：Γ 负载 <strong>−0.33</strong>、首达 <strong>0.67 ×Vin</strong>、<strong>−33.3 %</strong>「失配」；<strong>拨 150%（75 Ω）</strong>：Γ 负载 <strong>+0.20</strong>、首达 <strong>1.20 ×Vin</strong>、<strong>+20.0 %</strong>「失配」；<strong>拨 200%（100 Ω）</strong>：<strong>+0.33</strong>、首达 <strong>1.33 ×Vin</strong>、<strong>+33.3 %</strong>——<strong>并阻和串阻的偏差方向正好相反：并阻偏小压低、偏大冲高</strong>。</li><li><strong>方式拖到 3（戴维南）、比例 100%</strong>：首达 <strong>1.00 ×Vin</strong>、<strong>+0.0 %</strong>、「<strong>匹配良好</strong>」，提示末尾多了半句「……首达即稳态 1.00 ×Vin，<strong>且中点偏置在 Vin/2——开漏总线最爱</strong>。」——<strong>交流成绩和并阻一样，多送一个半压偏置</strong>；<strong>戴维南拨 0%</strong> 同样「短路」（提示开头变成「戴维南下臂 = 0 Ω……」）；<strong>拨 200%（100 Ω）</strong> 也是首达 <strong>1.33 ×Vin</strong>、<strong>+33.3 %</strong>「失配」。</li><li><strong>点「重置」</strong>：回到「不端接 / 100%」，首达 <strong>2.00 ×Vin</strong>。</li></ul>
+<p>中插图把四种端接的成绩单与三类翻车现场画在一起：</p>
+<p><img src="assets/lesson30-reflect.svg" alt="端接策略对照与失败模式"></p>
+<p>先看中插图：标题「<strong>端接收得干净，台阶才听话</strong>」，副标题「<strong>左边四种端接的实测读数，右边是三种最常见的翻车现场</strong>」。左框「<strong>四种端接，四张成绩单</strong>」是一张表，表头「<strong>策略</strong>」「<strong>首达</strong>」「<strong>过冲</strong>」「<strong>判定</strong>」，五行数据依次是「<strong>不端接</strong>」「<strong>2.00</strong>」「<strong>+100.0%</strong>」「<strong>严重失配</strong>」；「<strong>串阻 50 Ω</strong>」「<strong>1.00</strong>」「<strong>+0.0%</strong>」「<strong>匹配良好</strong>」；「<strong>并阻 50 Ω</strong>」「<strong>1.00</strong>」「<strong>+0.0%</strong>」「<strong>匹配良好</strong>」；「<strong>戴维南 50 Ω</strong>」「<strong>1.00</strong>」「<strong>+0.0%</strong>」「<strong>匹配良好</strong>」；「<strong>串阻 25 Ω（偏小）</strong>」「<strong>1.33</strong>」「<strong>+33.3%</strong>」「<strong>失配</strong>」，表底一行小字「<strong>残余反射 = ΓL·Γs：两端只要有一个不闭嘴，台阶就继续弹</strong>」。右框「<strong>三类翻车现场</strong>」是三张卡片：「<strong>① 振铃吃掉时序</strong>」写着「过冲反复弹 → 建立时间被占，采样点踩在振铃上，误码就是这么来的」；「<strong>② 端接值选偏</strong>」写着「25 Ω → 首达 1.33（+33.3%）；100 Ω → 首达 0.67（−33.3%）」；「<strong>③ 只在仿真里匹配</strong>」写着「过孔、连接器、stub 都是新的 Z0 突变」。图底一句收束：「<strong>源端端接省电、远端端接干净——先问「谁在反射」，再选端接</strong>」。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>源端串阻 Rs = Z0 时，为什么首达就是稳态、没有过冲？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 因为线变短了</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> Γs = 0 把回波在源头全部吸收，台阶只弹一次</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 因为负载消失了</button></div>
+  <div class="quiz-exp">首达 = 2×Z0/(Rs+Z0) = 1.00 ×Vin，回波回到源头被 Γs = 0 吃掉，没有第二次台阶。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>3.3 V 系统用 50 Ω 远端并阻，静态功耗约多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0.22 W</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 0.05 W</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 3.3 W</button></div>
+  <div class="quiz-exp">P = V²/R = 3.3²/50 ≈ 217.6 mW，这就是并阻「波形干净但费电」的账单。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>戴维南端接相对纯并阻的独有好处是什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 完全不耗电</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 空闲电平钉在 Vin/2，适合开漏总线</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把 ΓL 变成 −1</button></div>
+  <div class="quiz-exp">R1∥R2 提供同样的匹配，分压中点给总线一个半压偏置，静态功耗也比纯并阻低。</div>
+</div>
+<hr>
+<h2>30.3 工程现场：端接之外的三件事</h2>
+<p>实验台是理想化的，真板子还有三件事要交代：</p>
+<p><strong>① 位置比数值重要</strong>。源端串阻必须<strong>贴着驱动器放</strong>——串阻离源端远了，中间那段线又成了新的失配段；远端并阻必须<strong>贴着接收器放</strong>，留出的 stub 线本身就要按 30.1 的判据复核一遍：<strong>stub 长度同样要小于 tr/6</strong>。一个 5 mm 的过孔 stub 在 100 ps 边沿下已经是「长线」。</p>
+<p><strong>② 别给每根线都加串阻</strong>。串阻的代价是 <strong>Rs×线电容</strong> 决定的额外 RC 延迟，加在本来就慢的 GPIO 上纯属画蛇添足；只给<strong>点对点、够长、边沿快</strong>的线加（时钟、SPI、USB、DDR 那一类）。<strong>多点总线</strong>（一条线挂好几个接收器）用不了串阻——源端只有一个，负载却有多个，只能用远端并阻或戴维南。</p>
+<p><strong>③ 端接治不了回流问题</strong>。第 29 课说过，回流绕远会让环路面积暴涨；传输线的回流同样要<strong>贴着信号走</strong>，参考平面一旦被割裂，你的 Z0 本身就在沿线漂移——<strong>端接算得再准，也补不上一条被切断的地</strong>。仿真里阻抗是常数，板上阻抗是布局的函数，这就是「只在仿真里匹配」的翻车现场。</p>
+<p><strong>算例（把账算完）</strong>：3.3 V 系统、50 Ω 线。不端接 → 首达 2.00 ×Vin、+100.0% 过冲，时钟采样点踩在振铃上；串阻 50 Ω → 首达 1.00 ×Vin、0% 过冲、静态 0 mW，但边沿多了一个 Rs×C 的包袱；并阻 50 Ω → 首达 1.00 ×Vin、0% 过冲、静态 217.6 mW；戴维南（R1 = R2 = 100 Ω）→ 首达 1.00 ×Vin、0% 过冲、静态 54.5 mW，还白得一个半压偏置。<strong>结论：点对点时钟选串阻，多点/开漏选戴维南，不差电又要求最干净才上纯并阻。</strong></p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>源端串阻电阻应该放在哪里？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 接收端</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 贴着驱动器</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电源入口</button></div>
+  <div class="quiz-exp">串阻要贴源端放，离驱动器远了中间线段又成了新的失配段，stub 判据照样找上门。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>多点总线（一线多接收器）为什么不能用源端串阻？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 串阻会发热</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 源端只有一个而负载有多个，回波无处吸收</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 串阻阻值买不到</button></div>
+  <div class="quiz-exp">源端串阻靠 Γs = 0 在唯一源头吸收回波；多负载时只能在远端用并阻或戴维南压住 ΓL。</div>
+</div>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>判据一行</strong>：t_pd &gt; tr/6 就当传输线；FR4 15 cm/ns，1 ns 边沿下 <strong>2.5 cm 起步就要端接</strong>。</li><li><strong>反射系数 Γ = (ZL−Z0)/(ZL+Z0)</strong>：开路 +1（翻倍）、短路 −1（归零）、匹配 0；首达 = Vin·Z0/(Rs+Z0)·(1+ΓL)，残余 = ΓL·Γs。</li><li><strong>反弹图</strong>：台阶每往返一圈乘一次 ΓL·Γs，默认工况（+0.60 / −1.00）首达 <strong>1.60 ×Vin</strong>、过冲 <strong>+60.0%</strong>，弹 3 个来回贴住 1.00。</li><li><strong>三兄弟各付各的账</strong>：串阻 0 mW 但驱动电流翻倍；并阻波形最干净但 <strong>217.6 mW</strong>；戴维南 <strong>54.5 mW</strong> 还带半压偏置。</li><li><strong>端接是布局的一部分</strong>：贴源端 / 贴接收端、stub &lt; tr/6、参考平面不能割——<strong>仿真里的 Z0 是常数，板上的 Z0 是布局的函数</strong>。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>对照读数</strong>：在反射实验台固定 Z0 = 50 Ω、Rs = 0，把 ZL 依次取 200、100、50 Ω，抄下 Γ 负载与首达（+0.60 / 1.60、+0.33 / 1.33、+0.00 / 1.00），再回答：为什么 Γ 每减半，首达恰好向 1.00 靠拢 0.33、0.33？（提示：首达 = 1+ΓL，等间距是线性的功劳。）</li><li><strong>动手</strong>：你的板子有一根 12 cm 的 50 Ω 时钟线（tr = 1 ns）——先用判据算出它必须端接（t_pd = 12/15 ≈ 0.8 ns &gt; 1/6 ns）；再到端接实验台把方式拨到源端串阻、比例 100%，抄下首达与过冲；然后故意拨到 50% 和 150%，记下两组失配读数，最后拨回 100% 验证复位。</li><li><strong>伏笔</strong>：反射治完，台阶干净了，但<strong>采样链路还没检查</strong>——干净的边沿进了 ADC 还会被采样混叠、基准噪声污染。<strong>第 31 课 · 综合设计：传感器到 MCU 接口</strong>会把本课的「读数 → 判定 → 改一格」方法，用到完整的传感链路检查清单上。</li></ol>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能用 t_pd &gt; tr/6 判据算出给定边沿下的最小端接线长</li><li class="task-item"><input type="checkbox" class="task-cb"> 会算 Γ、Γs、首达台阶与过冲百分比，并解释 +100% 与 −100% 两个极端</li><li class="task-item"><input type="checkbox" class="task-cb"> 能照着反弹图讲清「台阶为什么弹、弹几次、什么时候停」</li><li class="task-item"><input type="checkbox" class="task-cb"> 说出三种端接的适用场景与各自代价（功耗 / 驱动电流 / 半压偏置）</li><li class="task-item"><input type="checkbox" class="task-cb"> 默写残余反射 = ΓL·Γs，并解释位置与 stub 判据</li><li class="task-item"><input type="checkbox" class="task-cb"> 在两台实验台里复现反射、端接的关键读数与判定</li><li class="task-item"><input type="checkbox" class="task-cb"> 拖到滑块端点无 NaN，点重置恢复默认</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>每根线都加串阻，边沿全变缓</td><td>串阻 × 线电容形成额外 RC</td><td>只给点对点、够长、快边沿线加</td></tr><tr><td>串阻加了还是振铃</td><td>电阻离驱动器太远</td><td>串阻必须贴源端，中间不留新失配段</td></tr><tr><td>端接值算对了仍失配</td><td>过孔、连接器、stub 是新的突变</td><td>stub 按 tr/6 复核，参考平面不割裂</td></tr><tr><td>仿真过、板子不过</td><td>仿真把 Z0 当常数，板上随布局漂移</td><td>布局先行：回流贴着信号走</td></tr><tr><td>并阻接上单片机不动了</td><td>50 Ω 拉垮了开漏电平与功耗</td><td>开漏总线改戴维南，别硬上纯并阻</td></tr><tr><td>端点拖出 NaN</td><td>组件缺陷</td><td>本课组件已做极值保护；重置后再试</td></tr></tbody></table>
+<p>前三条是「位置与代价」，中间两条是「理想与现实」，最后一条是「组件保护」——<strong>端接三步：先判据、再选型、后摆位置</strong>。</p>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>信号这头干净了，链路那头还没对账。下一课是 <strong>第 31 课 · 综合设计：传感器到 MCU 接口</strong>：把传感、调理、保护、ADC、去耦串成一条链，用检查清单把 30 课的「读数 → 判定」方法贯彻到底——专家轨的收官之作。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://en.wikipedia.org/wiki/Transmission_line" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Transmission line</b>
+  <span class="ref-use">特征阻抗、反射系数与端接</span></a><a class="ref-card" href="https://www.ti.com/lit/an/scaa082/scaa082.pdf" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Texas Instruments</span><b>High-Speed Layout Guidelines</b>
+  <span class="ref-use">高速布线与端接实践入口</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="29-EMC%E5%85%B1%E6%A8%A1%E6%89%BC%E6%B5%81%E4%B8%8E%E5%B8%83%E5%B1%80%E9%9B%B7%E5%8C%BA.html"><span class="dir">← 上一课</span><span class="ttl">第 29 课：EMC、共模扼流与布局雷区</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="31-%E7%BB%BC%E5%90%88%E8%AE%BE%E8%AE%A1%E4%BC%A0%E6%84%9F%E5%99%A8%E5%88%B0MCU%E6%8E%A5%E5%8F%A3.html"><span class="dir">下一课 →</span><span class="ttl">第 31 课：综合设计：传感器到 MCU 接口</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "30";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

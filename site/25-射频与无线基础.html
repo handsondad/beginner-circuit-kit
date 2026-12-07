@@ -151,23 +151,201 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段六 · 专家进阶 · 第 25 / 25 课</span>
-  <span class="quick-jump"><a href="24-RS485-CAN%E4%B8%8EUSB%E5%B7%AE%E5%88%86%E6%80%BB%E7%BA%BF.html">‹ 上一课</a></span>
+  <span class="meta-pill">阶段六 · 进阶全景 · 第 25 / 31 课</span>
+  <span class="quick-jump"><a href="24-RS485-CAN%E4%B8%8EUSB%E5%B7%AE%E5%88%86%E6%80%BB%E7%BA%BF.html">‹ 上一课</a><a href="26-BJT%E5%B0%8F%E4%BF%A1%E5%8F%B7%E6%94%BE%E5%A4%A7%E4%B8%8E%E9%9D%99%E6%80%81%E5%B7%A5%E4%BD%9C%E7%82%B9.html">下一课 ›</a></span>
 </nav>
 <h1>第 25 课：射频与无线基础</h1>
-<blockquote><p><strong>阶段六 · 专家进阶</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
+<blockquote><p><strong>阶段六 · 进阶全景</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson25-hero.svg" alt="无线链路"></p>
 <blockquote><p>学完这课，你能读懂 Wi-Fi 的 2.4 GHz、蓝牙的 2.4 GHz、LoRa 的 433 MHz 各有什么取舍，也能估算一条无线链路能不能连通。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解波长、频率与天线尺寸的关系</li><li>✅ 认识调制的基本思路与带宽代价</li><li>✅ 知道传输线、特性阻抗与反射</li><li>✅ 能用 dBm 做简单链路预算</li></ol>
+<ol><li>✅ 理解波长、频率与天线尺寸的关系</li><li>✅ 认识调制的基本思路与带宽、信噪比的交换代价</li><li>✅ 知道传输线、特性阻抗与反射的来龙去脉</li><li>✅ 会用 dBm 做一次完整的链路预算并判断通不通</li></ol>
+<p>先看 hero 图：标题「<strong>一条无线链路：功率、增益、损耗，全部用 dB 相加</strong>」，从左到右画了 <strong>TX</strong> 发出「<strong>0 dBm</strong>」，中间一段红色的「<strong>−140 dB</strong>」标着「<strong>路径损耗</strong>」，到了 <strong>RX</strong> 只剩「<strong>−136 dBm</strong>」，而「<strong>灵敏度</strong>」线在「<strong>−90 dBm</strong>」——<strong>接收到的比能听见的还低 46 dB，这条链路必然不通</strong>。图底给出整段的总账公式：「<strong>PRX = PTX + GT − Lpath + GRX − Lother</strong>」，右下角一行字点出全课的取舍主线：「<strong>频率越低传得远，频率越高带宽大</strong>」。</p>
 <hr>
 <h2>25.1 射频从哪开始：当导线不再是「导线」</h2>
 <p>低频时我们假设导线两端电压处处相同。当信号波长与导线长度可比（通常 &gt; λ/10）时，导线变成<strong>传输线</strong>，必须考虑传播延迟和反射。</p>
 <div class="formula">c = lambda f,  lambda = <span class="frac"><span>c</span><span>f</span></span></div>
 <table><thead><tr><th>频率</th><th>波长</th><th>常见应用</th></tr></thead><tbody><tr><td>433 MHz</td><td>69 cm</td><td>LoRa、遥控</td></tr><tr><td>915 MHz</td><td>33 cm</td><td>物联网（美标）</td></tr><tr><td>2.4 GHz</td><td>12.5 cm</td><td>Wi-Fi、蓝牙、Zigbee</td></tr><tr><td>5 GHz</td><td>6 cm</td><td>Wi-Fi 5/6</td></tr><tr><td>28 GHz</td><td>1.07 cm</td><td>5G 毫米波</td></tr></tbody></table>
+<p><strong>算例</strong>：λ = c/f——433 MHz ≈ <strong>69 cm</strong>；2.4 GHz = <strong>12.5 cm</strong>；28 GHz ≈ <strong>1.07 cm</strong>。<strong>频率每翻十倍，波长缩十倍</strong>，天线跟着缩水：2.4 GHz 的四分之一波长约 3.1 cm，蓝牙耳机里的铜箔就是它。</p>
 <p><strong>天线长度</strong>通常与波长相关：半波偶极子总长约 λ/2，四分之一波长单极天线约 λ/4。2.4 GHz 的 λ/4 大约 3.1 cm——这就是 Wi-Fi 天线那么短的原因。</p>
+<p><strong>为什么 λ/10 就要变「线」</strong>：信号沿导线跑，走完 1/10 波长相位就差 36°，线尾和线头的电压已经明显不同——「处处相同」的假设塌了。此时导线的<strong>几何形状就是电路的一部分</strong>：直角拐弯、过孔、线宽变化都会造成阻抗不连续，一部分能量反射回来（25.3 会算这笔账）。<strong>判断口诀：走线长度超过 λ/10，就按传输线规则画；否则随便走</strong>——2.4 GHz 的 λ/10 只有 1.25 cm，射频走线差一点都算「长线」。</p>
+<hr>
+<h2>25.2 调制：把信息搬到高频载波上</h2>
+<p>低频基带信号不适合直接辐射（天线太大、传输距离短）。调制把信息加载到高频载波上：</p>
+<table><thead><tr><th>调制</th><th>改变什么</th><th>特点</th></tr></thead><tbody><tr><td><strong>AM / ASK</strong></td><td>幅度</td><td>简单、抗干扰差</td></tr><tr><td><strong>FM / FSK</strong></td><td>频率</td><td>抗干扰较好，占带宽</td></tr><tr><td><strong>PM / PSK</strong></td><td>相位</td><td>数字通信常用</td></tr><tr><td><strong>QAM</strong></td><td>幅度 + 相位</td><td>频谱效率高，Wi-Fi/LTE 使用</td></tr></tbody></table>
+<p><strong>带宽代价</strong>：数据率越高，所需带宽越大。香农-哈特利定理给出上限：</p>
+<div class="formula">C = B log<sub>2</sub>(1 + S/N)</div>
+<p>提高速率要么加大带宽 B，要么改善信噪比 S/N。</p>
+<p><strong>算例</strong>：一条 10 MHz 宽的信道，信噪比 31.6（约 15 dB），容量上限 C = 10 × log₂(32.6) ≈ 10 × 5.03 ≈ <strong>50 Mbps</strong>——把发射功率翻倍（S/N 升到 63.2）也只涨到约 60 Mbps，<strong>对数曲线让功率越堆越不划算</strong>；而把带宽从 10 MHz 加到 20 MHz，容量直接翻倍。</p>
+<p>下面这台调制对照实验台，三根滑块是数据速率 Rb（100–10000 kbps）、调制方式（BPSK/QPSK/8PSK/16QAM/64QAM/256QAM 六档）和可用信噪比 SNR（0–40 dB），固定滚降系数 0.25：</p>
+<!-- 交互组件：调制方式对照 · 第 25 课 -->
+<div class="wgt wgt-modulation-compare" id="wg-modulationcomp">
+  <div class="wgt-head"><span>交互实验：调制方式对照</span><span class="wgt-badge">带宽和信噪比，永远在互相换</span></div>
+  <div class="wgt-body">
+    <div class="wgmo-grid">
+      <div class="wgmo-ctrl">
+        <label>数据速率 Rb = <b id="xmodulationc-rb">2000</b> kbps<input type="range" id="xmodulationc-rbin" min="100" max="10000" step="100" value="2000"></label>
+        <label>调制方式 M = <b id="xmodulationc-m">16QAM</b><input type="range" id="xmodulationc-min" min="0" max="5" step="1" value="3"></label>
+        <label>可用信噪比 SNR = <b id="xmodulationc-snr">20</b> dB<input type="range" id="xmodulationc-snin" min="0" max="40" step="1" value="20"></label>
+        <div class="wgmo-read">
+          <div><span>占用带宽</span><b id="xmodulationc-bw">625.0 kHz</b></div>
+          <div><span>频谱效率</span><b id="xmodulationc-eff">3.20 bit/s/Hz</b></div>
+          <div><span>所需 SNR</span><b id="xmodulationc-req">16.5 dB</b></div>
+          <div><span>状态</span><b id="xmodulationc-st">余量偏小</b></div>
+        </div>
+        <div id="xmodulationc-note" class="wgmo-note">16QAM 需 SNR 16.5 dB，可用 20 dB，余量 3.5 dB：带宽 625.0 kHz（滚降 0.25），频谱效率 3.20 bit/s/Hz——余量偏小，多径一来就掉链。</div>
+        <button type="button" id="xmodulationc-reset">重置</button>
+      </div>
+      <div class="wgmo-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="各调制方式的带宽与所需信噪比">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <path d="M46 15V138M46 138H312" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xmodulationc-cbw" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path id="xmodulationc-csnr" d="" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle id="xmodulationc-dotb" cx="46" cy="30" r="5" fill="#0f766e"/>
+          <circle id="xmodulationc-dots" cx="46" cy="90" r="5" fill="#be123c"/>
+          <text x="52" y="30" fill="#0f766e" font-size="10">带宽（绿，越往后越省）</text>
+          <text x="52" y="112" fill="#be123c" font-size="10">所需 SNR（红，越往后越贵）</text>
+          <text x="46" y="156" fill="#64748b" font-size="10">BPSK</text>
+          <text x="270" y="156" fill="#64748b" font-size="10">256QAM</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">带宽 = Rb × 1.25 / log2(M)（滚降 0.25）；所需 SNR 取 BER = 10⁻⁶ 的典型值。同一速率下 M 越高带宽越省，但对 SNR 越挑——这就是「带宽换功率」。</p>
+  </div>
+</div>
+<style>
+.wgmo-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgmo-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgmo-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgmo-ctrl b{color:#475569}
+.wgmo-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgmo-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgmo-read span{display:block;color:#66748a}
+.wgmo-read b{color:#b45309;font-family:Consolas,monospace}
+.wgmo-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgmo-note.warn{background:#fff4e5;color:#b45309}
+.wgmo-note.bad{background:#fdecef;color:#be123c}
+.wgmo-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xmodulationc-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgmo-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-modulationcomp");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var rbin=document.getElementById("xmodulationc-rbin"),min=document.getElementById("xmodulationc-min");
+  var snin=document.getElementById("xmodulationc-snin");
+  var lrb=document.getElementById("xmodulationc-rb"),lm=document.getElementById("xmodulationc-m");
+  var lsnr=document.getElementById("xmodulationc-snr"),lbw=document.getElementById("xmodulationc-bw");
+  var leff=document.getElementById("xmodulationc-eff"),lreq=document.getElementById("xmodulationc-req");
+  var st=document.getElementById("xmodulationc-st"),note=document.getElementById("xmodulationc-note");
+  var cbw=document.getElementById("xmodulationc-cbw"),csnr=document.getElementById("xmodulationc-csnr");
+  var dotb=document.getElementById("xmodulationc-dotb"),dots=document.getElementById("xmodulationc-dots");
+  var reset=document.getElementById("xmodulationc-reset");
+  /* 档位：名称、log2(M)、BER 1e-6 所需 SNR(dB) */
+  var MODES=[
+    {n:"BPSK",m:1,req:10.5},
+    {n:"QPSK",m:2,req:13.5},
+    {n:"8PSK",m:3,req:18.3},
+    {n:"16QAM",m:4,req:16.5},
+    {n:"64QAM",m:6,req:22.0},
+    {n:"256QAM",m:8,req:27.5}
+  ];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function clamp(v,a,b){if(v<a)v=a;if(v>b)v=b;return v;}
+  function bwFmt(b){return b>=1000?(b/1000).toFixed(2)+" MHz":b.toFixed(1)+" kHz";}
+  function yBw(b){ /* 0..20000 kHz → 138..25 对数 */
+    var l=Math.log(Math.max(b,1))/Math.LN10; // 0..4.3
+    return 138-(clamp(l,0,4.3)/4.3)*113;
+  }
+  function ySnr(s){ return 138-(clamp(s,0,40)/40)*113; }
+  function xAt(i){ return 46+(i/5)*266; }
+  function buildPaths(rb){
+    var db="",ds="";
+    for(var i=0;i<6;i++){
+      var bw=rb*1.25/MODES[i].m;
+      db+=(i===0?"M":"L")+xAt(i).toFixed(1)+" "+yBw(bw).toFixed(1)+" ";
+      ds+=(i===0?"M":"L")+xAt(i).toFixed(1)+" "+ySnr(MODES[i].req).toFixed(1)+" ";
+    }
+    cbw.setAttribute("d",db);csnr.setAttribute("d",ds);
+  }
+  function upd(){
+    var rb=clamp(num(rbin,2000),100,10000);
+    var idx=Math.round(clamp(num(min,3),0,5));
+    var snr=clamp(num(snin,20),0,40);
+    var M=MODES[idx];
+    var bw=rb*1.25/M.m;
+    var eff=M.m/1.25;
+    var margin=snr-M.req;
+    lrb.textContent=String(Math.round(rb));
+    lm.textContent=M.n;
+    lsnr.textContent=String(Math.round(snr));
+    lbw.textContent=bwFmt(bw);
+    leff.textContent=eff.toFixed(2)+" bit/s/Hz";
+    lreq.textContent=M.req.toFixed(1)+" dB";
+    buildPaths(rb);
+    var xb=xAt(idx);
+    dotb.setAttribute("cx",xb.toFixed(1));dotb.setAttribute("cy",yBw(bw).toFixed(1));
+    dots.setAttribute("cx",xb.toFixed(1));dots.setAttribute("cy",ySnr(M.req).toFixed(1));
+    var base=M.n+" 需 SNR "+M.req.toFixed(1)+" dB，可用 "+Math.round(snr)+" dB，余量 "+margin.toFixed(1)+" dB：带宽 "+bwFmt(bw)+"（滚降 0.25），频谱效率 "+eff.toFixed(2)+" bit/s/Hz";
+    if(margin<0){
+      st.textContent="SNR 不足";
+      note.className="wgmo-note bad";
+      note.textContent=base+"——差 "+(-margin).toFixed(1)+" dB，解调会大量误码，降阶或提高发射功率。";
+      dots.setAttribute("fill","#be123c");
+    }else if(margin<6){
+      st.textContent="余量偏小";
+      note.className="wgmo-note warn";
+      note.textContent=base+"——余量偏小，多径一来就掉链。";
+      dots.setAttribute("fill","#b45309");
+    }else{
+      st.textContent="余量充足";
+      note.className="wgmo-note";
+      note.textContent=base+"——余量充足，还能再升一档调制。";
+      dots.setAttribute("fill","#0f766e");
+    }
+  }
+  rbin.addEventListener("input",upd);min.addEventListener("input",upd);snin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){rbin.value="2000";min.value="3";snin.value="20";upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（Rb 2000 kbps、16QAM、SNR 20 dB）</strong>：占用带宽 <strong>625.0 kHz</strong>、频谱效率 <strong>3.20 bit/s/Hz</strong>、所需 SNR <strong>16.5 dB</strong>、状态「<strong>余量偏小</strong>」，橙色提示「16QAM 需 SNR 16.5 dB，可用 20 dB，余量 3.5 dB：带宽 625.0 kHz（滚降 0.25），频谱效率 3.20 bit/s/Hz——余量偏小，多径一来就掉链。」——<strong>带宽 = Rb × 1.25 ÷ log₂(M) = 2000 × 1.25 ÷ 4 = 625 kHz</strong>，公式与读数逐字对上。</li><li><strong>调制拖到 BPSK</strong>：带宽 <strong>2.50 MHz</strong>、效率 <strong>0.80 bit/s/Hz</strong>、所需 <strong>10.5 dB</strong>、状态「<strong>余量充足</strong>」，绿色提示「……余量 9.5 dB：带宽 2.50 MHz（滚降 0.25），频谱效率 0.80 bit/s/Hz——余量充足，还能再升一档调制。」——<strong>最笨的调制最抗噪，但带宽翻了四倍</strong>。</li><li><strong>拖到 QPSK</strong>：<strong>1.25 MHz</strong> / <strong>1.60 bit/s/Hz</strong> / <strong>13.5 dB</strong> / 「余量充足」（余量 6.5 dB）——<strong>一格滑块换来带宽减半</strong>，所以 QPSK 是「入门就送效率」的经典档位。</li><li><strong>拖到 8PSK</strong>：<strong>833.3 kHz</strong> / <strong>2.40 bit/s/Hz</strong> / <strong>18.3 dB</strong> / 「余量偏小」（余量 1.7 dB）——<strong>注意 8PSK 比 16QAM 更费电</strong>（18.3 &gt; 16.5 dB）却还更占带宽，<strong>PSK 挤不进高阶就这个下场</strong>，工程上 8PSK 少见正是这个原因。</li><li><strong>拖到 64QAM</strong>：<strong>416.7 kHz</strong> / <strong>4.80 bit/s/Hz</strong> / <strong>22.0 dB</strong> / 状态「<strong>SNR 不足</strong>」，红色提示「……余量 -2.0 dB：带宽 416.7 kHz（滚降 0.25），频谱效率 4.80 bit/s/Hz——差 2.0 dB，解调会大量误码，降阶或提高发射功率。」——<strong>信号不够好硬上高阶，结果是满屏误码</strong>。</li><li><strong>拖到 256QAM</strong>：<strong>312.5 kHz</strong> / <strong>6.40 bit/s/Hz</strong> / <strong>27.5 dB</strong> / 「SNR 不足」（差 7.5 dB）——<strong>同一速率下带宽省了 8 倍，代价是 17 dB 的功率</strong>，Wi-Fi 信号格满格才敢用它。</li><li><strong>SNR 拖到 40</strong>（16QAM）：余量 <strong>23.5 dB</strong>、「余量充足」；<strong>拖到 16</strong>：余量 <strong>-0.5 dB</strong>、「SNR 不足」，提示「差 0.5 dB」——<strong>临界点就在 16.5 dB，差半分贝就翻车</strong>，这就是链路预算必须留余量的原因。</li><li><strong>Rb 拖到 100 / 10000</strong>：带宽 <strong>31.3 kHz / 3.13 MHz</strong>——<strong>带宽与速率严格成正比</strong>，效率不变。</li><li><strong>极端角落</strong>（Rb 100、BPSK、SNR 0）：<strong>125.0 kHz</strong>、<strong>0.80 bit/s/Hz</strong>、差 <strong>10.5 dB</strong>、「SNR 不足」；（Rb 10000、256QAM、SNR 40）：<strong>1.56 MHz</strong>、余量 <strong>12.5 dB</strong>、「余量充足」——两端都无坏值。</li><li><strong>点「重置」</strong>：回到 2000 kbps / 16QAM / 20 dB。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>同一条 2 Mbps 链路，把 BPSK 换成 16QAM，占用带宽变成多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 2.50 MHz</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 625.0 kHz</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1.25 MHz</button></div>
+  <div class="quiz-exp">带宽 = Rb × 1.25 ÷ log2(M)：BPSK 为 2.50 MHz，16QAM 为 2000 × 1.25 ÷ 4 = 625 kHz。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>8PSK 所需 SNR 反而比 16QAM 高，原因是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 8PSK 频率更高</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 星座点同功率下更挤，抗噪更差</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 16QAM 不需要信噪比</button></div>
+  <div class="quiz-exp">同样平均功率下 8PSK 星座点间距更小，误码风险更大；QAM 用幅度+相位把点摆得更开，效率更高。</div>
+</div>
+<hr>
+<h2>25.3 传输线、阻抗匹配与驻波</h2>
+<p>传输线有<strong>特性阻抗</strong>（常见 50 Ω 同轴、90/100 Ω 差分）。当负载阻抗与特性阻抗不一致时，一部分能量被反射回来：</p>
+<div class="formula">Gamma = <span class="frac"><span>Z<sub>L</sub> - Z<sub>0</sub></span><span>Z<sub>L</sub> + Z<sub>0</sub></span></span>,  VSWR = <span class="frac"><span>1+|Gamma|</span><span>1-|Gamma|</span></span></div>
+<table><thead><tr><th>VSWR</th><th>含义</th></tr></thead><tbody><tr><td>1:1</td><td>完美匹配，无反射</td></tr><tr><td>1.5:1</td><td>良好，大多数系统可接受</td></tr><tr><td>2:1</td><td>可用但有明显反射</td></tr><tr><td>&gt; 3:1</td><td>反射严重，可能损坏功放</td></tr></tbody></table>
+<p><strong>算例</strong>：50 Ω 系统接一个 200 Ω 的天线，Γ = (200−50)/(200+50) = 0.6，VSWR = 1.6/0.4 = <strong>4:1</strong>——<strong>36% 的功率被弹回来</strong>（反射功率占比 = Γ²），驻波节点上电压还能翻倍。反过来 Γ = 0.1 时 VSWR = 1.22:1。<strong>匹配的本质是让能量单程通行</strong>：负载把能量全吃下，源就不用对着自己的反射波打架。</p>
+<p><strong>实际做法</strong>：射频走线按 50 Ω 设计（微带线宽度由板材和层叠决定），天线端口加 π 型匹配网络微调，用驻波比表或网络分析仪验证。<strong>为什么要 50 Ω 这个数</strong>：它是空气同轴线耐压与损耗折中的历史标准，全世界的仪器、接头、电缆都按它造——<strong>阻抗统一比阻抗最优更重要</strong>。</p>
+<hr>
+<h2>25.4 链路预算：这条无线链路能通吗</h2>
+<p>链路预算把所有增益和损耗用 dB 相加：</p>
+<div class="formula">P<sub>RX</sub> = P<sub>TX</sub> + G<sub>TX</sub> - L<sub>path</sub> + G<sub>RX</sub> - L<sub>other</sub></div>
+<p><strong>自由空间路径损耗</strong>（简化）：</p>
+<div class="formula">L<sub>fs</sub>(dB) = 32.4 + 20log<sub>10</sub> d(m) + 20log<sub>10</sub> f(MHz)</div>
+<p><strong>算例</strong>：2.4 GHz，发射功率 0 dBm（1 mW），收发天线增益各 2 dBi，距离 100 m。</p>
+<div class="formula">L<sub>fs</sub> = 32.4 + 40 + 67.6 ≈ 140 dB</div>
+<div class="formula">P<sub>RX</sub> = 0 + 2 - 140 + 2 = -136 dBm</div>
+<p>典型 Wi-Fi 接收灵敏度约 −90 dBm，所以这个链路<strong>不通</strong>。要么缩短距离、加定向天线，要么换更低频率（LoRa 的扩频增益能到 −140 dBm 以下）。</p>
+<p><strong>dBm 速查</strong>：0 dBm = 1 mW、10 dBm = 10 mW、20 dBm = 100 mW、30 dBm = 1 W——<strong>每 +10 dB 翻十倍，+3 dB 翻一倍</strong>。距离翻倍损耗 +6 dB，频率翻倍同样 +6 dB，<strong>两个 20log10 都是这个规律</strong>。</p>
+<p>下面这台链路预算实验台，四根滑块是发射功率 Ptx（−10 ~ 30 dBm）、距离 d（1–1000 m）、频率 f（433–5800 MHz）和接收灵敏度（−140 ~ −70 dBm）：</p>
 <!-- 交互组件：无线链路预算 · 第 25 课 -->
 <div class="wgt wgt-rf" id="wg-rf">
   <div class="wgt-head"><span>交互实验：无线链路预算计算器</span><span class="wgt-badge">调距离和功率，看链路余量够不够</span></div>
@@ -257,50 +435,46 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
-<hr>
-<h2>25.2 调制：把信息搬到高频载波上</h2>
-<p>低频基带信号不适合直接辐射（天线太大、传输距离短）。调制把信息加载到高频载波上：</p>
-<table><thead><tr><th>调制</th><th>改变什么</th><th>特点</th></tr></thead><tbody><tr><td><strong>AM / ASK</strong></td><td>幅度</td><td>简单、抗干扰差</td></tr><tr><td><strong>FM / FSK</strong></td><td>频率</td><td>抗干扰较好，占带宽</td></tr><tr><td><strong>PM / PSK</strong></td><td>相位</td><td>数字通信常用</td></tr><tr><td><strong>QAM</strong></td><td>幅度 + 相位</td><td>频谱效率高，Wi-Fi/LTE 使用</td></tr></tbody></table>
-<p><strong>带宽代价</strong>：数据率越高，所需带宽越大。香农-哈特利定理给出上限：</p>
-<div class="formula">C = B log<sub>2</sub>(1 + S/N)</div>
-<p>提高速率要么加大带宽 B，要么改善信噪比 S/N。</p>
-<hr>
-<h2>25.3 传输线、阻抗匹配与驻波</h2>
-<p>传输线有<strong>特性阻抗</strong>（常见 50 Ω 同轴、90/100 Ω 差分）。当负载阻抗与特性阻抗不一致时，一部分能量被反射回来：</p>
-<div class="formula">Gamma = <span class="frac"><span>Z<sub>L</sub> - Z<sub>0</sub></span><span>Z<sub>L</sub> + Z<sub>0</sub></span></span>,  VSWR = <span class="frac"><span>1+|Gamma|</span><span>1-|Gamma|</span></span></div>
-<table><thead><tr><th>VSWR</th><th>含义</th></tr></thead><tbody><tr><td>1:1</td><td>完美匹配，无反射</td></tr><tr><td>1.5:1</td><td>良好，大多数系统可接受</td></tr><tr><td>2:1</td><td>可用但有明显反射</td></tr><tr><td>&gt; 3:1</td><td>反射严重，可能损坏功放</td></tr></tbody></table>
-<p><strong>实际做法</strong>：射频走线按 50 Ω 设计（微带线宽度由板材和层叠决定），天线端口加 π 型匹配网络微调，用驻波比表或网络分析仪验证。</p>
-<hr>
-<h2>25.4 链路预算：这条无线链路能通吗</h2>
-<p>链路预算把所有增益和损耗用 dB 相加：</p>
-<div class="formula">P<sub>RX</sub> = P<sub>TX</sub> + G<sub>TX</sub> - L<sub>path</sub> + G<sub>RX</sub> - L<sub>other</sub></div>
-<p><strong>自由空间路径损耗</strong>（简化）：</p>
-<div class="formula">L<sub>fs</sub>(dB) = 32.4 + 20log<sub>10</sub> d(m) + 20log<sub>10</sub> f(MHz)</div>
-<p><strong>算例</strong>：2.4 GHz，发射功率 0 dBm（1 mW），收发天线增益各 2 dBi，距离 100 m。</p>
-<div class="formula">L<sub>fs</sub> = 32.4 + 40 + 67.6 ≈ 140 dB</div>
-<div class="formula">P<sub>RX</sub> = 0 + 2 - 140 + 2 = -136 dBm</div>
-<p>典型 Wi-Fi 接收灵敏度约 −90 dBm，所以这个链路<strong>不通</strong>。要么缩短距离、加定向天线，要么换更低频率（LoRa 的扩频增益能到 −140 dBm 以下）。</p>
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（0 dBm、100 m、2.40 GHz、灵敏度 −90 dBm）</strong>：路径损耗 <strong>140.0 dB</strong>、接收功率 <strong>−136.0 dBm</strong>、余量 <strong>−46.0 dB</strong>、波长 <strong>12.5 cm</strong>、标签「<strong>100 m · 2.40 GHz</strong>」，红色提示「余量为负：接收功率低于灵敏度，链路不通。」——<strong>与上面算例逐字一致</strong>。</li><li><strong>Ptx 拖到 30</strong>：接收功率 <strong>−106.0 dBm</strong>、余量 <strong>−16.0 dB</strong>——<strong>功率拉满 1 W 还差 16 dB</strong>，可见 100 m 的 2.4 GHz 确实难啃。</li><li><strong>Ptx 拖到 −10</strong>：<strong>−146.0 dBm</strong>、余量 <strong>−56.0 dB</strong>。</li><li><strong>d 拖到 1</strong>：损耗 <strong>100.0 dB</strong>、<strong>−96.0 dBm</strong>、余量 <strong>−6.0 dB</strong>、标签「1 m · 2.40 GHz」——<strong>距离缩百倍，损耗少 40 dB</strong>（20log10 100），这就是「走出一米天差地别」的数学来源。</li><li><strong>d 拖到 1000</strong>：损耗 <strong>160.0 dB</strong>、<strong>−156.0 dBm</strong>、余量 <strong>−66.0 dB</strong>、标签「1000 m · 2.40 GHz」。</li><li><strong>f 拖到 433</strong>：损耗 <strong>125.1 dB</strong>、<strong>−121.1 dBm</strong>、余量 <strong>−31.1 dB</strong>、波长 <strong>69.3 cm</strong>、标签「100 m · 0.43 GHz」——<strong>同距离换 LoRa 频段，白捡 14.9 dB</strong>，这就是「低频传得远」。</li><li><strong>f 拖到 5800</strong>：损耗 <strong>147.7 dB</strong>、<strong>−143.7 dBm</strong>、波长 <strong>5.2 cm</strong>、标签「100 m · 5.80 GHz」——<strong>5.8 GHz 比 2.4 GHz 多赔 7.7 dB，但波长仅 5.2 cm，天线设备都做小</strong>。- <strong>灵敏度拖到 −140</strong>：余量 <strong>4.0 dB</strong>、状态「<strong>余量偏小</strong>」，橙色提示「余量偏小：环境变化或多径衰落可能导致断链。」——<strong>LoRa 级灵敏度让这条链路勉强活过来，但 4 dB 余量经不起一场雨</strong>。</li><li><strong>临界扫描</strong>（d 1 m、Ptx 0）：灵敏度 −96 → 余量 <strong>−0.0 dB</strong>、「余量为负」；−97 → <strong>1.0 dB</strong>、「余量偏小」；−106 → <strong>10.0 dB</strong>、「余量偏小」；−107 → <strong>11.0 dB</strong>、「<strong>余量充足</strong>」，绿色提示「余量充足：链路可可靠建立。」——<strong>判据就一条：余量 &gt; 10 dB 才算充足</strong>，这是把雨衰、多径、老化全算进去的工程余量。</li><li><strong>极端角落</strong>（−10 dBm、1 m、433 MHz、−140 dBm）：损耗 <strong>85.1 dB</strong>、<strong>−91.1 dBm</strong>、余量 <strong>48.9 dB</strong>、「余量充足」；（30 dBm、1000 m、5.80 GHz、−70 dBm）：损耗 <strong>167.7 dB</strong>、<strong>−133.7 dBm</strong>、余量 <strong>−63.7 dB</strong>、「余量为负」——<strong>功率拉满、频率拉低、灵敏度拉满，都救不了一公里的 5.8 GHz</strong>，两端都无坏值。</li></ul>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>在链路预算里，发射功率 0 dBm 等于多少毫瓦？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0 mW</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 1 mW</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1000 mW</button></div>
   <div class="quiz-exp">dBm 以 1 mW 为基准：0 dBm = 1 mW，10 dBm = 10 mW，30 dBm = 1 W。</div>
 </div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>自由空间路径损耗随距离？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 不变</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 大致随距离平方增加（对数域线性上升）</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 一定减小</button></div>
+  <div class="quiz-exp">Friis / FSPL：距离加倍，损耗约 +6 dB。</div>
+</div>
 <hr>
 <h2>25.5 常见无线技术对比</h2>
 <table><thead><tr><th>技术</th><th>频段</th><th>速率</th><th>距离</th><th>功耗</th></tr></thead><tbody><tr><td>Wi-Fi</td><td>2.4/5/6 GHz</td><td>几十 Mbps – 数 Gbps</td><td>几十米</td><td>高</td></tr><tr><td>蓝牙 BLE</td><td>2.4 GHz</td><td>1–2 Mbps</td><td>几米到百米</td><td>低</td></tr><tr><td>Zigbee</td><td>2.4 GHz</td><td>250 kbps</td><td>几十米</td><td>很低</td></tr><tr><td>LoRa</td><td>433/868/915 MHz</td><td>几百 bps – 几十 kbps</td><td>数公里</td><td>极低</td></tr><tr><td>4G/5G</td><td>多频段</td><td>Mbps – Gbps</td><td>公里级</td><td>高</td></tr></tbody></table>
-<p><strong>频率越低</strong>，波长越长、绕射能力越强、路径损耗越小，但可用带宽也越小。<strong>频率越高</strong>，带宽大、天线短，但穿透和绕射差。这就是「低频远距离、高频高速率」的根本原因。</p>
+<p><strong>频率越低</strong>，波长越长、绕射能力越强、路径损耗越小，但可用带宽也越小。<strong>频率越高</strong>，带宽大、天线短，但穿透和绕射差——「低频远距离、高频高速率」的根源就在这里。</p>
+<p><strong>算例（同是 2.4 GHz，BLE 和 Wi-Fi 怎么共存）</strong>：2.4 GHz ISM 频段总共约 80 MHz 宽，Wi-Fi 每信道占 20/40 MHz 只能塞三四个不重叠信道；BLE 利用 40 个 2 MHz 信道<strong>跳频</strong>，每秒跳 1600 次——<strong>你挤占我一个信道，我下一拍就跳走了</strong>。<strong>频谱是共享的，谁的策略灵活谁活得自在</strong>：LoRa 更极端，用扩频把信号埋在噪声底下（处理增益 20+ dB），灵敏度做到 −140 dBm 以下，<strong>用速率换距离</strong>，正好是 25.4 实验台灵敏度滑块拖到最左端的那条链路。</p>
 <hr>
-<h2>25.6 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>天线很短却说是 2.4 GHz</td><td>波长 12.5 cm，λ/4 ≈ 3 cm 是正常的</td><td>按波长核对天线尺寸</td></tr><tr><td>通信距离远低于标称</td><td>链路预算不足、天线匹配差</td><td>算 dBm 预算，测 VSWR</td></tr><tr><td>板载天线性能差</td><td>地平面不足、附近有金属</td><td>按参考设计留净空区</td></tr><tr><td>射频走线随意拐弯</td><td>阻抗不连续导致反射</td><td>50 Ω 微带线，避免直角</td></tr><tr><td>功率放大器发热烧毁</td><td>VSWR 过高，反射功率大</td><td>加隔离器/驻波保护</td></tr><tr><td>2.4 GHz 干扰严重</td><td>Wi-Fi/蓝牙/微波炉共用频段</td><td>跳频、选信道、用 5 GHz</td></tr></tbody></table>
+<p><img src="assets/lesson25-link.svg" alt="调制与链路"></p>
+<p>先看中插图：标题「<strong>链路预算与调制：一边算 dB，一边换带宽</strong>」，副标题「<strong>左边是发射到接收的逐项加减，右边是同一条速率下各调制的带宽与代价</strong>」。左框「<strong>链路预算：逐项相加的 dB 账本</strong>」画了绿色「<strong>TX 0 dBm</strong>」、红色「<strong>−140 dB</strong>」路径损耗、绿色「<strong>RX −136 dBm</strong>」三块，旁边橙框「<strong>灵敏度</strong>」标着「<strong>−90 dBm</strong>」，虚线下三行字：「<strong>余量 = RX − 灵敏度</strong>」「<strong>−46 dB → 链路不通</strong>」「<strong>+10 dB → 才算安全</strong>」，框底写着「<strong>每一步只做加减——这就是 dB 的意义</strong>」。右框「<strong>同一 2 Mbps：阶数越高越省带宽</strong>」用四根横条画出 <strong>BPSK 2.50 MHz</strong>、<strong>QPSK 1.25 MHz</strong>、<strong>16QAM 625 kHz</strong>、<strong>256QAM 313 kHz</strong>，代价两行：「<strong>代价：所需 SNR 10.5 → 27.5 dB</strong>」「<strong>带宽省 8 倍，功率贵 17 dB——天下没有免费</strong>」。图底：「<strong>一句收束：预算表告诉你能不能通，调制表告诉你通得多快——两头都要算</strong>」。</p>
+<p><strong>两张表正好对应两台实验台</strong>：左框是 rf-link 的默认读数（0 dBm、140 dB、−136 dBm、−90 dBm、−46 dB），右框是 modulation-compare 在 Rb 2000 时六档滑块的带宽——<strong>先用预算表判生死，再用调制表定速度</strong>：链路不通，谈调制都是空中楼阁；链路通了、余量足了，再把档位往上推，把余量换成吞吐量。</p>
 <hr>
 <h2>小结</h2>
-<ul><li><span class="math">lambda = c/f</span>；天线尺寸与波长相关，2.4 GHz 的 λ/4 约 3 cm。</li><li><strong>调制</strong>把信息搬到载波上；速率越高所需带宽越大。</li><li><strong>特性阻抗匹配</strong>减少反射，VSWR 越接近 1 越好。</li><li><strong>链路预算用 dB 加减</strong>：0 dBm = 1 mW，路径损耗随距离和频率增大。</li></ul>
+<ul><li><span class="math">lambda = c/f</span>；走线超过 λ/10 就要按传输线规则画，2.4 GHz 的 λ/10 只有 1.25 cm。</li><li><strong>调制</strong>把信息搬到载波上；带宽 = Rb × 1.25 ÷ log₂(M)，阶数越高越省带宽、越挑信噪比。</li><li>香农定理：涨容量靠带宽线性、靠功率对数——<strong>频谱才是稀缺资源</strong>。</li><li><strong>特性阻抗匹配</strong>减少反射，VSWR 越接近 1 越好；50 Ω 是全行业统一的规矩。</li><li><strong>链路预算用 dB 加减</strong>：0 dBm = 1 mW，距离和频率每翻倍都 +6 dB；余量 &gt; 10 dB 才算安全。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>对照读数</strong>：在链路预算实验台固定 2.40 GHz、灵敏度 −90 dBm，把距离分别取 1 m、10 m、100 m、1000 m，抄下损耗 100.0 → 120.0 → 140.0 → 160.0 dB，再回答：为什么距离每 ×10 损耗恰好 +20 dB？（提示：20log₁₀ 10 = 20。）</li><li><strong>操作</strong>：为一条 500 m、2.4 GHz 的链路选型——组件口径损耗 = 100 + 20log₁₀ 500 ≈ <strong>154 dB</strong>，就算发射拉满 30 dBm、合并增益 4 dB，接收也只有 −120 dBm，对 −90 dBm 灵敏度差 30 dB，<strong>这条链路在 2.4 GHz 上根本不用考虑</strong>；换 433 MHz 损耗降到约 139 dB、或把灵敏度降到 LoRa 级 −140 dBm（余量约 35 dB）才活得过来。再对照调制实验台：可用 SNR 只有 18 dB 时，64QAM（22.0 dB）不足、8PSK（18.3 dB）差 0.3 dB 也不足、16QAM（16.5 dB）余量 1.5 dB 偏小，<strong>只有 QPSK（13.5 dB、余量 4.5 dB）能跑但仍属「余量偏小」</strong>——想要「余量充足」至少要 19.5 dB 的 SNR——<strong>先定生死，再定档位，余量永远嫌少</strong>。</li><li><strong>伏笔</strong>：阶段六到此收官。若要往专家深度走——小信号放大、运放稳定性、Boost、EMC 与信号完整性——第 26 课起进入<strong>阶段七 · 专家轨</strong>，那里会用到本课的阻抗与反射概念继续拆解信号完整性。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 433 MHz 与 2.4 GHz 的波长</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 AM/FM/PSK/QAM 各改变载波的什么参数</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 VSWR 的含义和良好范围</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 dBm 做一次简单链路预算</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里改距离和功率，观察链路余量变化</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 433 MHz 与 2.4 GHz 的波长，并解释 λ/10 判据</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 AM/FM/PSK/QAM 各改变载波的什么参数</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用带宽公式算出给定速率和调制的占用带宽</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 VSWR 的含义和良好范围，手算一个失配例子</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 dBm 做一次完整链路预算并判断余量够不够 10 dB</li><li class="task-item"><input type="checkbox" class="task-cb"> 在两台实验台里复现链路余量三态与六档调制的关键读数</li></ul>
 <hr>
-<h2>🎓 课程结语</h2>
-<p>从第 1 课的一根导线，到第 25 课的无线链路，你已经走完了「小白 → 专家」的完整路径。真正的学习从现在开始：<strong>选一个项目，把它做出来</strong>。回头翻这 25 课时，你会发现那些当初觉得抽象的伏笔，都在你自己的电路里重新出现了。</p>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>天线很短却说是 2.4 GHz</td><td>波长 12.5 cm，λ/4 ≈ 3 cm 是正常的</td><td>按波长核对天线尺寸</td></tr><tr><td>通信距离远低于标称</td><td>链路预算不足、天线匹配差</td><td>算 dBm 预算，测 VSWR</td></tr><tr><td>板载天线性能差</td><td>地平面不足、附近有金属</td><td>按参考设计留净空区</td></tr><tr><td>射频走线随意拐弯</td><td>阻抗不连续导致反射</td><td>50 Ω 微带线，避免直角</td></tr><tr><td>功率放大器发热烧毁</td><td>VSWR 过高，反射功率大</td><td>加隔离器/驻波保护</td></tr><tr><td>2.4 GHz 干扰严重</td><td>Wi-Fi/蓝牙/微波炉共用频段</td><td>跳频、选信道、用 5 GHz</td></tr><tr><td>高阶调制一开就丢包</td><td>可用 SNR 低于该档所需值</td><td>降一档调制或提高发射功率</td></tr></tbody></table>
+<p>前四条是「尺寸和阻抗对不对」，中间两条是「环境和频谱抢不抢得过」，最后一条是「档位和信号配不配」——射频调试从物理层往上走：<strong>先量驻波、再测预算、再动协议参数</strong>。</p>
+<hr>
+<h2>🎓 阶段六结语</h2>
+<p>从第 1 课的一根导线，到第 25 课的无线链路，你已经具备扎实的电路通识。真正的项目能力还要靠做板子练出来；若还想加厚模拟/电源/EMC/SI，继续走专家轨。</p>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>阶段六给你的是进阶全景。若要真正往专家深度走——小信号放大、运放稳定性、Boost、EMC 与信号完整性——请进入<strong>阶段七 · 专家轨</strong>（第 26 课起）。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
@@ -316,7 +490,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <nav class="pager">
   <a href="24-RS485-CAN%E4%B8%8EUSB%E5%B7%AE%E5%88%86%E6%80%BB%E7%BA%BF.html"><span class="dir">← 上一课</span><span class="ttl">第 24 课：RS-485、CAN 与 USB——差分总线</span></a>
   <a class="home-btn" href="index.html">课程总目录</a>
-  <div class="pager-empty">🎓 恭喜完成全部 25 课</div>
+  <a class="next" href="26-BJT%E5%B0%8F%E4%BF%A1%E5%8F%B7%E6%94%BE%E5%A4%A7%E4%B8%8E%E9%9D%99%E6%80%81%E5%B7%A5%E4%BD%9C%E7%82%B9.html"><span class="dir">下一课 →</span><span class="ttl">第 26 课：BJT 小信号放大与静态工作点</span></a>
 </nav>
 </div><script>
 (function () {

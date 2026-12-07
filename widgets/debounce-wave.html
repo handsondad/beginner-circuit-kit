@@ -1,0 +1,132 @@
+<!-- 交互组件：按键消抖波形对比 · 第 19 课 -->
+<div class="wgt wgt-debounce-wave" id="wg-debouncewave">
+  <div class="wgt-head"><span>交互实验：弹跳 vs RC 消抖</span><span class="wgt-badge">τ = R × C，抹平弹跳才认得出一次按键</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>机械弹跳时长 tb = <b id="xdebouncewav-tb">10</b> ms<input type="range" id="xdebouncewav-tbin" min="0" max="50" step="1" value="10"></label>
+        <label>消抖电容 C = <b id="xdebouncewav-c">2200</b> nF（R 固定 10 kΩ）<input type="range" id="xdebouncewav-cin" min="100" max="10000" step="100" value="2200"></label>
+        <div class="wgx-read">
+          <div><span>时间常数 τ</span><b id="xdebouncewav-tau">22.0 ms</b></div>
+          <div><span>过阈时间 0.69τ</span><b id="xdebouncewav-thr">15.2 ms</b></div>
+          <div><span>弹跳次数</span><b id="xdebouncewav-n">5 次</b></div>
+          <div><span>识别按键</span><b id="xdebouncewav-cnt">1 次</b></div>
+          <div><span>状态</span><b id="xdebouncewav-st">消抖成功</b></div>
+          <div><span>波形</span><b id="xdebouncewav-shape">平滑</b></div>
+        </div>
+        <div id="xdebouncewav-note" class="wgx-note">τ = 22.0 ms ≥ 弹跳 10 ms：RC 把弹跳抹平，只识别出 1 次按键。</div>
+        <button type="button" id="xdebouncewav-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 190" width="100%" role="img" aria-label="原始弹跳波形与 RC 消抖后波形对比">
+          <rect width="330" height="190" fill="#f8fbfd"/>
+          <line x1="30" y1="170" x2="315" y2="170" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="30" y1="30" x2="30" y2="170" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- 50% 阈值线 -->
+          <line x1="30" y1="100" x2="315" y2="100" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="34" y="95" fill="#b45309" font-size="10">50% 阈值</text>
+          <!-- 原始弹跳 -->
+          <path id="xdebouncewav-raw" d="" fill="none" stroke="#be123c" stroke-width="2"/>
+          <!-- RC 消抖后 -->
+          <path id="xdebouncewav-rc" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <text x="34" y="24" fill="#be123c" font-size="11">红：开关原始弹跳</text>
+          <text x="180" y="24" fill="#0f766e" font-size="11">绿：RC 消抖后</text>
+          <text id="xdebouncewav-lbt" x="30" y="186" fill="#64748b" font-size="10">0 ms</text>
+          <text id="xdebouncewav-lbe" x="270" y="186" fill="#64748b" font-size="10">50 ms</text>
+          <text id="xdebouncewav-lbn" x="150" y="186" fill="#be123c" font-size="10">弹跳 10 ms / 5 次</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">R = 10 kΩ，τ = R × C（C = 2200 nF → τ = 22 ms）；弹跳次数 ≈ tb / 2 ms；τ ≥ tb 判消抖成功（0.69τ 是爬过 50% 阈值的时间）。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xdebouncewav-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-debouncewave");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var tbin=document.getElementById("xdebouncewav-tbin"),cin=document.getElementById("xdebouncewav-cin");
+  var ltb=document.getElementById("xdebouncewav-tb"),lc=document.getElementById("xdebouncewav-c");
+  var tau=document.getElementById("xdebouncewav-tau"),thr=document.getElementById("xdebouncewav-thr");
+  var ln=document.getElementById("xdebouncewav-n"),cnt=document.getElementById("xdebouncewav-cnt");
+  var st=document.getElementById("xdebouncewav-st"),shape=document.getElementById("xdebouncewav-shape");
+  var note=document.getElementById("xdebouncewav-note");
+  var raw=document.getElementById("xdebouncewav-raw"),rc=document.getElementById("xdebouncewav-rc");
+  var lbn=document.getElementById("xdebouncewav-lbn");
+  var reset=document.getElementById("xdebouncewav-reset");
+  var R=10; // kΩ
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var tb=num(tbin,10),C=num(cin,2200);
+    if(tb<0)tb=0;if(C<100)C=100;
+    var tauMs=R*C/1000;              // 10 kΩ × nF → µs? 10000Ω×C×1e-9×1e3 ms = C/100 ms
+    tauMs=C/100;
+    var N=tb>0?Math.max(1,Math.round(tb/2)):0;
+    var ok=(tb===0)||(tauMs>=tb);
+    var thrMs=0.693*tauMs;
+    ltb.textContent=String(Math.round(tb));
+    lc.textContent=String(Math.round(C));
+    tau.textContent=tauMs.toFixed(1)+" ms";
+    thr.textContent=thrMs.toFixed(1)+" ms";
+    ln.textContent=N+" 次";
+    cnt.textContent=(ok?1:N)+" 次";
+    st.textContent=ok?"消抖成功":"仍会误触发";
+    shape.textContent=ok?"平滑":"多次穿越";
+    note.className="wgx-note";
+    if(tb===0){
+      note.textContent="无弹跳：输入干净，RC 只带来 "+tauMs.toFixed(1)+" ms 延迟，直接采样即可。";
+    }else if(ok){
+      note.textContent="τ = "+tauMs.toFixed(1)+" ms ≥ 弹跳 "+Math.round(tb)+" ms：RC 把弹跳抹平，只识别出 1 次按键。";
+    }else{
+      note.className="wgx-note bad";
+      note.textContent="τ = "+tauMs.toFixed(1)+" ms < 弹跳 "+Math.round(tb)+" ms：电平多次穿越阈值，被当成 "+N+" 次按键——加大电容，或改用软件消抖。";
+    }
+    // 画原始弹跳：tb/50 比例占据前段，之后保持按下（高电平）
+    var x0=30,x1=315,span=x1-x0;
+    var seg=Math.max(1,Math.min(40,N||1));
+    var bw=tb/50*span;
+    var d="M"+x0+" 165";
+    if(tb<=0){
+      d="M"+x0+" 165 L"+x0+" 35 L"+x1+" 35";
+    }else{
+      var step=bw/seg;
+      for(var i=0;i<seg;i++){
+        var xs=x0+i*step;
+        d+=" L"+xs.toFixed(1)+" 35 L"+(xs+step/2).toFixed(1)+" 35 L"+(xs+step/2).toFixed(1)+" 165 L"+(xs+step).toFixed(1)+" 165 L"+(xs+step).toFixed(1)+" 35";
+      }
+      d+=" L"+x1+" 35";
+    }
+    raw.setAttribute("d",d);
+    // RC 曲线：0→50 ms 指数爬升，幅度映射 165→35
+    var d2="M"+x0+" 165";
+    for(var j=1;j<=100;j++){
+      var tms=j/100*50;
+      var v=1-Math.exp(-tms/tauMs);
+      var y=165-v*130;
+      d2+=" L"+(x0+j/100*span).toFixed(1)+" "+Math.max(35,y).toFixed(1);
+    }
+    rc.setAttribute("d",d2);
+    lbn.textContent="弹跳 "+Math.round(tb)+" ms / "+N+" 次";
+  }
+  tbin.addEventListener("input",upd);
+  cin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){tbin.value="10";cin.value="2200";upd();});
+  upd();
+})();
+</script>

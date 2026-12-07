@@ -151,25 +151,38 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 5 / 25 课</span>
+  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 5 / 31 课</span>
   <span class="quick-jump"><a href="04-%E5%8A%9F%E7%8E%87%E4%B8%8E%E8%83%BD%E9%87%8F%E7%AE%97%E5%8F%91%E7%83%AD%E4%B9%9F%E7%AE%97%E7%BB%AD%E8%88%AA.html">‹ 上一课</a><a href="06-%E7%94%B5%E6%84%9F%E5%99%A8%E7%94%B5%E6%B5%81%E4%B8%8D%E8%83%BD%E7%AA%81%E5%8F%98.html">下一课 ›</a></span>
 </nav>
 <h1>第 5 课：电容器——充放电与时间常数</h1>
-<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★☆☆☆ ｜ 预计用时：30–40 分钟</p></blockquote>
+<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★☆☆☆ ｜ 预计用时：45 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson05-hero.svg" alt="RC 充放电曲线"></p>
-<blockquote><p>学完这课，你能解释「为什么板上每个芯片旁边都有一颗 100 nF 的小电容」，也能算出电容充满要多久。</p></blockquote>
+<p>头图标题写着「电容充放电：一个 τ 接一个 τ」：左格是一条最简 RC 回路——电源、电阻 R、电容 C 串成一圈，格底写着主角公式 τ = R × C；右格是坐标图，横轴 t、纵轴 V，青色虚线是电源电压，紫色曲线从 0 起步指数爬升，橙色虚线标出第 1 个 τ 的落点，曲线末端写着「5τ ≈ 充满」。这课要做的，就是把「5τ ≈ 充满」变成能算、能拖、能量出来的数字。</p>
+<blockquote><p>学完这课，你能解释「为什么板上每个芯片旁边都焊着一颗 100 nF 的小电容」，能用 τ = RC 算出任何一组电阻电容充满要多久，还能估出一只 400 V 大电容里存了多少危险能量、该串多大的电阻把它放掉。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解电容储存电荷、两端电压不能突变</li><li>✅ 会算时间常数 τ = RC，知道 1τ 和 5τ 意味着什么</li><li>✅ 认识常见电容类型，知道怎么选容值和耐压</li><li>✅ 理解去耦电容的作用，并知道它该放在哪里</li></ol>
+<ol><li>✅ 用 Q = CV 算出电容存了多少电荷，并解释「电容两端电压不能突变」的物理原因</li><li>✅ 推出时间常数 τ = RC，说出 1τ、3τ、5τ 分别对应 63%、95%、99%</li><li>✅ 写出充放电两条指数公式，代入真实数字算出任意时刻的电压</li><li>✅ 用 E = ½CV² 估算储能，算出短路放电的电流，并给出安全放电做法</li><li>✅ 说出去耦电容 100 nF 为什么必须贴着芯片电源脚，并预告容抗 Xc = 1/(2πfC)</li></ol>
 <hr>
-<h2>5.1 电容是什么：两块隔开的水箱</h2>
-<p><strong>电容器</strong>由两片导体中间夹一层绝缘介质构成。加上电压时，一块板积累正电荷，另一块积累负电荷，电场把能量存起来。断电后电荷还在——这就是电容能「记住」电压的原因。</p>
+<h2>⏱️ 开课前先猜三个问题</h2>
+<ol><li><strong>给电容加上 5 V 的一瞬间，它两端电压会立刻跳到 5 V 吗？</strong></li><li><strong>5 V 电源通过 10 kΩ 给 100 nF 充电，「充满」大约要多久？</strong> 毫秒级还是秒级？</li><li><strong>拔掉电源后，电容还能不能电人？</strong> 一只 400 V、470 µF 的电容，断电后仍揣着 37.6 J 能量。</li></ol>
+<p>先各猜一个答案记在旁边，读完回来对账。</p>
+<hr>
+<h2>5.1 电容是什么：两块极板，一间电场仓库</h2>
+<p><strong>电容器</strong>由两片导体中间夹一层绝缘介质构成。加电压时，一块板积累正电荷、另一块积累负电荷，介质里建立起电场，能量就存在电场中；断电后电荷没有通路跑不掉，电压也就留住了——这是电容能「记住」电压的原因。</p>
 <div class="formula">Q = C × V</div>
-<p>其中 Q 是电荷（库仑），C 是电容量（法拉 F）。常见单位：µF（10⁻⁶ F）、nF（10⁻⁹ F）、pF（10⁻¹² F）。</p>
-<p><strong>最关键的性质：电容两端电压不能突变。</strong></p>
-<p>因为改变电压必须搬运电荷，而电荷的移动需要时间和电流，瞬间完成意味着需要无穷大的电流。这颗性质会让电容在电路里扮演三种角色：</p>
-<table><thead><tr><th>角色</th><th>原理</th><th>典型场景</th></tr></thead><tbody><tr><td><strong>储能</strong></td><td>存下电荷，掉电后短暂供电</td><td>电源滤波、超级电容后备</td></tr><tr><td><strong>隔直通交</strong></td><td>稳态直流不流过，变化的信号能「通过」</td><td>信号耦合（第 7 课展开）</td></tr><tr><td><strong>平滑电压</strong></td><td>电压想掉时电容放电补上</td><td>去耦、整流滤波（第 12 课）</td></tr></tbody></table>
+<p>Q 是电荷（库仑 C），C 是<strong>电容量</strong>（法拉 F）。算例：100 µF 加 5 V，存下 Q = 100 µF × 5 V = 500 µC = 0.5 mC。1 F 是天文数字级的容量，日常单位依次是 µF（10⁻⁶ F）、nF（10⁻⁹ F）、pF（10⁻¹² F），换算口诀 1000 nF = 1 µF。板上最常见的去耦电容是 100 nF，电源滤波常见 100–1000 µF 电解。</p>
+<h3>最关键的性质：电容两端电压不能突变</h3>
+<p>把电容的 <span class="math">i = C × <span class="frac"><span>dv</span><span>dt</span></span></span> 反过来看：<span class="math">dv/dt = i / C</span>。电压「跳变」意味着变化率无穷大，也就要求电流无穷大——而现实电源和导线的电流都有上限，所以<strong>电容电压只能连续爬升或下降，不能阶跃</strong>。它和下一课的电感是一对镜像：</p>
+<table><thead><tr><th></th><th>电容（本课）</th><th>电感（第 6 课）</th></tr></thead><tbody><tr><td>储存</td><td>电场，E = ½CV²</td><td>磁场，E = ½LI²</td></tr><tr><td>对抗什么</td><td><strong>电压变化</strong></td><td><strong>电流变化</strong></td></tr><tr><td>数学原因</td><td>i = C × dv/dt，电流有限则电压变化率有限</td><td>v = L × di/dt，电压有限则电流变化率有限</td></tr><tr><td>工程口诀</td><td>电容电压不能突变</td><td>电感电流不能突变</td></tr></tbody></table>
+<p>这条性质撑起电容的三种角色：</p>
+<table><thead><tr><th>角色</th><th>原理</th><th>典型场景</th></tr></thead><tbody><tr><td><strong>储能</strong></td><td>电荷存进电场，掉电后短暂供电</td><td>电源滤波、超级电容后备</td></tr><tr><td><strong>隔直通交</strong></td><td>直流把电容充满后电流归零；变化的信号才让它反复充放</td><td>信号耦合（第 7 课展开）</td></tr><tr><td><strong>平滑电压</strong></td><td>电压想掉时电容放电顶上</td><td>去耦、整流滤波（第 12 课）</td></tr></tbody></table>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>接通电源的一瞬间，理想电容两端的电压会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 立刻跳到电源电压</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 从原值开始连续上升，不能阶跃</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 保持原来的电压不变</button></div>
+  <div class="quiz-exp">i = C × dv/dt：电流有限则电压变化率有限，瞬间跳变需要无穷大电流，所以电容电压只能连续变化。</div>
+</div>
+<p>先玩一遍充放电全过程，再回来读公式：</p>
 <!-- 交互组件：RC 充放电 · 第 5 课 -->
 <div class="wgt wgt-rc" id="wg-rc">
   <div class="wgt-head"><span>交互实验：电容充放电实验台</span><span class="wgt-badge">拨开关，看指数曲线和电流怎么变</span></div>
@@ -187,11 +200,11 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
         <label>电容 C = <b id="wg-rc-c">100</b> µF<input type="range" id="wg-rc-cin" min="1" max="470" step="1" value="100"></label>
         <div class="wg-rc-read">
           <div><span>电容电压 Vc</span><b id="wg-rc-vc">0.00 V</b></div>
-          <div><span>回路电流 I</span><b id="wg-rc-cur">0.50 mA</b></div>
+          <div><span>回路电流 I</span><b id="wg-rc-cur">0.500 mA</b></div>
           <div><span>已过时间</span><b id="wg-rc-time">0.00 s</b></div>
           <div><span>进度</span><b id="wg-rc-pct">0 %</b></div>
         </div>
-        <div id="wg-rc-note" class="wg-rc-note">刚开始充电，电流最大，电容电压从零开始上升。</div>
+        <div id="wg-rc-note" class="wg-rc-note">充电中：电流随电压上升而减小，1τ 时达到 63%。</div>
       </div>
       <div class="wg-rc-vis">
         <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="电容充电曲线">
@@ -255,7 +268,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
   }
   function update() {
     var V = parseFloat(vin.value), T = tau(), v = vc();
-    var i = Math.abs(V - v) / (parseFloat(rin.value) * 1000) * 1000;
+    var i = (mode === 'charge' ? (V - v) : v) / (parseFloat(rin.value) * 1000) * 1000;
     lv.textContent = V.toFixed(1); lr.textContent = parseFloat(rin.value).toFixed(1);
     lc.textContent = Math.round(parseFloat(cin.value));
     ltau.textContent = 'τ = ' + T.toFixed(2) + ' s';
@@ -298,52 +311,325 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>推荐玩法</strong>（默认 V = 5.0 V、R = 10.0 kΩ、C = 100 µF）：</p>
+<ul><li>刚打开时徽标是 <strong>τ = 1.00 s</strong>，电容电压 <strong>0.00 V</strong>，回路电流 <strong>0.500 mA</strong>（正好等于 5 V ÷ 10 kΩ），提示条写着「充电中：电流随电压上升而减小，1τ 时达到 63%。」——<strong>电流最大的一刻是刚开始的那一瞬</strong>；</li><li>把 R 拖到最大 100 kΩ → 徽标变 <strong>τ = 10.00 s</strong>，曲线明显变缓；拖回最小 1 kΩ → <strong>τ = 0.10 s</strong>，起步电流跳到 <strong>5.000 mA</strong>；</li><li>把 C 拖到 470 µF（R 回 10 kΩ）→ <strong>τ = 4.70 s</strong>；把 V 拖到 12 V → 起步电流 <strong>1.200 mA</strong>；</li><li>让它跑完 5 个 τ：电压停在 <strong>4.97 V</strong>、进度 <strong>99 %</strong>、电流只剩 <strong>0.003 mA</strong>，提示变成「已过 5τ，可认为充满，电流接近零。」</li><li>按「放电」：电压<strong>从 5.00 V 开始</strong>往下掉、进度回到 <strong>100 %</strong>、电流瞬间又是 <strong>0.500 mA</strong>（这次是电容往外放），提示「放电中：电压按指数下降，1τ 后只剩 37%。」跑满 5τ 后电压只剩 <strong>0.03 V</strong>、电流 <strong>0.003 mA</strong>，提示「已过 5τ，电容基本放空。」</li></ul>
 <hr>
-<h2>5.2 时间常数：一个 τ 接一个 τ</h2>
-<p>电阻限制充电电流，电容决定要存多少电荷，两者一起决定充电快慢。这个快慢用<strong>时间常数</strong>描述：</p>
+<h2>5.2 时间常数 τ = RC：一个 τ 接一个 τ</h2>
+<p>充电快慢由两件事共同决定：<strong>电阻</strong>决定电流能有多大，<strong>电容</strong>决定要搬多少电荷。先算一笔直觉账：100 µF 充到 5 V 要 Q = C × V = 0.5 mC，初始电流最大，等于 5 V ÷ 10 kΩ = 0.5 mA；如果电流不衰减，0.5 mC ÷ 0.5 mA = 1 s——<strong>按最高速度搬完恰好需要 RC 这么久</strong>。真实电流会随电压上升而衰减，所以要 5 个这么久才算完。</p>
 <div class="formula">τ = R × C</div>
-<p>单位是秒（Ω × F = s）。充电时电容电压按指数上升：</p>
-<div class="formula">V<sub>C</sub>(t) = V<sub>电源</sub> × (1 - e<sup>-t / τ</sup>)</div>
-<p>放电时按指数下降：</p>
-<div class="formula">V<sub>C</sub>(t) = V<sub>0</sub> × e<sup>-t / τ</sup></div>
-<p>不用记指数公式，记住这张表就够用：</p>
-<table><thead><tr><th>经过时间</th><th>充电完成度</th><th>放电剩余</th></tr></thead><tbody><tr><td>1τ</td><td>63.2%</td><td>36.8%</td></tr><tr><td>2τ</td><td>86.5%</td><td>13.5%</td></tr><tr><td>3τ</td><td>95.0%</td><td>5.0%</td></tr><tr><td>5τ</td><td>99.3%</td><td>0.7%（可认为结束）</td></tr></tbody></table>
-<p><strong>算例</strong>：10 kΩ 电阻给 100 µF 电容充电。</p>
-<div class="formula">τ = 10 000 × 100 × 10^{-6} = 1 s</div>
-<p>约 5 秒后基本充满。如果把电阻换成 1 kΩ，τ = 0.1 s，0.5 秒就充满。</p>
-<blockquote><p><strong>埋伏笔</strong>：电容「不让直流通过、让交流通过」的说法，其实就是「频率越高，每个周期留给它的充电时间越短，它两端电压越来不及建立」。第 7 课用容抗公式把这层纸捅破。</p></blockquote>
+<p>单位验证：Ω × F = Ω × (A·s ÷ V) = s。严格推导只用两条已知定律：电容的 i = C × dv/dt，和回路的 i = (V − v) ÷ R，联立消去 i：</p>
+<div class="formula"><span class="frac"><span>dv</span><span>dt</span></span> = <span class="frac"><span>V - v</span><span>R × C</span></span></div>
+<p>电压离终点越远爬得越快、越近越慢，<strong>每经过一个 RC，剩余差距缩为原来的 1/e ≈ 36.8%</strong>——这就是时间常数的定义。</p>
+<p><strong>三个算例</strong>（都很常用，建议背下来）：</p>
+<table><thead><tr><th>组合</th><th>τ = R × C</th><th>5τ（视为充满）</th></tr></thead><tbody><tr><td>10 kΩ × 100 µF</td><td>1.00 s</td><td>5.00 s（充放电实验台的默认值）</td></tr><tr><td>10 kΩ × 100 nF</td><td>1.00 ms</td><td>5.00 ms（去耦电容的量级）</td></tr><tr><td>4.7 kΩ × 220 µF</td><td>1.03 s</td><td>5.17 s</td></tr></tbody></table>
+<p>同样 10 kΩ，100 µF 比 100 nF 大 1000 倍，充满就慢 1000 倍——<strong>快慢只看 R 和 C 的乘积</strong>。</p>
+<p>充放电两条公式，记住形状即可，里程碑比公式更常用：</p>
+<div class="formula">v(t) = V × (1 - e<sup>-t/τ</sup>)   充电</div>
+<div class="formula">v(t) = V × e<sup>-t/τ</sup>   放电</div>
+<table><thead><tr><th>经过时间</th><th>充到</th><th>还剩</th></tr></thead><tbody><tr><td>1τ</td><td>63.2%</td><td>36.8%</td></tr><tr><td>2τ</td><td>86.5%</td><td>13.5%</td></tr><tr><td>3τ</td><td>95.0%</td><td>5.0%</td></tr><tr><td>4τ</td><td>98.2%</td><td>1.8%</td></tr><tr><td>5τ</td><td>99.3%</td><td>0.7%（工程上认为结束）</td></tr></tbody></table>
 <div class="quiz" data-answer="1">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>10 kΩ 电阻给 100 µF 电容充电，经过 1 个时间常数后电容电压约为电源电压的多少？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 50%</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 63%</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 99%</button></div>
-  <div class="quiz-exp">τ = RC = 1 s，1τ 时充电完成 63.2%，5τ 后才接近充满。</div>
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>用 10 kΩ 给 100 nF 充电，工程上认为「充满」大约需要多久？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 约 1 ms</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 约 5 ms</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 约 50 ms</button></div>
+  <div class="quiz-exp">τ = 10 kΩ × 100 nF = 1 ms，工程约定 5τ 视为充满，即约 5 ms；只等 1τ 的话才到 63.2%。</div>
+</div>
+<p>把里程碑逐个拖出来看：</p>
+<!-- 交互组件：RC 五 τ 里程碑 · 第 5 课 -->
+<div class="wgt wgt-tau" id="wg-tau">
+  <div class="wgt-head"><span>交互实验：五个时间常数看透充电</span><span class="wgt-badge">拖 R / C，看 1τ · 3τ · 5τ 分别到哪</span></div>
+  <div class="wgt-body">
+    <div class="wg-tau-bar">
+      <button type="button" id="wg-tau-play" class="active">播放</button>
+      <button type="button" id="wg-tau-pause">暂停</button>
+      <button type="button" id="wg-tau-reset">重置</button>
+      <span id="wg-tau-badge" class="wg-tau-badge">τ = 1.000 s</span>
+    </div>
+    <div class="wg-tau-grid">
+      <div class="wg-tau-ctrl">
+        <label>电阻 R = <b id="wg-tau-r">10.0</b> kΩ<input type="range" id="wg-tau-rin" min="1" max="100" step="1" value="10"></label>
+        <label>电容 C = <b id="wg-tau-c">100</b> µF<input type="range" id="wg-tau-cin" min="1" max="100" step="1" value="100"></label>
+        <label>时间 t / 5τ = <b id="wg-tau-scrubv">0%</b><input type="range" id="wg-tau-scrub" min="0" max="100" step="1" value="0"></label>
+        <div class="wg-tau-read">
+          <div><span>时间常数 τ</span><b id="wg-tau-tau">1.000 s</b></div>
+          <div><span>t₆₃ (1τ)</span><b id="wg-tau-t63">1.000 s</b></div>
+          <div><span>t₉₅ (3τ)</span><b id="wg-tau-t95">3.000 s</b></div>
+          <div><span>t₉₉ (5τ)</span><b id="wg-tau-t99">5.000 s</b></div>
+          <div><span>当前时间</span><b id="wg-tau-t">0.000 s</b></div>
+          <div><span>充电完成度</span><b id="wg-tau-pct">0.0%</b></div>
+        </div>
+        <div id="wg-tau-note" class="wg-tau-note">起步阶段：已过 0.00τ，完成度 0.0%。1τ 时到约 63%。</div>
+      </div>
+      <div class="wg-tau-vis">
+        <svg viewBox="0 0 340 200" width="100%" role="img" aria-label="RC 充电曲线与 1τ 3τ 5τ 标记">
+          <rect x="0" y="0" width="340" height="200" fill="#f8fbfd"/>
+          <path d="M40 20V160M40 160H320" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M40 55H320" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="44" y="50" fill="#0e7490" font-size="10">100%</text>
+          <path id="wg-tau-l1" d="M92 160V55" stroke="#b45309" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-l3" d="M196 160V55" stroke="#0e7490" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-l5" d="M300 160V55" stroke="#7c3aed" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <path id="wg-tau-curve" d="M40 160" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wg-tau-d1" cx="92" cy="107" r="5" fill="#b45309"/>
+          <circle id="wg-tau-d3" cx="196" cy="65" r="5" fill="#0e7490"/>
+          <circle id="wg-tau-d5" cx="300" cy="56" r="5" fill="#7c3aed"/>
+          <circle id="wg-tau-dot" cx="40" cy="160" r="6" fill="#b45309"/>
+          <text x="92" y="178" text-anchor="middle" fill="#b45309" font-size="11">1τ · 63%</text>
+          <text x="196" y="178" text-anchor="middle" fill="#0e7490" font-size="11">3τ · 95%</text>
+          <text x="300" y="178" text-anchor="middle" fill="#7c3aed" font-size="11">5τ · 99%</text>
+          <text x="324" y="18" fill="#64748b" font-size="11">Vc</text>
+          <text x="310" y="196" fill="#64748b" font-size="11">t</text>
+        </svg>
+        <div class="wg-tau-bars">
+          <div><span>1τ</span><div><i id="wg-tau-b1"></i></div><b>63%</b></div>
+          <div><span>3τ</span><div><i id="wg-tau-b3"></i></div><b>95%</b></div>
+          <div><span>5τ</span><div><i id="wg-tau-b5"></i></div><b>99%</b></div>
+          <div><span>当前</span><div><i id="wg-tau-bnow"></i></div><b id="wg-tau-bnow-t">0%</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="wgt-hint">工程上把「充满」定在 5τ（约 99%）。把 R 调到 100 kΩ、C 调到 100 µF，τ = 10 s——你会亲眼看到曲线变得很慢。</p>
+  </div>
+</div>
+<style>
+.wg-tau-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.wg-tau-badge { margin-left: auto; font-family: Consolas, monospace; color: #0e7490; background: #e8f5f2; border-radius: 7px; padding: .3em .7em; font-size: .92em; }
+.wg-tau-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+.wg-tau-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-tau-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wg-tau-ctrl b { color: #0e7490; }
+.wg-tau-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-tau-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-tau-read span { display: block; color: #66748a; }
+.wg-tau-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-tau-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-tau-note.warn { background: #fff4e5; color: #b45309; }
+.wg-tau-note.bad { background: #fdecef; color: #be123c; }
+.wg-tau-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-tau-bars { margin-top: 10px; font-size: .82em; }
+.wg-tau-bars > div { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.wg-tau-bars span { width: 36px; color: #66748a; }
+.wg-tau-bars > div > div { flex: 1; height: 9px; background: #e9eef2; border-radius: 99px; overflow: hidden; }
+.wg-tau-bars i { display: block; height: 100%; width: 0; border-radius: 99px; background: #0e7490; transition: width .15s; }
+.wg-tau-bars b { width: 40px; text-align: right; font-family: Consolas, monospace; color: #b45309; }
+@media (max-width: 620px) { .wg-tau-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-tau');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var rin = document.getElementById('wg-tau-rin');
+  var cin = document.getElementById('wg-tau-cin');
+  var scrub = document.getElementById('wg-tau-scrub');
+  var playBtn = document.getElementById('wg-tau-play');
+  var pauseBtn = document.getElementById('wg-tau-pause');
+  var resetBtn = document.getElementById('wg-tau-reset');
+  var lr = document.getElementById('wg-tau-r');
+  var lc = document.getElementById('wg-tau-c');
+  var lscrub = document.getElementById('wg-tau-scrubv');
+  var badge = document.getElementById('wg-tau-badge');
+  var ltau = document.getElementById('wg-tau-tau');
+  var lt63 = document.getElementById('wg-tau-t63');
+  var lt95 = document.getElementById('wg-tau-t95');
+  var lt99 = document.getElementById('wg-tau-t99');
+  var lt = document.getElementById('wg-tau-t');
+  var lpct = document.getElementById('wg-tau-pct');
+  var note = document.getElementById('wg-tau-note');
+  var curve = document.getElementById('wg-tau-curve');
+  var dot = document.getElementById('wg-tau-dot');
+  var d1 = document.getElementById('wg-tau-d1');
+  var d3 = document.getElementById('wg-tau-d3');
+  var d5 = document.getElementById('wg-tau-d5');
+  var l1 = document.getElementById('wg-tau-l1');
+  var l3 = document.getElementById('wg-tau-l3');
+  var l5 = document.getElementById('wg-tau-l5');
+  var b1 = document.getElementById('wg-tau-b1');
+  var b3 = document.getElementById('wg-tau-b3');
+  var b5 = document.getElementById('wg-tau-b5');
+  var bnow = document.getElementById('wg-tau-bnow');
+  var bnowT = document.getElementById('wg-tau-bnow-t');
+  var playing = true;
+  var tNorm = 0;
+  var last = 0;
+  var x0 = 40, xSpan = 260, yBase = 160, ySpan = 105;
+
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) return '0.00 s';
+    if (s >= 100) return s.toFixed(1) + ' s';
+    if (s >= 10) return s.toFixed(2) + ' s';
+    return s.toFixed(3) + ' s';
+  }
+  function tau() {
+    var R = Math.max(parseFloat(rin.value) || 1, 1) * 1000;
+    var C = Math.max(parseFloat(cin.value) || 1, 1) * 1e-6;
+    return R * C;
+  }
+  function chargePct(nTau) {
+    return (1 - Math.exp(-Math.max(nTau, 0))) * 100;
+  }
+  function yOf(pct) {
+    return yBase - Math.min(Math.max(pct, 0), 100) / 100 * ySpan;
+  }
+  function xOf(nTau) {
+    return x0 + Math.min(Math.max(nTau, 0), 5) / 5 * xSpan;
+  }
+  function update() {
+    var T = tau();
+    var Rk = Math.max(parseFloat(rin.value) || 1, 1);
+    var Cu = Math.max(parseFloat(cin.value) || 1, 1);
+    var n = Math.min(Math.max(tNorm, 0), 5);
+    var pct = chargePct(n);
+    var t = n * T;
+    lr.textContent = Rk.toFixed(1);
+    lc.textContent = Math.round(Cu);
+    lscrub.textContent = Math.round(n / 5 * 100) + '%';
+    scrub.value = String(Math.round(n / 5 * 100));
+    badge.textContent = 'τ = ' + fmtTime(T).replace(' s', '') + ' s';
+    ltau.textContent = fmtTime(T);
+    lt63.textContent = fmtTime(T);
+    lt95.textContent = fmtTime(3 * T);
+    lt99.textContent = fmtTime(5 * T);
+    lt.textContent = fmtTime(t);
+    lpct.textContent = pct.toFixed(1) + '%';
+
+    var d = 'M' + x0 + ' ' + yBase;
+    for (var j = 1; j <= 80; j++) {
+      var nn = 5 * j / 80;
+      d += ' L' + xOf(nn).toFixed(1) + ' ' + yOf(chargePct(nn)).toFixed(1);
+    }
+    curve.setAttribute('d', d);
+    l1.setAttribute('d', 'M' + xOf(1).toFixed(1) + ' ' + yBase + 'V' + yOf(63.2).toFixed(1));
+    l3.setAttribute('d', 'M' + xOf(3).toFixed(1) + ' ' + yBase + 'V' + yOf(95.0).toFixed(1));
+    l5.setAttribute('d', 'M' + xOf(5).toFixed(1) + ' ' + yBase + 'V' + yOf(99.3).toFixed(1));
+    d1.setAttribute('cx', xOf(1).toFixed(1)); d1.setAttribute('cy', yOf(63.2).toFixed(1));
+    d3.setAttribute('cx', xOf(3).toFixed(1)); d3.setAttribute('cy', yOf(95.0).toFixed(1));
+    d5.setAttribute('cx', xOf(5).toFixed(1)); d5.setAttribute('cy', yOf(99.3).toFixed(1));
+    dot.setAttribute('cx', xOf(n).toFixed(1));
+    dot.setAttribute('cy', yOf(pct).toFixed(1));
+
+    b1.style.width = '63%';
+    b3.style.width = '95%';
+    b5.style.width = '99%';
+    bnow.style.width = Math.min(pct, 100).toFixed(1) + '%';
+    bnowT.textContent = Math.round(pct) + '%';
+    bnow.style.background = pct >= 99 ? '#7c3aed' : (pct >= 63 ? '#0e7490' : '#b45309');
+
+    note.className = 'wg-tau-note';
+    if (n < 1) {
+      note.textContent = '起步阶段：已过 ' + n.toFixed(2) + 'τ，完成度 ' + pct.toFixed(1) + '%。1τ 时到约 63%。';
+    } else if (n < 3) {
+      note.classList.add('warn');
+      note.textContent = '已过 1τ：约 63% 已充上。继续到 3τ（95%）才算「差不多满」。';
+    } else if (n < 5) {
+      note.classList.add('warn');
+      note.textContent = '已过 3τ：约 95%。再等 2τ 到 5τ，工程上可认为充满（≈99%）。';
+    } else {
+      note.classList.add('bad');
+      note.textContent = '已到 5τ：完成度 ≈99%。再等下去增益极小——别用「再等 10τ」当策略，改小 R 或 C 更快。';
+    }
+    playBtn.className = playing ? 'active' : '';
+    pauseBtn.className = !playing ? 'active' : '';
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    if (playing) {
+      var T = Math.max(tau(), 1e-9);
+      tNorm += dt / T;
+      if (tNorm >= 5) { tNorm = 5; playing = false; }
+      update();
+    }
+    requestAnimationFrame(frame);
+  }
+  function reset() {
+    tNorm = 0;
+    playing = true;
+    last = 0;
+    update();
+  }
+  playBtn.addEventListener('click', function () {
+    if (tNorm >= 5) tNorm = 0;
+    playing = true;
+    last = 0;
+    update();
+  });
+  pauseBtn.addEventListener('click', function () { playing = false; update(); });
+  resetBtn.addEventListener('click', reset);
+  rin.addEventListener('input', function () { update(); });
+  cin.addEventListener('input', function () { update(); });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    tNorm = Math.max(0, Math.min(5, (parseFloat(scrub.value) || 0) / 100 * 5));
+    update();
+  });
+  update();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<p><strong>推荐玩法</strong>：</p>
+<ul><li>默认读数：徽标 <strong>τ = 1.000 s</strong>，t₆₃ = <strong>1.000 s</strong>、t₉₅ = <strong>3.000 s</strong>、t₉₉ = <strong>5.000 s</strong>，充电完成度 <strong>0.0%</strong>，提示「起步阶段：已过 0.00τ，完成度 0.0%。1τ 时到约 63%。」；</li><li>把 R 拖到 100 kΩ：徽标变 <strong>τ = 10.00 s</strong>、t₉₉ 变 <strong>50.00 s</strong>，一组参数要 50 秒才满；再把 R 拖到 1 kΩ、C 拖到 1 µF：<strong>τ = 0.001 s</strong>、t₉₉ = <strong>0.005 s</strong>——一万倍的快慢全由这四个数字决定；</li><li>把「时间 t / 5τ」滑杆拖到 <strong>20%</strong>（正好 1τ）：完成度读 <strong>63.2%</strong>、当前条读 <strong>63%</strong>，提示变成橙色「已过 1τ：约 63% 已充上。继续到 3τ（95%）才算「差不多满」。」，进度条为青色；</li><li>拖到 <strong>60%</strong>（3τ）：完成度 <strong>95.0%</strong>；拖到 <strong>100%</strong>（5τ）：完成度 <strong>99.3%</strong>、当前条读 <strong>99%</strong> 并变为紫色，提示变红「已到 5τ：完成度 ≈99%。再等下去增益极小——别用「再等 10τ」当策略，改小 R 或 C 更快。」——<strong>这就是本课最重要的工程判断：5τ 到顶，再等没有意义，想快就改小 R 或 C</strong>。</li></ul>
+<hr>
+<h2>5.3 储能与短路放电：E = ½CV²</h2>
+<p><img src="assets/lesson05-tau-energy.svg" alt="τ 里程碑与电容储能能量"></p>
+<p>上图副标题写着「左边记快慢，右边记危险能量」。左格标题「充电完成度 vs 时间」，把上一节的里程碑压成三条彩色进度条：1τ 橙色 <strong>63%</strong>、3τ 青色 <strong>95%</strong>、5τ 紫色 <strong>99%</strong>，底下两行小字是「工程约定：5τ ≈ 充满 / 放空」和「τ = R × C （Ω · F = s）」。右格标题「储能公式」，正中写着本节主角 <strong>E = ½ C V²</strong>，下面是橙框算例「470 µF · 400 V」→ <strong>E ≈ ½ × 470e-6 × 400² ≈ 37.6 J</strong>，最底下一条红色警告：「⚠ 高压大电容断电后仍可能带电！」</p>
+<p>公式为什么带个 ½：电荷是一点点搬进去的，电压从 0 线性涨到 V，平均电压是 V/2，能量 = 电荷 × 平均电压 = ½ × CV × V。</p>
+<div class="formula">E = <span class="frac"><span>1</span><span>2</span></span> C V<sup>2</sup></div>
+<p><strong>三个数量级算例</strong>：</p>
+<table><thead><tr><th>电容</th><th>电压</th><th>储能 E = ½CV²</th><th>直觉</th></tr></thead><tbody><tr><td>100 nF</td><td>5 V</td><td>1.25 µJ</td><td>去耦电容，能量小到可忽略</td></tr><tr><td>100 µF</td><td>12 V</td><td>7.2 mJ</td><td>普通滤波电容，短路时仍会打火</td></tr><tr><td>470 µF</td><td>400 V</td><td>37.6 J</td><td>开关电源、相机闪光灯，足以伤人</td></tr></tbody></table>
+<p>储能本身不可怕，<strong>可怕的是放电回路几乎没有电阻</strong>。套第 1 课的老算法（线阻按 0.1 Ω）：</p>
+<div class="formula">I = <span class="frac"><span>V</span><span>R</span></span> = <span class="frac"><span>12  V</span><span>0.1  Ω</span></span> = 120  A</div>
+<table><thead><tr><th>场景</th><th>储能</th><th>短路峰值电流（线阻 0.1 Ω）</th><th>会怎样</th><th>正确做法</th></tr></thead><tbody><tr><td>5 V、100 nF 去耦电容</td><td>1.25 µJ</td><td>50 A，仅持续约 50 ns</td><td>火花微弱，长期会氧化焊点</td><td>一般无妨，正常操作即可</td></tr><tr><td>12 V、100 µF 滤波电容</td><td>7.2 mJ</td><td><strong>120 A</strong>，τ = 10 µs，峰值功率 1440 W</td><td>瞬间熔断细导线、烧蚀开关触点</td><td>串 1 kΩ 电阻放电，5τ = 0.5 s 后再摸</td></tr><tr><td>400 V、470 µF 电源电容</td><td>37.6 J</td><td><strong>约 4000 A</strong></td><td>明亮电弧、焊穿螺丝刀，人体接触有致命风险</td><td>断电等数分钟，用电阻放电并确认低于 5 V 再检修</td></tr></tbody></table>
+<p>安全放电的账也简单：串 1 kΩ（¼ W 电阻）放电，起始电流 12 V ÷ 1 kΩ = 12 mA，电阻功耗 V² ÷ R = 144 mW（¼ W 扛得住），τ = 1 kΩ × 100 µF = 0.1 s，5τ = 0.5 s 后电压只剩 0.08 V，可以放心摸。<strong>永远不要用导线直接短接大电容</strong>——那 120 A 尖峰就是第 1 课讲的短路，只不过这次电流来自电容自己。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>估算一只电容储存了多少能量，应该用哪个公式？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> E = C × V²</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> E = ½ × C × V²</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> E = ½ × C² × V</button></div>
+  <div class="quiz-exp">电荷逐步搬入、电压线性上升，平均电压是 V/2，所以 E = ½CV²；100 µF 充到 12 V 正好存 7.2 mJ。</div>
 </div>
 <hr>
-<h2>5.3 常见电容怎么选</h2>
-<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th><th>注意事项</th></tr></thead><tbody><tr><td><strong>MLCC（多层陶瓷）</strong></td><td>小、便宜、无极性、ESR 低</td><td>去耦、滤波，100 nF 最常见</td><td>直流偏置下容值会下降，高压大容值要用 X7R 等</td></tr><tr><td><strong>铝电解</strong></td><td>容量大、有极性、ESR 较高</td><td>电源滤波，100–1000 µF</td><td>接反会鼓包爆浆；寿命受温度影响</td></tr><tr><td><strong>钽电容</strong></td><td>体积小、容量大、较稳定</td><td>空间紧的设备</td><td><strong>反接极易起火</strong>，降额要保守</td></tr><tr><td><strong>薄膜电容</strong></td><td>稳定、耐高压、损耗低</td><td>音频、功率、安规</td><td>体积较大</td></tr></tbody></table>
-<p><strong>选型三要素</strong>：</p>
-<ol><li><strong>容值</strong>：按 τ 或滤波需求算，别凭感觉</li><li><strong>耐压</strong>：至少是实际电压的 1.5–2 倍；12 V 系统选 25 V 电容</li><li><strong>介质与温漂</strong>：精度要求高选 C0G/NP0，普通去耦选 X7R 即可</li></ol>
+<h2>5.4 去耦电容：为什么每颗芯片旁边都有一颗 100 nF</h2>
+<p>数字芯片内部成千上万只晶体管同时翻转，电源电流在几纳秒内跳变。这里要用到下一课的一条结论——电感上的压降 V = L × di/dt：100 mA 在 10 ns 内建立，流过约 10 nH 的电源走线电感，压降 = 10 nH × (0.1 A ÷ 10 ns) = <strong>100 mV</strong>——3.3 V 供电瞬间掉到 3.2 V，轻则信号出错，重则芯片复位。</p>
+<p><strong>去耦电容</strong>就是芯片电源脚旁边的本地小水库，账刚好对得上：</p>
+<ul><li>100 nF 从 5 V 掉到 4.9 V（ΔV = 0.1 V）能供 100 mA 跑 t = C × ΔV ÷ I = 100 nF × 0.1 V ÷ 0.1 A = <strong>100 ns</strong>，正好覆盖一次翻转的瞬态；</li><li>补电路径电阻只有 5 Ω 时，τ = 100 nF × 5 Ω = <strong>500 ns</strong>，5τ = <strong>2.5 µs</strong> 就能重新充满；</li><li>更远处再放一颗 1–10 µF 的大电容，负责<strong>微秒级</strong>缺口；100 nF 负责<strong>纳秒级</strong>缺口，两级接力。</li></ul>
+<table><thead><tr><th>要点</th><th>做法</th><th>为什么</th></tr></thead><tbody><tr><td>容值</td><td>每个电源脚 100 nF，另并 1–10 µF bulk</td><td>高频看小电容，低频看大电容</td></tr><tr><td>位置</td><td><strong>紧贴芯片电源脚</strong>，走线越短越好</td><td>每 1 mm 走线约 1 nH，离 10 mm 就白扔 10 nH 的压降预算</td></tr><tr><td>回路</td><td>电容地端就近打孔进地平面，环路面积最小</td><td>环路越大电感越大，那 100 mV 的坑越深</td></tr><tr><td>数量</td><td>每个电源脚一颗，多电源域分别放</td><td>各域的瞬态电流互不串扰</td></tr></tbody></table>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>画板时 100 nF 去耦电容应该放在哪里？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 尽量靠近芯片电源脚，回路最短</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 放在电源入口统一处理</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 放在板上任意空位即可</button></div>
+  <div class="quiz-exp">去耦电容要替芯片顶住纳秒级电流脉冲，走线电感是头号敌人——离得远，电感上的压降就把它的作用抵消了。</div>
+</div>
+<blockquote><p><strong>埋伏笔</strong>：第 17 课读原理图时，你会在每个芯片旁认出「0.1 µF」；第 18 课画 PCB 时，你会亲手检查它有没有贴着引脚、地过孔够不够近。本课只记一句话：<strong>去耦电容的邻居必须是芯片，不是别的电容</strong>。</p></blockquote>
 <hr>
-<h2>5.4 去耦电容：为什么每个芯片旁边都有一颗</h2>
-<p>数字芯片在开关瞬间会从电源汲取一个大电流脉冲。电源线和走线有电阻和电感，来不及供应，芯片引脚的电压就会瞬间跌落，导致逻辑出错甚至复位。</p>
-<p><strong>去耦电容</strong>就放在芯片电源脚旁边，充当本地小水库：芯片要脉冲电流时它立刻放出来，空闲时再慢慢从电源补满。</p>
-<table><thead><tr><th>要点</th><th>做法</th></tr></thead><tbody><tr><td>容值</td><td>常用 100 nF（0.1 µF），再并联一个 1–10 µF 应对低频波动</td></tr><tr><td>位置</td><td><strong>紧贴芯片电源脚</strong>，走线越短越好</td></tr><tr><td>回路</td><td>电容的地端要就近接到地平面，别绕远路</td></tr><tr><td>数量</td><td>每个电源脚一颗，多电源域分别放</td></tr></tbody></table>
-<blockquote><p><strong>埋伏笔</strong>：第 17 课读原理图时你会认出「每个芯片旁边的 0.1 µF」，第 18 课画 PCB 时会明白为什么它必须贴着引脚放，而不是随便找个空位。</p></blockquote>
+<h2>5.5 常见电容怎么选</h2>
+<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th><th>注意事项</th></tr></thead><tbody><tr><td><strong>MLCC（多层陶瓷）</strong></td><td>小、便宜、无极性、ESR 低</td><td>去耦、滤波，100 nF 最常见</td><td>有<strong>直流偏置效应</strong>：10 µF / 10 V 的 X5R 加满 10 V 偏压，实际容值可能只剩一半</td></tr><tr><td><strong>铝电解</strong></td><td>容量大、<strong>有极性</strong>、ESR 较高</td><td>电源滤波 100–1000 µF</td><td>接反会鼓包爆浆；温度每升高 10 °C 寿命约减半</td></tr><tr><td><strong>钽电容</strong></td><td>体积小、容量密度高、较稳定</td><td>空间紧凑的设备</td><td><strong>反接极易起火</strong>，耐压与电压都要按 2 倍降额</td></tr><tr><td><strong>薄膜电容</strong></td><td>稳定、耐高压、损耗低</td><td>音频、功率、安规</td><td>体积较大</td></tr></tbody></table>
+<p><strong>选型三要素</strong>：容值按 τ 或滤波需求算出来，不凭感觉；<strong>耐压取实际电压的 1.5–2 倍</strong>；精度敏感选 C0G/NP0，普通去耦选 X7R/X5R。另外记住极性：铝电解和钽电容接反是硬故障，MLCC 和薄膜电容无极性，随便焊。</p>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>12 V 电源的滤波电解电容，耐压选哪种更稳妥？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 12 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 16 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 25 V 及以上</button></div>
+  <div class="quiz-exp">耐压要留 1.5–2 倍余量：16 V 只多 33% 余量太紧，25 V 是 12 V 系统的常规选择。</div>
+</div>
 <hr>
-<h2>5.5 安全：大电容会打死人</h2>
-<p>电容储存的能量 <span class="math">E = <span class="frac"><span>1</span><span>2</span></span>CV<sup>2</sup></span>。一个 400 V、470 µF 的电解电容存了约 37.6 J——足够在短路时焊穿螺丝刀、打出电弧。</p>
-<ul><li>高压设备断电后，电容可能仍带电数分钟甚至数小时</li><li>维修开关电源、功放、闪光灯前必须确认电容已放电</li><li>放电要用合适功率的电阻，直接短路会产生火花和金属喷溅</li><li>电解电容接反会发热鼓包，严重时爆浆</li></ul>
-<hr>
-<h2>5.6 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>上电后芯片偶尔复位</td><td>去耦电容离芯片太远或缺失</td><td>紧贴电源脚放 100 nF，缩短走线</td></tr><tr><td>电解电容鼓包</td><td>极性接反、耐压不足或温度过高</td><td>换耐压更高的型号并核对极性</td></tr><tr><td>电容充电比算的慢很多</td><td>电源有内阻或限流</td><td>把电源内阻算进 R</td></tr><tr><td>陶片电容在高压下容值变小</td><td>直流偏置效应</td><td>选 X7R/X5R，必要时加大容值或耐压</td></tr><tr><td>触摸电路时读数乱跳</td><td>高阻节点容易拾取干扰</td><td>加小电容滤波，缩短走线</td></tr></tbody></table>
+<h2>5.6 容抗引子：电容对「变化」的阻力（第 7 课预告）</h2>
+<p>回到开课第 2 问的变体：<strong>为什么说电容「隔直通交」？</strong> 用充放电的语言讲：直流刚加上时电容充了一下，电压稳定后电流归零，直流被「隔」住了；交流每个周期都要它反向充放，周期越短、留给充电的时间越少，电压越来不及建立，看起来电流就越容易通过。</p>
+<p>把「每单位频率的阻力」写成公式就是<strong>容抗</strong>：</p>
+<div class="formula">X<sub>C</sub> = <span class="frac"><span>1</span><span>2 π f C</span></span></div>
+<p>同一颗 100 nF 在不同频率下的账：</p>
+<table><thead><tr><th>频率 f</th><th>容抗 Xc</th><th>直觉</th></tr></thead><tbody><tr><td>0（直流）</td><td>无穷大</td><td>完全隔直</td></tr><tr><td>1 kHz</td><td>约 1.59 kΩ</td><td>还是很硬的阻碍</td></tr><tr><td>15.9 kHz</td><td>约 100 Ω</td><td>已经和一颗电阻相当</td></tr><tr><td>1 MHz</td><td>约 1.59 Ω</td><td>几乎短路——去耦电容正是靠这点把高频噪声旁路到地</td></tr></tbody></table>
+<blockquote><p><strong>埋伏笔</strong>：频率从 1 kHz 涨到 1 MHz，容抗整整小了 1000 倍。第 7 课会用这条公式和 RC 滤波器，把「隔直通交」变成能画波特图的定量工具；第 20 课再升格成复数阻抗。现在只需记住：<strong>电容的阻力由频率和容值共同决定</strong>。</p></blockquote>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>电容存电荷，电压不能突变</strong>；这是储能、隔直、去耦三种用途的共同基础。</li><li><strong>τ = RC</strong>，1τ 充到 63%，5τ 可认为完成。</li><li><strong>选型看容值、耐压、介质</strong>，电解和钽电容有极性。</li><li><strong>去耦电容 100 nF 紧贴电源脚</strong>，是数字电路稳定的基本功。</li><li><strong>大电容断电后仍可能带高压</strong>，必须先确认放电。</li></ul>
+<ul><li><strong>电容存电荷，电压不能突变</strong>：i = C × dv/dt，电压阶跃需要无穷大电流；它和第 6 课电感的「电流不能突变」互为镜像。</li><li><strong>τ = R × C</strong>：10 kΩ × 100 nF = 1 ms，10 kΩ × 100 µF = 1 s；1τ 到 63.2%、3τ 到 95.0%、5τ 到 99.3%，工程上按 5τ 视为充满。</li><li><strong>充放电是两条指数曲线</strong>：<span class="math">v(t) = V × (1 - e<sup>-t/τ</sup>)</span> 与 <span class="math">v(t) = V × e<sup>-t/τ</sup></span>，剩余差距每过一个 τ 缩到 36.8%。</li><li><strong>储能用 E = ½CV²</strong>：100 µF / 12 V 是 7.2 mJ，470 µF / 400 V 是 37.6 J；放电必须串限流电阻，短接 12 V / 100 µF 会有 120 A 尖峰。</li><li><strong>去耦电容 100 nF 紧贴电源脚</strong>，补纳秒级电流缺口，走线电感是头号敌人。</li><li><strong>容抗 1/(2πfC) 随频率升高而下降</strong>，这就是「隔直通交」的定量版本，第 7 课展开。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>手算里程碑</strong>：4.7 kΩ 与 220 µF，算出 τ 和 5τ（提示：1.03 s、5.17 s），再算充到 95% 要几个 τ、多少秒（3τ ≈ 3.10 s）。然后到充放电实验台把 R 拖到 5 kΩ、C 拖到 220 µF，核对徽标读数是不是 <strong>τ = 1.10 s</strong>。</li><li><strong>对照实验</strong>：在五 τ 实验台先拖 R = 1 kΩ、C = 1 µF，记下 τ = <strong>0.001 s</strong>、t₉₉ = <strong>0.005 s</strong>；再拖 R = 100 kΩ、C = 100 µF，记下 τ = <strong>10.00 s</strong>、t₉₉ = <strong>50.00 s</strong>，用一句话概括「RC 如何决定快慢」。</li><li><strong>跨课埋雷</strong>：若交流信号的周期远小于 τ，电容电压来不及跟着变——这正是「隔直通交」的真相。第 7 课用容抗公式把它变成数字，第 17、18 课再回来解释那颗无处不在的 100 nF。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定 R、C 的时间常数，并说出 1τ、5τ 的状态</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释「电容电压不能突变」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 MLCC、铝电解、钽电容各自的典型用途</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说清去耦电容为什么必须靠近芯片电源脚</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里切换充放电，观察曲线与电流变化</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定 R、C 的时间常数，并说出 1τ、3τ、5τ 对应 63%、95%、99%</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释「电容电压不能突变」，并与第 6 课「电感电流不能突变」做对照</li><li class="task-item"><input type="checkbox" class="task-cb"> 能写出充放电两条指数公式，并代入数字算出某一时刻的电压</li><li class="task-item"><input type="checkbox" class="task-cb"> 在充放电实验台把 R 拖到 100 kΩ 与 1 kΩ，确认徽标在 <strong>τ = 10.00 s</strong> 与 <strong>τ = 0.10 s</strong> 之间切换</li><li class="task-item"><input type="checkbox" class="task-cb"> 在五 τ 实验台把滑杆拖到 100%，读出完成度 <strong>99.3%</strong> 并看到提示变红</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 E = ½CV² 算出 100 µF 充到 12 V 储能 7.2 mJ，并说出串 1 kΩ 放电为何安全</li><li class="task-item"><input type="checkbox" class="task-cb"> 拖动两个组件的全部滑块到两端、切换充放电与播放暂停，确认无 NaN、曲线不飞出画面</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>以为 1τ 就「充满了」</td><td>1τ 只到 63.2%，3τ 才 95%</td><td>按 5τ 判定，或直接看五 τ 实验台的 99.3%</td></tr><tr><td>上电后芯片偶尔复位</td><td>去耦电容离芯片太远或干脆缺失</td><td>紧贴电源脚放 100 nF，地过孔就近打</td></tr><tr><td>电解电容鼓包甚至爆浆</td><td>极性接反、耐压不足或温度过高</td><td>核对极性，耐压按实际电压 1.5–2 倍选</td></tr><tr><td>电容充电比算的慢很多</td><td>把电源内阻漏算在 R 之外</td><td>τ 用回路总电阻算，电源内阻一并计入</td></tr><tr><td>10 µF MLCC 实测容值远低于标称</td><td>直流偏置与温度让容值塌陷</td><td>提高耐压等级、换 X7R 以上介质，必要时并联电解</td></tr><tr><td>用导线直接短接大电容放电</td><td>线阻 0.1 Ω 时 12 V / 100 µF 会放出 120 A</td><td>串 1 kΩ 功率电阻，5τ 后确认电压低于 5 V</td></tr><tr><td>用手摸电路时读数乱跳</td><td>高阻节点拾取人体与空间干扰</td><td>加小电容滤波、缩短走线，第 21 课讲测量</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>电容对抗的是<strong>电压变化</strong>。还有一种元件对抗的是<strong>电流变化</strong>——电感。它会在断电瞬间产生惊人的高压，下一课你会看到为什么继电器线圈旁边总有一颗二极管。</p>
+<p>电容对抗的是<strong>电压变化</strong>，还有一种元件对抗<strong>电流变化</strong>——电感。它会在断电瞬间产生惊人高压：下一课你会看到，为什么继电器线圈旁边总要反并联一颗二极管，以及「电感电流不能突变」如何和本课的口诀配成一对。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

@@ -1,0 +1,131 @@
+<!-- 交互组件：回流路径可视化 · 第 18 课 -->
+<div class="wgt wgt-trace-return" id="wg-tracereturn">
+  <div class="wgt-head"><span>交互实验：回流路径与跨槽代价</span><span class="wgt-badge">E ∝ f² × 环路面积</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>信号频率 f = <b id="xtracereturn-f">10</b> MHz<input type="range" id="xtracereturn-fin" min="1" max="100" step="1" value="10"></label>
+        <label>地平面槽宽 s = <b id="xtracereturn-s">0.0</b> mm<input type="range" id="xtracereturn-sin" min="0" max="10" step="0.5" value="0"></label>
+        <div class="wgx-read">
+          <div><span>环路面积 A</span><b id="xtracereturn-area">80 mm²</b></div>
+          <div><span>绕行电感 ΔL</span><b id="xtracereturn-dl">0.0 nH</b></div>
+          <div><span>辐射指数 E</span><b id="xtracereturn-e">8.0</b></div>
+          <div><span>状态</span><b id="xtracereturn-st">正常</b></div>
+        </div>
+        <div id="xtracereturn-note" class="wgx-note">地平面完整：回流走在信号线正下方，环路面积 80 mm²、绕行电感 0.0 nH——理想回流。</div>
+        <button type="button" id="xtracereturn-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 190" width="100%" role="img" aria-label="走线跨槽时回流绕行的俯视图与辐射指数条">
+          <rect width="330" height="190" fill="#f8fbfd"/>
+          <!-- 地平面俯视 -->
+          <rect x="20" y="20" width="180" height="120" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+          <text x="26" y="36" fill="#0f766e" font-size="11">地平面（俯视）</text>
+          <!-- 槽 -->
+          <rect id="xtracereturn-slot" x="106" y="20" width="2" height="120" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+          <text id="xtracereturn-lbs" x="96" y="154" fill="#be123c" font-size="11">槽 0.0 mm</text>
+          <!-- 信号走线 -->
+          <path d="M20 80H200" stroke="#0e7490" stroke-width="4"/>
+          <text x="24" y="72" fill="#0e7490" font-size="11">信号线</text>
+          <!-- 回流路径 -->
+          <path id="xtracereturn-ret" d="M20 88H200" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="24" y="106" fill="#7c3aed" font-size="11">回流（贴着走线下方）</text>
+          <text id="xtracereturn-lbr" x="24" y="132" fill="#b45309" font-size="11">绕行 +0 mm</text>
+          <!-- 辐射指数条 -->
+          <text x="216" y="36" fill="#475569" font-size="11">辐射指数 E</text>
+          <rect x="216" y="44" width="94" height="16" fill="#eef2f5" rx="4"/>
+          <rect id="xtracereturn-bar" x="216" y="44" width="6" height="16" fill="#0f766e" rx="4"/>
+          <text id="xtracereturn-lbe" x="216" y="78" fill="#0f766e" font-size="12" font-family="monospace">8.0</text>
+          <line x1="238" y1="40" x2="238" y2="64" stroke="#b45309" stroke-width="2"/>
+          <line x1="275" y1="40" x2="275" y2="64" stroke="#be123c" stroke-width="2"/>
+          <text x="216" y="98" fill="#b45309" font-size="10">20 临界</text>
+          <text x="256" y="98" fill="#be123c" font-size="10">100 危险</text>
+          <text x="216" y="124" fill="#64748b" font-size="10">E = f² × A × 0.001</text>
+          <text x="216" y="142" fill="#64748b" font-size="10">A = 50×1.6 + 50s</text>
+          <text x="216" y="160" fill="#64748b" font-size="10">ΔL ≈ 1 nH/mm × s</text>
+          <text x="20" y="176" fill="#173b4b" font-size="11">回流永远想抄近路——地平面完整时它就在走线正下方</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">环路面积 A = 50 mm × 1.6 mm（板厚）+ 槽宽 × 50 mm（跨槽回流绕行段）；辐射指数 E = f² × A × 0.001；绕行电感 ΔL ≈ 1 nH/mm × s。E &lt; 20 正常、20–100 临界、≥100 危险。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wgx-ctrl b{color:#7c3aed}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xtracereturn-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-tracereturn");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xtracereturn-fin"),sin=document.getElementById("xtracereturn-sin");
+  var lf=document.getElementById("xtracereturn-f"),ls=document.getElementById("xtracereturn-s");
+  var area=document.getElementById("xtracereturn-area"),dl=document.getElementById("xtracereturn-dl");
+  var ev=document.getElementById("xtracereturn-e"),st=document.getElementById("xtracereturn-st");
+  var note=document.getElementById("xtracereturn-note");
+  var slot=document.getElementById("xtracereturn-slot"),ret=document.getElementById("xtracereturn-ret");
+  var lbs=document.getElementById("xtracereturn-lbs"),lbr=document.getElementById("xtracereturn-lbr");
+  var bar=document.getElementById("xtracereturn-bar"),lbe=document.getElementById("xtracereturn-lbe");
+  var reset=document.getElementById("xtracereturn-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var f=num(fin,10),s=num(sin,0);
+    if(f<1)f=1;if(s<0)s=0;
+    var A=50*1.6+50*s;          // mm²
+    var dL=s;                   // nH
+    var E=f*f*A*0.001;
+    lf.textContent=String(Math.round(f));
+    ls.textContent=s.toFixed(1);
+    area.textContent=Math.round(A)+" mm²";
+    dl.textContent=dL.toFixed(1)+" nH";
+    ev.textContent=E<100?E.toFixed(1):Math.round(E).toString();
+    // 槽宽映射到 SVG 宽度 2–26 px
+    var w=Math.max(2,s/10*24+2);
+    slot.setAttribute("width",w.toFixed(1));
+    lbs.textContent="槽 "+s.toFixed(1)+" mm";
+    lbr.textContent="绕行 +"+Math.round(2*s)+" mm";
+    ret.setAttribute("d",s>0?("M20 88H"+(106-w/2).toFixed(1)+"V126H"+(106+w/2).toFixed(1)+"V88H200"):("M20 88H200"));
+    bar.setAttribute("width",String(Math.max(6,Math.min(94,Math.sqrt(E/6000)*94))));
+    lbe.textContent=E<100?E.toFixed(1):Math.round(E).toString();
+    var col=E>=100?"#be123c":(E>=20?"#b45309":"#0f766e");
+    bar.setAttribute("fill",col);lbe.setAttribute("fill",col);
+    note.className="wgx-note";
+    if(s<=0&&E<20){
+      st.textContent="正常";
+      note.textContent="地平面完整：回流走在信号线正下方，环路面积 "+Math.round(A)+" mm²、绕行电感 0.0 nH——理想回流。";
+    }else if(s<=0){
+      st.textContent=E>=100?"危险":"临界";
+      note.className="wgx-note"+(E>=100?" bad":" warn");
+      note.textContent="频率 "+Math.round(f)+" MHz：环路面积仍是 "+Math.round(A)+" mm²，但 E ∝ f²，辐射指数 "+(E<100?E.toFixed(1):Math.round(E))+"——高频下即使地平面完整，环路也要越小越好。";
+    }else if(E>=100){
+      st.textContent="危险";
+      note.className="wgx-note bad";
+      note.textContent=Math.round(f)+" MHz 跨槽 "+s.toFixed(1)+" mm：环路面积 "+Math.round(A)+" mm²、指数 "+Math.round(E)+"——回流绕远路，EMI 和串扰一起爆，禁止跨槽走线。";
+    }else if(E>=20){
+      st.textContent="临界";
+      note.className="wgx-note warn";
+      note.textContent="跨槽 "+s.toFixed(1)+" mm + "+Math.round(f)+" MHz：环路 "+Math.round(A)+" mm²、ΔL "+dL.toFixed(1)+" nH、指数 "+E.toFixed(1)+"——时钟谐波会从这里跑出去，把槽填上或让走线别跨。";
+    }else{
+      st.textContent="正常";
+      note.textContent="跨槽 "+s.toFixed(1)+" mm、"+Math.round(f)+" MHz：环路 "+Math.round(A)+" mm²、ΔL "+dL.toFixed(1)+" nH、指数 "+E.toFixed(1)+"——低频尚可，频率一高就不行。";
+    }
+  }
+  fin.addEventListener("input",upd);
+  sin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value="10";sin.value="0";upd();});
+  upd();
+})();
+</script>

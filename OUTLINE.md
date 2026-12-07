@@ -1,29 +1,33 @@
-# 电路从零到专家 · 25 课总大纲（Master Outline）
+# 电路从零到专家 · 课程总大纲（Master Outline）
 
 > 本文件是全系列唯一权威大纲。改课序、改伏笔前必读；每课正文必须遵守第一节的模板。
 
 ---
 
-## 一、课程形式约定（每课固定模板）
+## 一、课程形式约定（每课固定「厚课」模板）
 
 | 栏目 | 要求 |
 |---|---|
 | 🎬 开篇效果 | 一张 SVG 头图 + 一段「学完这课你能做什么」的直白说明 |
 | 学习目标 | 3–5 条 ✅ 清单，写成可验证的能力，不写「了解」「掌握」 |
 | 正文知识 | 先直觉后公式；公式后立刻跟一个带真实数字的算例 |
-| 🧪 交互实验 | 至少 1 个 `{{widget:name}}`，滑块/开关/动画实时计算，不是截图 |
-| ✏️ 随堂测验 | 至少 1 个 `{{quiz\|...\|...}}`，当场检验是否真懂 |
-| ✅ 验收 Checklist | 4–6 条 `- [ ]`，全部打勾才算过关，进度存浏览器本地 |
-| 🛠️ 常见坑 | 表格：现象 / 原因 / 怎么办 |
+| 🖼 中插图解 | ≥1 张课内原理/对比 SVG（分压加载、RC 五 τ、运放虚短等），不只头图 |
+| 🧪 交互实验 | ≥2 个 `{{widget:name}}`：主概念 + 失败/对比场景；滑块/开关实时计算 |
+| ✏️ 随堂测验 | ≥2 个 `{{quiz\|...\|...}}`，分布在不同小节后 |
+| 🏆 课后挑战 | 3 条（含 1 条跨课埋雷），写在 `## 课后挑战` |
+| ✅ 验收 Checklist | 5–7 条 `- [ ]`，含「拖到端点/触发告警」操作项；进度存本地 |
+| 🛠️ 常见坑 | 表格 ≥5 行：现象 / 原因 / 怎么办，含可算数字 |
 | 🔜 下一课预告 | 衔接并回收或再埋伏笔 |
 
-**素材约定**：每课至少 1 个自包含交互组件（`widgets/*.html`）+ 至少 1 张矢量插画（`assets/lessonNN-*.svg`）。插画用 SVG 手绘，不用位图——电路符号和标注必须放大也清楚。
+**素材约定**：每课 ≥2 个自包含交互组件（`widgets/*.html`）+ ≥2 张矢量插画（头图 + 中插，`assets/lessonNN-*.svg`）。插画用 SVG 手绘，不用位图。
+
+**Widget 交互语言**：同一状态驱动原理图 + 曲线/时序双视图；状态白话提示（neutral / warn / bad）；有重置；极值无 `NaN`；语义色电压青、电流蓝、功率/危险红。
 
 **渲染管线**：`node tools/render.js` → `lessons/*.md` 编译到 `site/*.html`；`node tools/validate.js` 全量校验。
 
 ---
 
-## 二、六阶段总览
+## 二、七阶段总览
 
 | 阶段 | 课次 | 主题 |
 |---|---|---|
@@ -32,39 +36,46 @@
 | 三 · 半导体与模拟电路 | 8–12 | 二极管 LED、三极管、MOSFET、运放、电源 |
 | 四 · 数字与系统 | 13–16 | 逻辑门、ADC/PWM、通信总线、传感器 |
 | 五 · 从想法到产品 | 17–19 | 原理图与数据手册、PCB 与调试、保护器件与消抖 |
-| 六 · 专家进阶 | 20–25 | 谐振、频谱与测量、时序逻辑、振荡器、差分总线、射频 |
+| 六 · 进阶全景 | 20–25 | 谐振、频谱与测量、时序逻辑、振荡器、差分总线、射频入门 |
+| 七 · 专家轨 | 26–31 | 小信号放大、运放稳定性、Boost、EMC、信号完整性、综合设计 |
 
 ---
 
-## 三、25 课分课大纲
+## 三、分课大纲
 
-| # | 标题 | 核心知识点 | 专属组件 | 头图 |
+| # | 标题 | 核心知识点 | 专属组件 | 插画 |
 |---|---|---|---|---|
-| 1 | 电是什么：电压、电流与闭合回路 | 水流类比、回路、断路与短路、万用表 | `water-circuit` | `lesson01-hero.svg` |
-| 2 | 欧姆定律：知道两个量就够 | V=IR、伏安特性、额定值、限流电阻 | `ohms-law` | `lesson02-hero.svg` |
-| 3 | 串联、并联与分压 | 等效电阻、分压分流、负载效应、基尔霍夫 | `series-parallel` | `lesson03-hero.svg` |
-| 4 | 功率与能量：算发热也算续航 | P=VI、焦耳热、额定功率、电池 mAh | `power-energy` | `lesson04-hero.svg` |
-| 5 | 电容器：充放电与时间常数 | 电场储能、RC 曲线、5τ、去耦 | `rc-charge` | `lesson05-hero.svg` |
-| 6 | 电感器：电流不能突变 | 磁场储能、感应电压、续流、 Buck 预告 | `inductor` | `lesson06-hero.svg` |
-| 7 | 波形、频率与 RC 滤波 | 正弦/方波、有效值、截止频率、波特图 | `rc-filter` | `lesson07-hero.svg` |
-| 8 | 二极管与 LED：电流的单向阀 | PN 结、压降、伏安曲线、整流与限流 | `diode-led` | `lesson08-hero.svg` |
-| 9 | 三极管：小电流控制大电流 | 截止/放大/饱和、β、偏置、开关驱动 | `bjt` | `lesson09-hero.svg` |
-| 10 | MOSFET：电压控制的开关 | Vgs(th)、Rds(on)、低边/高边、栅极驱动 | `mosfet` | `lesson10-hero.svg` |
-| 11 | 运算放大器：两条黄金法则 | 虚短虚断、反相/同相、增益、削顶 | `opamp` | `lesson11-hero.svg` |
-| 12 | 电源：整流、稳压与开关电源 | 桥式整流、纹波、LDO、Buck 占空比 | `power-supply` | `lesson12-hero.svg` |
-| 13 | 逻辑门与真值表 | 高低电平、AND/OR/NOT/NAND/XOR、扇出 | `logic-gates` | `lesson13-hero.svg` |
-| 14 | ADC、DAC 与 PWM | 采样量化、分辨率、混叠、占空比 | `adc-pwm` | `lesson14-hero.svg` |
-| 15 | UART、I²C 与 SPI 总线 | 帧格式、波特率、寻址、上拉、时序 | `bus-timing` | `lesson15-hero.svg` |
-| 16 | 传感器与信号调理 | 灵敏度、电桥、运放调理、滤波与校准 | `sensor-chain` | `lesson16-hero.svg` |
-| 17 | 读懂原理图与数据手册 | 符号、网络标号、单元电路、规格书 | `schematic-reader` | `lesson17-hero.svg` |
-| 18 | PCB、焊接与系统调试 | 层与过孔、线宽、地平面、调试流程 | `pcb-debug` | `lesson18-hero.svg` |
-| 19 | 保护器件、开关与按键消抖 | 保险丝/PTC、TVS、反接保护、继电器、RC 与软件消抖 | `protection` | `lesson19-hero.svg` |
-| 20 | 相量、阻抗与 LC 谐振 | 相量、复数阻抗、f₀、Q 值与 Q 倍电压 | `lc-resonance` | `lesson20-hero.svg` |
-| 21 | 频谱、分贝与测量仪器 | 傅里叶谐波、dB/dBm、示波器带宽、逻辑分析仪 | `spectrum` | `lesson21-hero.svg` |
-| 22 | 组合逻辑与时序逻辑 | 加法器、MUX、D 触发器、建立/保持、计数器 | `flipflop` | `lesson22-hero.svg` |
-| 23 | 振荡器与 555 定时器 | 巴克豪森条件、555 无稳态、晶振、VCO/PLL | `timer555` | `lesson23-hero.svg` |
-| 24 | RS-485、CAN 与 USB 差分总线 | 共模抑制、推挽/开漏/差分、终端电阻 | `differential` | `lesson24-hero.svg` |
-| 25 | 射频与无线基础 | 波长与天线、调制、传输线/VSWR、链路预算 | `rf-link` | `lesson25-hero.svg` |
+| 1 | 电是什么：电压、电流与闭合回路 | 水流类比、回路、断路与短路、万用表 | `water-circuit` `open-short` | `lesson01-hero` `lesson01-loop` |
+| 2 | 欧姆定律：知道两个量就够 | V=IR、伏安特性、额定值、限流电阻 | `ohms-law` `led-ballast` | `lesson02-hero` `lesson02-iv-compare` |
+| 3 | 串联、并联与分压 | 等效电阻、分压分流、负载效应、基尔霍夫 | `series-parallel` `divider-loading` | `lesson03-hero` `lesson03-loading` |
+| 4 | 功率与能量：算发热也算续航 | P=VI、焦耳热、额定功率、电池 mAh | `power-energy` `power-rating` | `lesson04-hero` `lesson04-heat` |
+| 5 | 电容器：充放电与时间常数 | 电场储能、RC 曲线、5τ、去耦 | `rc-charge` `rc-5tau` | `lesson05-hero` `lesson05-tau-energy` |
+| 6 | 电感器：电流不能突变 | 磁场储能、感应电压、续流、 Buck 预告 | `inductor` `flyback-clamp` | `lesson06-hero` `lesson06-spike` |
+| 7 | 波形、频率与 RC 滤波 | 正弦/方波、有效值、截止频率、波特图 | `rc-filter` `rc-square` | `lesson07-hero` `lesson07-bode` |
+| 8 | 二极管与 LED：电流的单向阀 | PN 结、压降、伏安曲线、整流与限流 | `diode-led` `diode-family` | `lesson08-hero` `lesson08-iv` |
+| 9 | 三极管：小电流控制大电流 | 截止/放大/饱和、β、偏置、开关驱动 | `bjt` `bjt-qpoint` | `lesson09-hero` `lesson09-regions` |
+| 10 | MOSFET：电压控制的开关 | Vgs(th)、Rds(on)、低边/高边、栅极驱动 | `mosfet` `mosfet-loss` | `lesson10-hero` `lesson10-drive` |
+| 11 | 运算放大器：两条黄金法则 | 虚短虚断、反相/同相、增益、削顶 | `opamp` `opamp-compare` | `lesson11-hero` `lesson11-virtual-short` |
+| 12 | 电源：整流、稳压与开关电源 | 桥式整流、纹波、LDO、Buck 占空比 | `power-supply` `rectifier-ripple` | `lesson12-hero` `lesson12-ldo-buck` |
+| 13 | 逻辑门与真值表 | 高低电平、AND/OR/NOT/NAND/XOR、扇出 | `logic-gates` `half-adder` | `lesson13-hero` `lesson13-nand` |
+| 14 | ADC、DAC 与 PWM | 采样量化、分辨率、混叠、占空比 | `adc-pwm` `aliasing` | `lesson14-hero` `lesson14-quantize` |
+| 15 | UART、I²C 与 SPI 总线 | 帧格式、波特率、寻址、上拉、时序 | `bus-timing` `i2c-pullup` | `lesson15-hero` `lesson15-buses` |
+| 16 | 传感器与信号调理 | 灵敏度、电桥、运放调理、滤波与校准 | `sensor-chain` `bridge-error` | `lesson16-hero` `lesson16-bridge` |
+| 17 | 读懂原理图与数据手册 | 符号、网络标号、单元电路、规格书 | `schematic-reader` `datasheet-skim` | `lesson17-hero` `lesson17-symbols` |
+| 18 | PCB、焊接与系统调试 | 层与过孔、线宽、地平面、调试流程 | `pcb-debug` `trace-return` | `lesson18-hero` `lesson18-stackup` |
+| 19 | 保护器件、开关与按键消抖 | 保险丝/PTC、TVS、反接保护、继电器、RC 与软件消抖 | `protection` `debounce-wave` | `lesson19-hero` `lesson19-tvs` |
+| 20 | 相量、阻抗与 LC 谐振 | 相量、复数阻抗、f₀、Q 值与 Q 倍电压 | `lc-resonance` `phasor-spin` | `lesson20-hero` `lesson20-q` |
+| 21 | 频谱、分贝与测量仪器 | 傅里叶谐波、dB/dBm、示波器带宽、逻辑分析仪 | `spectrum` `scope-bw` | `lesson21-hero` `lesson21-db` |
+| 22 | 组合逻辑与时序逻辑 | 加法器、MUX、D 触发器、建立/保持、计数器 | `flipflop` `counter-chain` | `lesson22-hero` `lesson22-setup` |
+| 23 | 振荡器与 555 定时器 | 巴克豪森条件、555 无稳态、晶振、VCO/PLL | `timer555` `xtal-vs-555` | `lesson23-hero` `lesson23-astable` |
+| 24 | RS-485、CAN 与 USB 差分总线 | 共模抑制、推挽/开漏/差分、终端电阻 | `differential` `cmrr-noise` | `lesson24-hero` `lesson24-term` |
+| 25 | 射频与无线基础 | 波长与天线、调制、传输线/VSWR、链路预算 | `rf-link` `modulation-compare` | `lesson25-hero` `lesson25-link` |
+| 26 | BJT 小信号放大与静态工作点 | Q 点、gm、电压增益、负载线 | `bjt-amp` `load-line` | `lesson26-hero` `lesson26-qpoint` |
+| 27 | 运放反馈与稳定性直觉 | 环路增益、相位裕度、容性负载 | `opamp-stability` `phase-margin` | `lesson27-hero` `lesson27-bode` |
+| 28 | Boost / Buck-Boost 与电感选型 | 升压占空比、电感电流纹波、连续/断续 | `boost-converter` `inductor-ripple` | `lesson28-hero` `lesson28-boost` |
+| 29 | EMC、共模扼流与布局雷区 | 差模/共模、回流路径、环路面积 | `emc-loop` `cm-choke` | `lesson29-hero` `lesson29-loop` |
+| 30 | 信号完整性与传输线入门 | 特征阻抗、反射、端接 | `tl-reflect` `termination` | `lesson30-hero` `lesson30-reflect` |
+| 31 | 综合设计：传感器到 MCU 接口 | 调理链、ADC 量程、保护与去耦总复习 | `sensor-mcu` `design-checklist` | `lesson31-hero` `lesson31-chain` |
 
 另有 `assets/cover.svg` 作为课程封面，`assets/favicon.svg` 作为站点图标。
 

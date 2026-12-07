@@ -1,0 +1,114 @@
+<!-- 交互组件：半加器 · 第 13 课 -->
+<div class="wgt wgt-halfadder" id="wg-halfadder">
+  <div class="wgt-head"><span>交互实验：半加器真值表</span><span class="wgt-badge">点 A / B 翻转，看和与进位</span></div>
+  <div class="wgt-body">
+    <div class="wgt-ha-grid">
+      <div class="wgt-ha-ctrl">
+        <div class="wgt-ha-btns">
+          <button type="button" id="xhalfadder-a" class="lg-in active">A = <b>1</b></button>
+          <button type="button" id="xhalfadder-b" class="lg-in active">B = <b>1</b></button>
+        </div>
+        <div class="wgt-ha-eq" id="xhalfadder-eq">1 + 1 = 10₂</div>
+        <div class="wgt-ha-read">
+          <div><span>Sum 和（A⊕B）</span><b id="xhalfadder-sum">0</b></div>
+          <div><span>Carry 进位（A·B）</span><b id="xhalfadder-carry">1</b></div>
+          <div><span>十进制 2×C+S</span><b id="xhalfadder-dec">2</b></div>
+          <div><span>状态</span><b id="xhalfadder-st">有进位</b></div>
+        </div>
+        <div id="xhalfadder-note" class="wgt-ha-note warn">A=1、B=1 → 和为 0、进位 1：1+1=10₂，进位就是下一位的 1。</div>
+        <button type="button" id="xhalfadder-reset">重置</button>
+      </div>
+      <div class="wgt-ha-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="半加器：XOR 与 AND 两条通路">
+          <rect width="320" height="170" fill="#fbfdfe"/>
+          <path d="M34 45H96M34 125H96M34 45V125" stroke="#334155" stroke-width="2.5" fill="none"/>
+          <circle cx="34" cy="85" r="5" fill="#334155"/>
+          <path d="M96 45H132M96 125H132" stroke="#334155" stroke-width="2.5"/>
+          <path d="M132 30h30q22 0 22 15s-22 15-22 15h-30z" fill="#e0f2f5" stroke="#0e7490" stroke-width="2.5"/>
+          <path d="M132 110h30q22 0 22 15s-22 15-22 15h-30z" fill="#fff3d6" stroke="#b45309" stroke-width="2.5"/>
+          <text x="146" y="51" fill="#0e7490" font-size="13" font-family="monospace">=1</text>
+          <text x="148" y="131" fill="#b45309" font-size="13" font-family="monospace">&amp;</text>
+          <path d="M184 45H264M184 125H264" stroke="#334155" stroke-width="2.5"/>
+          <circle id="xhalfadder-da" cx="34" cy="45" r="7" fill="#0e7490"/>
+          <circle id="xhalfadder-db" cx="34" cy="125" r="7" fill="#0e7490"/>
+          <circle id="xhalfadder-dsum" cx="272" cy="45" r="8" fill="#cbd5e1"/>
+          <circle id="xhalfadder-dcarry" cx="272" cy="125" r="8" fill="#0e7490"/>
+          <text x="18" y="26" fill="#64748b" font-size="12">A</text>
+          <text x="18" y="152" fill="#64748b" font-size="12">B</text>
+          <text x="258" y="26" fill="#64748b" font-size="12">Sum</text>
+          <text x="248" y="152" fill="#64748b" font-size="12">Carry</text>
+          <text x="120" y="88" fill="#52667a" font-size="11">半加器</text>
+          <text x="222" y="88" fill="#52667a" font-size="11" id="xhalfadder-svg-eq">1+1=10₂</text>
+        </svg>
+      </div>
+    </div>
+    <table class="wgt-ha-table">
+      <thead><tr><th>A</th><th>B</th><th>Sum = A⊕B</th><th>Carry = A·B</th></tr></thead>
+      <tbody id="xhalfadder-tbody"></tbody>
+    </table>
+    <p class="wgt-hint">半加器把两个 1 位二进制数相加：Sum 是本位和，Carry 是进位。两个半加器加一个 OR 就是全加器（能接收低位来的进位）。</p>
+  </div>
+</div>
+<style>
+.wgt-ha-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; align-items: start; }
+.wgt-ha-btns { display: flex; gap: 10px; margin-bottom: 10px; }
+.wgt-ha-btns button { font-family: Consolas, monospace; min-width: 86px; font-size: .95em; padding: .4em .6em; border: 1px solid #d7e4ea; border-radius: 8px; background: #f8fbfd; cursor: pointer; }
+.wgt-ha-btns button.active { background: #0e7490; border-color: #0e7490; color: #fff; }
+.wgt-ha-btns b { font-size: 1.2em; }
+.wgt-ha-eq { font-family: Consolas, monospace; background: #f1f7f9; border-radius: 8px; padding: .5em; text-align: center; color: #0e7490; margin-bottom: 10px; }
+.wgt-ha-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px; }
+.wgt-ha-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wgt-ha-read span { display: block; color: #66748a; }
+.wgt-ha-read b { color: #b45309; font-family: Consolas, monospace; font-size: 1.15em; }
+.wgt-ha-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.5; background: #e8f5f2; color: #0f766e; margin-bottom: 8px; }
+.wgt-ha-note.warn { background: #fff4e5; color: #b45309; }
+.wgt-ha-ctrl > button { font-size: .85em; padding: .35em .8em; border: 1px solid #d7e4ea; border-radius: 8px; background: #fff; cursor: pointer; }
+.wgt-ha-vis svg { display: block; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wgt-ha-table { margin-top: 12px; font-size: .9em; }
+.wgt-ha-table th, .wgt-ha-table td { border: 1px solid #e1e7ee; padding: .35em .7em; text-align: center; }
+.wgt-ha-table tr.active td { background: #fff3d6; font-weight: 600; }
+@media (max-width: 620px) { .wgt-ha-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-halfadder');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var ba = document.getElementById('xhalfadder-a'), bb = document.getElementById('xhalfadder-b');
+  var eq = document.getElementById('xhalfadder-eq'), sum = document.getElementById('xhalfadder-sum'),
+      carry = document.getElementById('xhalfadder-carry'), dec = document.getElementById('xhalfadder-dec'),
+      st = document.getElementById('xhalfadder-st'), note = document.getElementById('xhalfadder-note');
+  var da = document.getElementById('xhalfadder-da'), db = document.getElementById('xhalfadder-db'),
+      dsum = document.getElementById('xhalfadder-dsum'), dcarry = document.getElementById('xhalfadder-dcarry');
+  var seq = document.getElementById('xhalfadder-svg-eq');
+  var tbody = document.getElementById('xhalfadder-tbody');
+  var reset = document.getElementById('xhalfadder-reset');
+  var A = 1, B = 1;
+  function upd() {
+    var S = A ^ B, C = A & B, D = C * 2 + S;
+    ba.innerHTML = 'A = <b>' + A + '</b>'; bb.innerHTML = 'B = <b>' + B + '</b>';
+    ba.className = 'lg-in' + (A ? ' active' : ''); bb.className = 'lg-in' + (B ? ' active' : '');
+    eq.textContent = A + ' + ' + B + ' = ' + C + S + '₂';
+    seq.textContent = A + '+' + B + '=' + C + S + '₂';
+    sum.textContent = S; carry.textContent = C; dec.textContent = D;
+    st.textContent = C ? '有进位' : '无进位';
+    note.className = 'wgt-ha-note' + (C ? ' warn' : '');
+    note.textContent = 'A=' + A + '、B=' + B + ' → 和为 ' + S + '、进位 ' + C + '：' +
+      (C ? '1+1=10₂，进位就是下一位的 1。' : (S ? '这一位加法没有溢出。' : '零加零还是零。'));
+    da.setAttribute('fill', A ? '#0e7490' : '#cbd5e1');
+    db.setAttribute('fill', B ? '#0e7490' : '#cbd5e1');
+    dsum.setAttribute('fill', S ? '#0e7490' : '#cbd5e1');
+    dcarry.setAttribute('fill', C ? '#b45309' : '#cbd5e1');
+    var rows = [[0, 0], [0, 1], [1, 0], [1, 1]];
+    tbody.innerHTML = rows.map(function (r) {
+      var s = r[0] ^ r[1], c = r[0] & r[1];
+      var act = (r[0] === A && r[1] === B) ? ' class="active"' : '';
+      return '<tr' + act + '><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + s + '</td><td>' + c + '</td></tr>';
+    }).join('');
+  }
+  ba.addEventListener('click', function () { A = A ? 0 : 1; upd(); });
+  bb.addEventListener('click', function () { B = B ? 0 : 1; upd(); });
+  reset.addEventListener('click', function () { A = 1; B = 1; upd(); });
+  upd();
+})();
+</script>

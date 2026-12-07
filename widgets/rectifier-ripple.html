@@ -1,0 +1,140 @@
+<!-- 交互组件：整流纹波与滤波 · 第 12 课 -->
+<div class="wgt wgt-rectifier-ripple" id="wg-rectifierrippl">
+  <div class="wgt-head"><span>交互实验：整流纹波与滤波</span><span class="wgt-badge">拖电压、电容、负载，看纹波与电容耐压</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <div class="wgx-bar">
+          <button type="button" id="xrectifierri-half">半波 50 Hz</button>
+          <button type="button" id="xrectifierri-full" class="active">全波 100 Hz</button>
+        </div>
+        <label>输入电压 Vrms = <b id="xrectifierri-vin">12.0</b> V<input type="range" id="xrectifierri-vinin" min="3" max="24" step="0.5" value="12"></label>
+        <label>滤波电容 C = <b id="xrectifierri-c">1000</b> µF<input type="range" id="xrectifierri-cin" min="100" max="10000" step="100" value="1000"></label>
+        <label>负载电流 I = <b id="xrectifierri-i">500</b> mA<input type="range" id="xrectifierri-iin" min="50" max="2000" step="10" value="500"></label>
+        <div class="wgx-read">
+          <div><span>峰值电压 Vpk</span><b id="xrectifierri-vpk">15.6 V</b></div>
+          <div><span>纹波频率 f</span><b id="xrectifierri-fr">100 Hz</b></div>
+          <div><span>纹波 Vpp</span><b id="xrectifierri-vpp">5.0 V</b></div>
+          <div><span>谷底电压 Vmin</span><b id="xrectifierri-vmin">10.6 V</b></div>
+          <div><span>纹波率 Vpp/Vpk</span><b id="xrectifierri-ratio">32.1%</b></div>
+          <div><span>电容耐压建议</span><b id="xrectifierri-cap">25 V</b></div>
+          <div><span>状态</span><b id="xrectifierri-st">纹波过大</b></div>
+          <div><span>整流方式</span><b id="xrectifierri-mode">全波</b></div>
+        </div>
+        <div id="xrectifierri-note" class="wgx-note bad">纹波 5.0 V 占峰值 32.1%，谷底只剩 10.6 V：电容太小，加大到 3300 µF 以上或改用 Buck。</div>
+        <button type="button" id="xrectifierri-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="整流滤波后的锯齿纹波">
+          <rect width="320" height="160" fill="#f8fbfd"/>
+          <path d="M40 20V130M40 130H300" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xrectifierri-pkline" d="M40 20H300" stroke="#be123c" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <path id="xrectifierri-vline" d="M40 78H300" stroke="#0e7490" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <path id="xrectifierri-wave" d="M40 20 L127 78 L127 20 L213 78 L213 20 L300 78" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <path id="xrectifierri-varrow" d="M46 20V78" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="52" y="34" fill="#be123c" font-size="11" font-family="monospace">Vpk</text>
+          <text x="52" y="72" fill="#0e7490" font-size="11" font-family="monospace">Vmin</text>
+          <text x="52" y="100" fill="#7c3aed" font-size="11" font-family="monospace">Vpp</text>
+          <text x="16" y="134" fill="#64748b" font-size="11" font-family="monospace">0 V</text>
+          <text x="288" y="146" fill="#64748b" font-size="11" font-family="monospace">t</text>
+          <text x="150" y="152" fill="#b45309" font-size="11">锯齿纹波 = 电容充放电</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">Vpk = Vrms × √2 − 二极管压降（全波 1.4 V、半波 0.7 V）；纹波 Vpp = I /（f × C）；耐压按 Vpk × 1.5 取标准值。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgx-ctrl b{color:#b45309}
+.wgx-bar{display:flex;gap:7px;margin-bottom:9px}
+.wgx-bar button{flex:1;font-size:.85em;padding:.35em .5em;border:1px solid #d7e4ea;border-radius:8px;background:#f8fbfd;cursor:pointer}
+.wgx-bar button.active{background:#b45309;border-color:#b45309;color:#fff}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wgx-ctrl > button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-rectifierrippl");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vin=document.getElementById("xrectifierri-vinin"),
+      cap=document.getElementById("xrectifierri-cin"),
+      iin=document.getElementById("xrectifierri-iin");
+  var lv=document.getElementById("xrectifierri-vin"),lc=document.getElementById("xrectifierri-c"),li=document.getElementById("xrectifierri-i");
+  var vpk=document.getElementById("xrectifierri-vpk"),fr=document.getElementById("xrectifierri-fr"),
+      vpp=document.getElementById("xrectifierri-vpp"),vmin=document.getElementById("xrectifierri-vmin"),
+      ratio=document.getElementById("xrectifierri-ratio"),capr=document.getElementById("xrectifierri-cap"),
+      st=document.getElementById("xrectifierri-st"),mode=document.getElementById("xrectifierri-mode");
+  var note=document.getElementById("xrectifierri-note");
+  var wave=document.getElementById("xrectifierri-wave"),vline=document.getElementById("xrectifierri-vline"),varrow=document.getElementById("xrectifierri-varrow");
+  var halfBtn=document.getElementById("xrectifierri-half"),fullBtn=document.getElementById("xrectifierri-full"),reset=document.getElementById("xrectifierri-reset");
+  var isFull=true;
+  var STAND=[10,16,25,35,50,63,80,100,160,200,250,400];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function fmt(v,small){var a=Math.abs(v);if(a<1)return v.toFixed(2);return v.toFixed(1);}
+  function calc(){
+    var V=num(vin,12),C=num(cap,1000),I=num(iin,500);
+    var vd=isFull?1.4:0.7, f=isFull?100:50;
+    var pk=Math.max(V*Math.SQRT2-vd,0.1);
+    var pp=(I/1000)/(f*(C/1e6));
+    var mn=pk-pp;
+    var rt=pp/pk*100;
+    var need=pk*1.5, rating=STAND[STAND.length-1];
+    for(var k=0;k<STAND.length;k++){if(STAND[k]>=need){rating=STAND[k];break;}}
+    var sug=Math.ceil((I/1000)/(f*0.10*pk)*1e6/100)*100;
+    return {V:V,C:C,I:I,f:f,pk:pk,pp:pp,mn:mn,rt:rt,rating:rating,sug:sug};
+  }
+  function upd(){
+    var s=calc();
+    lv.textContent=s.V.toFixed(1);lc.textContent=String(Math.round(s.C));li.textContent=String(Math.round(s.I));
+    vpk.textContent=fmt(s.pk)+" V";
+    fr.textContent=s.f+" Hz";
+    vpp.textContent=fmt(s.pp)+" V";
+    vmin.textContent=(s.mn<=0?"0.0":fmt(s.mn))+" V";
+    ratio.textContent=s.rt.toFixed(1)+"%";
+    capr.textContent=s.rating+" V";
+    mode.textContent=isFull?"全波":"半波";
+    // SVG：满量程 = Vpk，谷底线随纹波移动
+    var yv=130-(Math.max(s.mn,0)/s.pk)*110;
+    var d="",n=3,w=260/n;
+    for(var k=0;k<n;k++){
+      var x0=40+k*w,x1=x0+w;
+      d+=(k?" L":"M")+x0.toFixed(1)+" 20 L"+x1.toFixed(1)+" "+yv.toFixed(1)+" L"+x1.toFixed(1)+" 20";
+    }
+    wave.setAttribute("d",d);
+    vline.setAttribute("d","M40 "+yv.toFixed(1)+"H300");
+    varrow.setAttribute("d","M46 20V"+yv.toFixed(1));
+    note.className="wgx-note";
+    if(s.mn<=0){
+      note.className="wgx-note bad";st.textContent="已跌穿";
+      note.textContent="纹波 "+fmt(s.pp)+" V 已超过峰值 "+fmt(s.pk)+" V：电压跌穿 0 V，电路断续——电容至少加大到 "+s.sug+" µF。";
+    }else if(s.rt>30){
+      note.className="wgx-note bad";st.textContent="纹波过大";
+      note.textContent="纹波 "+fmt(s.pp)+" V 占峰值 "+s.rt.toFixed(1)+"%，谷底只剩 "+fmt(s.mn)+" V：电容太小，加大到 "+s.sug+" µF 以上或改用 Buck。";
+    }else if(s.rt>10){
+      note.className="wgx-note warn";st.textContent="纹波偏大";
+      note.textContent="纹波 "+fmt(s.pp)+" V 占峰值 "+s.rt.toFixed(1)+"%：能用但偏大，电容加大一档可压进 10%（约 "+s.sug+" µF）。";
+    }else{
+      st.textContent="正常";
+      note.textContent="纹波 "+fmt(s.pp)+" V 只占峰值 "+s.rt.toFixed(1)+"%：滤波电容选得够大，后级稳压器压力小。";
+    }
+    halfBtn.className=isFull?"":"active";
+    fullBtn.className=isFull?"active":"";
+  }
+  halfBtn.addEventListener("click",function(){isFull=false;upd();});
+  fullBtn.addEventListener("click",function(){isFull=true;upd();});
+  vin.addEventListener("input",upd);cap.addEventListener("input",upd);iin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vin.value="12";cap.value="1000";iin.value="500";isFull=true;upd();});
+  upd();
+})();
+</script>

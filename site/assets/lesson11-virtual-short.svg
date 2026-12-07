@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="运放虚短与虚断示意">
+  <defs>
+    <linearGradient id="bg11vs" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5f3ff"/>
+      <stop offset="1" stop-color="#fbfaf5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#bg11vs)"/>
+  <text x="36" y="44" fill="#7c3aed" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">虚短 · 虚断：负反馈下的两条黄金法则</text>
+  <text x="36" y="70" fill="#64748b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">电压几乎相等，但两端并没有真的连在一起</text>
+
+  <g transform="translate(80 110)">
+    <path d="M120 20 L120 160 L260 90 Z" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+    <text x="175" y="95" fill="#7c3aed" font-size="18" font-weight="700" font-family="monospace">OA</text>
+    <text x="95" y="50" fill="#0e7490" font-size="18" font-family="monospace">+</text>
+    <text x="95" y="145" fill="#b45309" font-size="18" font-family="monospace">−</text>
+    <path d="M40 40 H120" stroke="#0e7490" stroke-width="3"/>
+    <path d="M40 140 H120" stroke="#b45309" stroke-width="3"/>
+    <circle cx="40" cy="40" r="4" fill="#0e7490"/>
+    <circle cx="40" cy="140" r="4" fill="#b45309"/>
+    <text x="0" y="35" fill="#0e7490" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">V+</text>
+    <text x="0" y="135" fill="#b45309" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">V−</text>
+    <path d="M260 90 H340" stroke="#334155" stroke-width="3"/>
+    <text x="350" y="95" fill="#334155" font-size="14" font-family="monospace">Vout</text>
+    <path d="M300 90 V180 H90 V140" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="170" y="200" fill="#b45309" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">负反馈</text>
+  </g>
+
+  <g transform="translate(460 100)">
+    <rect width="300" height="200" rx="12" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+    <text x="20" y="36" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">虚短</text>
+    <text x="20" y="62" fill="#425466" font-size="14" font-family="Consolas, monospace">V+ ≈ V−</text>
+    <text x="20" y="88" fill="#64748b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">不是真短路，只是电压被拉齐</text>
+    <text x="20" y="130" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">虚断</text>
+    <text x="20" y="156" fill="#425466" font-size="14" font-family="Consolas, monospace">I+ ≈ I− ≈ 0</text>
+    <text x="20" y="182" fill="#64748b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">输入端几乎不吃电流</text>
+  </g>
+</svg>

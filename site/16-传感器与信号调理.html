@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段四 · 数字与系统 · 第 16 / 25 课</span>
+  <span class="meta-pill">阶段四 · 数字与系统 · 第 16 / 31 课</span>
   <span class="quick-jump"><a href="15-UART-I2C%E4%B8%8ESPI%E6%80%BB%E7%BA%BF.html">‹ 上一课</a><a href="17-%E8%AF%BB%E6%87%82%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C.html">下一课 ›</a></span>
 </nav>
 <h1>第 16 课：传感器与信号调理</h1>
@@ -159,13 +159,16 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson16-hero.svg" alt="传感器信号链"></p>
-<blockquote><p>学完这课，你能把应变片输出的几毫伏信号变成一个稳定的重量读数，也能说清「精度」和「分辨率」不是一回事。</p></blockquote>
+<blockquote><p>学完这课，你能把应变片输出的几毫伏信号变成一个稳定的重量读数，也说清「精度」和「分辨率」不是一回事。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解灵敏度、量程、精度、分辨率和漂移的区别</li><li>✅ 知道惠斯通电桥为什么适合测微小电阻变化</li><li>✅ 会用运放做信号调理，会用 RC 滤波去噪</li><li>✅ 理解校准的必要性，能处理零点偏移与比例误差</li></ol>
+<ol><li>✅ 理解灵敏度、量程、精度、分辨率和漂移的区别</li><li>✅ 知道惠斯通电桥为什么适合测微小电阻变化</li><li>✅ 会用运放做信号调理，会用 RC 滤波去噪</li><li>✅ 理解校准的必要性，能处理零点偏移与比例误差</li><li>✅ 会用信号链实验台逐级追踪误差，会用电桥实验台看失调淹没信号</li></ol>
 <hr>
 <h2>16.1 传感器的几个「度」，别再搞混</h2>
+<p>上面的 hero 图标题「<strong>把物理世界变成数字</strong>」画的就是本课主线：<strong>传感器（温度 / 压力）→ 电桥（微小差分信号）→ 仪用运放（放大 ×100）→ 滤波 + ADC（去噪、量化）→ 读数 25.3 ℃</strong>，四个箭头四级加工，图底一行字给出贯穿全课的四个关键词：「<strong>灵敏度 · 量程 · 精度 · 校准，每一步都要算清楚</strong>」。</p>
 <table><thead><tr><th>指标</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td><strong>灵敏度</strong></td><td>输入变化引起输出变化多少</td><td>10 mV/℃</td></tr><tr><td><strong>量程</strong></td><td>能测的最小到最大值</td><td>−40～125 ℃</td></tr><tr><td><strong>精度</strong></td><td>与真实值的接近程度</td><td>±0.5 ℃</td></tr><tr><td><strong>分辨率</strong></td><td>能分辨的最小变化</td><td>0.1 ℃</td></tr><tr><td><strong>重复性</strong></td><td>同样条件下多次测量的一致性</td><td>±0.1 ℃</td></tr><tr><td><strong>漂移</strong></td><td>时间或温度引起的读数偏移</td><td>0.05 ℃/年</td></tr></tbody></table>
 <p><strong>精度和分辨率是两回事</strong>：一个 ADC 可以分辨 0.01 ℃ 的变化（高分辨率），但整体误差有 ±2 ℃（低精度）。买传感器时先看精度，再看分辨率。</p>
+<p><strong>算例（分辨率再高也救不了精度）</strong>：12 位 ADC、3.3 V 参考，分辨率 = 3.3/4096 ≈ 0.81 mV（第 14 课的数字）；配一个 10 mV/℃ 的传感器，可分辨 0.081 ℃——分辨率漂亮。但传感器自身误差 ±1 ℃、运放零点漂 0.5 ℃、电阻公差攒出 0.3 ℃，<strong>总误差约 ±1.8 ℃，是分辨率的 20 多倍</strong>。结论：<strong>分辨率决定读数跳不跳，精度决定读数信不信</strong>，两个指标各管一头。</p>
+<p>下面这台实验台把整条信号链做成四个滑块，误差会一路追着你跑：</p>
 <!-- 交互组件：传感器信号链 · 第 16 课 -->
 <div class="wgt wgt-sc" id="wg-sc">
   <div class="wgt-head"><span>交互实验：从应变片到数字读数</span><span class="wgt-badge">调增益、滤波和校准，看读数误差怎么变</span></div>
@@ -277,10 +280,17 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（真值 500 g、增益 100、fc 5 Hz、偏移 0.0）</strong>：电桥 <strong>1.25 mV</strong>、放大后 <strong>125.0 mV</strong>、码值 <strong>155</strong>、显示 <strong>499.6 g</strong>，提示「误差 0.4 g，信号链工作正常。滤波截止频率越低越稳但响应越慢。」——<strong>0.4 g 误差来自量化</strong>：125 mV ÷ 0.81 mV ≈ 154.3，取整 155，反推 499.6 g，<strong>量化误差就是这么变成读数误差的</strong>。</li><li><strong>增益拖到 1（×1）</strong>：放大只剩 <strong>1.3 mV</strong>、码值掉到 <strong>2</strong>、显示 <strong>644.7 g</strong>，提示「误差 144.7 g 偏大：增益太低时量化误差明显，或校准偏移需要调整。」——<strong>同样的真值，增益不够就把信号埋进了 ADC 的台阶里</strong>，码值只有 2，误差反而飙到 144.7 g。</li><li><strong>增益拖到 300（×300）</strong>：放大 <strong>375.0 mV</strong>、码值 <strong>465</strong>、显示仍 <strong>499.6 g</strong>、正常——<strong>增益大到一定程度收益就停了</strong>，瓶颈换成了量化台阶本身。</li><li><strong>增益拖回 100</strong>：恢复 125.0 mV / 155 / 499.6 g。</li><li><strong>fc 拖到 1 Hz</strong>：下方滤波显示变 <strong>1 Hz</strong>；<strong>拖到 100 Hz</strong> 变 <strong>100 Hz</strong>——<strong>fc 越低读数越稳、响应越慢</strong>，温度这种慢信号用 1–10 Hz 正合适（16.3 展开）。</li><li><strong>偏移拖到 −20</strong>：显示 <strong>479.6 g</strong>，提示「误差 20.4 g 偏大：增益太低时量化误差明显，或校准偏移需要调整。」——<strong>零点偏移直接平移读数</strong>，这就是 16.4 要校准的那类误差。</li><li><strong>偏移拖到 +20</strong>：显示 <strong>519.6 g</strong>、误差 <strong>19.6 g</strong>——<strong>偏移有符号，校准时减掉它就行</strong>。</li><li><strong>真值拖到 0</strong>：电桥 <strong>0.00 mV</strong>、放大 <strong>0.0 mV</strong>、显示 <strong>0.0 g</strong>、误差 <strong>0.0 g</strong>——<strong>理想空载</strong>。</li><li><strong>真值拖到 1000</strong>：电桥 <strong>2.50 mV</strong>、放大 <strong>250.0 mV</strong>、码值 <strong>310</strong>、显示 <strong>999.3 g</strong>、误差 <strong>0.7 g</strong>。</li><li><strong>极端角落</strong>（0 g / ×1 / 1 Hz / −20）：显示 <strong>-20.0 g</strong>、误差 20.0 g；另一角落（1000 g / ×300 / 100 Hz / +20）：码值 <strong>931</strong>、显示 <strong>1020.3 g</strong>、误差 20.3 g 偏大——滑块推到两端没有 NaN、没有 undefined。</li></ul>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>某温度传感器的分辨率是 0.01 ℃，精度是 ±1 ℃。它的读数能精确到 0.01 ℃ 吗？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 能，分辨率决定精度</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 不能，精度由 ±1 ℃ 决定</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 取决于 ADC 位数</button></div>
   <div class="quiz-exp">分辨率只是能分辨的最小变化，真实误差由精度 ±1 ℃ 决定。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>信号链实验台把增益从 100 调到 1，误差为什么反而变大？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 增益小信号埋进量化台阶</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 滤波被绕过</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 真值变了</button></div>
+  <div class="quiz-exp">增益 1 时放大输出只有 1.3 mV、码值仅 2，量化误差占主导，读数误差飙到 144.7 g。</div>
 </div>
 <hr>
 <h2>16.2 惠斯通电桥：把微小电阻变化变成电压</h2>
@@ -289,22 +299,35 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <div class="formula">V<sub>out</sub> ≈ V<sub>ex</sub> × <span class="frac"><span>Delta R</span><span>4R</span></span></div>
 <p><strong>算例</strong>：120 Ω 应变片受力后变化 0.12 Ω（ΔR/R = 0.1%），激励 5 V。</p>
 <div class="formula">V<sub>out</sub> ≈ 5 × <span class="frac"><span>0.001</span><span>4</span></span> = 1.25 mV</div>
-<p>只有 1.25 mV！这么小的信号直接送进 ADC（LSB 约 0.8 mV）几乎看不出来，必须先放大。</p>
+<p>只有 1.25 mV！这么小的信号直接送进 ADC（LSB 约 0.8 mV）几乎看不出来，必须先放大——<strong>1.25 mV 只有 1.5 个 LSB</strong>，称重读数会以「克」为单位乱跳。</p>
 <table><thead><tr><th>桥路类型</th><th>有源应变片数</th><th>灵敏度</th><th>温度补偿</th></tr></thead><tbody><tr><td>1/4 桥</td><td>1</td><td>最低</td><td>差</td></tr><tr><td>半桥</td><td>2</td><td>×2</td><td>较好</td></tr><tr><td><strong>全桥</strong></td><td>4</td><td>×4</td><td>最好</td></tr></tbody></table>
 <p>称重传感器内部通常就是全桥，配合 HX711 这类专用 24 位 ADC 使用。</p>
+<h3>激励电压不是越大越好</h3>
+<p>电桥要工作必须加激励 Vex，直觉上「5 V 比 3.3 V 信号大」，但激励同时带来两个代价：<strong>① 自发热</strong>——350 Ω 四臂接 5 V，每臂电流约 7 mA，单片功耗约 250 mW，应变片一发热阻值就漂（回到 16.1 的「漂移」）；<strong>② 噪声随信号一起放大</strong>——激励源上的纹波会直接乘进输出。所以高精度秤常用 <strong>2.5 V 或更低的激励</strong>，再靠高增益补回来。</p>
+<p><strong>算例（激励与信号的换算）</strong>：同一片 0.1% 应变，Vex = 5 V 出 1.25 mV，Vex = 2.5 V 只出 0.625 mV——<strong>信号减半，但发热减到四分之一</strong>（P = V²/R）。工程上这是「灵敏度 vs 漂移」的典型交易：先算发热允许多大，再倒推激励上限，<strong>顺序不能反</strong>，否则量程是够了，读数却在半小时后自己爬走了。</p>
+<p><strong>算例（全桥为什么是 4 倍）</strong>：四个臂里两个受拉（+ΔR）、两个受压（−ΔR），差分输出翻两番再翻两番——同样是 ΔR/R = 0.1%、5 V 激励，1/4 桥出 1.25 mV，<strong>全桥出 5 mV</strong>；更妙的是四个臂同温同料，温度引起的阻值漂移<strong>在差分里互相抵消</strong>——这就是「灵敏度 ×4、温度补偿最好」的由来，秤里那块金属片贴的就是这个结构。</p>
 <hr>
 <h2>16.3 信号调理三件套</h2>
 <h3>① 放大</h3>
 <p>微弱差分信号用<strong>仪用运放（INA）</strong>放大。它不是普通运放，而是内部集成了三个运放和精密电阻，具有：</p>
 <ul><li>极高输入阻抗（不拖累电桥）</li><li>高共模抑制比 CMRR（抑制两边共同的干扰）</li><li>增益由一个电阻设定：<span class="math">G = 1 + 50k/R<sub>G</sub></span>（INA128）</li></ul>
 <p>把 1.25 mV 放大 100 倍变成 125 mV，ADC 就能读清楚了。</p>
-<blockquote><p><strong>回收伏笔</strong>：第 11 课的虚短虚断和同相放大器，就是仪用运放内部的基本单元。</p></blockquote>
+<p><strong>算例（增益电阻取多大）</strong>：想要 G = 100，代入 INA128 公式 100 = 1 + 50k/RG → RG = 50k/99 ≈ <strong>505 Ω</strong>，取标准值 505 Ω 没有——用 499 Ω + 5.1 Ω 串联，或直接买 0.1% 精度的 505 Ω。<strong>增益精度就是称重精度的天花板</strong>：RG 差 1%，读数就差 1%，这正是 16.4 校准要收拾的「比例误差」。</p>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>应变片信号 1.25 mV，12 位 ADC 的 LSB 是 0.81 mV，直接采样会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 读数只有约 1.5 个台阶</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> ADC 烧毁</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 自动放大</button></div>
+  <div class="quiz-exp">1.25 ÷ 0.81 ≈ 1.5，量化后只有 0/1/2 几种码值，读数以「克」级乱跳——必须先放大再采。</div>
+</div>
+<blockquote><p><strong>回收伏笔</strong>：第 11 课的虚短虚断和同相放大器，就是仪用运放内部的基本单元——三运放仪表放大的第一级就是两个同相放大器背靠背，第二级才是差分放大。</p></blockquote>
 <h3>② 滤波</h3>
 <p>传感器信号通常很慢（温度几秒变一次），但会拾取 50 Hz 工频和高频噪声。在第 7 课学过，加一个 RC 低通就能解决：</p>
 <ul><li>温度传感器：fc 取 1–10 Hz</li><li>称重：fc 取 10–50 Hz（太慢会影响响应）</li><li>加速度计：按振动频率选，可能要几百 Hz</li></ul>
+<p><strong>算例（fc = 5 Hz 的 RC 取值）</strong>：R = 33 kΩ，C = 1/(2π × 5 × 33k) ≈ <strong>1 µF</strong>——一颗电阻一颗电容，把 50 Hz 工频压到 1/(1+50/5) ≈ <strong>−20 dB</strong>（第 21 课会正式用 dB 算这笔账），而 1 Hz 的称重信号几乎无损通过。实验台上 fc 滑块从 1 Hz 拨到 100 Hz，看的就是这条曲线的拐点在挪。</p>
+<p>反过来算也成立：<strong>想让 50 Hz 衰减 40 dB（1/100），fc 只能取 50/100 = 0.5 Hz</strong>——代价是信号要 1/(2π × 0.5) ≈ <strong>0.3 秒</strong>才爬到 63%，称重读数会「慢半拍」。<strong>滤波深度和响应速度绑在同一根滑杆上</strong>，没有免费的安静。</p>
 <h3>③ 保护</h3>
 <p>传感器线可能很长，会引入浪涌和静电。输入端加：</p>
 <ul><li>串联电阻限流</li><li>TVS 二极管钳位过压</li><li>RC 滤波抑制高频</li></ul>
+<p><strong>算例（长线为什么爱招雷）</strong>：2 米导线相当于一圈天线，静电感应可打出上千伏——TVS 钳到 6 V 只要 1 ns（第 19 课展开），但前提是<strong>前面先串 100–300 Ω 限流</strong>，否则 TVS 自己先被浪涌烧穿。<strong>保护是一套组合拳，单靠一个器件挡不住</strong>。</p>
 <hr>
 <h2>16.4 校准：让读数真的可信</h2>
 <p>传感器有两类主要误差：</p>
@@ -312,22 +335,184 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p>两点校准公式：</p>
 <div class="formula">y<sub>校准</sub> = (y<sub>原始</sub> - y<sub>0</sub>) × <span class="frac"><span>x<sub>2</sub> - x<sub>1</sub></span><span>y<sub>2</sub> - y<sub>1</sub></span></span> + x<sub>1</sub></div>
 <p><strong>实操</strong>：冰水混合物（0 ℃）和沸水（100 ℃）各测一次，得到两个原始读数，之后线性映射。高精度场合需要多点校准甚至查表。</p>
+<p><strong>算例（拿实验台的偏移做两点校准）</strong>：偏移拖到 −20 时，空载（真值 0）读出 <strong>−20.0 g</strong>，真值 1000 g 时读出 <strong>979.3 g</strong>（提示「误差 20.7 g 偏大」）——校准第一步「记零点」得 y0 = −20.0；第二步用标准砝码 1000 g 得 y2 = 979.3，代入公式斜率 = (1000−0)/(979.3−(−20.0)) = 1000/999.3 ≈ <strong>1.0007</strong>——<strong>偏移被减掉、比例被拉回</strong>，两个系数就把这条链救回来了。</p>
 <blockquote><p><strong>回收伏笔</strong>：第 15 课讲 I²C 上拉时提到地址冲突；很多数字传感器（BMP280、SHT30）通过改地址引脚解决，一个总线最多挂两个同型号设备。</p></blockquote>
 <hr>
 <h2>16.5 常见传感器怎么选</h2>
 <table><thead><tr><th>被测量</th><th>方案</th><th>特点</th></tr></thead><tbody><tr><td>温度</td><td>NTC 热敏电阻</td><td>便宜、非线性、需校准</td></tr><tr><td>温度</td><td>DS18B20</td><td>数字输出、一根线、精度一般</td></tr><tr><td>温度</td><td>PT100 + 电桥</td><td>精度高、电路复杂</td></tr><tr><td>压力</td><td>应变片 + 电桥 + HX711</td><td>称重首选</td></tr><tr><td>湿度</td><td>SHT30 / BME280</td><td>I²C 数字输出，注意凝露</td></tr><tr><td>光照</td><td>光敏电阻 / BH1750</td><td>前者便宜，后者直接出 lux</td></tr><tr><td>距离</td><td>超声波 HC-SR04 / ToF VL53L0X</td><td>前者便宜，后者精准</td></tr><tr><td>运动</td><td>MPU6050（IMU）</td><td>加速度 + 角速度，需零偏校准</td></tr></tbody></table>
-<hr>
-<h2>16.6 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>读数跳动大</td><td>没滤波或电源噪声</td><td>加 RC 低通，电源去耦，软件平均</td></tr><tr><td>零点随时间漂移</td><td>温度漂移、器件老化</td><td>定期校准，选低温漂器件</td></tr><tr><td>放大后波形削顶</td><td>增益太大超出 ADC 范围</td><td>降低增益或提高 ADC 参考电压</td></tr><tr><td>长线测量误差大</td><td>导线电阻串入测量</td><td>用四线制（开尔文连接）</td></tr><tr><td>电桥输出的极性反了</td><td>应变片贴反或激励接反</td><td>交换差分输入或改符号</td></tr><tr><td>数字传感器读不到</td><td>地址冲突、上拉缺失</td><td>扫描地址，加 4.7 kΩ 上拉</td></tr></tbody></table>
+<p><strong>选型三问</strong>：<strong>① 输出是模拟还是数字？</strong>（模拟 → 电桥 + 调理；数字 → 直接挂总线，省掉 16.3 全节）<strong>② 精度要求多少？</strong>（±1 ℃ 够用就 NTC，要 ±0.1 ℃ 上 PT100）<strong>③ 环境多恶劣？</strong>（凝露、振动、长线分别决定封装和保护）——<strong>先定输出形态，再定精度档位，最后补保护</strong>，顺序反了就会买回一堆用不上的指标。</p>
+<h3>数字传感器把 16.3 整节吃掉了</h3>
+<p>SHT30、BMP280 这类数字传感器把电桥（或感温元件）、放大、滤波、ADC、校准系数<strong>全部封进芯片</strong>，只留两根线给单片机——第 15 课的 I²C 直接读就是。代价有三：<strong>① 校准在出厂时做完，坏了只能换</strong>；<strong>② 精度档位固定</strong>，不能像模拟方案那样自己换更贵的运放升级；<strong>③ 速率受总线限制</strong>，几百 Hz 的振动信号还是得走模拟 + 高速 ADC。<strong>判断口诀：要「能换、能调、能改」用模拟链，要「快、省事、省板子」用数字传感器</strong>——两条路在 16.3 的三件套处分岔，又在校准这一节殊途同归：数字传感器的出厂校准系数，读出来就在它的寄存器里。</p>
+<p><img src="assets/lesson16-bridge.svg" alt="电桥与误差链"></p>
+<p>先看中插图：左半边「<strong>惠斯通电桥：四臂一差分</strong>」画出了菱形四臂——左上绿框 <strong>R+ΔR</strong>、右下红框 <strong>R</strong>（受力臂与补偿臂对角相对），左接 <strong>Vex 5 V</strong>、下接 <strong>GND</strong>，中间虚线标注核心公式「<strong>Vout ≈ Vex·ΔR/4R</strong>」，框底一行字给出量级直觉：「<strong>ΔR/R = 0.1% → 5 V 激励只出 1.25 mV</strong>」；右半边「<strong>误差从哪一路混进来</strong>」把本课的敌人列成四行：绿框「<strong>① 电桥失调：桥臂失配 → 淹没 mV 信号</strong>」、橙框「<strong>② 放大器漂移：CMRR 不足、零点随温度跑</strong>」、红框「<strong>③ 噪声与工频：50 Hz、长线天线效应</strong>」、灰框「<strong>④ ADC 量化：12 位 0.81 mV 一个台阶</strong>」。图底一行字是全课战术：「<strong>对策：调零 → 仪用放大（高 CMRR）→ RC 滤波 → 校准——每一步都在删上面的一行</strong>」。</p>
+<p>四行敌人里，第一行最凶，下面的实验台专门演给它看：</p>
+<!-- 交互组件：惠斯通电桥失调与误差 · 第 16 课 -->
+<div class="wgt wgt-bridge-error" id="wg-bridgeerror">
+  <div class="wgt-head"><span>交互实验：电桥失调与信号淹没</span><span class="wgt-badge">失调比信号还大就白测了</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>应变 ΔR = <b id="xbridgeerror-dr">0.70</b> Ω（350 Ω 应变片）<input type="range" id="xbridgeerror-drin" min="0" max="2" step="0.05" value="0.70"></label>
+        <label>桥臂失配 e = <b id="xbridgeerror-e">0.05</b> %<input type="range" id="xbridgeerror-emin" min="0" max="2" step="0.05" value="0.05"></label>
+        <div class="wgx-read">
+          <div><span>等效应变</span><b id="xbridgeerror-ust">1000 µε</b></div>
+          <div><span>信号 Vsig</span><b id="xbridgeerror-vsig">2.50 mV</b></div>
+          <div><span>失调 Voff</span><b id="xbridgeerror-voff">-0.62 mV</b></div>
+          <div><span>合成 Vout</span><b id="xbridgeerror-vout">1.87 mV</b></div>
+          <div><span>失调/信号</span><b id="xbridgeerror-ratio">25 %</b></div>
+          <div><span>状态</span><b id="xbridgeerror-st">正常</b></div>
+        </div>
+        <div id="xbridgeerror-note" class="wgx-note">失调 0.62 mV 只占信号 2.50 mV 的 25%：尚可读数，量产前仍需调零。</div>
+        <div class="wgt-btnbar">
+          <button type="button" id="xbridgeerror-zero">调零</button>
+          <button type="button" id="xbridgeerror-reset">重置</button>
+        </div>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 200" width="100%" role="img" aria-label="惠斯通电桥与信号失调对比条">
+          <rect width="330" height="200" fill="#f8fbfd"/>
+          <!-- 电桥 -->
+          <g stroke="#475569" stroke-width="2" fill="none">
+            <path d="M60 40v30M60 70l30 25M60 70L30 95M60 130v-35M60 130l30-25M60 130l-30-25M30 95v35M90 95v35M30 130h60"/>
+            <path d="M60 40H20M60 130H20M20 40v90"/>
+          </g>
+          <rect x="44" y="44" width="32" height="22" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+          <rect x="44" y="108" width="32" height="22" fill="#fdeef0" stroke="#be123c" stroke-width="2"/>
+          <text x="82" y="60" fill="#0f766e" font-size="11" font-family="monospace">R+ΔR</text>
+          <text x="82" y="124" fill="#be123c" font-size="11" font-family="monospace">R(1+e)</text>
+          <text x="8" y="36" fill="#64748b" font-size="11" font-family="monospace">Vex 5 V</text>
+          <text x="96" y="100" fill="#b45309" font-size="12" font-family="monospace" id="xbridgeerror-lbv">Vout</text>
+          <!-- 对比条 -->
+          <text x="150" y="46" fill="#475569" font-size="12">信号（蓝）vs 失调（红）</text>
+          <rect x="150" y="56" width="160" height="20" fill="#eef2f5" rx="4"/>
+          <rect id="xbridgeerror-bars" x="150" y="56" width="50" height="20" fill="#0e7490" rx="4"/>
+          <text id="xbridgeerror-lbs" x="156" y="71" fill="#fff" font-size="11" font-family="monospace">2.50 mV</text>
+          <rect x="150" y="90" width="160" height="20" fill="#eef2f5" rx="4"/>
+          <rect id="xbridgeerror-baro" x="150" y="90" width="20" height="20" fill="#be123c" rx="4"/>
+          <text id="xbridgeerror-lbo" x="156" y="105" fill="#fff" font-size="11" font-family="monospace">0.62 mV</text>
+          <text x="150" y="140" fill="#64748b" font-size="11" font-family="monospace">满刻度 8 mV</text>
+          <text id="xbridgeerror-lb2" x="150" y="162" fill="#b45309" font-size="12" font-family="monospace">失调占信号 25%</text>
+          <text x="150" y="184" fill="#64748b" font-size="11" font-family="monospace">Vout = Vsig + Voff</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">Vsig = Vex·ΔR / (2·(2R+ΔR))；Voff = Vex·[1/2 − (1+e)/(2+e)]（R=350 Ω、Vex=5 V、GF=2）。失调超过信号即被淹没。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgt-btnbar{display:flex;gap:6px;margin:2px 0 8px}
+.wgt-btnbar button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-bridgeerror");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var drin=document.getElementById("xbridgeerror-drin"),emin=document.getElementById("xbridgeerror-emin");
+  var ldr=document.getElementById("xbridgeerror-dr"),le=document.getElementById("xbridgeerror-e");
+  var ust=document.getElementById("xbridgeerror-ust"),vsig=document.getElementById("xbridgeerror-vsig");
+  var voff=document.getElementById("xbridgeerror-voff"),vout=document.getElementById("xbridgeerror-vout");
+  var ratio=document.getElementById("xbridgeerror-ratio"),st=document.getElementById("xbridgeerror-st");
+  var note=document.getElementById("xbridgeerror-note"),lb2=document.getElementById("xbridgeerror-lb2");
+  var bars=document.getElementById("xbridgeerror-bars"),baro=document.getElementById("xbridgeerror-baro");
+  var lbs=document.getElementById("xbridgeerror-lbs"),lbo=document.getElementById("xbridgeerror-lbo");
+  var zero=document.getElementById("xbridgeerror-zero"),reset=document.getElementById("xbridgeerror-reset");
+  var zeroed=false;
+  var VEX=5,R=350,GF=2;
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var dr=num(drin,0.7),e=num(emin,0.05);
+    if(dr<0)dr=0;if(e<0)e=0;
+    var vs=VEX*dr/(2*(2*R+dr));                    // V（信号）
+    var vo=VEX*(0.5-(1+e/100)/(2+e/100));          // V（失调，负）
+    if(zeroed)vo=0;
+    var vt=vs+vo;
+    var ustv=Math.round(dr/(R*GF)*1e6);
+    var r=(Math.abs(vo)>1e-12&&vs>1e-12)?Math.abs(vo)/vs*100:0;
+    ldr.textContent=dr.toFixed(2);
+    le.textContent=e.toFixed(2);
+    ust.textContent=ustv+" µε";
+    vsig.textContent=(vs*1000).toFixed(2)+" mV";
+    voff.textContent=(vo*1000).toFixed(2)+" mV";
+    vout.textContent=(vt*1000).toFixed(2)+" mV";
+    ratio.textContent=(vs>1e-12?Math.round(r)+" %":"—");
+    lbs.textContent=(vs*1000).toFixed(2)+" mV";
+    lbo.textContent=(Math.abs(vo)*1000).toFixed(2)+" mV";
+    lb2.textContent=vs>1e-12?("失调占信号 "+Math.round(r)+" %"):("无信号，输出 "+(vt*1000).toFixed(2)+" mV");
+    bars.setAttribute("width",String(Math.max(2,Math.min(160,vs*1000/8*160))));
+    baro.setAttribute("width",String(Math.max(2,Math.min(160,Math.abs(vo)*1000/8*160))));
+    note.className="wgx-note";
+    if(zeroed){
+      st.textContent="已调零";
+      note.textContent="已调零：失调被补偿，输出 = 信号 "+(vs*1000).toFixed(2)+" mV——这就是调零电阻与校准的作用。";
+    }else if(vs<=1e-12&&Math.abs(vo)>1e-12){
+      st.textContent="失调主导";
+      note.className="wgx-note bad";
+      note.textContent="无应变信号，输出全是失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV：电桥没调平，先调零再谈测量。";
+    }else if(vs<=1e-12){
+      st.textContent="平衡";
+      note.textContent="电桥平衡：信号与失调都是 0.00 mV，输出 0.00 mV。";
+    }else if(r>=100){
+      st.textContent="失调淹没信号";
+      note.className="wgx-note bad";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 是信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：信号被完全淹没，必须调零或用仪表放大器。";
+    }else if(r>30){
+      st.textContent="临界";
+      note.className="wgx-note warn";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 占信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：读数还能用，但误差已明显——调零或换更匹配的电阻。";
+    }else{
+      st.textContent="正常";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 只占信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：尚可读数，量产前仍需调零。";
+    }
+  }
+  drin.addEventListener("input",function(){zeroed=false;upd();});
+  emin.addEventListener("input",function(){zeroed=false;upd();});
+  zero.addEventListener("click",function(){zeroed=true;upd();});
+  reset.addEventListener("click",function(){drin.value="0.70";emin.value="0.05";zeroed=false;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖/点一遍：</strong></p>
+<ul><li><strong>默认（ΔR 0.70 Ω、失配 0.05%）</strong>：等效应变 <strong>1000 µε</strong>、信号 <strong>2.50 mV</strong>、失调 <strong>-0.62 mV</strong>、合成 <strong>1.87 mV</strong>、失调占信号 <strong>25 %</strong>、状态「<strong>正常</strong>」，提示「失调 0.62 mV 只占信号 2.50 mV 的 25%：尚可读数，量产前仍需调零。」——<strong>图上蓝条（信号）明显长于红条（失调）</strong>。</li><li><strong>点「调零」</strong>：失调变 <strong>0.00 mV</strong>、合成变 <strong>2.50 mV</strong>、比例 <strong>0 %</strong>、状态「<strong>已调零</strong>」，提示「已调零：失调被补偿，输出 = 信号 2.50 mV——这就是调零电阻与校准的作用。」——<strong>同一只电桥，调零前后读数差 0.62 mV，折成重量就是 25% 的误差</strong>。</li><li><strong>点「重置」</strong>：回到 −0.62 mV / 1.87 mV / 25% 的默认档。</li><li><strong>ΔR 拖到 0.00</strong>：信号 <strong>0.00 mV</strong>、比例 <strong>—</strong>、状态「<strong>失调主导</strong>」，红色提示「无应变信号，输出全是失调 0.62 mV：电桥没调平，先调零再谈测量。」——<strong>空载时你看到的不是零，是失调</strong>，这正是地磅空秤也要显示 0.000 kg 的原因。</li><li><strong>失配拖到 0.00%</strong>：失调 <strong>0.00 mV</strong>、合成 <strong>2.50 mV</strong>、<strong>0 %</strong>、正常——<strong>理想匹配的电桥，输出全部来自被测量</strong>。</li><li><strong>失配拖到 0.10%</strong>：失调 <strong>-1.25 mV</strong>、比例 <strong>50 %</strong>、状态「<strong>临界</strong>」（橙色），提示「失调 1.25 mV 占信号 2.50 mV 的 50%：读数还能用，但误差已明显——调零或换更匹配的电阻。」</li><li><strong>失配拖到 2.00%</strong>：失调 <strong>-24.75 mV</strong>、比例 <strong>991 %</strong>、合成 <strong>-22.25 mV</strong>、状态「<strong>失调淹没信号</strong>」，红色提示「失调 24.75 mV 是信号 2.50 mV 的 991%：信号被完全淹没，必须调零或用仪表放大器。」——<strong>红条把蓝条甩出十倍，被测量已经看不见了</strong>。</li><li><strong>ΔR 拖到 2.00</strong>：信号 <strong>7.12 mV</strong>、等效应变 <strong>2857 µε</strong>、合成 <strong>6.50 mV</strong>、比例降到 <strong>9 %</strong>、状态「正常」——<strong>信号越大越扛得住失调</strong>。</li><li><strong>极端角落</strong>（ΔR 0、失配 0）：信号失调全 <strong>0.00 mV</strong>、状态「<strong>平衡</strong>」，提示「电桥平衡：信号与失调都是 0.00 mV，输出 0.00 mV。」；另一角落（ΔR 2.00、失配 2.00%）：合成 <strong>-17.63 mV</strong>、比例 <strong>348 %</strong>、淹没——两端都无坏值。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>惠斯通电桥平衡时输出约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电源电压一半</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 零（差分接近 0）</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 满量程</button></div>
+  <div class="quiz-exp">四臂比例相等时桥臂中点电位相同，差分输出≈0。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>电桥失调 6.2 mV、信号 2.5 mV，说明什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 信号被淹没，必须调零</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 增益太大</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 滤波失效</button></div>
+  <div class="quiz-exp">失调超过信号（比例 &gt;100%），读数已不能反映被测量——先调零或换匹配更好的桥臂。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>精度 ≠ 分辨率</strong>；还有灵敏度、量程、漂移、重复性等指标。</li><li><strong>惠斯通电桥</strong>把微小电阻变化变成差分电压，全桥灵敏度最高。</li><li>信号调理三件套：<strong>仪用运放放大 → RC 滤波 → 输入保护</strong>。</li><li><strong>零点偏移和比例误差</strong>用两点校准消除；长线测量用四线制。</li></ul>
+<ul><li><strong>精度 ≠ 分辨率</strong>；还有灵敏度、量程、漂移、重复性等指标。</li><li><strong>惠斯通电桥</strong>把微小电阻变化变成差分电压（0.1% → 1.25 mV），全桥灵敏度 ×4 且自温补。</li><li>信号调理三件套：<strong>仪用运放放大（RG 定增益）→ RC 滤波（温度 1–10 Hz）→ 输入保护（限流 + TVS）</strong>。</li><li><strong>零点偏移和比例误差</strong>用两点校准消除；长线测量用四线制。</li><li>误差四路敌人：<strong>失调、漂移、噪声、量化</strong>——调零、仪放、滤波、校准逐一路拆。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在信号链实验台固定真值 500 g，把增益 100 → 1 → 300 各拖一次，抄下 125.0 mV/155/499.6 g、1.3 mV/2/644.7 g、375.0 mV/465/499.6 g 三组读数，解释为什么增益 1 时误差反而最大。</li><li><strong>动脑</strong>：在电桥实验台把失配从 0.05% 拖到 2.00%，记录失调 -0.62 → -1.25 → -24.75 mV 与状态 正常 → 临界 → 淹没的转折点；再按 RG = 50k/(G−1) 算出 G = 100 与 G = 300 各需要多大的增益电阻。</li><li><strong>伏笔</strong>：信号链的每一级都在和误差搏斗，但选型时你得先知道器件「最好能做到多少」——第 17 课读数据手册与原理图，教你看 CMRR、失调电压、增益误差这些参数怎么写在规格书里；第 19 课再给长线传感器补上保护电路。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能区分精度、分辨率、灵敏度、漂移</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 120 Ω 应变片变化 0.1% 时全桥的输出量级</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出仪用运放相比普通运放的优势</li><li class="task-item"><input type="checkbox" class="task-cb"> 能写出两点校准的计算思路</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调增益和滤波，观察读数如何变化</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能区分精度、分辨率、灵敏度、漂移</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 120 Ω 应变片变化 0.1% 时全桥的输出量级</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出仪用运放相比普通运放的优势（并会算 RG）</li><li class="task-item"><input type="checkbox" class="task-cb"> 能写出两点校准的计算思路</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调增益和滤波，观察读数如何变化</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释电桥失调为什么会淹没信号、调零为什么能救回来</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>读数跳动大</td><td>没滤波或电源噪声</td><td>加 RC 低通，电源去耦，软件平均</td></tr><tr><td>零点随时间漂移</td><td>温度漂移、器件老化</td><td>定期校准，选低温漂器件</td></tr><tr><td>放大后波形削顶</td><td>增益太大超出 ADC 范围</td><td>降低增益或提高 ADC 参考电压</td></tr><tr><td>长线测量误差大</td><td>导线电阻串入测量</td><td>用四线制（开尔文连接）</td></tr><tr><td>电桥输出的极性反了</td><td>应变片贴反或激励接反</td><td>交换差分输入或改符号</td></tr><tr><td>数字传感器读不到</td><td>地址冲突、上拉缺失</td><td>扫描地址，加 4.7 kΩ 上拉</td></tr><tr><td>空载读数不是 0</td><td>电桥失调没调零</td><td>调零或软件减零点（16.4）</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>你已经能把真实世界接进电路了。最后两课进入工程实战：先看懂别人画的图和规格书，再自己画出一块能制造的 PCB。</p>
+<p>你已经能把真实世界接进电路了。接下来进入工程实战：先看懂别人画的图和规格书，再自己画出一块能制造的 PCB。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

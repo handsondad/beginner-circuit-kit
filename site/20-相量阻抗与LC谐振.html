@@ -151,33 +151,195 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段六 · 专家进阶 · 第 20 / 25 课</span>
+  <span class="meta-pill">阶段六 · 进阶全景 · 第 20 / 31 课</span>
   <span class="quick-jump"><a href="19-%E4%BF%9D%E6%8A%A4%E5%99%A8%E4%BB%B6%E5%BC%80%E5%85%B3%E4%B8%8E%E6%8C%89%E9%94%AE%E6%B6%88%E6%8A%96.html">‹ 上一课</a><a href="21-%E9%A2%91%E8%B0%B1%E5%88%86%E8%B4%9D%E4%B8%8E%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.html">下一课 ›</a></span>
 </nav>
 <h1>第 20 课：相量、阻抗与 LC 谐振</h1>
-<blockquote><p><strong>阶段六 · 专家进阶</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
+<blockquote><p><strong>阶段六 · 进阶全景</strong> ｜ 难度：★★★★☆ ｜ 预计用时：40–50 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson20-hero.svg" alt="LC 谐振曲线"></p>
 <blockquote><p>学完这课，你能把电阻、电容、电感统一放进「阻抗」框架，也能算出收音机调谐回路为什么只对某一个频率敏感。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 用相量表示正弦量，理解相位与复数阻抗</li><li>✅ 用 <span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>、<span class="math">Z<sub>L</sub>=jomega L</span> 统一描述三种元件</li><li>✅ 会算串并联谐振频率与品质因数 Q</li><li>✅ 理解 Q 与带宽的关系，知道谐振在选频与振荡中的应用</li></ol>
+<ol><li>✅ 用相量表示正弦量，理解相位与复数阻抗</li><li>✅ 用 <span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>、<span class="math">Z<sub>L</sub>=jomega L</span> 统一描述三种元件</li><li>✅ 会算串联谐振频率与品质因数 Q，理解 Q 与带宽的反比关系</li><li>✅ 在相量实验台切 R/L/C 看相位差，在谐振实验台扫频找峰</li><li>✅ 知道谐振在选频、滤波、振荡与无线充电里的用法</li></ol>
+<p>先看 hero 图：标题「<strong>LC 谐振：只在特定频率上响应最强</strong>」，左边是一条谐振曲线——横轴「<strong>频率 f →</strong>」、纵轴「<strong>电流</strong>」，峰顶橙色虚线标着「<strong>f₀ = 1/(2π√LC)</strong>」：曲线在 f₀ 处耸起尖峰，两侧迅速塌下去，<strong>这就是「选台」的全部秘密</strong>。右边框里两条曲线对比，标题「<strong>Q 越大，峰越尖</strong>」——灰色虚线宽而矮、紫色实线窄而高，框底一行字给出代价：「<strong>带宽 BW = f₀ / Q</strong>」——<strong>峰越尖，能放行的频率范围越窄，选择性和带宽是一枚硬币的两面</strong>。</p>
 <hr>
 <h2>20.1 相量：把正弦波当成一个旋转的箭头</h2>
-<p>一个正弦电压 <span class="math">v(t)=V<sub>p</sub>sin(omega t+phi)</span> 有三个要素：幅度 <span class="math">V<sub>p</sub></span>、角频率 <span class="math">omega=2π f</span>、初相 <span class="math">phi</span>。当频率固定时，只需记录<strong>幅度和相位</strong>，这就是<strong>相量</strong>。</p>
-<p>相量把微分方程变成代数运算：</p>
+<p>一个正弦电压 <span class="math">v(t)=V<sub>p</sub>sin(omega t+phi)</span> 有三个要素：幅度 <span class="math">V<sub>p</sub></span>、角频率 <span class="math">omega=2π f</span>、初相 <span class="math">phi</span>。频率固定时（市电 50 Hz、某个已选定的电台），只剩<strong>幅度和相位</strong>两个数——把它们写成复数，就是<strong>相量</strong>。</p>
+<p>相量的威力在于<strong>把微分方程变成乘法</strong>：正弦求导一次等于乘 <span class="math">jomega</span>，于是 R、L、C 三个元件统一进一张表：</p>
 <table><thead><tr><th>元件</th><th>电压与电流相位关系</th><th>阻抗</th></tr></thead><tbody><tr><td>电阻 R</td><td>同相</td><td><span class="math">Z<sub>R</sub> = R</span></td></tr><tr><td>电感 L</td><td>电压超前电流 90°</td><td><span class="math">Z<sub>L</sub> = jomega L</span></td></tr><tr><td>电容 C</td><td>电流超前电压 90°</td><td><span class="math">Z<sub>C</sub> = dfrac{1}{jomega C}</span></td></tr></tbody></table>
-<p>虚数单位 <span class="math">j</span> 表示「旋转 90°」。串联时阻抗直接相加，再整体用欧姆定律：</p>
+<p>虚数单位 <span class="math">j</span> 的几何意义就是<strong>逆时针转 90°</strong>（工程用 <span class="math">j</span> 而不是 <span class="math">i</span>，因为 <span class="math">i</span> 已经留给电流了）。串联时阻抗直接相加，再用一次欧姆定律：</p>
 <div class="formula">tilde{V} = tilde{I} × Z<sub>总</sub>,  Z<sub>总</sub>=R + jomega L + <span class="frac"><span>1</span><span>jomega C</span></span></div>
-<blockquote><p><strong>回收伏笔</strong>：第 7 课说「电容阻低通高、电感通低阻高」，现在你看到了完整原因：<span class="math">1/(jomega C)</span> 随频率增大而变小，<span class="math">jomega L</span> 随频率增大而变大。</p></blockquote>
+<p><strong>算例</strong>：100 Ω 电阻串 100 mH 电感，接 500 Hz 信号。感抗 <span class="math">X<sub>L</sub> = 2π f L = 2π × 500 × 0.1 ≈ 314.2 Ω</span>，总阻抗 <span class="math">|Z| = √{100^2 + 314.2^2} ≈ 330 Ω</span>，电流比纯电阻小 3.3 倍，而且<strong>电压超前电流 <span class="math">arctan(314.2/100) ≈ 72.4^circ</span></strong>——这个角度就是下面实验台里那两支箭头的夹角来源。</p>
+<p><strong>算例（容抗版）</strong>：信号源内阻 1 kΩ，串联一颗 1 µF 电容接 100 Hz 负载。<span class="math">X<sub>C</sub> = 1/(2π × 100 × 10^{-6}) ≈ 1592 Ω</span>，串联回路阻抗 <span class="math">√{1000^2 + 1592^2} ≈ 1.88 kΩ</span>，<strong>电容在 100 Hz 时分走的电压比电阻还多</strong>；把频率升到 10 kHz，<span class="math">X<sub>C</sub></span> 只剩 15.9 Ω，几乎短路，信号畅通无阻——<strong>第 7 课「隔直通交」的两条曲线，落到公式上就是这一组开根号</strong>。</p>
+<p><strong>相量还能直接读出「谁超前」</strong>：把电流相量固定在 0° 方向当基准，电阻上的电压与它同向、电感上的电压逆时针转 +90°、电容上的电压顺时针转 −90°；串联时把三段电压首尾相接，合成的就是总电压。<strong>角度不会骗人</strong>：实测示波器上两通道的相位差，和这套箭头一对照，元件是感性还是容性立刻现形——这也是维修时判断「电容是不是干了」的常用手法（干涸的电解电容容量掉、容抗涨，相位会往感性一侧偏）。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 7 课说「电容阻低通高、电感通低阻高」，现在你看到了完整原因：<span class="math">1/(jomega C)</span> 的模随频率升高而变小，<span class="math">jomega L</span> 的模随频率升高而变大——<strong>不是玄学，是一条双曲线和一条过原点的直线</strong>。</p></blockquote>
+<p>下面这台实验台切三个元件，看相量怎么差出 90°：</p>
+<!-- 交互组件：相量旋转 · 第 20 课 -->
+<div class="wgt wgt-phasor-spin" id="wg-phasorspin">
+  <div class="wgt-head"><span>交互实验：相量旋转</span><span class="wgt-badge">切元件，看电压电流相量差多少度</span></div>
+  <div class="wgt-body">
+    <div class="wgps-bar">
+      <button type="button" id="xphasorspin-mr" data-m="r" class="active">电阻 R</button>
+      <button type="button" id="xphasorspin-ml" data-m="l">电感 L</button>
+      <button type="button" id="xphasorspin-mc" data-m="c">电容 C</button>
+    </div>
+    <div class="wgps-grid">
+      <div class="wgps-ctrl">
+        <label>频率 f = <b id="xphasorspin-f">500</b> Hz<input type="range" id="xphasorspin-fin" min="10" max="2000" step="10" value="500"></label>
+        <div class="wgps-read">
+          <div><span>阻抗 |Z|</span><b id="xphasorspin-z">100.0 Ω</b></div>
+          <div><span>电抗 X</span><b id="xphasorspin-x">0.0 Ω</b></div>
+          <div><span>相位 φ</span><b id="xphasorspin-phi">0°</b></div>
+          <div><span>状态</span><b id="xphasorspin-st">同相</b></div>
+        </div>
+        <div id="xphasorspin-note" class="wgps-note">电阻不挑频率：f = 500 Hz 时阻抗仍是 100.0 Ω，电压与电流同相转动。</div>
+        <button type="button" id="xphasorspin-reset">重置</button>
+      </div>
+      <div class="wgps-vis">
+        <svg viewBox="0 0 330 200" width="100%" role="img" aria-label="旋转的电压电流相量">
+          <rect width="330" height="200" fill="#f8fbfd"/>
+          <circle cx="150" cy="100" r="70" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="150" cy="100" r="35" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="70" y1="100" x2="230" y2="100" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="150" y1="20" x2="150" y2="180" stroke="#94a3b8" stroke-width="1"/>
+          <path id="xphasorspin-v" d="" fill="none" stroke="#be123c" stroke-width="3"/>
+          <path id="xphasorspin-i" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <text id="xphasorspin-vl" x="238" y="52" fill="#be123c" font-size="12" font-weight="600">u</text>
+          <text id="xphasorspin-il" x="238" y="70" fill="#0f766e" font-size="12" font-weight="600">i</text>
+          <text x="238" y="96" fill="#64748b" font-size="11">φ =</text>
+          <text id="xphasorspin-phit" x="272" y="96" fill="#b45309" font-size="11" font-weight="600">0°</text>
+          <text x="238" y="120" fill="#64748b" font-size="10">同向旋转</text>
+          <text x="14" y="192" fill="#94a3b8" font-size="10">箭头长度已归一化，只看夹角</text>
+          <text id="xphasorspin-hintt" x="238" y="144" fill="#64748b" font-size="10">红=u 绿=i</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">R = 100 Ω、L = 100 mH、C = 1 µF：X_L = 2πfL 随频率升高，X_C = 1/(2πfC) 随频率降低；纯电阻 0°、纯电感 +90°、纯电容 -90°。</p>
+  </div>
+</div>
+<style>
+.wgps-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.wgps-bar button{font-size:.88em;padding:.35em .9em;border:1px solid #d7e4ea;border-radius:999px;background:#fff;cursor:pointer}
+.wgps-bar button.active{background:#475569;color:#fff;border-color:#475569}
+.wgps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgps-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgps-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgps-ctrl b{color:#475569}
+.wgps-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgps-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgps-read span{display:block;color:#66748a}
+.wgps-read b{color:#b45309;font-family:Consolas,monospace}
+.wgps-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgps-note.warn{background:#fff4e5;color:#b45309}
+.wgps-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xphasorspin-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgps-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-phasorspin");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xphasorspin-fin");
+  var lf=document.getElementById("xphasorspin-f");
+  var lz=document.getElementById("xphasorspin-z"),lx=document.getElementById("xphasorspin-x");
+  var lphi=document.getElementById("xphasorspin-phi"),lst=document.getElementById("xphasorspin-st");
+  var note=document.getElementById("xphasorspin-note");
+  var pv=document.getElementById("xphasorspin-v"),pi=document.getElementById("xphasorspin-i");
+  var phit=document.getElementById("xphasorspin-phit"),hintt=document.getElementById("xphasorspin-hintt");
+  var reset=document.getElementById("xphasorspin-reset");
+  var bs=root.querySelectorAll("button"),modes=[];
+  for(var k=0;k<bs.length;k++){if(bs[k].getAttribute("data-m"))modes.push(bs[k]);}
+  var R=100,L=0.1,C=1e-6; // Ω, H, F
+  var mode="r",ang=0,last=0;
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function fmt(v){return v>=1000?v.toFixed(0):v.toFixed(1);}
+  function upd(){
+    var f=num(fin,500);
+    if(f<10)f=10;if(f>2000)f=2000;
+    lf.textContent=String(f);
+    var XL=2*Math.PI*f*L, XC=1/(2*Math.PI*f*C);
+    var z,x,phi,st,noteTxt;
+    if(mode==="r"){
+      z=R;x=0;phi="0°";st="同相";
+      noteTxt="电阻不挑频率：f = "+f+" Hz 时阻抗仍是 "+R.toFixed(1)+" Ω，电压与电流同相转动。";
+    }else if(mode==="l"){
+      z=XL;x=XL;phi="+90°";st="电压超前";
+      noteTxt="感抗 XL = 2πfL：f = "+f+" Hz 时 "+fmt(XL)+" Ω，频率越高越大——电压相量超前电流 90°。";
+    }else{
+      z=XC;x=-XC;phi="-90°";st="电流超前";
+      noteTxt="容抗 XC = 1/(2πfC)：f = "+f+" Hz 时 "+fmt(XC)+" Ω，频率越高越小——电流相量超前电压 90°。";
+    }
+    lz.textContent=fmt(z)+" Ω";
+    lx.textContent=(x>0?"+":x<0?"-":"")+fmt(Math.abs(x))+" Ω";
+    lphi.textContent=phi;lst.textContent=st;
+    note.className="wgps-note"+(mode==="r"?"":" warn");
+    note.textContent=noteTxt;
+    phit.textContent=phi;
+    hintt.textContent=mode==="r"?"红绿重合":(mode==="l"?"i 落后 u 90°":"i 领先 u 90°");
+    draw();
+  }
+  function draw(){
+    var cx=150,cy=100,r=64;
+    var off=mode==="l"?-90:(mode==="c"?90:0); // 电流相对电压的夹角（度）
+    var a=ang*Math.PI/180;
+    var vx=cx+Math.cos(a)*r,vy=cy-Math.sin(a)*r;
+    var ia=a+off*Math.PI/180;
+    var ix=cx+Math.cos(ia)*r,iy=cy-Math.sin(ia)*r;
+    pv.setAttribute("d","M"+cx+" "+cy+" L"+vx.toFixed(1)+" "+vy.toFixed(1));
+    pi.setAttribute("d","M"+cx+" "+cy+" L"+ix.toFixed(1)+" "+iy.toFixed(1));
+    var vd=(vx-cx)*0.86,id=(ix-cx)*0.86;
+    document.getElementById("xphasorspin-vl").setAttribute("x",String(Math.round(cx+Math.cos(a)*(r+10))));
+    document.getElementById("xphasorspin-vl").setAttribute("y",String(Math.round(cy-Math.sin(a)*(r+10)+4)));
+    document.getElementById("xphasorspin-il").setAttribute("x",String(Math.round(cx+Math.cos(ia)*(r+10))));
+    document.getElementById("xphasorspin-il").setAttribute("y",String(Math.round(cy-Math.sin(ia)*(r+10)+4)));
+  }
+  function frame(ts){
+    if(!last)last=ts;
+    var dt=ts-last;last=ts;
+    ang=(ang+dt*0.06)%360;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  for(var m=0;m<modes.length;m++){
+    (function(b){
+      b.addEventListener("click",function(){
+        mode=b.getAttribute("data-m");
+        for(var n=0;n<modes.length;n++)modes[n].className=modes[n]===b?"active":"";
+        upd();
+      });
+    })(modes[m]);
+  }
+  fin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value="500";mode="r";for(var n=0;n<modes.length;n++)modes[n].className=modes[n].getAttribute("data-m")==="r"?"active":"";upd();});
+  upd();
+  if(typeof requestAnimationFrame==="function")requestAnimationFrame(frame);
+})();
+</script>
+
+<p><strong>按顺序点/拖一遍：</strong></p>
+<ul><li><strong>默认（电阻 R、f 500 Hz）</strong>：阻抗 |Z| <strong>100.0 Ω</strong>、电抗 X <strong>0.0 Ω</strong>、相位 φ <strong>0°</strong>、状态「<strong>同相</strong>」，提示「电阻不挑频率：f = 500 Hz 时阻抗仍是 100.0 Ω，电压与电流同相转动。」——<strong>图上红箭头 u 和绿箭头 i 完全重合</strong>，一起转也不拉开角度。</li><li><strong>点「电感 L」</strong>：|Z| 变 <strong>314.2 Ω</strong>、X <strong>+314.2 Ω</strong>、φ <strong>+90°</strong>、状态「<strong>电压超前</strong>」，橙色提示「感抗 XL = 2πfL：f = 500 Hz 时 314.2 Ω，频率越高越大——电压相量超前电流 90°。」——<strong>正是上面算例的 314.2 Ω</strong>，绿箭头 i 被甩到红箭头 u 后面 90°。</li><li><strong>点「电容 C」</strong>：|Z| <strong>318.3 Ω</strong>、X <strong>-318.3 Ω</strong>、φ <strong>-90°</strong>、状态「<strong>电流超前</strong>」，提示「容抗 XC = 1/(2πfC)：f = 500 Hz 时 318.3 Ω，频率越高越小——电流相量超前电压 90°。」——<strong>同一频率下感抗容抗几乎相等（314.2 对 318.3）</strong>，这不是巧合：两者相等正是 20.2 谐振的定义，下面马上用到。</li><li><strong>L 模式下频率拖到 10</strong>：|Z| 掉到 <strong>6.3 Ω</strong>——2π × 10 × 0.1 = 6.28，<strong>低频下电感近乎短路</strong>。</li><li><strong>L 模式下频率拖到 1000</strong>：|Z| 涨到 <strong>628.3 Ω</strong>——<strong>频率翻倍感抗翻倍</strong>，线性关系。</li><li><strong>L 模式下频率拖到 2000</strong>：|Z| <strong>1257 Ω</strong>——从 500 Hz 到 2000 Hz 频率变 4 倍，感抗 314.2 × 4 = 1256.8，<strong>正好 4 倍</strong>。</li><li><strong>C 模式下频率拖到 10</strong>：|Z| 高达 <strong>15915 Ω</strong>——<strong>低频下电容近乎开路</strong>，这就是「隔直通交」的定量版。</li><li><strong>C 模式下频率拖到 2000</strong>：|Z| 降到 <strong>79.6 Ω</strong>——1/(2π × 2000 × 1 µF) = 79.6，<strong>频率越高容抗越小</strong>。</li><li><strong>点「重置」</strong>：回到电阻 R、500 Hz、100.0 Ω。</li><li><strong>极端角落</strong>（f 10 与 f 2000 × 三元件）：读数 6.3 / 1257 / 15915 / 79.6 Ω，<strong>两端都无 NaN、无 undefined</strong>。</li></ul>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>电感上电压与电流的相位关系是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电流超前电压 90°</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 同相</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电压超前电流 90°</button></div>
+  <div class="quiz-exp">Z_L = jωL，j 表示逆时针转 90°，所以电压相量超前电流相量 90°。</div>
+</div>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>同一个 1 µF 电容，频率从 500 Hz 升到 2000 Hz，容抗怎么变？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 不变</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 变成原来的 4 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 变成原来的 1/4</button></div>
+  <div class="quiz-exp">XC = 1/(2πfC) 与 f 成反比：实验台里 318.3 Ω 变 79.6 Ω，正好四分之一。</div>
+</div>
 <hr>
 <h2>20.2 谐振：感抗等于容抗的那一刻</h2>
-<p>在串联 RLC 电路中，当 <span class="math">X<sub>L</sub> = X<sub>C</sub></span> 时，两者的虚部互相抵消：</p>
+<p>串联 RLC 里，<span class="math">Z<sub>总</sub> = R + j(X<sub>L</sub> - X<sub>C</sub>)</span>。当频率调到 <span class="math">X<sub>L</sub> = X<sub>C</sub></span>，虚部互相抵消：</p>
 <div class="formula">omega<sub>0</sub> L = <span class="frac"><span>1</span><span>omega<sub>0</sub> C</span></span> Longrightarrow  f<sub>0</sub> = <span class="frac"><span>1</span><span>2π√{LC}</span></span></div>
-<p>此时总阻抗最小（只剩 R），电流最大；并联谐振则总阻抗最大。</p>
+<p>此时总阻抗最小（只剩 R），电流最大；并联谐振则相反，总阻抗最大。<strong>20.1 实验台在 500 Hz 时给出 314.2 对 318.3</strong>，那个「刚好相等」的频率就是这个电路的 f₀。</p>
 <p><strong>算例</strong>：L = 10 µH，C = 100 pF。</p>
 <div class="formula">f<sub>0</sub> = <span class="frac"><span>1</span><span>2π√{10^{-5}× 10^{-10}}</span></span> ≈ 5.03 MHz</div>
-<p>这正是短波收音机常用的频率范围。</p>
+<p>5.03 MHz 落在短波广播频段（3–30 MHz）——<strong>这正是「LC 调谐收音机」名字的由来</strong>：转旋钮改变 C，f₀ 跟着扫，谁的电台落在 f₀ 上，谁的电流就最大。</p>
+<p><strong>串联与并联是一对镜像</strong>：同一个 f₀ 公式，但串联谐振是「阻抗最小、电流最大」，并联谐振是「阻抗最大、电流最小」——中频变压器（465 kHz 中周）用的就是并联形态，<strong>LC 并联回路在 f₀ 处阻抗飙升，把它当负载的放大器在该频率增益最高</strong>，两侧频率的增益迅速衰减，于是选出一个台。记住这个反差：<strong>串联回路是「短路选频」，并联回路是「开路选频」</strong>，公式同一套，接法不同结论相反——看原理图先分清 LC 是串还是并，再谈谐振。</p>
+<p><strong>算例（并联谐振阻抗有多高）</strong>：L = 10 µH、C = 100 pF 的并联回路，Q = 316、等效串联电阻 1 Ω，则谐振阻抗 <span class="math">Z<sub>p</sub> ≈ Q<sup>2</sup> R = 316^2 × 1 ≈ 100 kΩ</span>——<strong>同样的 1 Ω 损耗，串起来是 1 Ω、并起来是 100 kΩ</strong>，Q 的平方就是这个变身系数。这也解释了为什么收音机天线线圈要「Q 值高」：并联回路的谐振阻抗直接决定选频锐度，损耗每降一点，Q 涨一截，选择性跟着涨。</p>
 <!-- 交互组件：LC 谐振 · 第 20 课 -->
 <div class="wgt wgt-lc" id="wg-lc">
   <div class="wgt-head"><span>交互实验：LC 谐振扫频仪</span><span class="wgt-badge">调 L、C、R，看谐振峰移动与变尖</span></div>
@@ -278,30 +440,52 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序拖一遍（谐振扫频）：</strong></p>
+<ul><li><strong>默认（L 10 µH、C 100 pF、R 1 Ω、频率档 100 对应 f 25.0 MHz）</strong>：f₀ <strong>5.03 MHz</strong>、Q <strong>316</strong>、带宽 BW <strong>15.9 kHz</strong>、电流 <strong>0.001 A</strong>，提示「远离谐振点：阻抗较大，电流下降。拖动频率滑块扫过 f0。」，橙色警告「谐振时电感/电容电压 ≈ 输入的 316 倍」——<strong>25 MHz 离 5.03 MHz 太远，回路几乎不动</strong>。</li><li><strong>频率拖到 20（f 5.0 MHz）</strong>：电流飙到 <strong>0.234 A</strong>，提示变「接近谐振点：感抗与容抗相消，电流达到峰值。」——<strong>从 0.001 A 到 0.234 A，两百多倍</strong>，这就是谐振峰。</li><li><strong>拖到 19（f 4.8 MHz）</strong>：电流 <strong>0.027 A</strong>、仍算「接近」；<strong>拖到 21（f 5.3 MHz）</strong>：<strong>0.037 A</strong>、也是「接近」——<strong>峰两侧 0.2 MHz 内还爬得动</strong>。</li><li><strong>拖到 18（f 4.5 MHz）</strong>：<strong>0.014 A</strong>、回到「远离谐振点」；<strong>拖到 22（f 5.5 MHz）</strong>：<strong>0.018 A</strong>、也「远离」——<strong>离开 f₀ 半个 MHz，电流掉一个数量级</strong>：高 Q 的峰就是这么窄。</li><li><strong>R 拖到 50（频率仍 20）</strong>：Q 从 316 掉到 <strong>6</strong>、BW 从 15.9 kHz 涨到 <strong>795.8 kHz</strong>、电流 <strong>0.997 A</strong>，警告变「谐振时电感/电容电压 ≈ 输入的 6 倍」——<strong>串电阻是压 Q 最粗暴的办法</strong>：峰变宽变矮，Q 倍电压风险也小了。</li><li><strong>L 拖到 100、C 拖到 1000</strong>：f₀ 变 <strong>0.50 MHz</strong>、BW <strong>1.6 kHz</strong>——<strong>L、C 各大十倍，f₀ 降十倍</strong>（√(10 × 10) = 10）。</li><li><strong>L 拖到 1、C 拖到 10</strong>：f₀ 变 <strong>50.33 MHz</strong>、BW <strong>159.2 kHz</strong>；频率拖到 200（f 50.0 MHz）：电流 <strong>0.234 A</strong>、提示「接近谐振点」——<strong>又一个 0.234 A，回路换到高频段照样扫到峰</strong>。</li><li><strong>L 拖到 100（C 仍 100）</strong>：Q <strong>1000</strong>、BW <strong>1.6 kHz</strong>——<strong>Q 和 BW 反着走，一个涨另一个必跌</strong>。</li><li><strong>极端角落</strong>（L 1、C 10、R 1、f 0.3）：f₀ <strong>50.33 MHz</strong>、电流 <strong>0.000 A</strong>；（L 100、C 1000、R 50、f 50.0）：f₀ <strong>0.50 MHz</strong>、Q <strong>6</strong>、BW <strong>79.6 kHz</strong>、电流 <strong>0.002 A</strong>——两端都无坏值。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>串联 LC 谐振时总阻抗？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 最大</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 最小（接近电阻分量）</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 无穷大</button></div>
+  <div class="quiz-exp">XL 约等于 XC 时虚部抵消，只剩 R，阻抗最小、电流最大。</div>
+</div>
 <hr>
 <h2>20.3 品质因数 Q：谐振有多「尖」</h2>
-<p>品质因数描述储能与损耗之比：</p>
+<p>Q 描述回路储能与每周期损耗之比：</p>
 <div class="formula">Q = <span class="frac"><span>1</span><span>R</span></span>√{<span class="frac"><span>L</span><span>C</span></span>} (串联),  BW = <span class="frac"><span>f<sub>0</sub></span><span>Q</span></span></div>
 <table><thead><tr><th>Q 值</th><th>谐振曲线</th><th>应用</th></tr></thead><tbody><tr><td>低 Q（&lt; 10）</td><td>宽而平</td><td>宽带滤波、阻尼电路</td></tr><tr><td>中 Q（10–100）</td><td>较陡</td><td>选频网络</td></tr><tr><td>高 Q（&gt; 100）</td><td>极尖</td><td>精密滤波、振荡器、射频调谐</td></tr></tbody></table>
-<p><strong>算例</strong>：上面 5.03 MHz 的回路，若 R = 1 Ω，则 <span class="math">Q = <span class="frac"><span>1</span><span>1</span></span>√{10^{-5}/10^{-10}} ≈ 316</span>，带宽约 <span class="math">5.03 MHz/316 ≈ 16 kHz</span>。</p>
-<blockquote><p><strong>重要副作用</strong>：串联谐振时电感和电容上的电压都可以达到电源电压的 <strong>Q 倍</strong>。高 Q 回路里，即使输入只有几伏，元件两端也可能有几百伏——设计耐压时必须考虑。</p></blockquote>
+<p><strong>算例</strong>：5.03 MHz 回路、R = 1 Ω 时 <span class="math">Q = <span class="frac"><span>1</span><span>1</span></span>√{10^{-5}/10^{-10}} = √{10^5} ≈ 316</span>，带宽 <span class="math">5.03 MHz/316 ≈ 16 kHz</span>——和实验台的 <strong>316 / 15.9 kHz</strong> 逐字对上。AM 电台间隔 9 kHz，<strong>16 kHz 带宽刚好装下一个台又不串邻台</strong>，这就是收音机中频变压器 Q 值的选型依据。</p>
+<blockquote><p><strong>重要副作用</strong>：串联谐振时电感、电容上的电压是电源电压的 <strong>Q 倍</strong>（电压谐振）。316 倍意味着输入 1 V、元件两端可能 316 V——<strong>设计耐压必须按 Q × Vin 留余量</strong>，实验台橙色警告显示的就是这个数。想降 Q 又不挪 f₀，就串一个小电阻：R 从 1 Ω 提到 50 Ω，警告从 316 倍变 6 倍，代价是带宽从 15.9 kHz 涨到 795.8 kHz。</p></blockquote>
+<p><strong>Q、带宽、选择性是一组三角关系</strong>：Q 高 → 峰尖 → 选台准 → 但信号稍有频偏就掉进谷里，而且带宽窄到装不下调制边带（AM 广播单边带就要 4.5 kHz 以上）。<strong>工程永远在选折中，没有「Q 越高越好」这回事</strong>。</p>
+<p><strong>算例（振荡器为什么怕 Q 太低）</strong>：第 23 课的 LC 振荡器靠回路选频维持单一频率，若 Q 只有 10，带宽是 f₀ 的 1/10——<strong>相位噪声和频率漂移会把整个频谱抹宽</strong>，时钟抖动直接传给下游；反过来 Q 到 1000 又会让起振变难、增益裕量被吃掉。晶振的 Q 可达 10⁵ 量级，<strong>这就是单片机时钟比 RC 振荡稳一千倍的底气</strong>——同一套 Q 理论，往「稳」的方向用就是时钟，往「挑」的方向用就是选台。</p>
 <div class="quiz" data-answer="1">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>串联 RLC 电路谐振时，电感与电容两端的电压可能达到电源电压的多少倍？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> Q 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 1/Q 倍</button></div>
-  <div class="quiz-exp">串联谐振时感抗与容抗抵消，但各自电压可达电源电压的 Q 倍（电压谐振），这是高 Q 回路的重要风险。</div>
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>想把谐振峰调得更尖（Q 更大），应该？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 串更大的电阻</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 减小回路电阻 R</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把 L 和 C 同比增大十倍</button></div>
+  <div class="quiz-exp">Q = (1/R)√(L/C)：R 越小 Q 越大；L、C 同比增大只降 f₀ 不改 Q。</div>
 </div>
 <hr>
 <h2>20.4 谐振用在哪里</h2>
-<table><thead><tr><th>应用</th><th>原理</th><th>例子</th></tr></thead><tbody><tr><td><strong>调谐选台</strong></td><td>改变 C 改变 f0，只让目标电台频率产生大电流</td><td>收音机 LC 调谐回路</td></tr><tr><td><strong>带通/带阻滤波</strong></td><td>利用谐振点阻抗的极值</td><td>射频前端、陷波器</td></tr><tr><td><strong>振荡器</strong></td><td>LC 回路储能交换 + 放大器补充损耗</td><td>第 23 课的振荡器</td></tr><tr><td><strong>感应加热 / 无线充电</strong></td><td>谐振耦合提高效率</td><td>电磁炉、Qi 充电</td></tr><tr><td><strong>阻抗匹配</strong></td><td>利用 L/π 网络变换阻抗</td><td>射频功放输出匹配</td></tr></tbody></table>
+<table><thead><tr><th>应用</th><th>原理</th><th>例子</th></tr></thead><tbody><tr><td><strong>调谐选台</strong></td><td>改变 C 改变 f₀，只让目标电台频率产生大电流</td><td>收音机 LC 谐振回路</td></tr><tr><td><strong>带通 / 带阻滤波</strong></td><td>利用谐振点阻抗的极值</td><td>射频前端、50 Hz 陷波器</td></tr><tr><td><strong>振荡器</strong></td><td>LC 储能交换 + 放大器补损耗</td><td>第 23 课的振荡器与晶振</td></tr><tr><td><strong>感应加热 / 无线充电</strong></td><td>两回路谐振耦合提高传输效率</td><td>电磁炉、Qi 充电</td></tr><tr><td><strong>阻抗匹配</strong></td><td>L 网络利用谐振变换阻抗</td><td>射频功放输出匹配</td></tr></tbody></table>
+<p><strong>算例（Qi 无线充电为什么工作在约 100 kHz）</strong>：发射线圈与接收线圈各并一颗电容，把两边 f₀ 都调到 100 kHz 附近——<strong>频率对上，耦合阻抗最大，功率才能高效跨过气隙</strong>。手机放偏一点，耦合系数下降、等效 Q 掉一截，充电功率立刻变小——<strong>「对不准就变慢」的物理根源就是谐振失配</strong>，和收音机天线没拉好是一个道理。</p>
 <hr>
-<h2>20.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>谐振频率算出来对不上</td><td>忽略元件寄生参数、分布电容</td><td>高频时用网络分析仪实测</td></tr><tr><td>谐振峰太宽</td><td>Q 太低（串联电阻太大）</td><td>减小损耗、提高 Q</td></tr><tr><td>电容或电感被击穿</td><td>忽略 Q 倍电压</td><td>按 <span class="math">Q × V<sub>in</sub></span> 选耐压</td></tr><tr><td>电路自激振荡</td><td>高 Q 回路拾取噪声并正反馈</td><td>加阻尼电阻，检查布局</td></tr><tr><td>谐振时电源电流过大</td><td>串联谐振阻抗最小</td><td>限流或提高回路 R</td></tr></tbody></table>
+<p><img src="assets/lesson20-q.svg" alt="相量与阻抗三角形"></p>
+<p>先看中插图：标题「<strong>箭头转起来，三角形勾出来</strong>」，副标题「<strong>左边是电感上电压电流的相位差，右边是串联 RLC 的阻抗怎么合成</strong>」。左框「<strong>相量图：电感上 u 超前 i 90°</strong>」画了一个坐标圆：绿箭头 <strong>i</strong> 指向右、红箭头 <strong>u</strong> 指向上，两者夹着橙色虚线弧标「<strong>90°</strong>」，右侧弧线箭头标着「<strong>同向转</strong>」——<strong>两支箭头一起转，夹角永远不变</strong>，框底给出旋转的代数写法：「<strong>j 就是转 90°：Z_L = jωL，Z_C = 1/(jωC)</strong>」。右框「<strong>阻抗三角形：R、X、Z 勾股合成</strong>」：水平边「<strong>R = 100 Ω</strong>」、竖直边「<strong>X = XL − XC</strong>」、斜边「<strong>|Z| = √(R² + X²)</strong>」，R 与 Z 的夹角标「<strong>φ</strong>」，框底点破谐振的几何含义：「<strong>X = 0 时 φ = 0、|Z| 最小 → 这就是谐振</strong>」。图底一行字收束全课：「<strong>一句收束：相量把微分变乘法，阻抗三角形把串联通分——谐振就是三角形的竖边塌成零的那一刻</strong>」。</p>
+<p><strong>竖边塌成零</strong>这句，两台实验台各验证一半：20.1 里 L、C 模式的 X 一正一负（+314.2 与 -318.3），按 <span class="math">X = X<sub>L</sub> - X<sub>C</sub></span> 相加接近零的频率就是 f₀；20.2 把这个频率画成电流的山峰，20.3 用 Q 量这个峰有多尖——<strong>三块拼图合起来就是选频的全部理论</strong>。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>阻抗三角形里「竖边 X = 0」对应电路的什么状态？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 开路</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 谐振</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 短路到地</button></div>
+  <div class="quiz-exp">X = XL − XC = 0 时 φ = 0、阻抗模最小只剩 R，正是串联谐振。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>相量</strong>把正弦电路变成复数代数：<span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>L</sub>=jomega L</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>。</li><li><strong>谐振频率</strong> <span class="math">f<sub>0</sub>=1/(2π√{LC})</span>，串联谐振阻抗最小、并联谐振阻抗最大。</li><li><strong>Q = f0 / BW</strong>；高 Q 选择性好，但元件电压可达输入电压的 Q 倍。</li><li>谐振是调谐、滤波、振荡和无线充电的共同基础。</li></ul>
+<ul><li><strong>相量</strong>把正弦电路变成复数代数：<span class="math">Z<sub>R</sub>=R</span>、<span class="math">Z<sub>L</sub>=jomega L</span>、<span class="math">Z<sub>C</sub>=1/(jomega C)</span>；<span class="math">j</span> 就是转 90°。</li><li><strong>谐振</strong> <span class="math">f<sub>0</sub>=1/(2π√{LC})</span>：串联谐振阻抗最小、电流最大，并联谐振阻抗最大。</li><li><strong>Q = f₀ / BW</strong>：Q 高峰尖、选择性好，但带宽窄，且元件电压可达输入的 Q 倍。</li><li>谐振是<strong>调谐、滤波、振荡、无线充电、阻抗匹配</strong>的共同地基。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>对照读数</strong>：在谐振实验台固定 L 10 µH、C 100 pF，把频率档从 18 拖到 22（每次 +1），抄下电流 0.014 / 0.027 / 0.234 / 0.037 / 0.018 A 画成一座山，再回答：为什么 19 和 21（离 f₀ 仅 0.2 MHz）还判「接近」，而 18 和 22（离 0.5 MHz）就「远离」了？（提示：BW = 15.9 kHz 是半功率点宽度，实验台的「接近」判据比它宽得多。）</li><li><strong>操作</strong>：给 100 kHz 的无线充电接收端选谐振电容——接收线圈 L = 100 µH 时，<span class="math">C = 1/((2π f<sub>0</sub>)^2 L) ≈ 25 nF</span>；再算 Q = 10 时带宽多少（10 kHz）、若输入 5 V 元件电压多少（50 V）。</li><li><strong>伏笔</strong>：谐振挑出了一个频率，但方波里藏着一整排谐波，测量它们要靠频谱和分贝——第 21 课把「功率减半 = −3 dB」讲透，第 22 课的时序逻辑还要回答「时钟从哪来」，第 23 课的振荡器正是谐振回路加上正反馈的产物。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出三种元件电压与电流的相位关系</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定 L、C 的谐振频率</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Q 与带宽的关系，以及 Q 倍电压风险</li><li class="task-item"><input type="checkbox" class="task-cb"> 能举出两个谐振的实际应用</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里扫频，找到谐振峰并观察 Q 的影响</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出三种元件电压与电流的相位关系，并解释 j 转 90°</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用 <span class="math">f<sub>0</sub>=1/(2π√{LC})</span> 算出给定 L、C 的谐振频率</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Q = f₀ / BW 的反比关系与 Q 倍电压风险的来历</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出阻抗三角形并说明「竖边为零即谐振」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能举出两个谐振应用并说清各自利用了谐振的哪个特性</li><li class="task-item"><input type="checkbox" class="task-cb"> 在两台实验台里复现扫频找峰与 R/L/C 相位差的读数</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>谐振频率算出来对不上</td><td>忽略寄生电感、分布电容</td><td>高频用网络分析仪实测反推 L、C</td></tr><tr><td>谐振峰太宽、选台串台</td><td>Q 太低（回路电阻太大）</td><td>换低损耗电容、减小串阻</td></tr><tr><td>电容或电感被击穿</td><td>忽略 Q 倍电压</td><td>按 Q × Vin 选耐压并留余量</td></tr><tr><td>电路自己振起来</td><td>高 Q 回路拾取噪声形成正反馈</td><td>加阻尼电阻、检查布局</td></tr><tr><td>谐振时电流过大烧元件</td><td>串联谐振阻抗最小</td><td>限流电源，或适当提高回路电阻</td></tr><tr><td>低频下电容「不通」</td><td>容抗 1/(2πfC) 在低频太大</td><td>按工作频率核算 XC，别只看标称容值</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>谐振让我们能「挑出某个频率」。下一课把视野拉到整个频谱：方波为什么有那么多谐波？分贝到底怎么算？示波器带宽又会怎样改变你看到的波形？</p>

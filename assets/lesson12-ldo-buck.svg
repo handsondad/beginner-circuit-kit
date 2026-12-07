@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="LDO 与 Buck 两种降压方式对照">
+  <defs><linearGradient id="g12ldobuck" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7ec"/><stop offset="1" stop-color="#f4fafb"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#g12ldobuck)"/>
+  <text x="36" y="46" fill="#b45309" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">同样的 12 V → 5 V：两种降压方式</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边把多余电压烧成热，右边把它切成脉冲再平滑</text>
+
+  <!-- 左：LDO -->
+  <rect x="40" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#eadfc9" stroke-width="2"/>
+  <text x="60" y="122" fill="#b45309" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">LDO 线性稳压</text>
+  <path d="M64 170h60" stroke="#173b4b" stroke-width="3"/>
+  <text x="64" y="162" fill="#be123c" font-size="13" font-family="monospace">+12 V</text>
+  <rect x="124" y="150" width="86" height="40" rx="5" fill="#e0f2f5" stroke="#0e7490" stroke-width="3"/>
+  <text x="167" y="176" text-anchor="middle" fill="#0e7490" font-size="17" font-weight="700" font-family="monospace">LDO</text>
+  <path d="M210 170h64" stroke="#173b4b" stroke-width="3"/>
+  <text x="280" y="162" fill="#0f766e" font-size="13" font-family="monospace">5 V</text>
+  <path d="M290 170h30" stroke="#173b4b" stroke-width="3"/>
+  <path d="M140 140c6-10 14-10 20 0s14 10 20 0" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <path d="M186 140c6-10 14-10 20 0s14 10 20 0" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <text x="167" y="128" text-anchor="middle" fill="#be123c" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">多余电压变热</text>
+  <text x="60" y="228" fill="#173b4b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">损耗 = (12 − 5) × 0.5 A = 3.50 W</text>
+  <text x="60" y="256" fill="#b45309" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">效率 = 5 / 12 ≈ 42%</text>
+  <text x="60" y="284" fill="#64748b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">优点：两颗电容、零纹波、零 EMI</text>
+
+  <!-- 右：Buck -->
+  <rect x="420" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+  <text x="440" y="122" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">Buck 开关电源</text>
+  <path d="M444 158h44" stroke="#173b4b" stroke-width="3"/>
+  <text x="444" y="150" fill="#be123c" font-size="13" font-family="monospace">+12 V</text>
+  <path d="M488 158h26" stroke="#173b4b" stroke-width="3"/>
+  <path d="M514 146l24 24M538 146l-24 24" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M544 158h18" stroke="#173b4b" stroke-width="3"/>
+  <path d="M562 146c8 0 8 24 16 24s8-24 16-24 8 24 16 24" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M616 158h40" stroke="#173b4b" stroke-width="3"/>
+  <path d="M596 158v34" stroke="#173b4b" stroke-width="2.5"/>
+  <path d="M586 192h20l-10 16z" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M586 208h20" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M596 208v10" stroke="#173b4b" stroke-width="2.5"/>
+  <path d="M636 158v40" stroke="#173b4b" stroke-width="2.5"/>
+  <path d="M626 198h20" stroke="#0e7490" stroke-width="4"/>
+  <path d="M626 208h20" stroke="#0e7490" stroke-width="4"/>
+  <path d="M656 158h40" stroke="#173b4b" stroke-width="3"/>
+  <text x="702" y="152" fill="#0f766e" font-size="13" font-family="monospace">5 V</text>
+  <path d="M666 190h44v14h-44z" fill="none" stroke="#0e7490" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="666" y="222" fill="#0e7490" font-size="12" font-family="monospace">L · C 平滑</text>
+  <text x="440" y="256" fill="#173b4b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">开关 + 电感储能，D = 5 / 12 ≈ 42%</text>
+  <text x="440" y="284" fill="#0f766e" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">效率 85%–95%，代价是纹波与 EMI</text>
+
+  <text x="36" y="338" fill="#b45309" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">小电流、怕噪声用 LDO；大电流、大压差换 Buck——电感断电的高压就是第 6 课的续流场景</text>
+</svg>

@@ -1,0 +1,149 @@
+<!-- 交互组件：采样链检查（信号带宽 / 滤波截止 / 采样率的窗口） -->
+<div class="wgt wgt-design-checklist" id="wg-designchecklis">
+  <div class="wgt-head"><span>交互实验：采样链检查台</span><span class="wgt-badge">R = 10 kΩ · 奈奎斯特 + 抗混叠双窗口</span></div>
+  <div class="wgt-body">
+    <div class="wgdc-grid">
+      <div class="wgdc-ctrl">
+        <label>信号带宽 fmax = <b id="xck-fmax">100</b> Hz<input type="range" id="xck-fmaxin" min="1" max="10000" step="1" value="100"></label>
+        <label>采样率 fs = <b id="xck-fs">10000</b> S/s<input type="range" id="xck-fsin" min="100" max="100000" step="100" value="10000"></label>
+        <label>滤波电容 C = <b id="xck-c">10</b> nF（R = 10 kΩ）<input type="range" id="xck-cin" min="1" max="1000" step="1" value="10"></label>
+        <div class="wgdc-read">
+          <div><span>截止频率 fc</span><b id="xck-fc">—</b></div>
+          <div><span>带宽余量 fc/fmax</span><b id="xck-m1">—</b></div>
+          <div><span>抗混叠 fs/fc</span><b id="xck-m2">—</b></div>
+          <div><span>判定</span><b id="xck-st">—</b></div>
+        </div>
+        <div id="xck-note" class="wgdc-note">拖动三根滑块，找那扇「信号过得去、高频折不回来」的窗。</div>
+        <button type="button" id="xck-reset">重置</button>
+      </div>
+      <div class="wgdc-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="对数频率轴上的允许窗口与当前截止频率">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <text x="30" y="26" fill="#475569" font-size="11">对数频率轴：绿色是允许的 fc 窗口</text>
+          <!-- 窗口 -->
+          <rect id="xck-win" x="60" y="70" width="200" height="60" fill="#d9f0ea" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="40" y1="130" x2="316" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- 边界标 -->
+          <line id="xck-lo" x1="60" y1="60" x2="60" y2="140" stroke="#0f766e" stroke-width="2"/>
+          <line id="xck-hi" x1="260" y1="60" x2="260" y2="140" stroke="#0f766e" stroke-width="2"/>
+          <text id="xck-lblo" x="46" y="156" fill="#0f766e" font-size="9.5">2×fmax</text>
+          <text id="xck-lbhi" x="234" y="156" fill="#0f766e" font-size="9.5">fs/4</text>
+          <!-- 当前 fc 指针 -->
+          <line id="xck-fcline" x1="150" y1="52" x2="150" y2="140" stroke="#b45309" stroke-width="2.5"/>
+          <circle id="xck-fcdot" cx="150" cy="52" r="5" fill="#b45309"/>
+          <text id="xck-lbfc" x="120" y="44" fill="#b45309" font-size="10">fc 1.59 kHz</text>
+          <text x="40" y="180" fill="#64748b" font-size="10">1 Hz</text>
+          <text x="150" y="180" fill="#64748b" font-size="10">1 kHz</text>
+          <text x="276" y="180" fill="#64748b" font-size="10">100 kHz</text>
+          <text x="40" y="198" fill="#475569" font-size="10" id="xck-lbhint">窗口 = [2×fmax, fs/4]，fc 落进去才算合格</text>
+        </svg>
+        <p class="wgdc-hint">fc = 1/(2π·R·C)；带宽余量 ≥2 保信号，抗混叠 ≥4 挡折返，两头都得站住。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgdc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgdc-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgdc-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgdc-ctrl b{color:#173b4b}
+.wgdc-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgdc-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgdc-read span{display:block;color:#66748a}
+.wgdc-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgdc-note.warn{background:#fff4e5;color:#b45309}
+.wgdc-note.bad{background:#fdecef;color:#be123c}
+.wgdc-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgdc-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgdc-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-designchecklis");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xck-fmaxin"),
+      fsin=document.getElementById("xck-fsin"),
+      cin=document.getElementById("xck-cin");
+  var lfmax=document.getElementById("xck-fmax"),
+      lfs=document.getElementById("xck-fs"),
+      lc=document.getElementById("xck-c");
+  var efc=document.getElementById("xck-fc"),
+      em1=document.getElementById("xck-m1"),
+      em2=document.getElementById("xck-m2"),
+      st=document.getElementById("xck-st"),
+      note=document.getElementById("xck-note"),
+      win=document.getElementById("xck-win"),
+      lo=document.getElementById("xck-lo"),
+      hi=document.getElementById("xck-hi"),
+      lblo=document.getElementById("xck-lblo"),
+      lbhi=document.getElementById("xck-lbhi"),
+      fcline=document.getElementById("xck-fcline"),
+      fcdot=document.getElementById("xck-fcdot"),
+      lbfc=document.getElementById("xck-lbfc");
+  var reset=document.getElementById("xck-reset");
+  var R=10000, FMIN=1, FMAX=100000;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function hz(f){
+    if(f>=1000) return num(f/1000,2)+" kHz";
+    if(f>=1) return num(f,1)+" Hz";
+    return num(f*1000,1)+" mHz";
+  }
+  function x(f){
+    var v=Math.log(Math.max(f,FMIN)/FMIN)/Math.log(FMAX/FMIN);
+    if(!isFinite(v))v=0;
+    if(v<0)v=0; if(v>1)v=1;
+    return 40+v*276;
+  }
+  function upd(){
+    var fmax=+fin.value, fs=+fsin.value, Cn=+cin.value;
+    if(!isFinite(fmax)||fmax<1)fmax=1;
+    if(!isFinite(fs)||fs<100)fs=100;
+    if(!isFinite(Cn)||Cn<1)Cn=1;
+    lfmax.textContent=String(fmax); lfs.textContent=String(fs); lc.textContent=String(Cn);
+    var fc=1/(2*Math.PI*R*Cn*1e-9);
+    var m1=fc/fmax, m2=fs/fc;
+    function ratio(v){ return (v>0&&v<0.1)?"×"+Number(v.toPrecision(1)):"×"+num(v,1); }
+    efc.textContent=hz(fc);
+    em1.textContent=ratio(m1);
+    em2.textContent=ratio(m2);
+    var xlo=x(2*fmax), xhi=x(fs/4), xfc=x(fc);
+    lo.setAttribute("x1",xlo.toFixed(1)); lo.setAttribute("x2",xlo.toFixed(1));
+    hi.setAttribute("x1",xhi.toFixed(1)); hi.setAttribute("x2",xhi.toFixed(1));
+    var wl=Math.min(xlo,xhi), wr=Math.max(xlo,xhi);
+    win.setAttribute("x",wl.toFixed(1));
+    win.setAttribute("width",Math.max(2,wr-wl).toFixed(1));
+    lblo.setAttribute("x",Math.min(xlo-22,280).toFixed(1));
+    lblo.textContent="2×"+(fmax>=1000?num(fmax/1000,1)+"k":String(fmax));
+    lbhi.setAttribute("x",Math.min(xhi-18,286).toFixed(1));
+    lbhi.textContent="fs/4="+(fs>=1000?num(fs/4000,1)+"k":String(Math.round(fs/4)));
+    fcline.setAttribute("x1",xfc.toFixed(1)); fcline.setAttribute("x2",xfc.toFixed(1));
+    fcdot.setAttribute("cx",xfc.toFixed(1));
+    lbfc.setAttribute("x",Math.min(Math.max(xfc-30,40),250).toFixed(1));
+    lbfc.textContent="fc "+hz(fc);
+    note.className="wgdc-note";
+    if(m1>=2&&m2>=4){
+      st.textContent="链路合格"; st.style.color="#0f766e";
+      note.textContent="fc "+hz(fc)+" 落在窗口 ["+hz(2*fmax)+", "+hz(fs/4)+"] 内：带宽余量 "+ratio(m1)+"（≥2 保信号），抗混叠 "+ratio(m2)+"（≥4 挡折返）——信号过得去、高频折不回来。";
+    }else if(m1<2&&m2<4){
+      st.textContent="两头都不对"; st.style.color="#be123c";
+      note.className="wgdc-note bad";
+      note.textContent="fc "+hz(fc)+" 既低于 2×fmax = "+hz(2*fmax)+"（信号被削），又高于 fs/4 = "+hz(fs/4)+"（高频会折返）——先按窗口重选 C，再谈采样。";
+    }else if(m1<2){
+      st.textContent="带宽被削"; st.style.color="#b45309";
+      note.className="wgdc-note warn";
+      var att=10*Math.log(1+(fmax/fc)*(fmax/fc))/Math.LN10;
+      note.textContent="fc "+hz(fc)+" 只有信号带宽的 "+ratio(m1)+"（需 ≥2）：fmax 附近先被滤掉 "+num(att,1)+" dB——把 C 调小（当前 "+String(Cn)+" nF）或换更宽带宽的运放。";
+    }else{
+      st.textContent="混叠风险"; st.style.color="#be123c";
+      note.className="wgdc-note bad";
+      note.textContent="fs/fc 只有 "+ratio(m2)+"（需 ≥4）：采样前滤波不够狠，"+hz(fmax)+" 以上的噪声会折返进信号带宽——加大 C 或把 fs 提到 "+num(4*fc,0)+" S/s 以上。";
+    }
+  }
+  fin.addEventListener("input",upd);
+  fsin.addEventListener("input",upd);
+  cin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value=100;fsin.value=10000;cin.value=10;upd();});
+  upd();
+})();
+</script>

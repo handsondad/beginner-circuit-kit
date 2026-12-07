@@ -151,31 +151,34 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 4 / 25 课</span>
+  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 4 / 31 课</span>
   <span class="quick-jump"><a href="03-%E4%B8%B2%E8%81%94%E5%B9%B6%E8%81%94%E4%B8%8E%E5%88%86%E5%8E%8B.html">‹ 上一课</a><a href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html">下一课 ›</a></span>
 </nav>
 <h1>第 4 课：功率与能量——算发热，也算续航</h1>
-<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★☆☆☆ ｜ 预计用时：25–35 分钟</p></blockquote>
+<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★☆☆☆ ｜ 预计用时：45 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
-<p><img src="assets/lesson04-hero.svg" alt="功率与能量示意"></p>
-<blockquote><p>学完这课，你能回答两个真实问题：这颗电阻会不会烫到冒烟？这块 2000 mAh 的电池能撑多久？</p></blockquote>
+<p><img src="assets/lesson04-hero.svg" alt="功率与能量：左边算发热，右边算续航"></p>
+<blockquote><p>对照头图：左边卡片是一颗接在电路里的电阻，公式 <span class="math">P = V × I</span> 告诉你它每秒把多少焦耳变成热（1 W = 每秒 1 J）；右边卡片是一块 3.7 V、2000 mAh 的锂电池，2000 mAh × 3.7 V = 7.4 Wh，按 1 W 负载算可用 7.4 小时。学完这课，「这颗电阻会不会烫」和「电池能撑多久」你都能在 10 秒内心算出答案。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 用 P = VI 及其变形式计算任意元件的功率</li><li>✅ 知道电阻额定功率怎么选，为什么 1/4 W 是最常见的规格</li><li>✅ 会用 Wh 和 mAh 估算电池续航</li><li>✅ 理解能量守恒：电源给出的能量等于各元件消耗之和</li></ol>
+<ol><li>✅ 面对具体场景，能从 <span class="math">P = VI</span>、<span class="math">P = I<sup>2</sup>R</span>、<span class="math">P = V<sup>2</sup>/R</span> 三兄弟里挑对一个</li><li>✅ 用 <span class="math">P = I<sup>2</sup>R</span> 说清「电流翻倍、发热四倍」，并回收第 1 课短路 50 A 的伏笔</li><li>✅ 按封装额定功率与降额曲线选电阻，说清 50% 与 100% 两条红线</li><li>✅ 把 2000 mAh 换算成 7.4 Wh 并估算续航，说清 mAh 与 Wh 为什么不能直接比</li><li>✅ 用能量守恒核对电源总功耗，并说出发热、光与化学能分别去了哪里</li></ol>
 <hr>
 <h2>4.1 功率：每秒用掉多少能量</h2>
-<p><strong>功率</strong>是能量转换的速率，单位是瓦特（W）。1 W 表示每秒转换 1 焦耳能量。</p>
+<p>第 3 课你已经会算「有几伏、几毫安」，本课回答两个更狠的问题：<strong>这东西会不会烫？电池够不够用？</strong> 答案分别是<strong>功率</strong>和<strong>能量</strong>。</p>
+<p><strong>功率</strong>是能量转换的速率，单位瓦特（W）：1 W 表示每秒转换 1 焦耳（J）。电源两端有 5 V、流过 1 A，每秒就交给负载 5 焦耳：</p>
 <div class="formula">P = V × I</div>
-<p>结合欧姆定律，还能写出两个非常实用的变形式：</p>
-<div class="formula">P = I<sup>2</sup> × R = <span class="frac"><span>V<sup>2</sup></span><span>R</span></span></div>
-<p>三个形式各有各的用处：</p>
-<table><thead><tr><th>形式</th><th>什么时候用</th></tr></thead><tbody><tr><td><span class="math">P = VI</span></td><td>已知元件两端电压和流过的电流，最通用</td></tr><tr><td><span class="math">P = I<sup>2</sup>R</span></td><td>算导线、电阻、MOSFET 导通损耗——<strong>电流是主导因素</strong></td></tr><tr><td><span class="math">P = V<sup>2</sup>/R</span></td><td>已知电压和电阻，算负载功耗</td></tr></tbody></table>
-<p><strong>算例 1</strong>：一颗 220 Ω 电阻接在 5 V 上。</p>
-<div class="formula">P = <span class="frac"><span>V<sup>2</sup></span><span>R</span></span> = <span class="frac"><span>25</span><span>220</span></span> ≈ 0.114 W = 114 mW</div>
-<p>选 1/8 W（125 mW）勉强够，选 <strong>1/4 W</strong> 才有余量——这就是 1/4 W 成为标配的原因。</p>
-<p><strong>算例 2</strong>：一根导线电阻 0.1 Ω，流过 5 A 电流。</p>
-<div class="formula">P = I<sup>2</sup>R = 25 × 0.1 = 2.5 W</div>
-<p>2.5 W 集中在一根细导线上，足够把绝缘皮烤化。注意功率跟电流是<strong>平方关系</strong>：电流翻倍，发热变成四倍。这就是大电流必须用粗导线、宽 PCB 走线的原因。</p>
+<p>把欧姆定律 <span class="math">V = I × R</span> 代进去，还能得到两个更有用的变形式：</p>
+<div class="formula">P = I<sup>2</sup> × R   P = <span class="frac"><span>V<sup>2</sup></span><span>R</span></span></div>
+<p>三个公式是同一件事的三张面孔，<strong>选错场合会算出完全离谱的数字</strong>：</p>
+<table><thead><tr><th>公式</th><th>什么时候用</th><th>典型场景</th></tr></thead><tbody><tr><td><span class="math">P = VI</span></td><td>两端电压和流过的电流都已知</td><td>电源输出、模块功耗、LED 支路</td></tr><tr><td><span class="math">P = I<sup>2</sup>R</span></td><td><strong>电流是主角</strong>，已知电流和电阻</td><td>导线发热、采样电阻、MOSFET 导通损耗</td></tr><tr><td><span class="math">P = V<sup>2</sup>/R</span></td><td><strong>电压是主角</strong>，已知电压和电阻</td><td>并在固定电压上的负载、上拉电阻</td></tr></tbody></table>
+<p><strong>算例 1（V²/R）</strong>：一颗 220 Ω 电阻接在 5 V 上。</p>
+<div class="formula">P = <span class="frac"><span>V<sup>2</sup></span><span>R</span></span> = <span class="frac"><span>5 × 5</span><span>220</span></span> = <span class="frac"><span>25</span><span>220</span></span> ≈ 0.114 W = 114 mW</div>
+<p>0805 封装额定只有 1/8 W（125 mW），114 mW 已占掉 91%，太紧；换 1206（1/4 W，250 mW）才降到 45%——<strong>这就是 1/4 W 电阻成为标配的由来</strong>。</p>
+<p><strong>算例 2（I²R）</strong>：一根 0.1 Ω 的导线流过 5 A。</p>
+<div class="formula">P = I<sup>2</sup>R = 5 × 5 × 0.1 = 2.5 W</div>
+<p>2.5 W 全部变热，集中在几厘米长的细线上，几秒就能把塑料皮烤软。注意平方关系：电流从 5 A 涨到 10 A，发热从 2.5 W 涨到 <strong>10 W</strong>——电流翻一倍，发热翻四倍。大电流必须用粗导线、宽 PCB 走线，根子全在这条平方律上。</p>
+<p><strong>三兄弟选型</strong>：先看已知什么——</p>
+<ul><li><strong>已知端口</strong> → <span class="math">P = VI</span>：USB 模块从 5 V 取 0.5 A，<span class="math">P = 5 × 0.5 = 2.5 W</span>——选电源、估功耗都用它。</li><li><strong>已知电流</strong> → <span class="math">P = I<sup>2</sup>R</span>：电机绕组 0.4 Ω，堵转瞬间 6 A，<span class="math">P = 36 × 0.4 = 14.4 W</span> 全变热——串联回路、线损、绕组发热都用它。</li><li><strong>已知电压</strong> → <span class="math">P = V<sup>2</sup>/R</span>：12 V 上并一根 36 Ω 加热丝，<span class="math">P = 144 ÷ 36 = 4 W</span>——两端电压恒定，电压是主角。</li></ul>
 <!-- 交互组件：功率与能量 · 第 4 课 -->
 <div class="wgt wgt-pe" id="wg-pe">
   <div class="wgt-head"><span>交互实验：功率、发热与续航</span><span class="wgt-badge">电流翻倍看看发热是不是四倍</span></div>
@@ -270,47 +273,307 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>推荐玩法</strong>（三步，读数全部是公式实时算的）：</p>
+<ol><li><strong>原地读数</strong>（V = 5.0 V、I = 100 mA、容量 2000 mAh）：功率 <strong>500 mW</strong>、等效电阻 <strong>50 Ω</strong>、推荐电阻额定 <strong>1 W</strong>、3.7 V 电池理论续航 <strong>14.8 h</strong>，底部进度条 <strong>50%</strong>，绿色提示「功率在降额区间内，选 1 W 电阻安全。」</li><li><strong>只把电流拖到 1000 mA</strong>（电压不动）：功率冲到 <strong>5000 mW</strong>（5 W），等效电阻掉到 <strong>5 Ω</strong>，占用比例封顶显示 <strong>200%</strong>，提示变红「功率已超过所选额定值，电阻会烧毁！」，续航掉到 <strong>1.5 h</strong>，电阻上方的热浪线也从 6 条涨到 8 条（封顶）。</li><li><strong>把容量拖到 5000 mAh、电流拖回 100 mA</strong>：7.4 Wh 变 18.5 Wh，理论续航变成 <strong>37.0 h</strong>——容量只决定「总能量」，不改变功率。</li></ol>
 <div class="quiz" data-answer="1">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>电流增大为原来的 2 倍，电阻不变，电阻上的发热功率变成几倍？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 2 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 4 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 一半</button></div>
-  <div class="quiz-exp">P = I²R，电流翻倍时功率变成 2² = 4 倍。这也是大电流场合要特别重视散热的原因。</div>
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>电阻阻值不变，电流从 100 mA 增大到 200 mA，它的发热功率变成几倍？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 2 倍</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 4 倍</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 不变</button></div>
+  <div class="quiz-exp">P = I²R，阻值不变时功率与电流平方成正比：2² = 4 倍。这也是大电流系统必须用粗导线、宽走线的原因。</div>
 </div>
 <hr>
-<h2>4.2 能量：电池能用多久</h2>
-<p>功率说「多快」，能量说「总共多少」。单位是焦耳（J），但电池行业更常用<strong>瓦时（Wh）</strong>：</p>
-<div class="formula">E = P × t,  1 Wh = 3600 J</div>
-<p>电池标签上常写 mAh（毫安时），它表示「以某电流放电能坚持多少小时」。换算成能量要乘电压：</p>
+<h2>4.2 能量与续航：mAh 不等于 Wh</h2>
+<p>功率说「多快」，<strong>能量</strong>说「一共多少」：</p>
+<div class="formula">E = P × t   1 Wh = 3600 J</div>
+<p>电池标签上的 <strong>mAh（毫安时）</strong> 其实是电荷量：2000 mAh 表示「以 2000 mA 放电能撑 1 小时，以 500 mA 放电能撑 4 小时」。它<strong>不是能量</strong>，因为它没说电压——换算成能量必须乘标称电压：</p>
 <div class="formula">E(Wh) = <span class="frac"><span>容量(mAh)</span><span>1000</span></span> × V<sub>标称</sub></div>
-<p><strong>算例</strong>：一块 3.7 V、2000 mAh 的锂电池。</p>
-<div class="formula">E = 2 Ah × 3.7 V = 7.4 Wh</div>
-<p>给一个平均功耗 0.5 W 的小设备供电，理论续航 <span class="math">7.4 / 0.5 ≈ 14.8</span> 小时。</p>
-<blockquote><p><strong>为什么实际达不到？</strong> 有三个折损：稳压器效率（LDO 会白白耗掉压差，第 12 课）、电池放电截止电压、以及负载并非一直满功耗。工程上通常按理论值的 70% 估算。</p></blockquote>
+<p><strong>算例：3.7 V、2000 mAh 锂电池</strong></p>
+<ul><li>总能量：2 Ah × 3.7 V = <strong>7.4 Wh</strong>（= 7.4 × 3600 ≈ 26 640 J）</li><li>设备平均电流 500 mA：负载功率 0.5 A × 3.7 V = 1.85 W，7.4 Wh ÷ 1.85 W ≈ <strong>4 小时</strong></li><li>同一个数用电荷量直接算也一样：2000 mAh ÷ 500 mA = <strong>4 小时</strong>——电压没变时两种算法等价</li></ul>
+<p><strong>什么时候只用 mAh 就够？</strong> 同电压比容量（两块都是 3.7 V 电池）。<strong>什么时候必须换算成 Wh？</strong> 电压不同的系统互比：3.7 V、2000 mAh 是 7.4 Wh，两节 1.5 V AA 电池串联（3 V）即使同样是 2000 mAh，也只有 6 Wh——<strong>mAh 相同，能量差了一大截</strong>。</p>
+<p><strong>算例：两节 18650 串联——mAh 一个没多，能量翻倍</strong></p>
+<ul><li>单节 18650 电芯：3500 mAh × 3.7 V = 12.95 ≈ <strong>13 Wh</strong></li><li>两节串联：7.4 V、3500 mAh，能量 7.4 × 3.5 ≈ <strong>26 Wh</strong>——<strong>mAh 没变，Wh 翻了一倍</strong></li><li>同带 7.4 W 负载：单节输出 2 A、双节 1 A——<strong>电压翻倍、电流减半</strong>，0.1 Ω 线缆的 <span class="math">I<sup>2</sup>R</span> 损耗从 <strong>0.4 W</strong> 掉到 <strong>0.1 W</strong>，只剩四分之一，第 1 课「导线也会发热」的账对上了</li></ul>
+<p><strong>算例：充电宝与智能手表——同一块电池的两种活法</strong></p>
+<ul><li>充电宝 10 000 mAh（3.7 V 电芯）：10 × 3.7 = <strong>37 Wh</strong>；5 V、1 A 输出时理论 37 ÷ 5 = <strong>7.4 小时</strong>，按升压效率 85% 折算约 <strong>6.3 小时</strong>（前文 70% 更保守）</li><li>智能手表 200 mAh × 3.85 V ≈ <strong>0.77 Wh</strong>，待机 48 小时耗尽：0.77 ÷ 48 ≈ <strong>16 mW</strong>——待机拼的是抠下每 1 mW</li></ul>
+<blockquote><p><strong>为什么实际达不到理论值？</strong> 三笔折损：稳压器效率（LDO 把压差全变成热，第 12 课算账）、放电截止电压之前的容量用不满、设备并非一直满负荷。工程上按理论值的 <strong>70%</strong> 估算：7.4 Wh × 70% ≈ 5.2 Wh，1.85 W 负载约 <strong>2.8 小时</strong>。</p></blockquote>
+<p>锂电池、USB 与市电这三类场景没有「试一下没关系」，动手前先过这张风险表：</p>
+<table><thead><tr><th>场景</th><th>典型数字</th><th>会怎样</th><th>第一道防线</th></tr></thead><tbody><tr><td>3.7 V 锂电池短路</td><td>内阻几十毫欧，电流可达数十安</td><td>秒级发热、鼓包，可能起火</td><td>保护板（PCM）限流切断，禁止直接短接</td></tr><tr><td>锂电过充</td><td>超过 4.2 V/节</td><td>电解液分解、鼓包</td><td>充电管理 IC 恒压截止</td></tr><tr><td>锂电过放</td><td>低于 2.5–3.0 V/节</td><td>容量永久衰减</td><td>保护板过放切断</td></tr><tr><td>5 V USB 口短路（线阻约 0.1 Ω）</td><td>约 50 A</td><td>线缆秒级发烫、塑料熔化</td><td>主板保险丝 / PTC</td></tr><tr><td>220 V 市电短路</td><td>瞬时数百安</td><td>弧光、跳闸，有人身触电风险</td><td>空气开关 + 漏电保护器</td></tr></tbody></table>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>一块 3.7 V、2000 mAh 的电池，和一块 7.4 V、1000 mAh 的电池，谁存的能量多？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 前者多</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 一样多</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 后者多</button></div>
+  <div class="quiz-exp">两者都是 2 Ah × 3.7 V = 7.4 Wh：mAh 只是电荷量，乘上标称电压才是能量，绝不能只看 mAh 比大小。</div>
+</div>
 <hr>
-<h2>4.3 额定值：数据手册上最该先看的一栏</h2>
-<p>所有元件都有功率上限，超过就会永久损坏：</p>
-<table><thead><tr><th>元件</th><th>常见额定值</th><th>超了会怎样</th></tr></thead><tbody><tr><td>贴片电阻</td><td>1/16 W（0402）、1/10 W（0603）、1/4 W（0805）</td><td>阻值漂移、烧断</td></tr><tr><td>插件电阻</td><td>1/4 W、1/2 W</td><td>外壳发黄、冒烟</td></tr><tr><td>稳压器</td><td>由封装和散热决定</td><td>过热保护或永久损坏</td></tr><tr><td>LED</td><td>20 mA（普通 5 mm）</td><td>光衰、烧毁</td></tr></tbody></table>
-<p><strong>降额设计</strong>是工程惯例：让实际功率不超过额定值的 50%–60%。上面算出的 114 mW 用 1/4 W（250 mW）电阻，正好落在 46%，很安全。</p>
-<blockquote><p><strong>回收伏笔</strong>：第 1 课说短路危险，现在能算清了——导线电阻 0.05 Ω 加电池内阻 0.1 Ω，1.5 V 电池短路电流 10 A，导线自身发热 <span class="math">10^2 × 0.05 = 5 W</span>，细导线几分钟就烫手。</p></blockquote>
+<h2>4.3 额定功率与降额曲线：数据手册最该先看的一栏</h2>
+<p><img src="assets/lesson04-heat.svg" alt="P = I²R 发热柱状对比与额定功率降额曲线"></p>
+<p>对照中插图的<strong>左半</strong>：同一根 1 Ω 的导线（R 固定），电流 1 A 时发热 1 W，2 A 时 <strong>4 W</strong>，4 A 时 <strong>16 W</strong>——柱子按 I² 长高，这就是「电流翻倍、发热四倍」的几何版本；左边的小回路里长线是正极，青色箭头是约定电流方向。<strong>右半</strong>是<strong>降额曲线</strong>（derating curve）：电阻的额定功率只在 ≤70 °C 时全额可用，超过 70 °C 后线性下滑，到 150 °C 归零。所以 0805 的 125 mW 在 100 °C 时只剩 125 × (150 − 100) ÷ 80 ≈ <strong>78 mW</strong>。</p>
+<p>常见贴片电阻的封装与额定值（数据手册最上面那几行）：</p>
+<table><thead><tr><th>封装</th><th>尺寸</th><th>常见额定功率</th><th>最高工作电压</th></tr></thead><tbody><tr><td>0402</td><td>1.0 × 0.5 mm</td><td>1/16 W</td><td>50 V</td></tr><tr><td>0603</td><td>1.6 × 0.8 mm</td><td>1/10 W（100 mW）</td><td>75 V</td></tr><tr><td>0805</td><td>2.0 × 1.25 mm</td><td>1/8 W（125 mW）</td><td>150 V</td></tr><tr><td>1206</td><td>3.2 × 1.6 mm</td><td>1/4 W（250 mW）</td><td>200 V</td></tr><tr><td>2512</td><td>6.35 × 3.2 mm</td><td>1 W（1000 mW）</td><td>200 V</td></tr></tbody></table>
+<p>70 °C 以上按 (150 − T) ÷ 80 线性打折（150 °C 归零），可用功率随温度缩水：</p>
+<table><thead><tr><th>环境温度</th><th>可用比例</th><th>0805（125 mW）</th><th>1206（250 mW）</th></tr></thead><tbody><tr><td>≤ 70 °C</td><td>100%</td><td>125 mW</td><td>250 mW</td></tr><tr><td>110 °C</td><td>50%</td><td>63 mW</td><td>125 mW</td></tr><tr><td>150 °C</td><td>0</td><td>0 mW</td><td>0 mW</td></tr></tbody></table>
+<p><strong>算例</strong>：110 °C 时 1206 只剩 125 mW，常温敢跑 125 mW 的设计已贴满红线，得换 2512（110 °C 时 500 mW）或加大阻值。</p>
+<p>记住两条红线：<strong>50% 是工程降额线</strong>（长期负载压在额定值一半以内，给温升、脉冲和批次差异留余量），<strong>100% 是物理红线</strong>（超过就开始阻值漂移、发黄、烧断）。另外别忘了<strong>最高工作电压</strong>——占空比再漂亮，电压超了照样打火击穿。</p>
+<!-- 交互组件：封装选型与降额曲线 · 第 4 课 -->
+<div class="wgt wgt-pr" id="wg-powerrating">
+  <div class="wgt-head"><span>交互实验：封装选型与降额曲线</span><span class="wgt-badge">占额定值超 50% 变黄，超 100% 变红</span></div>
+  <div class="wgt-body">
+    <div class="wg-pr-grid">
+      <div class="wg-pr-ctrl">
+        <div class="wg-pr-row"><span class="wg-pr-lb">封装</span><span class="wg-pr-pks">
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk0">0402</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk1">0603</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk2">0805</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk3">1206</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk4">2512</button>
+        </span></div>
+        <div class="wg-pr-row"><span class="wg-pr-lb">驱动</span><span class="wg-pr-pks">
+          <button type="button" class="wg-pr-mb active" id="wg-pr-mv">电压 P=V²÷R</button>
+          <button type="button" class="wg-pr-mb" id="wg-pr-mi">电流 P=I²R</button>
+        </span></div>
+        <label>阻值 R = <b id="wg-pr-r">220 Ω</b><input type="range" id="wg-pr-rin" min="0" max="28" step="1" value="17"></label>
+        <label id="wg-pr-vlab">电压 V = <b id="wg-pr-v">5 V</b><input type="range" id="wg-pr-vin" min="0" max="120" step="1" value="5"></label>
+        <label id="wg-pr-ilab" style="display:none">电流 I = <b id="wg-pr-i">50 mA</b><input type="range" id="wg-pr-iin" min="0" max="1000" step="5" value="50"></label>
+        <label>环境温度 T = <b id="wg-pr-t">25 °C</b><input type="range" id="wg-pr-tin" min="25" max="150" step="5" value="25"></label>
+        <div class="wg-pr-read">
+          <div><span>实际功耗 P</span><b id="wg-pr-p">114 mW</b></div>
+          <div><span>降额后允许</span><b id="wg-pr-allow">125 mW</b></div>
+          <div><span>占额定值</span><b id="wg-pr-pct">91%</b></div>
+          <div><span>状态</span><b id="wg-pr-st" class="wg-pr-stx warn">警告</b></div>
+        </div>
+        <div id="wg-pr-note" class="wg-pr-note warn">已越过 50% 降额线（占 91%，允许 125 mW）：样机勉强能跑，量产前建议换 1206（1/4 W）、把电压降下来，或加散热铜箔。</div>
+        <button type="button" id="wg-pr-reset">重置</button>
+      </div>
+      <div class="wg-pr-vis">
+        <svg viewBox="0 0 340 176" width="100%" role="img" aria-label="封装尺寸与功率降额曲线">
+          <rect width="340" height="176" fill="#fbfdfe"/>
+          <text x="10" y="18" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">封装尺寸（按真实比例）</text>
+          <rect id="wg-pr-pkg" x="54" y="65" width="36" height="22.5" rx="3" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+          <rect id="wg-pr-t1" x="54" y="65" width="8" height="22.5" fill="#94a3b8"/>
+          <rect id="wg-pr-t2" x="82" y="65" width="8" height="22.5" fill="#94a3b8"/>
+          <text id="wg-pr-pkgn" x="72" y="126" text-anchor="middle" fill="#164e63" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">0805 · 1/8 W</text>
+          <text id="wg-pr-pkgd" x="72" y="144" text-anchor="middle" fill="#66748a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">2.0 × 1.25 mm</text>
+          <path d="M144 24V152" stroke="#e1e7ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M150 26V138H330" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M150 30H214.8L330 138" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+          <path id="wg-pr-drop" d="M150 138V30" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle id="wg-pr-dot" cx="150" cy="30" r="5" fill="#be123c"/>
+          <text x="152" y="24" fill="#7c3aed" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">100% 额定</text>
+          <text x="218" y="46" fill="#7c3aed" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">70 °C 起线性降额</text>
+          <text x="150" y="152" text-anchor="middle" fill="#66748a" font-size="10">25 °C</text>
+          <text x="215" y="152" text-anchor="middle" fill="#66748a" font-size="10">70 °C</text>
+          <text x="330" y="152" text-anchor="end" fill="#66748a" font-size="10">150 °C</text>
+          <text id="wg-pr-tp" x="150" y="170" fill="#164e63" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">25 °C → 允许 125 mW</text>
+        </svg>
+        <div class="wg-pr-bar"><span>占额定值</span><div class="wg-pr-track"><div id="wg-pr-fill"></div></div></div>
+      </div>
+    </div>
+    <table class="wg-pr-tb">
+      <thead><tr><th>封装</th><th>尺寸</th><th>常见额定功率</th><th>最高工作电压</th></tr></thead>
+      <tbody>
+        <tr id="wg-pr-tb0"><td>0402</td><td>1.0 × 0.5 mm</td><td>1/16 W</td><td>50 V</td></tr>
+        <tr id="wg-pr-tb1"><td>0603</td><td>1.6 × 0.8 mm</td><td>1/10 W</td><td>75 V</td></tr>
+        <tr id="wg-pr-tb2"><td>0805</td><td>2.0 × 1.25 mm</td><td>1/8 W</td><td>150 V</td></tr>
+        <tr id="wg-pr-tb3"><td>1206</td><td>3.2 × 1.6 mm</td><td>1/4 W</td><td>200 V</td></tr>
+        <tr id="wg-pr-tb4"><td>2512</td><td>6.35 × 3.2 mm</td><td>1 W</td><td>200 V</td></tr>
+      </tbody>
+    </table>
+    <p class="wgt-hint">额定功率与最高工作电压取常见厚膜贴片电阻典型值；降额规则：≤70 °C 全额可用，70 °C 以上线性降额，150 °C 归零。所有读数由 P = V²÷R / P = I²R 实时算出。</p>
+  </div>
+</div>
+<style>
+.wg-pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wg-pr-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.wg-pr-lb{font-size:.86em;color:#66748a;min-width:2.4em}
+.wg-pr-pk,.wg-pr-mb{font-family:inherit;font-size:.84em;padding:.3em .7em;border-radius:7px;border:1px solid #e1e7ee;background:#fff;cursor:pointer;transition:.15s}
+.wg-pr-pk.active,.wg-pr-mb.active{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.wg-pr-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-pr-ctrl input[type=range]{width:100%;margin-top:4px;accent-color:#7c3aed}
+.wg-pr-ctrl b{color:#7c3aed}
+.wg-pr-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-pr-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wg-pr-read span{display:block;color:#66748a}
+.wg-pr-read b{font-family:Consolas,monospace;font-size:1.05em;color:#164e63}
+.wg-pr-stx.ok{color:#0f766e}.wg-pr-stx.warn{color:#b45309}.wg-pr-stx.bad{color:#be123c}
+.wg-pr-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-pr-note.warn{background:#fff4e5;color:#b45309}
+.wg-pr-note.bad{background:#fdecef;color:#be123c}
+.wg-pr-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wg-pr-bar{display:flex;align-items:center;gap:8px;font-size:.8em;color:#66748a;margin-top:8px}
+.wg-pr-track{flex:1;height:9px;border-radius:99px;background:#e9eef2;overflow:hidden}
+.wg-pr-track div{height:100%;width:0;background:#0f766e;transition:width .2s,background .2s}
+.wg-pr-track div.warn{background:#b45309}
+.wg-pr-track div.bad{background:#be123c}
+.wg-pr-tb{margin-top:12px}
+.wg-pr-tb tr.wg-pr-sel td{background:#e3f4f7;font-weight:700;color:#164e63}
+@media(max-width:620px){.wg-pr-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-powerrating');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var PKG = [
+    { n: '0402', d: '1.0 × 0.5 mm', w: 1.0, h: 0.5, rated: 0.0625, rs: '1/16 W', vmax: 50 },
+    { n: '0603', d: '1.6 × 0.8 mm', w: 1.6, h: 0.8, rated: 0.1, rs: '1/10 W', vmax: 75 },
+    { n: '0805', d: '2.0 × 1.25 mm', w: 2.0, h: 1.25, rated: 0.125, rs: '1/8 W', vmax: 150 },
+    { n: '1206', d: '3.2 × 1.6 mm', w: 3.2, h: 1.6, rated: 0.25, rs: '1/4 W', vmax: 200 },
+    { n: '2512', d: '6.35 × 3.2 mm', w: 6.35, h: 3.2, rated: 1, rs: '1 W', vmax: 200 }
+  ];
+  var RS = [1, 1.2, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 12, 15, 22, 33, 47, 68, 100, 120, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000, 22000];
+  var S = 18, CX = 72, CY = 76;
+  var pk = 2, mode = 'v';
+  function $(id) { return document.getElementById(id); }
+  var rin = $('wg-pr-rin'), vin = $('wg-pr-vin'), iin = $('wg-pr-iin'), tin = $('wg-pr-tin');
+  var lr = $('wg-pr-r'), lv = $('wg-pr-v'), li = $('wg-pr-i'), lt = $('wg-pr-t');
+  var lp = $('wg-pr-p'), lallow = $('wg-pr-allow'), lpct = $('wg-pr-pct'), lst = $('wg-pr-st');
+  var note = $('wg-pr-note'), fill = $('wg-pr-fill');
+  var vlab = $('wg-pr-vlab'), ilab = $('wg-pr-ilab');
+  var rect = $('wg-pr-pkg'), t1 = $('wg-pr-t1'), t2 = $('wg-pr-t2');
+  var pkgn = $('wg-pr-pkgn'), pkgd = $('wg-pr-pkgd');
+  var dot = $('wg-pr-dot'), drop = $('wg-pr-drop'), tp = $('wg-pr-tp');
+  var pkBtns = [$('wg-pr-pk0'), $('wg-pr-pk1'), $('wg-pr-pk2'), $('wg-pr-pk3'), $('wg-pr-pk4')];
+  var mv = $('wg-pr-mv'), mi = $('wg-pr-mi'), reset = $('wg-pr-reset');
+  var tbs = [$('wg-pr-tb0'), $('wg-pr-tb1'), $('wg-pr-tb2'), $('wg-pr-tb3'), $('wg-pr-tb4')];
+  function fmtW(w) {
+    if (!isFinite(w) || w <= 0) return '0 mW';
+    if (w < 1) return Math.round(w * 1000) + ' mW';
+    if (w < 1000) return w.toFixed(2) + ' W';
+    return Math.round(w) + ' W';
+  }
+  function fmtR(r) { return r < 1000 ? r + ' Ω' : (r % 1000 === 0 ? (r / 1000) : (r / 1000).toFixed(1)) + ' kΩ'; }
+  function tx(T) { return 150 + (Math.max(25, Math.min(150, T)) - 25) / 125 * 180; }
+  function ty(f) { return 138 - f * 108; }
+  function upd() {
+    var i = parseInt(rin.value, 10), V = parseFloat(vin.value), I = parseFloat(iin.value), T = parseFloat(tin.value);
+    if (!isFinite(i)) i = 17; if (!isFinite(V)) V = 0; if (!isFinite(I)) I = 0; if (!isFinite(T)) T = 25;
+    var R = RS[i]; if (typeof R !== 'number') R = 220;
+    var p = PKG[pk];
+    var f = T <= 70 ? 1 : (150 - T) / 80; if (f < 0 || !isFinite(f)) f = 0;
+    var allow = p.rated * f;
+    var P = mode === 'v' ? (V * V / R) : (I / 1000) * (I / 1000) * R;
+    if (!isFinite(P)) P = 0;
+    var ctrl = mode === 'v' ? '电压' : '电流';
+    var fix = pk < 4 ? ('换 ' + PKG[pk + 1].n + '（' + PKG[pk + 1].rs + '）、把' + ctrl + '降下来，或加散热铜箔')
+      : ('把' + ctrl + '降下来，或用电阻并联分流——2512 已是常见最大封装');
+    var pct = 0, st = '正常', cls = 'ok', msg = '';
+    if (P <= 0) {
+      pct = 0;
+      msg = '当前没有功耗（' + ctrl + '为 0）：拖动滑块，看这颗电阻吃掉多少额定功率。';
+    } else if (mode === 'v' && V > p.vmax) {
+      pct = allow > 0 ? P / allow * 100 : 9999;
+      st = '危险'; cls = 'bad';
+      msg = '电压 ' + V + ' V 超过 ' + p.n + ' 的 ' + p.vmax + ' V 最高工作电压：先换耐压更高的封装（1206/2512 是 200 V），电压超限会打火击穿，功耗再安全也没用。';
+    } else if (allow <= 0) {
+      pct = 9999;
+      st = '危险'; cls = 'bad';
+      msg = '环境温度 ' + T + ' °C 时降额系数为 0，允许功耗只剩 0 mW：任何功耗都会烧——先散热，或等温度降回 70 °C 以下。';
+    } else {
+      pct = P / allow * 100;
+      if (pct > 100) {
+        st = '危险'; cls = 'bad';
+        msg = '实际 ' + fmtW(P) + ' 是允许值 ' + Math.round(allow * 1000) + ' mW 的 ' + Math.round(pct) + '%：超过 100% 会阻值漂移、发黄、几分钟内烧断。对策：' + fix + '。';
+      } else if (pct > 50) {
+        st = '警告'; cls = 'warn';
+        msg = '已越过 50% 降额线（占 ' + Math.round(pct) + '%，允许 ' + Math.round(allow * 1000) + ' mW）：样机勉强能跑，量产前建议' + fix + '。';
+      } else {
+        msg = '占额定值 ' + Math.round(pct) + '%，在 50% 降额线以内：' + p.n + '（' + p.rs + '）可长期安全工作，还有 ' + Math.round((1 - pct / 100) * 100) + '% 余量留给温升。';
+      }
+    }
+    var pctTxt = pct >= 300 ? '>300%' : Math.round(pct) + '%';
+    lr.textContent = fmtR(R);
+    lv.textContent = V + ' V';
+    li.textContent = I + ' mA';
+    lt.textContent = T + ' °C';
+    lp.textContent = fmtW(P);
+    lallow.textContent = Math.round(allow * 1000) + ' mW';
+    lpct.textContent = pctTxt;
+    lst.textContent = st;
+    lst.className = 'wg-pr-stx ' + cls;
+    note.className = 'wg-pr-note' + (cls === 'ok' ? '' : ' ' + cls);
+    note.textContent = msg;
+    fill.className = cls === 'ok' ? '' : cls;
+    fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    var wp = p.w * S, hp = p.h * S, x0 = CX - wp / 2, y0 = CY - hp / 2;
+    var tw = Math.max(5, Math.min(10, wp * 0.22));
+    rect.setAttribute('x', x0.toFixed(1)); rect.setAttribute('y', y0.toFixed(1));
+    rect.setAttribute('width', wp.toFixed(1)); rect.setAttribute('height', hp.toFixed(1));
+    rect.setAttribute('fill', cls === 'ok' ? '#e8f5f2' : (cls === 'warn' ? '#fff4e5' : '#fdecef'));
+    rect.setAttribute('stroke', cls === 'ok' ? '#0f766e' : (cls === 'warn' ? '#b45309' : '#be123c'));
+    t1.setAttribute('x', x0.toFixed(1)); t1.setAttribute('y', y0.toFixed(1));
+    t1.setAttribute('width', tw.toFixed(1)); t1.setAttribute('height', hp.toFixed(1));
+    t2.setAttribute('x', (x0 + wp - tw).toFixed(1)); t2.setAttribute('y', y0.toFixed(1));
+    t2.setAttribute('width', tw.toFixed(1)); t2.setAttribute('height', hp.toFixed(1));
+    pkgn.textContent = p.n + ' · ' + p.rs;
+    pkgd.textContent = p.d;
+    var dx = tx(T), dy = ty(f);
+    dot.setAttribute('cx', dx.toFixed(1)); dot.setAttribute('cy', dy.toFixed(1));
+    drop.setAttribute('d', 'M' + dx.toFixed(1) + ' 138V' + dy.toFixed(1));
+    tp.textContent = T + ' °C → 允许 ' + Math.round(allow * 1000) + ' mW';
+    for (var k = 0; k < 5; k++) {
+      pkBtns[k].className = 'wg-pr-pk' + (k === pk ? ' active' : '');
+      tbs[k].className = k === pk ? 'wg-pr-sel' : '';
+    }
+    mv.className = 'wg-pr-mb' + (mode === 'v' ? ' active' : '');
+    mi.className = 'wg-pr-mb' + (mode === 'i' ? ' active' : '');
+    vlab.style.display = mode === 'v' ? '' : 'none';
+    ilab.style.display = mode === 'i' ? '' : 'none';
+  }
+  for (var k = 0; k < 5; k++) {
+    (function (idx) { pkBtns[idx].addEventListener('click', function () { pk = idx; upd(); }); })(k);
+  }
+  mv.addEventListener('click', function () { mode = 'v'; upd(); });
+  mi.addEventListener('click', function () { mode = 'i'; upd(); });
+  [rin, vin, iin, tin].forEach(function (el) { el.addEventListener('input', upd); });
+  reset.addEventListener('click', function () {
+    pk = 2; mode = 'v'; rin.value = '17'; vin.value = '5'; iin.value = '50'; tin.value = '25'; upd();
+  });
+  upd();
+})();
+</script>
+
+<p><strong>推荐玩法</strong>（默认 0805、电压驱动、R = 220 Ω、V = 5 V、25 °C）：</p>
+<ol><li><strong>原地读数</strong>：实际功耗 <strong>114 mW</strong>，降额后允许 <strong>125 mW</strong>，占额定值 <strong>91%</strong>，状态黄色「警告」——同一颗 220 Ω 电阻，配 0805 太紧了。</li><li><strong>点一下 1206</strong>：允许值跳到 <strong>250 mW</strong>，占比降到 <strong>45%</strong>，状态转绿「正常」——这就是算例 1 说「选 1/4 W」的依据。</li><li><strong>切「电流驱动」、把电流拖到 50 mA</strong>（R 仍 220 Ω）：P = 0.05² × 220 = <strong>550 mW</strong>，1206 上占比 <strong>220%</strong>，状态红「危险」，提示写明「超过 100% 会阻值漂移、发黄、几分钟内烧断」；换 <strong>2512</strong> 后降到 <strong>55%</strong>（仍是黄色警告），电流再降到 45 mA 才回到 <strong>445 mW、45%</strong> 的绿色安全区。</li><li><strong>拖环境温度到 100 °C</strong>（回到电压驱动、0805、5 V）：允许值从 125 mW 缩到 <strong>78 mW</strong>，同一颗电阻的占比从 91% 变成 <strong>145%</strong>，直接变红，下方曲线上的红点同步左移到 100 °C——这就是「额定值要降额」的物理原因。拖到 150 °C，允许值只剩 <strong>0 mW</strong>，占比显示 <strong>&gt;300%</strong>。</li><li><strong>选 0402、把电压拖到 60 V</strong>：先撞上 50 V 最高工作电压红线，提示换 1206/2512（200 V）——功耗再安全，电压超限也一样击穿。</li></ol>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>一颗 1/4 W（250 mW）的 1206 电阻，长期允许实际消耗多少功率比较稳妥？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 约 250 mW</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 约 125 mW</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 约 500 mW</button></div>
+  <div class="quiz-exp">工程降额惯例是长期负载压在额定值的 50% 以内：250 mW × 50% = 125 mW，余下的一半留给温升、脉冲和散热条件变差。</div>
+</div>
 <hr>
-<h2>4.4 能量守恒：电路里的账要平</h2>
-<p>电源提供的功率，等于所有负载消耗功率之和：</p>
+<h2>4.4 能量守恒：电源给出的账必须平</h2>
+<p>电源输出的功率，等于各处消耗功率之和：</p>
 <div class="formula">P<sub>电源</sub> = P<sub>1</sub> + P<sub>2</sub> + ⋯ + P<sub>n</sub></div>
-<p><strong>算例</strong>：5 V 电源带一个 100 mA 的模块和一颗串 220 Ω 的 LED（电流约 9 mA）。</p>
-<div class="formula">P<sub>电源</sub> = 5 × (0.1 + 0.009) ≈ 0.545 W</div>
-<p>其中 LED 回路自身消耗 <span class="math">5 × 0.009 = 45 mW</span>（LED 和电阻分摊）。如果电源是电池，这些功率最终几乎全变成热和光——<strong>能量不会消失，只会换个形式</strong>。</p>
-<blockquote><p><strong>埋伏笔</strong>：LDO 稳压器把「多出来的电压 × 电流」原封不动变成热。第 12 课你会算这笔账，然后明白为什么大电流场合必须换开关电源。</p></blockquote>
+<p><strong>算例</strong>：5 V 电源带一个 100 mA 的模块，再带一颗 220 Ω 限流的红光 LED（LED 压降约 2 V，支路电流 (5 − 2) ÷ 220 ≈ 13.6 mA）。</p>
+<ul><li>模块：5 × 0.1 = <strong>500 mW</strong></li><li>LED 支路：5 × 0.0136 ≈ <strong>68 mW</strong>，其中 LED 自己 2 × 0.0136 ≈ 27 mW（变光和热），电阻 0.0136² × 220 ≈ 41 mW（全变热）——27 + 41 = 68，对得上账</li><li>电源总输出：5 × (0.1 + 0.0136) ≈ <strong>568 mW</strong></li></ul>
+<p>电池提供的能量最终几乎全变成热和光：<strong>能量不会消失，只会换个形式</strong>。</p>
+<blockquote><p><strong>埋伏笔</strong>：如果这个 5 V 是 9 V 电池经 LDO 降压得到的，LDO 自己要把多余的压差全部变热：(9 − 5) × 0.114 A ≈ <strong>0.45 W</strong>——比 LED 支路的总功耗还大七倍。第 12 课你会算这笔账，然后明白大电流场合为什么必须换开关电源。</p></blockquote>
+<p><strong>算例：5 V → 3.3 V、0.5 A（负载得 1.65 W），LDO 与 Buck 各烧多少</strong>：</p>
+<table><thead><tr><th>方案</th><th>输入功率</th><th>自身损耗</th><th>效率</th></tr></thead><tbody><tr><td>LDO 线性稳压</td><td>5 × 0.5 = 2.5 W</td><td>(5 − 3.3) × 0.5 = <strong>0.85 W</strong></td><td>1.65 ÷ 2.5 ≈ <strong>66%</strong></td></tr><tr><td>Buck 开关电源（90% 效率）</td><td>1.65 ÷ 0.9 ≈ 1.83 W</td><td>1.83 − 1.65 ≈ <strong>0.18 W</strong></td><td><strong>90%</strong></td></tr></tbody></table>
+<p>LDO 的 0.85 W 超过负载 1.65 W 的一半，全变成热；Buck 只损耗 0.18 W，约为 LDO 的 <strong>1/5</strong>。压差越大差距越夸张——第 12 课你会算 Buck 的占空比，把这笔账算清。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>9 V 电池经 LDO 降到 5 V，给 100 mA 负载供电，LDO 自己每秒发热约多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0.5 W</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 0.4 W</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 0 W</button></div>
+  <div class="quiz-exp">LDO 把多余压差全变热：(9 − 5) × 0.1 A = 0.4 W。负载越重、压差越大越烫，这正是第 12 课用 Buck 开关电源替代 LDO 的理由。</div>
+</div>
 <hr>
-<h2>4.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>电阻摸起来很烫</td><td>功率接近或超过额定值</td><td>换更大功率、加大阻值或降低电压</td></tr><tr><td>电池续航远低于标称</td><td>没算稳压损耗和峰值电流</td><td>按理论值的 70% 估算</td></tr><tr><td>用 3.7 V 和 5 V 混算 Wh</td><td>容量换算要用电池标称电压</td><td>先统一到 Wh 再比较</td></tr><tr><td>大电流用细杜邦线</td><td>导线电阻发热、压降明显</td><td>换粗线，缩短走线</td></tr><tr><td>觉得「电压低就安全」</td><td>低电压大电流同样能熔断细线</td><td>用 <span class="math">P=I<sup>2</sup>R</span> 算导线发热</td></tr></tbody></table>
+<h2>4.5 回收第 1 课的伏笔：短路 50 A 每秒产生多少热</h2>
+<p>第 1 课留了一笔账没算：5 V 电源、0.1 Ω 短路线，短路电流 50 A（还记得断路实验台上那条红色告警吗）。现在一次算清：</p>
+<div class="formula">P = I<sup>2</sup>R = 50 × 50 × 0.1 = 2500 × 0.1 = 250 W</div>
+<p><strong>每秒 250 焦耳</strong>——全部变成热，集中在一段细导线上。对照中插图最下面那条橙色带：同样 0.1 Ω，5 A 时 2.5 W、50 A 时 250 W，<strong>电流 ×10，发热 ×100</strong>。250 W 有多猛，给三个参照物：</p>
+<table><thead><tr><th>参照</th><th>数字</th><th>结论</th></tr></thead><tbody><tr><td>铜的比热容约 0.385 J/(g·°C)</td><td>10 g 铜线每秒升温 250 ÷ 3.85 ≈ <strong>65 °C</strong></td><td>塑料外皮 2–3 秒内软化</td></tr><tr><td>一节 2000 mAh 锂电池</td><td>总能量 7.4 Wh = 26 640 J，按 250 W 约 <strong>107 秒</strong>放空</td><td>真实短路电流更大，实际更快、更热</td></tr><tr><td>家用白炽灯泡</td><td>250 W ≈ 两盏 100 W 灯泡同时点亮</td><td>只不过热量挤在一根细线上</td></tr></tbody></table>
+<p>按时间算：250 W × 10 秒 = <strong>2500 J</strong>（约 0.7 Wh），占 7.4 Wh 电池的 <strong>9%</strong>；同样的 0.7 Wh 够 1 W 负载工作 <strong>42 分钟</strong>，短路却 10 秒烧光——短路危险的能量版本。</p>
+<p><strong>第 19 课的保险丝</strong>就是给这 250 W 立的规矩：在导线升温到危险之前，用自身熔断切断回路——到时候你要按「短路电流 50 A」反推保险丝的额定电流与分断能力。这条线第 1 课埋下，本课算清，第 19 课动手解决。</p>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>功率 <span class="math">P = VI = I<sup>2</sup>R = V<sup>2</sup>/R</span></strong>，选电阻功率时用降额 50% 原则。</li><li><strong>发热与电流平方成正比</strong>，大电流系统的导线和走线必须够粗。</li><li><strong>电池能量 <span class="math">E = V × Ah</span></strong>，实际续航按理论值约 70% 估算。</li><li><strong>能量守恒</strong>：电源输出功率等于各负载消耗功率之和。</li></ul>
+<ul><li><strong>功率三兄弟</strong>：<span class="math">P = VI</span> 最通用，<span class="math">P = I<sup>2</sup>R</span> 算导线与发热，<span class="math">P = V<sup>2</sup>/R</span> 算固定电压上的负载——选错场合数字会离谱。</li><li><strong>发热与电流平方成正比</strong>：5 A → 2.5 W，10 A → 10 W；短路 50 A 在 0.1 Ω 上是 <strong>250 W</strong>，每秒 250 J。</li><li><strong>额定值要降额</strong>：0805 = 125 mW、1206 = 250 mW、2512 = 1 W；长期负载压在 50% 以内，≤70 °C 才能全额用，100 °C 时 0805 只剩 78 mW。</li><li><strong>mAh 是电荷量，Wh 才是能量</strong>：2000 mAh × 3.7 V = 7.4 Wh，500 mA 负载约 4 小时，工程上按 70% 打折。</li><li><strong>能量守恒</strong>：电源输出 = 各负载之和；LDO 把压差全变热（第 12 课）。</li></ul>
 <hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手算再验证</strong>：12 V 接 220 Ω 电阻，先心算 <span class="math">P = 144 ÷ 220 ≈ 655 mW</span>，判断 0805/1206/2512 谁够用，再到实验台把电压拖到 12 V 核对读数与状态颜色（提示：2512 占 65%，仍是黄色警告）。</li><li><strong>换算练习</strong>：充电宝标称 10 000 mAh、3.7 V，给 5 V、2 A 的手机充电（忽略损耗）。先算它存了 37 Wh，再算满速能撑 37 ÷ 10 = <strong>3.7 小时</strong>；按 70% 折算只剩约 <strong>2.6 小时</strong>——解释为什么充电宝标称的 10 000 mAh 不能直接和手机电池比。</li><li><strong>跨课埋雷</strong>：本课算的都是直流的「平均发热」，可 PWM 驱动电机、USB 插拔瞬间的浪涌都是脉冲电流——<strong>有效值</strong>为什么才是发热的正确口径？第 7 课讲波形与有效值，第 12 课讲整流纹波，第 19 课讲保险丝按短路电流选型。挑一条写进笔记，等后面回收。</li></ol>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能用三种形式计算电阻功率，并选对额定瓦数</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释「电流翻倍、发热四倍」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能把 2000 mAh / 3.7 V 换算成 Wh 并估算续航</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出降额设计的含义</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里把电流拉大，观察发热区的变化</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能从三个功率公式里挑对一个，并说出为什么这里用它</li><li class="task-item"><input type="checkbox" class="task-cb"> 算出 220 Ω 接 5 V 是 114 mW，解释 0805（91%）太紧、1206（45%）合适</li><li class="task-item"><input type="checkbox" class="task-cb"> 把 2000 mAh × 3.7 V 换算成 7.4 Wh，算出 500 mA 负载约 4 小时</li><li class="task-item"><input type="checkbox" class="task-cb"> 说清 mAh 与 Wh 的区别，并举出一个「mAh 相同、能量不同」的例子</li><li class="task-item"><input type="checkbox" class="task-cb"> 在封装实验台把 0805 拖出 91% 黄警，再拖到 100 °C 触发 145% 红警并读出 78 mW</li><li class="task-item"><input type="checkbox" class="task-cb"> 算出第 1 课短路 50 A 每秒产生 250 W 热，说出第 19 课的防线是什么</li><li class="task-item"><input type="checkbox" class="task-cb"> 两台实验台所有滑块拖到端点，确认没有 NaN，三色告警随状态正确切换</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>电阻摸上去烫手</td><td>实际功耗越过 50% 甚至 100% 额定值</td><td>用 V²/R 或 I²R 复算，换更大封装、加大阻值或降压</td></tr><tr><td>算 50 mA 时得出 0.55 mW</td><td>把 mA 直接当 A 代入</td><td>先统一单位：50 mA = 0.05 A，0.05² × 220 = 0.55 W</td></tr><tr><td>续航只有标称的一半</td><td>没换算 Wh，也没算稳压损耗和峰值电流</td><td>先换算成 Wh，再按理论值 70% 打折</td></tr><tr><td>两块电池 mAh 一样但一块更耐用</td><td>电压不同，mAh 只是电荷量</td><td>统一换算成 Wh 再比较</td></tr><tr><td>导线发热、元件反而不烫</td><td>导线该用 I²R，却套了 VI（导线电阻很小）</td><td>用 P = I²R 算导线，通常毫瓦级但集中在细线上</td></tr><tr><td>1/4 W 电阻照样烧</td><td>环境温度高触发降额，或脉冲峰值超过额定</td><td>对照降额曲线：70 °C 以上按 (150 − T) ÷ 80 打折</td></tr><tr><td>充电时长和宣传对不上</td><td>用 mAh 直接除充电电流，没算转化效率</td><td>统一到 Wh，乘 70%~85% 效率再估算</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>电阻只会「一直挡着电流」。如果希望电路在接通瞬间先放行、然后慢慢收紧，就需要一个能<strong>储能</strong>的元件。下一课：电容器与时间常数。</p>
+<p>电阻只会「一直挡着电流」。下一课：<strong>电容器</strong>——接通瞬间先放行、再慢慢收紧，用 τ = RC 回答「几秒充满」；第 5 课你还会第一次遇到「去耦电容为什么到处都是」这个贯穿到第 17、18 课的伏笔，同时把本课「能量存在哪」的答案从热与化学能扩展到电场。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

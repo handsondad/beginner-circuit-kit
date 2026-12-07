@@ -1,0 +1,264 @@
+<!-- 交互组件：反相 vs 同相放大器对照 · 第 11 课 -->
+<div class="wgt wgt-opc" id="wg-opc">
+  <div class="wgt-head"><span>交互实验：反相 / 同相对照台</span><span class="wgt-badge">同一 Vin、同一电阻，看两边增益与削顶</span></div>
+  <div class="wgt-body">
+    <div class="wg-opc-bar">
+      <button type="button" id="wg-opc-dual" class="active">双电源 ±Vs</button>
+      <button type="button" id="wg-opc-single">单电源 0–5 V</button>
+      <button type="button" id="wg-opc-reset">重置</button>
+    </div>
+    <div class="wg-opc-grid">
+      <div class="wg-opc-ctrl">
+        <label>输入 Vin = <b id="wg-opc-vin">0.50</b> V<input type="range" id="wg-opc-vinin" min="-2" max="2" step="0.05" value="0.5"></label>
+        <label>R1 = <b id="wg-opc-r1">10.0</b> kΩ<input type="range" id="wg-opc-r1in" min="1" max="50" step="1" value="10"></label>
+        <label>R2 = <b id="wg-opc-r2">100</b> kΩ<input type="range" id="wg-opc-r2in" min="1" max="200" step="1" value="100"></label>
+        <label id="wg-opc-vs-lab">电源 Vs = <b id="wg-opc-vs">5.0</b> V（轨 ±Vs）<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="5"></label>
+        <div class="wg-opc-read">
+          <div><span>反相增益</span><b id="wg-opc-gi">−10.0 ×</b></div>
+          <div><span>同相增益</span><b id="wg-opc-gn">+11.0 ×</b></div>
+          <div><span>反相 Vout</span><b id="wg-opc-vi">−5.00 V</b></div>
+          <div><span>同相 Vout</span><b id="wg-opc-vn">+5.50 V</b></div>
+        </div>
+        <div id="wg-opc-note" class="wg-opc-note">负反馈成立，两边输出都在电源轨内。</div>
+      </div>
+      <div class="wg-opc-vis">
+        <div class="wg-opc-cols">
+          <div class="wg-opc-col">
+            <div class="wg-opc-title">反相 −R2/R1</div>
+            <svg viewBox="0 0 160 130" width="100%" role="img" aria-label="反相输出条">
+              <rect x="0" y="0" width="160" height="130" fill="#f8fbfd"/>
+              <path d="M30 10V120M30 65H145" stroke="#94a3b8" stroke-width="1.5"/>
+              <path id="wg-opc-rail-hi-i" d="M30 18H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <path id="wg-opc-rail-lo-i" d="M30 112H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <rect id="wg-opc-bar-i" x="70" y="65" width="28" height="0" fill="#0e7490"/>
+              <text x="84" y="126" text-anchor="middle" fill="#64748b" font-size="10">Vout</text>
+            </svg>
+            <div class="wg-opc-mini" id="wg-opc-state-i">正常</div>
+          </div>
+          <div class="wg-opc-col">
+            <div class="wg-opc-title">同相 1+R2/R1</div>
+            <svg viewBox="0 0 160 130" width="100%" role="img" aria-label="同相输出条">
+              <rect x="0" y="0" width="160" height="130" fill="#fbf8f2"/>
+              <path d="M30 10V120M30 65H145" stroke="#94a3b8" stroke-width="1.5"/>
+              <path id="wg-opc-rail-hi-n" d="M30 18H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <path id="wg-opc-rail-lo-n" d="M30 112H145" stroke="#be123c" stroke-dasharray="3 3" stroke-width="1"/>
+              <rect id="wg-opc-bar-n" x="70" y="65" width="28" height="0" fill="#b45309"/>
+              <text x="84" y="126" text-anchor="middle" fill="#64748b" font-size="10">Vout</text>
+            </svg>
+            <div class="wg-opc-mini" id="wg-opc-state-n">正常</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 340 90" width="100%" role="img" aria-label="两边输出波形对照" style="margin-top:8px">
+          <rect x="0" y="0" width="340" height="90" fill="#fbfdfe"/>
+          <path d="M20 45H320M20 10V80" stroke="#94a3b8" stroke-width="1.5"/>
+          <path id="wg-opc-wave-i" d="" fill="none" stroke="#0e7490" stroke-width="2.5"/>
+          <path id="wg-opc-wave-n" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <text x="250" y="16" fill="#0e7490" font-size="10">反相</text>
+          <text x="290" y="16" fill="#b45309" font-size="10">同相</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">反相增益永远带负号；同相增益永远 ≥ 1。把 Vin 或增益调大，看哪边先撞到电源轨——那就是削顶。</p>
+  </div>
+</div>
+<style>
+.wg-opc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.wg-opc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+.wg-opc-ctrl label { display: block; font-size: .9em; margin-bottom: 8px; }
+.wg-opc-ctrl input { width: 100%; margin-top: 3px; accent-color: #0e7490; }
+.wg-opc-ctrl b { color: #0e7490; }
+.wg-opc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.wg-opc-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .82em; }
+.wg-opc-read span { display: block; color: #66748a; }
+.wg-opc-read b { font-family: Consolas, monospace; font-size: 1.05em; color: #b45309; }
+.wg-opc-note { margin-top: 9px; font-size: .84em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.5; }
+.wg-opc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-opc-note.bad { background: #fdecef; color: #be123c; }
+.wg-opc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wg-opc-title { text-align: center; font-size: .85em; color: #475569; margin-bottom: 4px; }
+.wg-opc-col svg { display: block; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-opc-mini { text-align: center; font-size: .8em; margin-top: 4px; font-family: Consolas, monospace; color: #0e7490; }
+.wg-opc-mini.clip { color: #be123c; }
+.wg-opc-vis > svg { display: block; border: 1px solid #e1e7ee; border-radius: 8px; }
+@media (max-width: 620px) { .wg-opc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-opc');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wg-opc-vinin');
+  var r1 = document.getElementById('wg-opc-r1in');
+  var r2 = document.getElementById('wg-opc-r2in');
+  var vs = document.getElementById('wg-opc-vsin');
+  var dualBtn = document.getElementById('wg-opc-dual');
+  var singleBtn = document.getElementById('wg-opc-single');
+  var resetBtn = document.getElementById('wg-opc-reset');
+  var lv = document.getElementById('wg-opc-vin');
+  var lr1 = document.getElementById('wg-opc-r1');
+  var lr2 = document.getElementById('wg-opc-r2');
+  var lvs = document.getElementById('wg-opc-vs');
+  var vsLab = document.getElementById('wg-opc-vs-lab');
+  var gi = document.getElementById('wg-opc-gi');
+  var gn = document.getElementById('wg-opc-gn');
+  var vi = document.getElementById('wg-opc-vi');
+  var vn = document.getElementById('wg-opc-vn');
+  var note = document.getElementById('wg-opc-note');
+  var barI = document.getElementById('wg-opc-bar-i');
+  var barN = document.getElementById('wg-opc-bar-n');
+  var railHiI = document.getElementById('wg-opc-rail-hi-i');
+  var railLoI = document.getElementById('wg-opc-rail-lo-i');
+  var railHiN = document.getElementById('wg-opc-rail-hi-n');
+  var railLoN = document.getElementById('wg-opc-rail-lo-n');
+  var stateI = document.getElementById('wg-opc-state-i');
+  var stateN = document.getElementById('wg-opc-state-n');
+  var waveI = document.getElementById('wg-opc-wave-i');
+  var waveN = document.getElementById('wg-opc-wave-n');
+  var supply = 'dual';
+
+  function num(el, fallback) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function rails() {
+    if (supply === 'single') return { hi: 5, lo: 0, head: 0.1 };
+    var V = Math.max(num(vs, 5), 3);
+    return { hi: V, lo: -V, head: 0 };
+  }
+  function clip(ideal, r) {
+    var hi = r.hi - r.head;
+    var lo = r.lo + r.head;
+    var out = Math.max(lo, Math.min(hi, ideal));
+    return { out: out, clipped: Math.abs(out - ideal) > 0.01 };
+  }
+  function yMap(v, r, midY, span) {
+    var range = Math.max(r.hi - r.lo, 0.1);
+    return midY - (v - (r.hi + r.lo) / 2) / range * span;
+  }
+  function setBar(el, v, r) {
+    var mid = 65;
+    var yTop = yMap(Math.max(v, 0), r, mid, 94);
+    var yBot = yMap(Math.min(v, 0), r, mid, 94);
+    if (v >= 0) {
+      el.setAttribute('y', yTop.toFixed(1));
+      el.setAttribute('height', Math.max(mid - yTop, 0).toFixed(1));
+    } else {
+      el.setAttribute('y', mid.toFixed(1));
+      el.setAttribute('height', Math.max(yBot - mid, 0).toFixed(1));
+    }
+  }
+  function update() {
+    var V = num(vin, 0.5);
+    var a = Math.max(num(r1, 10), 1);
+    var b = Math.max(num(r2, 100), 1);
+    var r = rails();
+    var gInv = -b / a;
+    var gNon = 1 + b / a;
+    var idealI = gInv * V;
+    var idealN = gNon * V;
+    var cI = clip(idealI, r);
+    var cN = clip(idealN, r);
+
+    lv.textContent = V.toFixed(2);
+    lr1.textContent = a.toFixed(1);
+    lr2.textContent = b.toFixed(1);
+    lvs.textContent = supply === 'single' ? '5.0' : num(vs, 5).toFixed(1);
+    vsLab.firstChild.textContent = supply === 'single'
+      ? '电源 Vs = '
+      : '电源 Vs = ';
+    vsLab.childNodes[0].nodeValue = supply === 'single'
+      ? '单电源固定 0–5 V（滑块仅作对照） '
+      : '电源 Vs = ';
+    if (supply === 'single') {
+      vsLab.innerHTML = '单电源轨 0–5 V（对照） <b id="wg-opc-vs">5.0</b> V<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="' + vs.value + '" disabled>';
+      vs = document.getElementById('wg-opc-vsin');
+      lvs = document.getElementById('wg-opc-vs');
+    } else {
+      vsLab.innerHTML = '电源 Vs = <b id="wg-opc-vs">' + num(vs, 5).toFixed(1) + '</b> V（轨 ±Vs）<input type="range" id="wg-opc-vsin" min="3" max="15" step="0.5" value="' + vs.value + '">';
+      vs = document.getElementById('wg-opc-vsin');
+      lvs = document.getElementById('wg-opc-vs');
+      vs.addEventListener('input', update);
+    }
+
+    gi.textContent = gInv.toFixed(1) + ' ×';
+    gn.textContent = '+' + gNon.toFixed(1) + ' ×';
+    vi.textContent = cI.out.toFixed(2) + ' V';
+    vn.textContent = cN.out.toFixed(2) + ' V';
+
+    var yHi = yMap(r.hi, r, 65, 94);
+    var yLo = yMap(r.lo, r, 65, 94);
+    railHiI.setAttribute('d', 'M30 ' + yHi.toFixed(1) + 'H145');
+    railLoI.setAttribute('d', 'M30 ' + yLo.toFixed(1) + 'H145');
+    railHiN.setAttribute('d', 'M30 ' + yHi.toFixed(1) + 'H145');
+    railLoN.setAttribute('d', 'M30 ' + yLo.toFixed(1) + 'H145');
+    setBar(barI, cI.out, r);
+    setBar(barN, cN.out, r);
+    barI.setAttribute('fill', cI.clipped ? '#be123c' : '#0e7490');
+    barN.setAttribute('fill', cN.clipped ? '#be123c' : '#b45309');
+
+    stateI.textContent = cI.clipped ? '削顶' : '正常';
+    stateN.textContent = cN.clipped ? '削顶' : '正常';
+    stateI.className = 'wg-opc-mini' + (cI.clipped ? ' clip' : '');
+    stateN.className = 'wg-opc-mini' + (cN.clipped ? ' clip' : '');
+
+    var pi = '', pn = '';
+    for (var j = 0; j <= 80; j++) {
+      var x = 20 + j / 80 * 300;
+      var vinW = V * Math.sin(j / 80 * Math.PI * 2);
+      if (supply === 'single') vinW = Math.abs(V) * (0.5 + 0.5 * Math.sin(j / 80 * Math.PI * 2));
+      var oi = clip(gInv * vinW, r).out;
+      var on = clip(gNon * vinW, r).out;
+      var yi = 45 - oi / Math.max(Math.abs(r.hi), Math.abs(r.lo), 1) * 28;
+      var yn = 45 - on / Math.max(Math.abs(r.hi), Math.abs(r.lo), 1) * 28;
+      pi += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + yi.toFixed(1);
+      pn += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + yn.toFixed(1);
+    }
+    waveI.setAttribute('d', pi);
+    waveN.setAttribute('d', pn);
+
+    dualBtn.className = supply === 'dual' ? 'active' : '';
+    singleBtn.className = supply === 'single' ? 'active' : '';
+    note.className = 'wg-opc-note';
+    if (cI.clipped && cN.clipped) {
+      note.classList.add('bad');
+      note.textContent = '两边都削顶了：降低 |Vin|、减小 R2/R1，或提高电源 / 换轨到轨运放。';
+    } else if (cI.clipped || cN.clipped) {
+      note.classList.add('warn');
+      note.textContent = (cI.clipped ? '反相' : '同相') + '侧已撞轨。同相增益更大（1+R2/R1），通常先削顶。';
+    } else if (supply === 'single' && V < 0) {
+      note.classList.add('warn');
+      note.textContent = '单电源不能输出负电压；负向输入会被截断。处理交流信号请加 2.5 V 偏置。';
+    } else {
+      note.textContent = '负反馈成立：反相 Vout = −(R2/R1)·Vin，同相 Vout = (1+R2/R1)·Vin，均未饱和。';
+    }
+  }
+
+  function setSupply(mode) {
+    supply = mode;
+    if (mode === 'single') {
+      vin.min = '0';
+      vin.max = '2';
+      if (parseFloat(vin.value) < 0) vin.value = '0.5';
+    } else {
+      vin.min = '-2';
+      vin.max = '2';
+    }
+    update();
+  }
+  function reset() {
+    supply = 'dual';
+    vin.min = '-2'; vin.max = '2'; vin.value = '0.5';
+    r1.value = '10'; r2.value = '100'; vs.value = '5';
+    update();
+  }
+
+  dualBtn.addEventListener('click', function () { setSupply('dual'); });
+  singleBtn.addEventListener('click', function () { setSupply('single'); });
+  resetBtn.addEventListener('click', reset);
+  vin.addEventListener('input', update);
+  r1.addEventListener('input', update);
+  r2.addEventListener('input', update);
+  vs.addEventListener('input', update);
+  update();
+})();
+</script>

@@ -1,22 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="MOSFET 低边开关示意">
-  <defs><linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f5"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="MOSFET 低边开关电路与 Rds(on) 随 Vgs 变化曲线">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f5"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient>
+  </defs>
   <rect width="800" height="360" rx="14" fill="url(#bg10)"/>
-  <text x="36" y="52" fill="#0f766e" font-size="27" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">MOSFET：电压控制的开关</text>
-  <g transform="translate(60 100)">
-    <rect width="320" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
-    <text x="160" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">低边开关电路</text>
-    <path d="M50 75h90M200 75h80M50 160h80M200 160h80M50 75v85M310 75v85" fill="none" stroke="#173b4b" stroke-width="3"/>
-    <rect x="140" y="63" width="60" height="24" rx="3" fill="#fff" stroke="#b45309" stroke-width="3"/>
-    <path d="M140 105v55M200 105v55M170 105v30" stroke="#0f766e" stroke-width="4"/>
-    <path d="M150 135h40" stroke="#0f766e" stroke-width="4"/>
-    <text x="170" y="188" text-anchor="middle" fill="#0f766e" font-size="14">NMOS · Rds(on) 毫欧级</text>
-  </g>
-  <g transform="translate(415 100)">
-    <rect width="340" height="200" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
-    <text x="170" y="32" text-anchor="middle" fill="#173b4b" font-size="17" font-weight="600">栅极电压决定导通程度</text>
-    <path d="M45 165V55M45 165H310" stroke="#8aa0b0" stroke-width="2"/>
-    <path d="M45 160C120 158 140 145 170 75S230 58 305 55" fill="none" stroke="#0f766e" stroke-width="4"/>
-    <path d="M170 165V75" stroke="#b45309" stroke-dasharray="4 4" stroke-width="2"/>
-    <text x="170" y="188" text-anchor="middle" fill="#b45309" font-size="15">Vgs(th) 阈值</text>
-  </g>
+  <text x="36" y="44" fill="#0f766e" font-size="26" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">MOSFET：电压控制的开关</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">栅极几乎不吃直流电流，却能把几安培的负载电流整块接通或切断</text>
+
+  <!-- 左：低边开关电路 -->
+  <rect x="36" y="94" width="364" height="252" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+  <text x="54" y="122" fill="#173b4b" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">低边开关：MOSFET 接在负载与地之间</text>
+
+  <!-- +12 V 电源轨 -->
+  <path d="M74 150H330" stroke="#173b4b" stroke-width="3"/>
+  <text x="74" y="142" fill="#be123c" font-size="13" font-family="monospace">+12 V</text>
+  <circle cx="214" cy="150" r="5" fill="#173b4b"/>
+
+  <!-- 负载 -->
+  <rect x="192" y="162" width="44" height="38" fill="#fff" stroke="#b45309" stroke-width="3"/>
+  <text x="214" y="186" text-anchor="middle" fill="#b45309" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">负载</text>
+
+  <!-- 漏极引线 -->
+  <path d="M214 200V234" stroke="#173b4b" stroke-width="3"/>
+  <text x="224" y="222" fill="#173b4b" font-size="13" font-family="monospace">D</text>
+
+  <!-- 栅极（左） -->
+  <path d="M188 236V274" stroke="#0f766e" stroke-width="5"/>
+  <path d="M156 255H188" stroke="#0f766e" stroke-width="3"/>
+  <text x="188" y="230" text-anchor="middle" fill="#0f766e" font-size="13" font-family="monospace">G</text>
+
+  <!-- 沟道（增强型：三段虚线） -->
+  <path d="M214 234V246M214 249V261M214 264V276" stroke="#0f766e" stroke-width="5"/>
+
+  <!-- 衬底连线 + 箭头（P 衬底 → N 沟道，朝里 = N 沟道） -->
+  <path d="M214 255H240V290H214" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <path d="M224 249L212 255L224 261Z" fill="#0f766e"/>
+
+  <!-- 源极引线 -->
+  <path d="M214 276V314" stroke="#173b4b" stroke-width="3"/>
+  <text x="222" y="304" fill="#173b4b" font-size="13" font-family="monospace">S</text>
+  <text x="248" y="274" fill="#66748a" font-size="12" font-family="monospace">Rds(on) 10 mΩ</text>
+
+  <!-- 栅极串联电阻 Rg -->
+  <rect x="112" y="246" width="44" height="18" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+  <text x="134" y="240" text-anchor="middle" fill="#7c3aed" font-size="12" font-family="monospace">Rg 22 Ω</text>
+  <path d="M74 255H112" stroke="#7c3aed" stroke-width="3"/>
+  <circle cx="74" cy="255" r="5" fill="#7c3aed"/>
+  <text x="74" y="238" fill="#7c3aed" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">MCU 3.3 V 引脚</text>
+
+  <!-- 栅源下拉电阻 -->
+  <path d="M172 255V272" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="164" y="272" width="16" height="32" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M172 304V314" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="156" y="294" text-anchor="end" fill="#64748b" font-size="12" font-family="monospace">Rd 100 kΩ</text>
+
+  <!-- 地 -->
+  <path d="M96 314H250" stroke="#173b4b" stroke-width="3"/>
+  <path d="M120 320H154M127 327H147M134 334H140" stroke="#173b4b" stroke-width="3"/>
+  <text x="162" y="332" fill="#173b4b" font-size="13" font-family="monospace">GND</text>
+
+  <!-- 右：Rds(on) 曲线 -->
+  <rect x="420" y="94" width="344" height="252" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/>
+  <text x="438" y="122" fill="#173b4b" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">栅压越高，导通电阻越小</text>
+
+  <path d="M476 150V310H752" stroke="#8aa0b0" stroke-width="2" fill="none"/>
+  <text x="470" y="146" text-anchor="end" fill="#64748b" font-size="12" font-family="monospace">Rds</text>
+  <text x="758" y="314" text-anchor="end" fill="#64748b" font-size="12" font-family="monospace">Vgs</text>
+
+  <!-- 曲线：1.5 V 起跳，3.0 V / 30 mΩ，4.5 V / 15 mΩ，10 V / 10 mΩ -->
+  <path d="M516 150C524 162 534 170 544 173C566 196 585 224 597 241C630 256 690 262 744 264" fill="none" stroke="#0f766e" stroke-width="4"/>
+  <circle cx="556" cy="173" r="6" fill="#be123c"/>
+  <circle cx="597" cy="241" r="6" fill="#b45309"/>
+  <circle cx="744" cy="264" r="6" fill="#0f766e"/>
+
+  <text x="566" y="169" fill="#be123c" font-size="12" font-weight="700" font-family="monospace">3.0 V → 30 mΩ</text>
+  <text x="607" y="236" fill="#b45309" font-size="12" font-weight="700" font-family="monospace">4.5 V → 15 mΩ</text>
+  <text x="736" y="288" text-anchor="end" fill="#0f766e" font-size="12" font-weight="700" font-family="monospace">10 V → 10 mΩ</text>
+
+  <path d="M516 310V150" stroke="#be123c" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="620" y="196" fill="#be123c" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vgs(th) 只是开始导通</text>
+  <text x="522" y="330" fill="#94a3b8" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">1.5 V</text>
 </svg>

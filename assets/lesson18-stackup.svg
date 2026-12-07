@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="PCB 叠层剖面与地平面回流路径对比图解">
+  <defs><linearGradient id="glesson18stack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#glesson18stack)"/>
+  <text x="36" y="46" fill="#0f766e" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">叠层怎么叠，回流怎么走</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边看一层层的结构，右边看电流回家的两条路</text>
+
+  <!-- 左：叠层剖面 -->
+  <rect x="40" y="92" width="330" height="216" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="122" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">四层板剖面（从上往下）</text>
+  <rect x="70" y="136" width="270" height="20" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <text x="80" y="150" fill="#7c2d12" font-size="12" font-family="monospace">L1 顶层：信号 + 器件</text>
+  <rect x="70" y="158" width="270" height="26" fill="#fef3c7" stroke="#d7e4ea" stroke-width="1.5"/>
+  <text x="80" y="175" fill="#92400e" font-size="11" font-family="monospace">FR-4 介质 0.2 mm</text>
+  <rect x="70" y="186" width="270" height="20" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+  <text x="80" y="200" fill="#ecfdf5" font-size="12" font-family="monospace">L2 完整地平面（回流层）</text>
+  <rect x="70" y="208" width="270" height="26" fill="#fef3c7" stroke="#d7e4ea" stroke-width="1.5"/>
+  <text x="80" y="225" fill="#92400e" font-size="11" font-family="monospace">FR-4 介质 1.2 mm</text>
+  <rect x="70" y="236" width="270" height="20" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+  <text x="80" y="250" fill="#082f49" font-size="12" font-family="monospace">L3 电源层：+3V3 / +5V</text>
+  <rect x="70" y="258" width="270" height="20" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <text x="80" y="272" fill="#7c2d12" font-size="12" font-family="monospace">L4 底层：信号 + 铺地</text>
+  <text x="60" y="298" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">信号层紧挨地平面 → 回流环路最小</text>
+
+  <!-- 右：两条回流的路 -->
+  <rect x="410" y="92" width="350" height="216" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="430" y="122" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">回流的两条路</text>
+  <!-- 完整地平面 -->
+  <rect x="430" y="136" width="310" height="56" rx="6" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+  <path d="M444 158h280" stroke="#0e7490" stroke-width="3"/>
+  <path d="M444 174h280" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="444" y="152" fill="#0e7490" font-size="11" font-family="monospace">信号线 →</text>
+  <text x="444" y="188" fill="#7c3aed" font-size="11" font-family="monospace">回流镜像贴着走 → 环路 80 mm²，干扰最小</text>
+  <!-- 割裂地平面 -->
+  <rect x="430" y="204" width="310" height="72" rx="6" fill="#fdecef" stroke="#be123c" stroke-width="2"/>
+  <path d="M444 226h280" stroke="#0e7490" stroke-width="3"/>
+  <rect x="566" y="204" width="14" height="44" fill="#fff" stroke="#be123c" stroke-width="2"/>
+  <path d="M444 244h108v22h36v-22h148" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+  <text x="444" y="220" fill="#0e7490" font-size="11" font-family="monospace">信号线 →（跨过地缝）</text>
+  <text x="444" y="284" fill="#be123c" font-size="11" font-family="monospace">回流绕行 → 环路 580 mm²，EMI 爆表</text>
+  <text x="430" y="296" fill="#b45309" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">地缝让回流绕远路：E ∝ f² × 环路面积</text>
+
+  <text x="36" y="338" fill="#0f766e" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">画板三句诀：地平面别割裂、去耦贴脚打孔、载流路径不跨缝——回流短了，板子就稳了</text>
+</svg>

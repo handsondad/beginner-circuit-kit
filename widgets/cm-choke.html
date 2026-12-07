@@ -1,0 +1,150 @@
+<!-- 交互组件：共模扼流圈的共模抑制与差模代价 -->
+<div class="wgt wgt-cm-choke" id="wg-cmchoke">
+  <div class="wgt-head"><span>交互实验：共模扼流圈</span><span class="wgt-badge">共模抑制 vs 差模代价</span></div>
+  <div class="wgt-body">
+    <div class="wgck-grid">
+      <div class="wgck-ctrl">
+        <label>共模电感 Lcm = <b id="xcmchoke-lcm">100</b> µH<input type="range" id="xcmchoke-lcmin" min="10" max="1000" step="10" value="100"></label>
+        <label>频率 f = <b id="xcmchoke-f">10</b> MHz<input type="range" id="xcmchoke-fcin" min="1" max="100" step="1" value="10"></label>
+        <label>共模噪声 Vcm = <b id="xcmchoke-vcm">1.0</b> V<input type="range" id="xcmchoke-vcin" min="0.1" max="5" step="0.1" value="1"></label>
+        <label>漏感 Llk = <b id="xcmchoke-lk">0.1</b> µH<input type="range" id="xcmchoke-lkmin" min="0.1" max="10" step="0.1" value="0.1"></label>
+        <div class="wgck-read">
+          <div><span>共模阻抗 Zcm</span><b id="xcmchoke-zcm">—</b></div>
+          <div><span>漏感阻抗 Zdm</span><b id="xcmchoke-zdm">—</b></div>
+          <div><span>共模抑制</span><b id="xcmchoke-attcm">—</b></div>
+          <div><span>差模插损</span><b id="xcmchoke-attdm">—</b></div>
+          <div><span>剩余共模电流</span><b id="xcmchoke-icm">—</b></div>
+          <div><span>判定</span><b id="xcmchoke-st">—</b></div>
+        </div>
+        <div id="xcmchoke-note" class="wgck-note">拖动滑块，看共模被压下去时差模付出了什么代价。</div>
+        <button type="button" id="xcmchoke-reset">重置</button>
+      </div>
+      <div class="wgck-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="共模扼流圈双线绕制与抑制对比条形图">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <!-- 磁芯与两绕组 -->
+          <rect x="30" y="34" width="66" height="86" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="44" y="82" fill="#475569" font-size="11">磁芯</text>
+          <path d="M22 52 q8 -12 16 0 q8 -12 16 0 q8 -12 16 0 q8 -12 16 0" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <path d="M22 102 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <text x="14" y="44" fill="#be123c" font-size="10">线 L</text>
+          <text x="14" y="124" fill="#0f766e" font-size="10">线 N</text>
+          <line x1="100" y1="52" x2="150" y2="52" stroke="#be123c" stroke-width="2.5"/>
+          <line x1="100" y1="102" x2="150" y2="102" stroke="#0f766e" stroke-width="2.5"/>
+          <text x="154" y="50" fill="#be123c" font-size="10">共模：磁场同向叠加</text>
+          <text x="154" y="100" fill="#0f766e" font-size="10">差模：磁场相互抵消</text>
+          <text x="154" y="75" fill="#64748b" font-size="10">→ 只对共模呈高感抗</text>
+          <!-- 条形图 -->
+          <text x="30" y="146" fill="#475569" font-size="11" font-weight="600">插入损耗对比（dB）</text>
+          <line x1="120" y1="156" x2="120" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect id="xcmchoke-barcm" x="120" y="158" width="120" height="14" rx="3" fill="#0f766e"/>
+          <rect id="xcmchoke-bardm" x="120" y="178" width="20" height="14" rx="3" fill="#b45309"/>
+          <text x="30" y="169" fill="#0f766e" font-size="10">共模抑制</text>
+          <text x="30" y="189" fill="#b45309" font-size="10">差模插损</text>
+          <text id="xcmchoke-lbcm" x="246" y="169" fill="#0f766e" font-size="10">—</text>
+          <text id="xcmchoke-lbdm" x="146" y="189" fill="#b45309" font-size="10">—</text>
+        </svg>
+        <p class="wgck-hint">Zcm = 2πf·Lcm，Zdm = 2πf·Llk；按 50 Ω 系统：插损 = 20·log10(1 + Z/50)，Icm = Vcm/Zcm。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgck-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgck-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgck-ctrl input{width:100%;margin-top:3px;accent-color:#be123c}
+.wgck-ctrl b{color:#173b4b}
+.wgck-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgck-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgck-read span{display:block;color:#66748a}
+.wgck-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgck-note.warn{background:#fff4e5;color:#b45309}
+.wgck-note.bad{background:#fdecef;color:#be123c}
+.wgck-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgck-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgck-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-cmchoke");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var lcmin=document.getElementById("xcmchoke-lcmin"),
+      fcin=document.getElementById("xcmchoke-fcin"),
+      vcin=document.getElementById("xcmchoke-vcin"),
+      lkmin=document.getElementById("xcmchoke-lkmin");
+  var llcm=document.getElementById("xcmchoke-lcm"),
+      lf=document.getElementById("xcmchoke-f"),
+      lvcm=document.getElementById("xcmchoke-vcm"),
+      llk=document.getElementById("xcmchoke-lk");
+  var ezcm=document.getElementById("xcmchoke-zcm"),
+      ezdm=document.getElementById("xcmchoke-zdm"),
+      eac=document.getElementById("xcmchoke-attcm"),
+      ead=document.getElementById("xcmchoke-attdm"),
+      eicm=document.getElementById("xcmchoke-icm"),
+      st=document.getElementById("xcmchoke-st"),
+      note=document.getElementById("xcmchoke-note"),
+      barcm=document.getElementById("xcmchoke-barcm"),
+      bardm=document.getElementById("xcmchoke-bardm"),
+      lbcm=document.getElementById("xcmchoke-lbcm"),
+      lbdm=document.getElementById("xcmchoke-lbdm");
+  var reset=document.getElementById("xcmchoke-reset");
+  var RS=50;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function fmtZ(z){ return z<100?num(z,2)+" Ω":(z<1000?num(z,1)+" Ω":num(z/1000,2)+" kΩ"); }
+  function att(z){ return 20*Math.log(1+z/RS)/Math.LN10; }
+  function upd(){
+    var Lcm=+lcmin.value, f=+fcin.value, Vcm=+vcin.value, Llk=+lkmin.value;
+    if(!isFinite(Lcm)||Lcm<10)Lcm=10;
+    if(!isFinite(f)||f<1)f=1;
+    if(!isFinite(Vcm)||Vcm<0.1)Vcm=0.1;
+    if(!isFinite(Llk)||Llk<0.1)Llk=0.1;
+    llcm.textContent=String(Lcm); lf.textContent=String(f);
+    lvcm.textContent=num(Vcm,1); llk.textContent=num(Llk,1);
+    var w=2*Math.PI*f*1e6;
+    var Zcm=w*Lcm*1e-6, Zdm=w*Llk*1e-6;
+    var ac=att(Zcm), ad=att(Zdm);
+    var icm=Vcm/Zcm; // A
+    ezcm.textContent=fmtZ(Zcm);
+    ezdm.textContent=fmtZ(Zdm);
+    eac.textContent=num(ac,1)+" dB";
+    ead.textContent=num(ad,1)+" dB";
+    eicm.textContent=num(icm*1000,3)+" mA";
+    var wcm=Math.min(ac/90,1)*180;
+    var wdm=Math.min(ad/90,1)*180;
+    barcm.setAttribute("width",wcm.toFixed(1));
+    bardm.setAttribute("width",Math.max(wdm,1).toFixed(1));
+    lbcm.setAttribute("x",(120+wcm+6).toFixed(1));
+    lbcm.textContent=num(ac,1)+" dB";
+    lbdm.setAttribute("x",(120+Math.max(wdm,1)+6).toFixed(1));
+    lbdm.textContent=num(ad,1)+" dB";
+    var dmHurt = ad>=10;
+    note.className="wgck-note";
+    if(dmHurt){
+      st.textContent="差模受损"; st.style.color="#be123c";
+      note.className="wgck-note bad";
+      note.textContent="漏感 "+num(Llk,1)+" µH 在 "+f+" MHz 已让差模掉 "+num(ad,1)+" dB——共模抑制 "+num(ac,1)+" dB 的代价是信号本身被削，换低漏感扼流圈或把漏感控制在 1 µH 以下。";
+    }else if(ac>=40){
+      st.textContent="优秀"; st.style.color="#0f766e";
+      note.textContent="Zcm "+fmtZ(Zcm)+" → 共模抑制 "+num(ac,1)+" dB，"+num(Vcm,1)+" V 共模噪声只剩 "+num(icm*1000,3)+" mA；差模只掉 "+num(ad,1)+" dB——这颗扼流圈选对了。";
+    }else if(ac>=20){
+      st.textContent="良好"; st.style.color="#0f766e";
+      note.textContent="共模抑制 "+num(ac,1)+" dB（Zcm "+fmtZ(Zcm)+"），剩余共模电流 "+num(icm*1000,3)+" mA，差模插损 "+num(ad,1)+" dB——够用，余量不大。";
+    }else if(ac>=10){
+      st.textContent="勉强"; st.style.color="#b45309";
+      note.className="wgck-note warn";
+      note.textContent="共模抑制只有 "+num(ac,1)+" dB（Lcm "+Lcm+" µH 在 "+f+" MHz 不够看），剩余 "+num(icm*1000,3)+" mA 共模电流——加大 Lcm 或提高工作频率点再评估。";
+    }else{
+      st.textContent="不足"; st.style.color="#be123c";
+      note.className="wgck-note bad";
+      note.textContent="Zcm 只有 "+fmtZ(Zcm)+"，共模抑制 "+num(ac,1)+" dB，"+num(Vcm,1)+" V 噪声还剩 "+num(icm*1000,3)+" mA 直灌——这颗扼流圈在这个频点基本是根导线。";
+    }
+  }
+  lcmin.addEventListener("input",upd);
+  fcin.addEventListener("input",upd);
+  vcin.addEventListener("input",upd);
+  lkmin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){lcmin.value=100;fcin.value=10;vcin.value=1;lkmin.value=0.1;upd();});
+  upd();
+})();
+</script>

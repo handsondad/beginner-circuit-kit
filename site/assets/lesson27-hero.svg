@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="运放负反馈环路与相位裕度直觉图解">
+  <defs>
+    <linearGradient id="gh27" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr27h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr27r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#gh27)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">负反馈环路：增益穿过 0 dB 时，相位还剩多少？</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是环路的物理构成，右边是它在频率轴上的生死线——相位裕度 PM</text>
+
+  <!-- 左：环路结构 -->
+  <rect x="40" y="92" width="330" height="226" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">环路：误差放大 → 输出 → 反馈回来</text>
+  <!-- 运放三角 -->
+  <path d="M110 165 L110 245 L185 205 Z" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+  <text x="122" y="192" fill="#0f766e" font-size="13" font-family="Consolas, monospace">−</text>
+  <text x="122" y="232" fill="#0f766e" font-size="13" font-family="Consolas, monospace">+</text>
+  <text x="70" y="196" fill="#475569" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">Vin</text>
+  <line x1="92" y1="192" x2="112" y2="192" stroke="#475569" stroke-width="2" marker-end="url(#arr27h)"/>
+  <text x="130" y="160" fill="#64748b" font-size="11" font-family="Consolas, monospace">A(f)</text>
+  <!-- 输出与负载 -->
+  <line x1="185" y1="205" x2="255" y2="205" stroke="#475569" stroke-width="2.5"/>
+  <text x="196" y="196" fill="#0f766e" font-size="12" font-family="Consolas, monospace">Vout</text>
+  <line x1="255" y1="205" x2="255" y2="245" stroke="#475569" stroke-width="2"/>
+  <rect x="247" y="245" width="16" height="5" fill="#0f766e"/>
+  <rect x="247" y="253" width="16" height="5" fill="#0f766e"/>
+  <text x="268" y="256" fill="#b45309" font-size="12" font-family="Consolas, monospace">CL 容性负载</text>
+  <text x="268" y="274" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">拉出第二个极点 fp</text>
+  <!-- 反馈路径 -->
+  <path d="M255 205 L330 205 L330 145 L150 145 L150 165" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr27h)"/>
+  <text x="185" y="138" fill="#7c3aed" font-size="12" font-family="Consolas, monospace">β 反馈（虚短的来源）</text>
+  <text x="60" y="300" fill="#173b4b" font-size="13" font-family="Consolas, monospace">T(f) = A(f) × β</text>
+  <text x="200" y="300" fill="#64748b" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">环路增益 T 跌到 1（0 dB）就定型</text>
+
+  <!-- 右：波特图与 PM -->
+  <rect x="410" y="92" width="350" height="226" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="430" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">穿越点上的相位裕度 PM</text>
+  <line x1="450" y1="270" x2="740" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="450" y1="140" x2="450" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="450" y1="175" x2="740" y2="175" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="690" y="171" fill="#64748b" font-size="11" font-family="Consolas, monospace">0 dB</text>
+  <path d="M455 145 L600 175 L735 255" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <text x="470" y="140" fill="#0f766e" font-size="11" font-family="Consolas, monospace">|T| 增益</text>
+  <path d="M455 200 L560 208 L640 232 L735 258" fill="none" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="470" y="222" fill="#be123c" font-size="11" font-family="Consolas, monospace">相位 ∠T</text>
+  <line x1="600" y1="175" x2="600" y2="270" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="576" y="284" fill="#b45309" font-size="11" font-family="Consolas, monospace">fc 0dB</text>
+  <line x1="620" y1="208" x2="620" y2="258" stroke="#7c3aed" stroke-width="2" marker-start="url(#arr27r)"/>
+  <text x="628" y="238" fill="#7c3aed" font-size="13" font-weight="600" font-family="Consolas, monospace">PM ≥ 45°</text>
+  <text x="430" y="304" fill="#173b4b" font-size="13" font-family="Consolas, monospace">PM = 180° + ∠T(fc)</text>
+
+  <text x="36" y="344" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：增益决定「快不快」，相位决定「稳不稳」——先保裕度，再谈带宽</text>
+</svg>

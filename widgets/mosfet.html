@@ -68,22 +68,23 @@
     var Vgs = parseFloat(vin.value), Iload = parseFloat(iin.value), rd = parseFloat(rin.value) / 1000;
     var over = Math.max(0, Vgs - Vth);
     var factor = Math.min(over / 1.8, 1);
+    var off = Vgs <= Vth;
     var rnow = rd / Math.max(factor, 0.02);
-    var Iact = Math.min(Iload, 5 / rnow);
+    var Iact = off ? 0 : Math.min(Iload, 5 / rnow);
     var P = Iact * Iact * rnow;
-    var Vout = 5 - Iact * rnow;
-    var state = Vgs <= Vth ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
-    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor };
+    var Vout = off ? 0 : 5 - Iact * rnow;
+    var state = off ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
+    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor, off: off };
   }
   function update() {
     var s = calc();
     lv.textContent = s.Vgs.toFixed(1); li.textContent = s.Iload.toFixed(1); lr.textContent = Math.round(s.rd * 1000);
     st.textContent = s.state;
-    rn.textContent = s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ';
-    pw.textContent = s.P >= 1 ? s.P.toFixed(2) + ' W' : Math.round(s.P * 1000) + ' mW';
+    rn.textContent = s.off ? '—' : (s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ');
+    pw.textContent = s.off ? '0 mW' : (s.P >= 1 ? s.P.toFixed(2) + ' W' : (s.P >= 0.001 ? Math.round(s.P * 1000) + ' mW' : Math.round(s.P * 1e6) + ' µW'));
     vo.textContent = s.Vout.toFixed(2) + ' V';
     note.className = 'wg-mos-note';
-    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，MOSFET 关断。';
+    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，漏源近似开路：电流 0、负载电压 0.00 V，MOSFET 关断。';
     else if (s.state === '线性区') { note.classList.add('warn'); note.textContent = '刚过阈值：沟道电阻很大，MOSFET 处于线性区，会严重发热。'; }
     else if (s.P > 0.7) { note.classList.add('bad'); note.textContent = '导通损耗 ' + s.P.toFixed(2) + ' W 偏大，需换更低 Rds(on) 或更大封装。'; }
     else note.textContent = '栅压足够，MOSFET 完全导通，导通损耗很小。';

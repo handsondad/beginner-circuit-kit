@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 29 课：EMC、共模扼流与布局雷区 · 电路从零到专家</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<style>
+:root {
+  --bg: #f5f7f9; --fg: #1d2733; --muted: #66748a; --accent: #0e7490; --accent-soft: #e3f4f7;
+  --copper: #b45309; --copper-soft: #fff4e5; --border: #e1e7ee; --code-bg: #eef2f5;
+  --card: #ffffff; --good: #0f766e; --warn: #b45309; --bad: #be123c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.85;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 24px 90px; }
+h1 { font-size: 1.95em; line-height: 1.35; margin: .5em 0 .7em; letter-spacing: -.02em; }
+h1::after { content: ""; display: block; width: 72px; height: 4px; border-radius: 4px; margin-top: .35em; background: linear-gradient(90deg, var(--accent), var(--copper)); }
+h2 { font-size: 1.35em; margin: 2.3em 0 .8em; padding: .38em .8em; background: var(--accent-soft);
+     border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.5; }
+h3 { font-size: 1.13em; margin: 1.9em 0 .5em; color: #21384a; }
+h4 { font-size: 1.04em; margin: 1.5em 0 .4em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+blockquote { margin: 1.2em 0; padding: .85em 1.15em; background: #fffaf0; border-left: 4px solid #e0a838;
+  border-radius: 0 8px 8px 0; color: #4b4436; }
+blockquote p { margin: .3em 0; }
+blockquote h3, blockquote h4 { margin-top: .4em; }
+code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--code-bg); padding: .12em .4em; border-radius: 5px; color: #0b5566; }
+.formula { margin: 1em 0; padding: .65em 1em; background: #fff; border: 1px solid var(--border);
+  border-radius: 9px; text-align: center; font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+  font-size: 1.14em; line-height: 1.6; color: #16384a; overflow-x: auto; }
+.math { font-family: "Cambria Math", Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center;
+  line-height: 1.1; margin: 0 .18em; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 .22em .12em; }
+.frac span:last-child { padding: .12em .22em 0; }
+sub, sup { font-size: .7em; }
+pre { position: relative; background: #1d2733; color: #dbe6ee; padding: 17px 20px; border-radius: 10px;
+  overflow-x: auto; line-height: 1.65; font-size: .87em; margin: 1.3em 0; }
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 5px; right: 12px; font-size: 11px;
+  color: #8fa6b8; letter-spacing: .08em; text-transform: uppercase; }
+.copy-btn { position: absolute; top: 7px; right: 58px; font-family: inherit; font-size: 12px; padding: 3px 9px;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  color: #d5dae3; cursor: pointer; opacity: .75; transition: .15s; }
+.copy-btn:hover { opacity: 1; background: rgba(255,255,255,.16); color: #fff; }
+.copy-btn.copied { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .94em; background: #fff;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,60,.04); }
+th, td { border: 1px solid var(--border); padding: .55em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #164e63; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+ul, ol { padding-left: 1.5em; margin: .7em 0; }
+li { margin: .3em 0; }
+li.task-item { list-style: none; margin-left: -1.2em; padding: .3em .6em; border-radius: 7px; transition: background .15s; }
+li.task-item:hover { background: #eef4f6; }
+li.task-item.done { background: #e8f5f2; color: #35685d; }
+li input[type="checkbox"] { margin-right: .55em; transform: scale(1.18); cursor: pointer; accent-color: var(--good); vertical-align: middle; }
+.check-progress { display: flex; align-items: center; gap: 12px; padding: .55em .95em; margin: .9em 0 .6em;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px; font-size: .88em; color: var(--muted); }
+.check-bar-wrap { flex: 1; height: 8px; background: #e9eef2; border-radius: 99px; overflow: hidden; min-width: 60px; }
+.check-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: 99px; transition: width .25s ease; }
+hr { border: none; border-top: 1px dashed #cfd8e2; margin: 2.5em 0; }
+em { color: var(--muted); }
+strong { color: #152436; }
+img { max-width: 100%; border-radius: 10px; }
+figure { margin: 1.6em 0; text-align: center; }
+figure img { border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(20,40,60,.05); }
+figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
+.widget-missing { border: 1px dashed var(--bad); padding: 1em; color: var(--bad); border-radius: 8px; }
+/* 导航 */
+.top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: .6em .95em; margin-bottom: 1.5em; background: #fff; border: 1px solid var(--border);
+  border-radius: 11px; font-size: .88em; box-shadow: 0 1px 5px rgba(20,40,60,.04); }
+.top-nav a { text-decoration: none; font-weight: 600; color: var(--accent); }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .meta-pill { color: var(--muted); }
+.top-nav .quick-jump { display: flex; gap: 8px; align-items: center; }
+.top-nav .quick-jump a { padding: .2em .7em; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font-weight: 500; }
+.top-nav .quick-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;
+  margin-top: 3em; padding-top: 1.6em; border-top: 2px solid var(--border); }
+.pager a, .pager .pager-empty { display: flex; flex-direction: column; justify-content: center;
+  padding: .85em 1.1em; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; text-decoration: none; color: var(--fg); transition: .15s; }
+.pager a:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.pager .pager-empty { background: transparent; border-style: dashed; color: var(--muted); font-size: .88em; align-items: center; }
+.pager .dir { font-size: .8em; color: var(--muted); margin-bottom: .2em; }
+.pager .ttl { font-weight: 600; color: var(--accent); font-size: .95em; line-height: 1.4; }
+.pager .next { text-align: right; }
+.pager .home-btn { align-items: center; font-weight: 600; color: var(--accent); font-size: .9em; white-space: nowrap; }
+/* 交互组件外壳 */
+.wgt { margin: 1.8em 0; border: 1px solid var(--border); border-radius: 13px;
+  background: #fff; overflow: hidden; box-shadow: 0 3px 14px rgba(20,40,60,.06); }
+.wgt-head { padding: .65em 1em; background: linear-gradient(90deg, var(--accent-soft), #f4fafc);
+  border-bottom: 1px solid var(--border); font-size: .92em; font-weight: 600; color: #164e63;
+  display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; }
+.wgt-head .wgt-badge { font-weight: 400; font-size: .82em; color: var(--muted); }
+.wgt-body { padding: 1.1em 1.1em .9em; }
+.wgt-hint { font-size: .84em; color: var(--muted); margin-top: .8em; line-height: 1.65; }
+/* 权威引用 */
+.ref-block { margin: 2.2em 0 .4em; padding: 1em 1.15em; background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--good); border-radius: 0 10px 10px 0; }
+.ref-block h2 { margin: 0 0 .5em; font-size: 1.16em; background: transparent; padding: 0; border: none; color: #164e63; }
+.ref-block .ref-intro { font-size: .85em; color: var(--muted); margin: 0 0 .7em; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.ref-card { display: block; background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: .65em .8em; text-decoration: none; color: var(--fg); font-size: .84em; line-height: 1.55; transition: .15s; }
+.ref-card:hover { border-color: var(--good); background: #f2faf8; transform: translateY(-2px); }
+.ref-card b { display: block; color: #0f766e; margin-bottom: .15em; }
+.ref-card .ref-org { font-size: .78em; color: var(--muted); letter-spacing: .02em; }
+.ref-card .ref-use { color: #52667a; margin-top: .3em; }
+.ref-foot { font-size: .8em; color: var(--muted); margin: .8em 0 0; }
+.ref-foot a { color: var(--accent); }
+.wgt button { font-family: inherit; font-size: .9em; padding: .42em .95em; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.wgt button:hover { border-color: var(--accent); color: var(--accent); }
+.wgt button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 随堂测验 */
+.quiz { margin: 1.5em 0; border: 1px solid #d8e6be; border-left: 5px solid #65a30d; border-radius: 10px;
+  background: #fbfdf7; padding: .9em 1.1em; }
+.quiz-q { font-weight: 600; line-height: 1.6; }
+.quiz-tag { display: inline-block; font-size: .72em; font-weight: 600; color: #fff; background: #65a30d;
+  border-radius: 5px; padding: .05em .5em; margin-right: .6em; vertical-align: .1em; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; margin: .7em 0; }
+.quiz-opt { font-family: inherit; font-size: .93em; text-align: left; padding: .4em .7em; border-radius: 7px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; transition: .15s; }
+.quiz-opt:hover { border-color: #65a30d; }
+.quiz-opt b { color: #4d7c0f; margin-right: .5em; }
+.quiz-opt.right { background: #e9f6e5; border-color: #65a30d; font-weight: 600; }
+.quiz-opt.wrong { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+.quiz-exp { display: none; font-size: .88em; color: #4b5d3a; border-top: 1px dashed #d8e6be; padding-top: .55em; margin-top: .5em; }
+.quiz.answered .quiz-exp { display: block; }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 15px 64px; }
+  body { font-size: 15.5px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; }
+  h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top-nav">
+  <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
+  <span class="meta-pill">阶段七 · 专家轨 · 第 29 / 31 课</span>
+  <span class="quick-jump"><a href="28-Boost%E4%B8%8E%E7%94%B5%E6%84%9F%E9%80%89%E5%9E%8B.html">‹ 上一课</a><a href="30-%E4%BF%A1%E5%8F%B7%E5%AE%8C%E6%95%B4%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E7%BA%BF%E5%85%A5%E9%97%A8.html">下一课 ›</a></span>
+</nav>
+<h1>第 29 课：EMC、共模扼流与布局雷区</h1>
+<blockquote><p><strong>阶段七 · 专家轨</strong> ｜ 难度：★★★★★ ｜ 预计用时：45–55 分钟</p></blockquote>
+<hr>
+<h2>🎬 先看效果</h2>
+<p><img src="assets/lesson29-hero.svg" alt="EMC、共模扼流与布局雷区"></p>
+<blockquote><p>学完这课，你能分清差模与共模两条完全不同的战场，会用环路面积砍辐射，并知道扼流圈按在哪条线上才有效。</p></blockquote>
+<p><strong>本课学习目标：</strong></p>
+<ol><li>✅ 分清差模与共模的路径与后果</li><li>✅ 用 E ∝ I·A·f² 估算远场辐射并判断限值余量</li><li>✅ 会算共模扼流圈的 Zcm、共模抑制与差模插损</li><li>✅ 认识三大布局雷区并给出对策</li><li>✅ 在两台实验台里复现辐射与扼流圈的全部关键读数</li></ol>
+<p>先看 hero 图：标题「<strong>差模走线里，共模走天上</strong>」，副标题「<strong>左边看两种电流的路径，右边看环路面积怎么变成天线</strong>」。左框「<strong>两种电流，两条路</strong>」分上下两截：上半是「<strong>差模 DM：一去一回</strong>」，绿色双箭头标着「<strong>I+</strong>」「<strong>I−</strong>」，中间一行小字「<strong>磁场抵消 · 不辐射</strong>」；下半是「<strong>共模 CM：同向并肩</strong>」，两根红色箭头同向，标着两个「<strong>I</strong>」，下面一行点破后果「<strong>经电缆/外壳回流 → 变成天线</strong>」，框底一行「<strong>CM 扼流圈：反向抵消、同向高阻</strong>」。右框「<strong>环路面积 = 天线口径</strong>」画了两个方环：小环标「<strong>A = 1 cm²</strong>」「<strong>37.9 dBµV/m</strong>」「<strong>超限 7.9 dB</strong>」，大环标「<strong>A = 100 cm²</strong>」「<strong>77.9 dBµV/m</strong>」「<strong>超限 47.9 dB</strong>」，中间橙色箭头「<strong>×100 → +40 dB</strong>」，框底两行「<strong>E ∝ I · A · f²</strong>」「<strong>面积 ×10 → 场强 −20 dB（最便宜的一刀）</strong>」。图底一句收束：「<strong>差模的问题在信号，共模的问题在结构——先缩环路，再治共模</strong>」。</p>
+<hr>
+<h2>29.1 两种电流：差模在信号里，共模在结构上</h2>
+<p>第 28 课的开关节点一直在吐噪声，但噪声怎么变成「过不了认证的辐射」？关键在于<strong>电流走哪条路</strong>。</p>
+<p><strong>差模</strong>（Differential Mode，DM）电流<strong>一去一回</strong>，藏在信号线与回流线之间：两根线电流方向相反，产生的磁场几乎完全抵消，<strong>回流紧贴信号走</strong>，环路面积小，辐射就小。</p>
+<p><strong>共模</strong>（Common Mode，CM）电流<strong>同向并肩</strong>：两根线上电流方向相同，回流走哪里？走电缆外皮、机壳、大地——<strong>回流路径和信号路径隔开一整块空间，环路面积巨大</strong>，等效成一根高效天线。<strong>绝大多数 EMC 翻车都翻在共模上</strong>。</p>
+<div class="formula">E = <span class="frac"><span>eta<sub>0</sub> · π · I · A · f<sup>2</sup></span><span>c<sup>2</sup> · r</span></span></div>
+<p>其中 η₀ = 377 Ω（自由空间波阻抗），c = 3×10⁸ m/s，r 是测量距离（这里取认证常用的 3 m），A 是环路面积，I 是电流，f 是频率。<strong>三个杠杆全部平方级</strong>：电流翻倍 +6 dB，面积翻倍 +6 dB，<strong>频率翻倍 +12 dB</strong>。</p>
+<p><strong>算例</strong>：I = 0.2 A、A = 1 cm² = 10⁻⁴ m²、f = 30 MHz、r = 3 m，代入得 E = 377×π×0.2×10⁻⁴×(3×10⁷)² / ((3×10⁸)²×3) ≈ 7.9×10⁻⁵ V/m，换算成电磁兼容惯用单位：20·log₁₀(7.9×10⁻⁵×10⁶) ≈ <strong>37.9 dBµV/m</strong>——CISPR Class B 在 30–235 MHz 段的限值是 <strong>30 dBµV/m</strong>，<strong>超限 7.9 dB，直接不合格</strong>。</p>
+<p>下面这台环路辐射实验台，三根滑块是环路电流 I（0.01–2 A）、频率 f（1–1000 MHz）和环路面积 A（0.1–100 cm²），按上面公式实时算出场强、限值余量与环路周长/λ 比，并画出场强随面积变化的双对数曲线：</p>
+<!-- 交互组件：环路面积、电流与频率对远场辐射的影响 -->
+<div class="wgt wgt-emc-loop" id="wg-emcloop">
+  <div class="wgt-head"><span>交互实验：环路辐射计算器</span><span class="wgt-badge">磁偶极远场 · 3 m 测量距离</span></div>
+  <div class="wgt-body">
+    <div class="wgel-grid">
+      <div class="wgel-ctrl">
+        <label>环路电流 I = <b id="xemcloop-il">0.20</b> A<input type="range" id="xemcloop-iin" min="0.01" max="2" step="0.01" value="0.2"></label>
+        <label>频率 f = <b id="xemcloop-f">30</b> MHz<input type="range" id="xemcloop-fin" min="1" max="1000" step="1" value="30"></label>
+        <label>环路面积 A = <b id="xemcloop-a">1.0</b> cm²<input type="range" id="xemcloop-ain" min="0.1" max="100" step="0.1" value="1"></label>
+        <div class="wgel-read">
+          <div><span>场强 @3m</span><b id="xemcloop-e">—</b></div>
+          <div><span>相对限值</span><b id="xemcloop-margin">—</b></div>
+          <div><span>环路周长/λ</span><b id="xemcloop-kl">—</b></div>
+          <div><span>判定</span><b id="xemcloop-st">—</b></div>
+        </div>
+        <div id="xemcloop-note" class="wgel-note">拖动滑块，看辐射怎么随 I、f、A 变化。</div>
+        <button type="button" id="xemcloop-reset">重置</button>
+      </div>
+      <div class="wgel-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="辐射场强随环路面积变化的曲线">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="42" y1="20" x2="42" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="42" y1="180" x2="320" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+          <line id="xemcloop-limit" x1="42" y1="90" x2="320" y2="90" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="48" y="86" fill="#be123c" font-size="10">30 dBµV/m Class B</text>
+          <path id="xemcloop-curve" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <circle id="xemcloop-dot" cx="0" cy="0" r="5" fill="#b45309"/>
+          <text id="xemcloop-lbdot" x="0" y="0" fill="#b45309" font-size="10">当前</text>
+          <text x="48" y="34" fill="#475569" font-size="11">场强 dBµV/m vs 环路面积（双对数）</text>
+          <text x="48" y="196" fill="#64748b" font-size="10">A：0.1 → 100 cm²（面积每 ×10，场强 −20 dB）</text>
+        </svg>
+        <p class="wgel-hint">小环远场：E = η0·π·I·A·f² /(c²·r)，η0 = 377 Ω，r = 3 m；dBµV/m = 20·log10(E·10⁶)。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgel-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgel-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgel-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgel-ctrl b{color:#173b4b}
+.wgel-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgel-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgel-read span{display:block;color:#66748a}
+.wgel-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgel-note.warn{background:#fff4e5;color:#b45309}
+.wgel-note.bad{background:#fdecef;color:#be123c}
+.wgel-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgel-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgel-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-emcloop");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var iin=document.getElementById("xemcloop-iin"),
+      fin=document.getElementById("xemcloop-fin"),
+      ain=document.getElementById("xemcloop-ain");
+  var lil=document.getElementById("xemcloop-il"),
+      lf=document.getElementById("xemcloop-f"),
+      la=document.getElementById("xemcloop-a");
+  var ee=document.getElementById("xemcloop-e"),
+      em=document.getElementById("xemcloop-margin"),
+      kl=document.getElementById("xemcloop-kl"),
+      st=document.getElementById("xemcloop-st"),
+      note=document.getElementById("xemcloop-note"),
+      curve=document.getElementById("xemcloop-curve"),
+      dot=document.getElementById("xemcloop-dot"),
+      lbdot=document.getElementById("xemcloop-lbdot");
+  var reset=document.getElementById("xemcloop-reset");
+  var ETA=377, C=3e8, R=3, LIMIT=30;
+  function db(E){ return 20*Math.log(E*1e6)/Math.LN10; }
+  function field(I,Acm2,fMHz){
+    var A=Acm2*1e-4, f=fMHz*1e6;
+    return ETA*Math.PI*I*A*f*f/(C*C*R);
+  }
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function draw(Acm2,cur){
+    var d="", i, x, a, e, y;
+    var aMin=0.1, aMax=100;
+    for(i=0;i<=60;i++){
+      a=aMin*Math.pow(aMax/aMin,i/60);
+      e=db(field(cur.I,a,cur.f));
+      x=42+(Math.log(a/aMin)/Math.log(aMax/aMin))*278;
+      y=180-((e+40)/140)*160;
+      if(y<20)y=20; if(y>180)y=180;
+      d+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    curve.setAttribute("d",d);
+    var cx=42+(Math.log(Acm2/aMin)/Math.log(aMax/aMin))*278;
+    var cy=180-((cur.db+40)/140)*160;
+    if(cy<20)cy=20; if(cy>180)cy=180;
+    dot.setAttribute("cx",cx.toFixed(1));
+    dot.setAttribute("cy",cy.toFixed(1));
+    lbdot.setAttribute("x",(cx+8).toFixed(1));
+    lbdot.setAttribute("y",(cy-7).toFixed(1));
+    var ly=180-((LIMIT+40)/140)*160;
+    document.getElementById("xemcloop-limit").setAttribute("y1",ly.toFixed(1));
+    document.getElementById("xemcloop-limit").setAttribute("y2",ly.toFixed(1));
+    lbdot.textContent="当前 "+num(cur.db,1);
+  }
+  function upd(){
+    var I=+iin.value, f=+fin.value, A=+ain.value;
+    if(!isFinite(I)||I<0.01)I=0.01;
+    if(!isFinite(f)||f<1)f=1;
+    if(!isFinite(A)||A<0.1)A=0.1;
+    lil.textContent=num(I,2); lf.textContent=String(f); la.textContent=num(A,1);
+    var E=field(I,A,f);
+    var d=db(E);
+    var margin=LIMIT-d;
+    var perim=4*Math.sqrt(A*1e-4);
+    var lam=C/(f*1e6);
+    ee.textContent=num(d,1)+" dBµV/m";
+    em.textContent=(margin>=0?"+":"-")+num(Math.abs(margin),1)+" dB";
+    kl.textContent=num(perim/lam,3);
+    draw(A,{I:I,f:f,db:d});
+    note.className="wgel-note";
+    if(d>=45){
+      st.textContent="严重超标"; st.style.color="#be123c";
+      note.className="wgel-note bad";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，超 Class B 限值 "+num(d-LIMIT,1)+" dB——先砍环路面积（每 ×10 省 20 dB），再顺电流、压频率沿，最后才考虑屏蔽。";
+    }else if(d>=LIMIT){
+      st.textContent="超标"; st.style.color="#be123c";
+      note.className="wgel-note bad";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，已超过 Class B 限值（30 dBµV/m）"+num(d-LIMIT,1)+" dB——把环路面积从 "+num(A,1)+" cm² 砍到 "+num(Math.max(A/10,0.1),1)+" cm² 就能省 20 dB。";
+    }else if(d>=20){
+      st.textContent="接近限值"; st.style.color="#b45309";
+      note.className="wgel-note warn";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，距限值只剩 "+num(margin,1)+" dB 余量——布局再松一点就翻车，把关键环路收紧些。";
+    }else{
+      st.textContent="达标"; st.style.color="#0f766e";
+      note.textContent="E = "+num(d,1)+" dBµV/m @ 3 m，距 Class B 限值还有 "+num(margin,1)+" dB 余量——这个环路很乖，注意别在改版时把它放大。";
+    }
+  }
+  iin.addEventListener("input",upd);
+  fin.addEventListener("input",upd);
+  ain.addEventListener("input",upd);
+  reset.addEventListener("click",function(){iin.value=0.2;fin.value=30;ain.value=1;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（0.2 A、30 MHz、1 cm²）</strong>：场强 <strong>37.9 dBµV/m</strong>、相对限值 <strong>−7.9 dB</strong>、周长/λ <strong>0.004</strong>、判定「<strong>超标</strong>」，红色提示「E = 37.9 dBµV/m @ 3 m，已超过 Class B 限值（30 dBµV/m）7.9 dB——把环路面积从 1.0 cm² 砍到 0.1 cm² 就能省 20 dB。」——<strong>与上面算例逐字一致</strong>。</li><li><strong>A 拖到 0.1</strong>：场强掉到 <strong>17.9 dBµV/m</strong>、余量 <strong>+12.1 dB</strong>、判定「<strong>达标</strong>」，绿色提示「E = 17.9 dBµV/m @ 3 m，距 Class B 限值还有 12.1 dB 余量——这个环路很乖，注意别在改版时把它放大。」——<strong>面积砍到十分之一，正好省 20 dB，一格滑块就从不合格变合格</strong>。</li><li><strong>A 拖到 100</strong>：场强飙到 <strong>77.9 dBµV/m</strong>、<strong>−47.9 dB</strong>、周长/λ <strong>0.040</strong>、判定「<strong>严重超标</strong>」，红色提示「E = 77.9 dBµV/m @ 3 m，超 Class B 限值 47.9 dB——先砍环路面积（每 ×10 省 20 dB），再顺电流、压频率沿，最后才考虑屏蔽。」——<strong>面积 ×100 恰好 +40 dB</strong>，与 hero 图右框两个方环的读数逐字对应。</li><li><strong>看频率的平方</strong>（A 1 cm²、I 0.2 A）：<strong>f 拖到 10</strong> → <strong>18.9 dBµV/m</strong>「达标」（余量 <strong>+11.1 dB</strong>）；<strong>f 拖到 11</strong> → <strong>20.5 dBµV/m</strong>「接近限值」（<strong>+9.5 dB</strong>）；<strong>f 拖到 20</strong> → <strong>30.9 dBµV/m</strong>「超标」、余量 <strong>−0.9 dB</strong>，提示「E = 30.9 dBµV/m @ 3 m，已超过 Class B 限值（30 dBµV/m）0.9 dB……」——<strong>频率从 10 到 20 MHz 翻一倍，场强整整涨 12 dB</strong>（20·log₁₀2²），这就是「高频沿比幅值更可怕」的数学版本。</li><li><strong>看电流的线性</strong>（A 1 cm²、f 30 MHz）：<strong>I 拖到 0.01</strong> → <strong>11.9 dBµV/m</strong>「达标」（<strong>+18.1 dB</strong>）；<strong>I 拖到 2</strong> → <strong>57.9 dBµV/m</strong>「严重超标」（<strong>−27.9 dB</strong>）——<strong>电流放大 200 倍，场强 +46 dB</strong>，与 20·log₁₀200 = 46.0 对上。</li><li><strong>频率两端</strong>：<strong>f 拖到 1</strong> → <strong>−21.1 dBµV/m</strong>、余量 <strong>+51.1 dB</strong>（负值照样合法，就是 0.009 µV/m 量级）；<strong>f 拖到 1000</strong> → <strong>98.9 dBµV/m</strong>、<strong>0.133</strong> 的周长/λ——<strong>环路接近 λ/4 时小环公式开始失效</strong>，读数里的周长/λ 就是提醒你「别再套公式了，上仿真或暗室」。</li><li><strong>组合拳</strong>：<strong>A 0.1 cm² + f 1000 MHz</strong> → <strong>78.9 dBµV/m</strong>、<strong>−48.9 dB</strong>——<strong>面积砍了 20 dB，频率又加回来 60 dB</strong>，说明<strong>降频永远比缩面积更狠，但也更难</strong>。</li><li><strong>极端角落</strong>（0.01 A、1 MHz、0.1 cm²）：<strong>−67.2 dBµV/m</strong>、<strong>+97.2 dB</strong>；（2 A、1000 MHz、100 cm²）：<strong>158.9 dBµV/m</strong>、<strong>−128.9 dB</strong>、周长/λ <strong>1.333</strong>——<strong>两端都无坏值</strong>，高端读数已进小环公式失效区，看趋势即可。</li><li><strong>点「重置」</strong>：回到 0.2 A / 30 MHz / 1 cm²。</li></ul>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>减小辐射的第一刀往往是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 随意加长导线</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 减小电流环路面积</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 去掉所有滤波</button></div>
+  <div class="quiz-exp">环路面积↓ → 辐射↓，而且面积每 ×10 只需一次布局优化就能省 20 dB，是性价比最高的一刀。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>环路面积从 1 cm² 增到 100 cm²，30 MHz 场强变化多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> +6 dB</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> +40 dB</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> −20 dB</button></div>
+  <div class="quiz-exp">E ∝ A，面积 ×100 → 20·log₁₀100 = +40 dB，实验台读数从 37.9 涨到 77.9 dBµV/m。</div>
+</div>
+<hr>
+<h2>29.2 共模扼流圈：一张芯，两张脸</h2>
+<p>共模既然走「天上」，就得在它上天之前拦一道——<strong>共模扼流圈</strong>（Common Mode Choke）是首选：<strong>两根线同向绕在同一个磁芯上</strong>。</p>
+<ul><li><strong>共模电流同向</strong> → 两绕组磁通<strong>相加</strong> → 呈现巨大的感抗 Zcm = 2πf·Lcm → 被挡下；</li><li><strong>差模电流反向</strong> → 两绕组磁通<strong>抵消</strong> → 只剩很小的<strong>漏感</strong> Llk → 信号几乎畅通。</li></ul>
+<p><strong>算例</strong>：Lcm = 100 µH、f = 10 MHz → Zcm = 2π×10 MHz×100 µH = <strong>6.28 kΩ</strong>。按 50 Ω 系统口径，插入损耗 = 20·log₁₀(1 + Z/50) = 20·log₁₀(126.7) ≈ <strong>42.1 dB</strong>；1 V 共模噪声只剩 Icm = 1/6283 ≈ <strong>0.159 mA</strong>。同频下漏感 Llk = 0.1 µH → Zdm = <strong>6.28 Ω</strong>，差模插损 = 20·log₁₀(1+6.28/50) ≈ <strong>1.0 dB</strong>——<strong>42.1 dB 的抑制，1.0 dB 的代价</strong>。</p>
+<p>下面这台共模扼流圈实验台，四根滑块是 Lcm（10–1000 µH）、f（1–100 MHz）、共模噪声 Vcm（0.1–5 V）和漏感 Llk（0.1–10 µH），实时输出 Zcm、Zdm、共模抑制、差模插损、剩余共模电流，并画出两者的对比条：</p>
+<!-- 交互组件：共模扼流圈的共模抑制与差模代价 -->
+<div class="wgt wgt-cm-choke" id="wg-cmchoke">
+  <div class="wgt-head"><span>交互实验：共模扼流圈</span><span class="wgt-badge">共模抑制 vs 差模代价</span></div>
+  <div class="wgt-body">
+    <div class="wgck-grid">
+      <div class="wgck-ctrl">
+        <label>共模电感 Lcm = <b id="xcmchoke-lcm">100</b> µH<input type="range" id="xcmchoke-lcmin" min="10" max="1000" step="10" value="100"></label>
+        <label>频率 f = <b id="xcmchoke-f">10</b> MHz<input type="range" id="xcmchoke-fcin" min="1" max="100" step="1" value="10"></label>
+        <label>共模噪声 Vcm = <b id="xcmchoke-vcm">1.0</b> V<input type="range" id="xcmchoke-vcin" min="0.1" max="5" step="0.1" value="1"></label>
+        <label>漏感 Llk = <b id="xcmchoke-lk">0.1</b> µH<input type="range" id="xcmchoke-lkmin" min="0.1" max="10" step="0.1" value="0.1"></label>
+        <div class="wgck-read">
+          <div><span>共模阻抗 Zcm</span><b id="xcmchoke-zcm">—</b></div>
+          <div><span>漏感阻抗 Zdm</span><b id="xcmchoke-zdm">—</b></div>
+          <div><span>共模抑制</span><b id="xcmchoke-attcm">—</b></div>
+          <div><span>差模插损</span><b id="xcmchoke-attdm">—</b></div>
+          <div><span>剩余共模电流</span><b id="xcmchoke-icm">—</b></div>
+          <div><span>判定</span><b id="xcmchoke-st">—</b></div>
+        </div>
+        <div id="xcmchoke-note" class="wgck-note">拖动滑块，看共模被压下去时差模付出了什么代价。</div>
+        <button type="button" id="xcmchoke-reset">重置</button>
+      </div>
+      <div class="wgck-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="共模扼流圈双线绕制与抑制对比条形图">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <!-- 磁芯与两绕组 -->
+          <rect x="30" y="34" width="66" height="86" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="44" y="82" fill="#475569" font-size="11">磁芯</text>
+          <path d="M22 52 q8 -12 16 0 q8 -12 16 0 q8 -12 16 0 q8 -12 16 0" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <path d="M22 102 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <text x="14" y="44" fill="#be123c" font-size="10">线 L</text>
+          <text x="14" y="124" fill="#0f766e" font-size="10">线 N</text>
+          <line x1="100" y1="52" x2="150" y2="52" stroke="#be123c" stroke-width="2.5"/>
+          <line x1="100" y1="102" x2="150" y2="102" stroke="#0f766e" stroke-width="2.5"/>
+          <text x="154" y="50" fill="#be123c" font-size="10">共模：磁场同向叠加</text>
+          <text x="154" y="100" fill="#0f766e" font-size="10">差模：磁场相互抵消</text>
+          <text x="154" y="75" fill="#64748b" font-size="10">→ 只对共模呈高感抗</text>
+          <!-- 条形图 -->
+          <text x="30" y="146" fill="#475569" font-size="11" font-weight="600">插入损耗对比（dB）</text>
+          <line x1="120" y1="156" x2="120" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect id="xcmchoke-barcm" x="120" y="158" width="120" height="14" rx="3" fill="#0f766e"/>
+          <rect id="xcmchoke-bardm" x="120" y="178" width="20" height="14" rx="3" fill="#b45309"/>
+          <text x="30" y="169" fill="#0f766e" font-size="10">共模抑制</text>
+          <text x="30" y="189" fill="#b45309" font-size="10">差模插损</text>
+          <text id="xcmchoke-lbcm" x="246" y="169" fill="#0f766e" font-size="10">—</text>
+          <text id="xcmchoke-lbdm" x="146" y="189" fill="#b45309" font-size="10">—</text>
+        </svg>
+        <p class="wgck-hint">Zcm = 2πf·Lcm，Zdm = 2πf·Llk；按 50 Ω 系统：插损 = 20·log10(1 + Z/50)，Icm = Vcm/Zcm。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgck-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgck-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgck-ctrl input{width:100%;margin-top:3px;accent-color:#be123c}
+.wgck-ctrl b{color:#173b4b}
+.wgck-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgck-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgck-read span{display:block;color:#66748a}
+.wgck-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgck-note.warn{background:#fff4e5;color:#b45309}
+.wgck-note.bad{background:#fdecef;color:#be123c}
+.wgck-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgck-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgck-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-cmchoke");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var lcmin=document.getElementById("xcmchoke-lcmin"),
+      fcin=document.getElementById("xcmchoke-fcin"),
+      vcin=document.getElementById("xcmchoke-vcin"),
+      lkmin=document.getElementById("xcmchoke-lkmin");
+  var llcm=document.getElementById("xcmchoke-lcm"),
+      lf=document.getElementById("xcmchoke-f"),
+      lvcm=document.getElementById("xcmchoke-vcm"),
+      llk=document.getElementById("xcmchoke-lk");
+  var ezcm=document.getElementById("xcmchoke-zcm"),
+      ezdm=document.getElementById("xcmchoke-zdm"),
+      eac=document.getElementById("xcmchoke-attcm"),
+      ead=document.getElementById("xcmchoke-attdm"),
+      eicm=document.getElementById("xcmchoke-icm"),
+      st=document.getElementById("xcmchoke-st"),
+      note=document.getElementById("xcmchoke-note"),
+      barcm=document.getElementById("xcmchoke-barcm"),
+      bardm=document.getElementById("xcmchoke-bardm"),
+      lbcm=document.getElementById("xcmchoke-lbcm"),
+      lbdm=document.getElementById("xcmchoke-lbdm");
+  var reset=document.getElementById("xcmchoke-reset");
+  var RS=50;
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function fmtZ(z){ return z<100?num(z,2)+" Ω":(z<1000?num(z,1)+" Ω":num(z/1000,2)+" kΩ"); }
+  function att(z){ return 20*Math.log(1+z/RS)/Math.LN10; }
+  function upd(){
+    var Lcm=+lcmin.value, f=+fcin.value, Vcm=+vcin.value, Llk=+lkmin.value;
+    if(!isFinite(Lcm)||Lcm<10)Lcm=10;
+    if(!isFinite(f)||f<1)f=1;
+    if(!isFinite(Vcm)||Vcm<0.1)Vcm=0.1;
+    if(!isFinite(Llk)||Llk<0.1)Llk=0.1;
+    llcm.textContent=String(Lcm); lf.textContent=String(f);
+    lvcm.textContent=num(Vcm,1); llk.textContent=num(Llk,1);
+    var w=2*Math.PI*f*1e6;
+    var Zcm=w*Lcm*1e-6, Zdm=w*Llk*1e-6;
+    var ac=att(Zcm), ad=att(Zdm);
+    var icm=Vcm/Zcm; // A
+    ezcm.textContent=fmtZ(Zcm);
+    ezdm.textContent=fmtZ(Zdm);
+    eac.textContent=num(ac,1)+" dB";
+    ead.textContent=num(ad,1)+" dB";
+    eicm.textContent=num(icm*1000,3)+" mA";
+    var wcm=Math.min(ac/90,1)*180;
+    var wdm=Math.min(ad/90,1)*180;
+    barcm.setAttribute("width",wcm.toFixed(1));
+    bardm.setAttribute("width",Math.max(wdm,1).toFixed(1));
+    lbcm.setAttribute("x",(120+wcm+6).toFixed(1));
+    lbcm.textContent=num(ac,1)+" dB";
+    lbdm.setAttribute("x",(120+Math.max(wdm,1)+6).toFixed(1));
+    lbdm.textContent=num(ad,1)+" dB";
+    var dmHurt = ad>=10;
+    note.className="wgck-note";
+    if(dmHurt){
+      st.textContent="差模受损"; st.style.color="#be123c";
+      note.className="wgck-note bad";
+      note.textContent="漏感 "+num(Llk,1)+" µH 在 "+f+" MHz 已让差模掉 "+num(ad,1)+" dB——共模抑制 "+num(ac,1)+" dB 的代价是信号本身被削，换低漏感扼流圈或把漏感控制在 1 µH 以下。";
+    }else if(ac>=40){
+      st.textContent="优秀"; st.style.color="#0f766e";
+      note.textContent="Zcm "+fmtZ(Zcm)+" → 共模抑制 "+num(ac,1)+" dB，"+num(Vcm,1)+" V 共模噪声只剩 "+num(icm*1000,3)+" mA；差模只掉 "+num(ad,1)+" dB——这颗扼流圈选对了。";
+    }else if(ac>=20){
+      st.textContent="良好"; st.style.color="#0f766e";
+      note.textContent="共模抑制 "+num(ac,1)+" dB（Zcm "+fmtZ(Zcm)+"），剩余共模电流 "+num(icm*1000,3)+" mA，差模插损 "+num(ad,1)+" dB——够用，余量不大。";
+    }else if(ac>=10){
+      st.textContent="勉强"; st.style.color="#b45309";
+      note.className="wgck-note warn";
+      note.textContent="共模抑制只有 "+num(ac,1)+" dB（Lcm "+Lcm+" µH 在 "+f+" MHz 不够看），剩余 "+num(icm*1000,3)+" mA 共模电流——加大 Lcm 或提高工作频率点再评估。";
+    }else{
+      st.textContent="不足"; st.style.color="#be123c";
+      note.className="wgck-note bad";
+      note.textContent="Zcm 只有 "+fmtZ(Zcm)+"，共模抑制 "+num(ac,1)+" dB，"+num(Vcm,1)+" V 噪声还剩 "+num(icm*1000,3)+" mA 直灌——这颗扼流圈在这个频点基本是根导线。";
+    }
+  }
+  lcmin.addEventListener("input",upd);
+  fcin.addEventListener("input",upd);
+  vcin.addEventListener("input",upd);
+  lkmin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){lcmin.value=100;fcin.value=10;vcin.value=1;lkmin.value=0.1;upd();});
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认（100 µH、10 MHz、1.0 V、0.1 µH）</strong>：Zcm <strong>6.28 kΩ</strong>、Zdm <strong>6.28 Ω</strong>、共模抑制 <strong>42.1 dB</strong>、差模插损 <strong>1.0 dB</strong>、剩余电流 <strong>0.159 mA</strong>、判定「<strong>优秀</strong>」，绿色提示「Zcm 6.28 kΩ → 共模抑制 42.1 dB，1.0 V 共模噪声只剩 0.159 mA；差模只掉 1.0 dB——这颗扼流圈选对了。」——<strong>与上面算例逐字一致</strong>。</li><li><strong>Llk 拖到 1</strong>：Zdm 升到 <strong>62.83 Ω</strong>、差模插损 <strong>7.1 dB</strong>、仍判「<strong>优秀</strong>」——<strong>漏感大了 10 倍，信号已经开始疼</strong>。</li><li><strong>Llk 拖到 1.7</strong>：Zdm <strong>106.8 Ω</strong>、差模 <strong>9.9 dB</strong>、仍「优秀」；<strong>拖到 1.8</strong>：差模 <strong>10.3 dB</strong>、判定翻成「<strong>差模受损</strong>」，红色提示「漏感 1.8 µH 在 10 MHz 已让差模掉 10.3 dB——共模抑制 42.1 dB 的代价是信号本身被削，换低漏感扼流圈或把漏感控制在 1 µH 以下。」——<strong>10 dB 就是差模的生死线，1.7 与 1.8 µH 一线之隔</strong>。</li><li><strong>Llk 拖到 10</strong>：Zdm <strong>628.3 Ω</strong>、差模 <strong>22.6 dB</strong>、「差模受损」——<strong>共模没治好多少，差模先被掐掉八成</strong>，这就是「漏感越小越好」的来由。</li><li><strong>Lcm 拖到 10</strong>：Zcm 掉到 <strong>628.3 Ω</strong>、共模抑制 <strong>22.6 dB</strong>、剩余 <strong>1.592 mA</strong>、判定「<strong>良好</strong>」，橙色提示「共模抑制 22.6 dB（Zcm 628.3 Ω），剩余共模电流 1.592 mA，差模插损 1.0 dB——够用，余量不大。」——<strong>电感小十倍，抑制掉 19.5 dB</strong>。</li><li><strong>Lcm 拖到 1000</strong>：Zcm <strong>62.83 kΩ</strong>、抑制 <strong>62.0 dB</strong>、剩余 <strong>0.016 mA</strong>、「优秀」，绿色提示「Zcm 62.83 kΩ → 共模抑制 62.0 dB，1.0 V 共模噪声只剩 0.016 mA；差模只掉 1.0 dB——这颗扼流圈选对了。」——<strong>但 1000 µH 的体积和 DCR 也是实打实的</strong>，够用就收手。</li><li><strong>频率两端</strong>（Lcm 100 µH）：<strong>f 拖到 1</strong> → Zcm <strong>628.3 Ω</strong>、Zdm <strong>0.63 Ω</strong>、抑制 <strong>22.6 dB</strong>、差模 <strong>0.1 dB</strong>、「良好」；<strong>f 拖到 100</strong> → Zcm <strong>62.83 kΩ</strong>、Zdm <strong>62.83 Ω</strong>、抑制 <strong>62.0 dB</strong>、差模 <strong>7.1 dB</strong>、「优秀」，提示「Zcm 62.83 kΩ → 共模抑制 62.0 dB，1.0 V 共模噪声只剩 0.016 mA；差模只掉 7.1 dB——这颗扼流圈选对了。」——<strong>同一只扼流圈，频率高 100 倍，抑制好 40 dB</strong>：<strong>扼流圈是频率的生意，低频段它帮不了你</strong>。</li><li><strong>噪声幅度</strong>（默认其余）：<strong>Vcm 拖到 5</strong> → 剩余 <strong>0.796 mA</strong>（提示里「5.0 V 共模噪声只剩 0.796 mA」）；<strong>拖到 0.1</strong> → 剩余 <strong>0.016 mA</strong>，提示「0.1 V 共模噪声只剩 0.016 mA」——<strong>抑制 dB 不变，剩余电流随幅度线性变</strong>，dB 是结构，幅度是工况。</li><li><strong>低频小电感的下限</strong>（Lcm 10 µH、Vcm 1.0 V）：<strong>f 拖到 1</strong> → Zcm <strong>628.3 Ω</strong> 以下的 <strong>62.83 Ω</strong>、抑制 <strong>7.1 dB</strong>、剩余 <strong>15.915 mA</strong>、判定「<strong>不足</strong>」，红色提示「Zcm 只有 62.83 Ω，共模抑制 7.1 dB，1.0 V 噪声还剩 15.915 mA 直灌——这颗扼流圈在这个频点基本是根导线。」；<strong>f 拖到 2</strong> → Zcm <strong>125.7 Ω</strong>、抑制 <strong>10.9 dB</strong>、剩余 <strong>7.958 mA</strong>、「勉强」，橙色提示「共模抑制只有 10.9 dB（Lcm 10 µH 在 2 MHz 不够看），剩余 7.958 mA 共模电流——加大 Lcm 或提高工作频率点再评估。」；<strong>f 拖到 3</strong> → Zcm <strong>188.5 Ω</strong>、抑制 <strong>13.6 dB</strong>、剩余 <strong>5.305 mA</strong>、「勉强」——<strong>感量不够时低频段就是软肋</strong>，全靠频率施舍。</li><li><strong>最弱组合</strong>（10 µH、1 MHz、0.1 V、0.1 µH）：Zcm <strong>62.83 Ω</strong>、抑制 <strong>7.1 dB</strong>、剩余 <strong>1.592 mA</strong>、判定「<strong>不足</strong>」，红色提示「Zcm 只有 62.83 Ω，共模抑制 7.1 dB，0.1 V 噪声还剩 1.592 mA 直灌——这颗扼流圈在这个频点基本是根导线。」——<strong>选型必须按工作频点算，不能按感量背</strong>。</li><li><strong>最强组合</strong>（1000 µH、100 MHz、5 V、10 µH）：Zcm <strong>628.32 kΩ</strong>、抑制 <strong>82.0 dB</strong>、Zdm <strong>6.28 kΩ</strong>、差模 <strong>42.1 dB</strong>、剩余 <strong>0.008 mA</strong>、判定「<strong>差模受损</strong>」，红色提示「漏感 10.0 µH 在 100 MHz 已让差模掉 42.1 dB——共模抑制 82.0 dB 的代价是信号本身被削，换低漏感扼流圈或把漏感控制在 1 µH 以下。」——<strong>共模满分、差模全灭</strong>，四个滑块全拉满并不等于好电路。</li><li><strong>点「重置」</strong>：回到 100 µH / 10 MHz / 1.0 V / 0.1 µH。</li></ul>
+<p>中插图把扼流圈的原理与布局雷区画在同一张纸上：</p>
+<p><img src="assets/lesson29-loop.svg" alt="共模扼流圈与布局雷区"></p>
+<p>先看中插图：标题「<strong>扼流圈按在共模路上，雷区清在回流路上</strong>」，副标题「<strong>左边是扼流圈的两张面孔，右边是三块必拆的布局雷区</strong>」。左上框「<strong>共模扼流圈：一张芯，两张脸</strong>」画了磁芯（标「<strong>磁芯</strong>」）与上下两组绕组，右侧行说明「<strong>共模：两线同向 → 磁通相加 → 高阻</strong>」「<strong>差模：两线反向 → 磁通抵消 → 通</strong>」，下面两行是默认工况读数「<strong>默认 100 µH @10 MHz：Zcm 6.28 kΩ</strong>」「<strong>共模抑制 42.1 dB，差模只掉 1.0 dB</strong>」。左下框「<strong>代价：漏感把差模也一起削</strong>」用两根条形复刻实验台：绿条「<strong>共模 42.1 dB</strong>」，橙条「<strong>差模 1.0 dB（漏感 0.1 µH）</strong>」，右侧小字「<strong>漏感 ≤1 µH 是底线</strong>」。右框「<strong>三块必拆的布局雷区</strong>」是三张卡片：「<strong>① 信号跨分割地</strong>」画出裂缝与绕远的回流箭头，标注「<strong>回流绕远</strong>」；「<strong>② 长飞线当天线</strong>」画出波浪线，标注「<strong>λ/20 以上就别硬扛</strong>」；「<strong>③ 开关节点铜皮过大</strong>」标注「<strong>dV/dt 天线：铜皮能小就小</strong>」。图底收束：「<strong>扼流圈治共模、布局治回流——两条腿都走，EMC 才过</strong>」。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>共模扼流圈主要抑制？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 纯差模信号能量</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 共模干扰</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 直流电压本身</button></div>
+  <div class="quiz-exp">对共模呈高感抗，差模相互抵消。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>漏感从 0.1 µH 加到 1.8 µH（10 MHz），最先出问题的是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 共模抑制掉到 10 dB 以下</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 差模插损突破 10 dB，判定变差模受损</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 扼流圈烧毁</button></div>
+  <div class="quiz-exp">漏感只进差模通路：Zdm 从 6.28 Ω 升到 113.1 Ω，差模插损 10.3 dB，共模抑制仍稳在 42.1 dB。</div>
+</div>
+<hr>
+<h2>29.3 三大布局雷区：扼流圈救不了的地方</h2>
+<p>扼流圈管的是「线上」，<strong>雷区管的是「板上」</strong>——三块地雷不拆，加多少扼流圈都白搭：</p>
+<p><strong>① 信号跨分割地</strong>：地平面被接口、槽孔切开，<strong>回流走不了直线</strong>，只能绕着裂缝走——回流绕远，信号与回流围出的面积暴涨，等效串联电感上升，<strong>辐射跟着涨，信号完整性也跟着塌</strong>。对策：<strong>任何信号线下方保证完整地</strong>，跨分区必须跨缝打回流过孔。</p>
+<p><strong>② 长飞线当天线</strong>：一根 10 cm 飞线在 30 MHz 只有 λ/100 无伤大雅，但<strong>到 750 MHz 就是 λ/25</strong>，效率按 (长度/λ)² 猛涨。对策：<strong>线长 &lt; λ/20 是经验底线</strong>，高速信号宁可打孔换层也不留天线。</p>
+<p><strong>③ 开关节点铜皮过大</strong>：第 28 课的 SW 节点电压以 dV/dt 猛跳，<strong>这块铜皮就是发射极</strong>，面积越大、对地寄生电容越大，共模电流越强。对策：<strong>SW 铜皮够焊盘就好，别铺成散热台</strong>；需要散热就用底层铺铜 + 过孔阵列。</p>
+<p><strong>算例（把三件事串起来）</strong>：一块板子上 20 MHz 方波驱动 0.2 A，SW 铜皮等效 2 cm² 环路——先用实验台（f 拖 20、I 拖 0.2、A 拖 2）读出场强 <strong>36.9 dBµV/m</strong>、超限 <strong>6.9 dB</strong>；把铜皮改到 0.5 cm²（A 拖 0.5），面积 ×1/4 → −12 dB，场强降到 <strong>24.9 dBµV/m</strong>、余量 <strong>+5.1 dB</strong>，回到限值内；再在电缆入口套一只 100 µH 扼流圈（f 拖 20、Lcm 100），Zcm <strong>12.57 kΩ</strong>、共模抑制 <strong>48.0 dB</strong>——<strong>先布局、再滤波，顺序不能反</strong>。</p>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>信号跨分割地平面最主要的后果是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 回流绕远、环路面积变大</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 走线电阻变大</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 地电位整体抬高</button></div>
+  <div class="quiz-exp">回流无法直线返回，被迫绕行，环路面积与寄生电感一起暴涨，辐射与串扰同步恶化。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>SW 开关节点的铜皮应该怎么处理？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 越大越好散热</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 够焊盘就好，dV/dt 面积尽量小</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 铺满整层提高载流</button></div>
+  <div class="quiz-exp">SW 是 dV/dt 天线，铜皮越大共模辐射越强；散热需求用底层铜与过孔阵列解决。</div>
+</div>
+<hr>
+<h2>小结</h2>
+<ul><li><strong>差模一去一回、磁场抵消；共模同向并肩、回流走天</strong>——<strong>90% 的 EMC 问题在共模</strong>。</li><li><strong>E = η₀·π·I·A·f²/(c²·r)</strong>：电流与面积线性（×10 → ±20 dB），<strong>频率平方（×2 → +12 dB）</strong>；默认工况 37.9 dBµV/m 已超 Class B 7.9 dB。</li><li><strong>共模扼流圈</strong>：共模磁通相加呈 Zcm = 2πf·Lcm，差模磁通抵消只剩漏感；默认 100 µH@10 MHz 给 <strong>42.1 dB 抑制 / 1.0 dB 代价</strong>。</li><li><strong>漏感是差模的税</strong>：<strong>10 dB 差模插损（本课 1.8 µH@10 MHz）就是止损线</strong>，超过就该换低漏感型号。</li><li><strong>三大布局雷区</strong>：跨分割地（回流绕远）、长飞线（λ/20 天线）、SW 大铜皮（dV/dt 天线）——<strong>先布局、再滤波</strong>。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>对照读数</strong>：在辐射实验台固定 0.2 A、30 MHz，把面积依次取 1、0.1、100 cm²，抄下 37.9 → 17.9 → 77.9 dBµV/m，再回答：为什么每次变化恰好是 20 dB 的整数倍？（提示：E ∝ A，dB 是 log 刻度。）</li><li><strong>动手</strong>：你的板子有一根 30 cm 的 USB 线在 100 MHz 附近辐射超标——先在辐射实验台把 f 拖到 100、A 拖到 10（线长 × 板上环路），记录场强与余量；再逐个试：面积减半（A 5）、电流减半（I 0.1），看各省多少 dB；最后在扼流圈实验台把 Lcm 调到 100 µH、f 100 MHz，抄下共模抑制与差模插损，判断套扼流圈是否划算。</li><li><strong>伏笔</strong>：信号完整性里的反射、串扰本质上也是「回流路径与阻抗不连续」问题——<strong>第 30 课 · 信号完整性与端接</strong>会把本课的回流直觉，变成示波器上看得到的过冲与振铃。</li></ol>
+<hr>
+<h2>✅ 验收清单</h2>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能画出差模与共模的电流路径并说明谁在辐射</li><li class="task-item"><input type="checkbox" class="task-cb"> 会用 E ∝ I·A·f² 估算 dBµV/m 并与 30 dBµV/m 限值比较</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算 Zcm、共模抑制与差模插损，判断 42.1 dB / 1.0 dB 的含义</li><li class="task-item"><input type="checkbox" class="task-cb"> 说出漏感 10 dB 止损线并解释为什么</li><li class="task-item"><input type="checkbox" class="task-cb"> 默写三大布局雷区与各自对策</li><li class="task-item"><input type="checkbox" class="task-cb"> 在两台实验台里复现辐射、抑制与判定的关键读数</li><li class="task-item"><input type="checkbox" class="task-cb"> 拖到滑块端点无 NaN，点重置恢复默认</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>加了扼流圈没效果</td><td>按感量背、没按工作频点算 Zcm</td><td>在实验台按真实 f 算 Zcm，1 µH@1 MHz 就是导线</td></tr><tr><td>扼流圈装上信号变差</td><td>漏感过大，差模被削 10 dB 以上</td><td>换低漏感型号，Llk 控制在 1 µH 以下</td></tr><tr><td>改布局后辐射反而变差</td><td>回流被破坏，环路面积变大</td><td>查回流路径，保证信号线下完整地</td></tr><tr><td>仿真过、暗室不过</td><td>电缆共模与机壳回流没建模</td><td>把线缆、外壳回流一起建进仿真</td></tr><tr><td>低频没问题高频超标</td><td>E ∝ f²，频率翻倍 +12 dB</td><td>压 dV/dt 沿、缩短高频环路，别只盯幅值</td></tr><tr><td>端点拖出 NaN</td><td>组件缺陷</td><td>本课组件已做极值保护；重置后再试</td></tr></tbody></table>
+<p>前两条是「选型没算账」，中间两条是「路径没看全」，后两条是「频段没分清」——<strong>EMC 调试从路径开始：先问电流从哪来回哪去</strong>。</p>
+<hr>
+<h2>🔜 下一课预告</h2>
+<p>回流路径决定了「场」，阻抗不连续决定了「波」。下一课进入 <strong>第 30 课 · 信号完整性与端接</strong>：传输线、反射、过冲与端接电阻——本课绕远的回流，将在那里变成示波器上的振铃。</p>
+<section class="ref-block">
+<h2>📚 权威参考</h2>
+<p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>
+<div class="ref-grid"><a class="ref-card" href="https://en.wikipedia.org/wiki/Electromagnetic_compatibility" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Wikipedia</span><b>Electromagnetic compatibility</b>
+  <span class="ref-use">EMI/EMC 基本定义与差模共模</span></a><a class="ref-card" href="https://www.analog.com/en/resources/technical-articles/emi-rfi-and-shielding-concepts.html" target="_blank" rel="noopener noreferrer">
+  <span class="ref-org">Analog Devices</span><b>EMI, RFI, and Shielding Concepts</b>
+  <span class="ref-use">环路面积与屏蔽直觉</span></a></div>
+<p class="ref-foot">完整清单与校验说明见 <a href="references.html">《权威参考与校验说明》</a>。</p>
+</section>
+<nav class="pager">
+  <a href="28-Boost%E4%B8%8E%E7%94%B5%E6%84%9F%E9%80%89%E5%9E%8B.html"><span class="dir">← 上一课</span><span class="ttl">第 28 课：Boost / Buck-Boost 与电感选型</span></a>
+  <a class="home-btn" href="index.html">课程总目录</a>
+  <a class="next" href="30-%E4%BF%A1%E5%8F%B7%E5%AE%8C%E6%95%B4%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E7%BA%BF%E5%85%A5%E9%97%A8.html"><span class="dir">下一课 →</span><span class="ttl">第 30 课：信号完整性与传输线入门</span></a>
+</nav>
+</div><script>
+(function () {
+  var SK = 'circuit_tutorial_progress_v1';
+  var LK = "29";
+  function load() { try { return JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch (e) {} }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.closest('.wgt')) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = '复制代码';
+    btn.addEventListener('click', function () {
+      var txt = code.innerText || code.textContent || '';
+      function ok() { btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+      function fb() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed';
+        ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll('.quiz').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10) || 0;
+    q.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        q.querySelectorAll('.quiz-opt').forEach(function (x, i) {
+          if (i === ans) x.classList.add('right');
+          else if (i === parseInt(b.getAttribute('data-i'), 10)) x.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.task-cb'));
+  if (!boxes.length) return;
+  var store = load(), saved = store[LK];
+  var firstUl = boxes[0].closest('ul'), bar = null, cnt = null;
+  if (firstUl && firstUl.parentNode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-progress';
+    wrap.innerHTML = '<span>本课验收进度</span><div class="check-bar-wrap"><div class="check-bar-fill"></div></div><strong></strong>';
+    firstUl.parentNode.insertBefore(wrap, firstUl);
+    bar = wrap.querySelector('.check-bar-fill'); cnt = wrap.querySelector('strong');
+  }
+  function refresh() {
+    var checked = [];
+    boxes.forEach(function (cb, i) {
+      var li = cb.closest('li.task-item');
+      if (cb.checked) { checked.push(i); if (li) li.classList.add('done'); }
+      else if (li) li.classList.remove('done');
+    });
+    if (bar && cnt) {
+      var pct = Math.round(checked.length / boxes.length * 100);
+      bar.style.width = pct + '%';
+      cnt.textContent = checked.length + ' / ' + boxes.length + (checked.length === boxes.length ? ' · 已通关' : '');
+    }
+    var cur = load(); cur[LK] = { checked: checked, total: boxes.length }; save(cur);
+  }
+  var init = Array.isArray(saved) ? saved : (saved && Array.isArray(saved.checked) ? saved.checked : []);
+  boxes.forEach(function (cb, i) {
+    if (init.indexOf(i) !== -1) cb.checked = true;
+    cb.addEventListener('change', refresh);
+    var li = cb.closest('li.task-item');
+    if (li) li.addEventListener('click', function (e) {
+      if (e.target === cb || e.target.tagName === 'A' || e.target.tagName === 'CODE') return;
+      cb.checked = !cb.checked; refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body></html>

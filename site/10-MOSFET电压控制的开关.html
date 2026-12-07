@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 10 / 25 课</span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 10 / 31 课</span>
   <span class="quick-jump"><a href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html">‹ 上一课</a><a href="11-%E8%BF%90%E7%AE%97%E6%94%BE%E5%A4%A7%E5%99%A8%E4%B8%A4%E6%9D%A1%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99.html">下一课 ›</a></span>
 </nav>
 <h1>第 10 课：MOSFET——电压控制的开关</h1>
@@ -159,16 +159,18 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson10-hero.svg" alt="MOSFET 低边开关"></p>
-<blockquote><p>学完这课，你能用单片机引脚直接驱动几安培的电机和灯带，也能解释为什么栅极要串一颗小电阻。</p></blockquote>
+<blockquote><p>学完这课，你能用单片机 3.3 V 引脚驱动几安培的电机和灯带，能解释为什么栅极要串一颗小电阻，还能算出「这颗管子到底烫不烫」。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解 MOSFET 的电压控制原理与 Vgs(th) 的含义</li><li>✅ 知道 Rds(on)、Vgs 和饱和区的关系，会选逻辑电平 MOSFET</li><li>✅ 能画出低边/高边开关电路，知道栅极电阻和下拉电阻的作用</li><li>✅ 了解 MOSFET 的寄生参数与静电防护</li></ol>
+<ol><li>✅ 理解 MOSFET 的电压控制原理与 Vgs(th) 的含义</li><li>✅ 知道 Rds(on) 随 Vgs 变化的规律，会选逻辑电平 MOSFET</li><li>✅ 能画出低边/高边开关电路，知道栅极电阻和下拉电阻的作用</li><li>✅ 会算导通损耗与开关损耗，判断该抠 Rds(on) 还是降频率</li><li>✅ 了解寄生电容、米勒效应与静电防护</li></ol>
 <hr>
 <h2>10.1 MOSFET 与三极管的本质差别</h2>
-<p>三极管是<strong>电流控制</strong>器件：基极必须持续流入电流才能保持导通。MOSFET 是<strong>电压控制</strong>器件：栅极和沟道之间隔着一层绝缘氧化层，几乎不流过直流电流。</p>
-<table><thead><tr><th>对比</th><th>三极管 BJT</th><th>MOSFET</th></tr></thead><tbody><tr><td>控制量</td><td>基极电流 IB</td><td>栅源电压 Vgs</td></tr><tr><td>静态驱动功耗</td><td>较大</td><td>几乎为零</td></tr><tr><td>导通损耗</td><td>VCE(sat) × IC</td><td>Rds(on) × I²</td></tr><tr><td>开关速度</td><td>中等</td><td>快</td></tr><tr><td>抗静电</td><td>较好</td><td><strong>差，栅极怕静电</strong></td></tr><tr><td>典型型号</td><td>S8050、2N2222</td><td>AO3400、IRLZ44N、2N7002</td></tr></tbody></table>
-<p><strong>NMOS 的导通条件</strong>：<span class="math">V<sub>GS</sub> > V<sub>GS(th)</sub></span>。阈值电压典型 1–3 V，但<strong>刚过阈值时导通电阻仍然很大</strong>。要让 MOSFET 真正导通，栅极电压通常要到 4.5 V 或 10 V。</p>
+<p>三极管是<strong>电流控制</strong>器件：基极必须持续流入电流才能保持导通（第 9 课默认实验要吃 5.5 µA，饱和时 260 µA）。MOSFET 是<strong>电压控制</strong>器件：栅极和沟道之间隔着一层几十纳米厚的绝缘氧化层，<strong>几乎不流过直流电流</strong>——稳态下栅极驱动功耗约为零。</p>
+<table><thead><tr><th>对比</th><th>三极管 BJT</th><th>MOSFET</th></tr></thead><tbody><tr><td>控制量</td><td>基极电流 IB</td><td>栅源电压 Vgs</td></tr><tr><td>静态驱动功耗</td><td>IB × VBE，毫瓦级</td><td>几乎为零（只充放电时有功）</td></tr><tr><td>导通损耗</td><td>VCE(sat) × IC</td><td><span class="math">I<sup>2</sup> × R<sub>ds(on)</sub></span></td></tr><tr><td>开关速度</td><td>中等（µs 级）</td><td>快（ns 级）</td></tr><tr><td>抗静电</td><td>较好</td><td><strong>差，栅极怕静电</strong></td></tr><tr><td>典型型号</td><td>S8050、2N2222</td><td>AO3400、IRLZ44N、2N7002</td></tr></tbody></table>
+<p><strong>NMOS 的导通条件</strong>：<span class="math">V<sub>GS</sub> > V<sub>GS(th)</sub></span>。本课组件模型取阈值 <strong>1.5 V</strong>，但<strong>刚过阈值时沟道只是「细若游丝」，导通电阻仍然很大</strong>——要让 MOSFET 真正导通，栅极电压通常要到 4.5 V 甚至 10 V。</p>
+<p>上面的 hero 图把两件事画在一起：左边是<strong>低边开关</strong>完整电路——+12 V 电源轨、负载、MOSFET（D/G/S 三极），MCU 3.3 V 引脚经 <strong>Rg 22 Ω</strong> 栅极电阻驱动栅极，栅源之间并着 <strong>Rd 100 kΩ</strong> 下拉电阻，源极接地；右边是 <strong>Rds(on) 随 Vgs 变化的曲线</strong>，三个标定点写着 <strong>3.0 V → 30 mΩ、4.5 V → 15 mΩ、10 V → 10 mΩ</strong>，红色虚线标出 <strong>Vgs(th) 1.5 V「只是开始导通」</strong>——曲线在虚线右侧还高高翘着，过了阈值电阻依然很大，往右才迅速趴下。</p>
 <blockquote><p><strong>关键概念：逻辑电平 MOSFET</strong>。用 3.3 V 单片机驱动时，必须选「3.3 V 逻辑电平」型号，数据手册里会明确标注 <span class="math">R<sub>ds(on)</sub></span> 在 Vgs = 2.5 V 或 3.3 V 下的数值。用普通 10 V 驱动的型号在 3.3 V 下可能根本导不通。</p>
-<p><strong>容易踩的坑</strong>：许多标称「逻辑电平」的器件其实只在 <strong>Vgs = 4.5 V</strong> 下标注 Rds(on)。在 3.3 V 下它的导通电阻可能是标称值的 2–4 倍。选型时必须查数据手册里 <strong>你实际使用的栅压</strong>对应的 Rds(on) 或转移特性曲线，不能只看标题。</p></blockquote>
+<p><strong>容易踩的坑</strong>：许多标称「逻辑电平」的器件其实只在 <strong>Vgs = 4.5 V</strong> 下标注 Rds(on)。在 3.3 V 下它的导通电阻可能是标称值的 2–4 倍。选型时必须查数据手册里<strong>你实际使用的栅压</strong>对应的 Rds(on) 或转移特性曲线，不能只看标题。</p></blockquote>
+<h3>亲手拖出三个工作区</h3>
 <!-- 交互组件：MOSFET 开关 · 第 10 课 -->
 <div class="wgt wgt-mos" id="wg-mos">
   <div class="wgt-head"><span>交互实验：MOSFET 转移特性与开关损耗</span><span class="wgt-badge">调栅压，看它从关断走到完全导通</span></div>
@@ -239,22 +241,23 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
     var Vgs = parseFloat(vin.value), Iload = parseFloat(iin.value), rd = parseFloat(rin.value) / 1000;
     var over = Math.max(0, Vgs - Vth);
     var factor = Math.min(over / 1.8, 1);
+    var off = Vgs <= Vth;
     var rnow = rd / Math.max(factor, 0.02);
-    var Iact = Math.min(Iload, 5 / rnow);
+    var Iact = off ? 0 : Math.min(Iload, 5 / rnow);
     var P = Iact * Iact * rnow;
-    var Vout = 5 - Iact * rnow;
-    var state = Vgs <= Vth ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
-    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor };
+    var Vout = off ? 0 : 5 - Iact * rnow;
+    var state = off ? '关断' : (factor < 0.9 ? '线性区' : '完全导通');
+    return { Vgs: Vgs, Iload: Iload, rd: rd, rnow: rnow, Iact: Iact, P: P, Vout: Vout, state: state, factor: factor, off: off };
   }
   function update() {
     var s = calc();
     lv.textContent = s.Vgs.toFixed(1); li.textContent = s.Iload.toFixed(1); lr.textContent = Math.round(s.rd * 1000);
     st.textContent = s.state;
-    rn.textContent = s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ';
-    pw.textContent = s.P >= 1 ? s.P.toFixed(2) + ' W' : Math.round(s.P * 1000) + ' mW';
+    rn.textContent = s.off ? '—' : (s.rnow >= 1 ? s.rnow.toFixed(2) + ' Ω' : Math.round(s.rnow * 1000) + ' mΩ');
+    pw.textContent = s.off ? '0 mW' : (s.P >= 1 ? s.P.toFixed(2) + ' W' : (s.P >= 0.001 ? Math.round(s.P * 1000) + ' mW' : Math.round(s.P * 1e6) + ' µW'));
     vo.textContent = s.Vout.toFixed(2) + ' V';
     note.className = 'wg-mos-note';
-    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，MOSFET 关断。';
+    if (s.state === '关断') note.textContent = 'Vgs 低于阈值，沟道未形成，漏源近似开路：电流 0、负载电压 0.00 V，MOSFET 关断。';
     else if (s.state === '线性区') { note.classList.add('warn'); note.textContent = '刚过阈值：沟道电阻很大，MOSFET 处于线性区，会严重发热。'; }
     else if (s.P > 0.7) { note.classList.add('bad'); note.textContent = '导通损耗 ' + s.P.toFixed(2) + ' W 偏大，需换更低 Rds(on) 或更大封装。'; }
     else note.textContent = '栅压足够，MOSFET 完全导通，导通损耗很小。';
@@ -275,41 +278,243 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序拖一遍，读数和课文逐字对得上：</strong></p>
+<ul><li><strong>默认状态</strong>（Vgs 3.3 V、负载电流目标 2.0 A、Rds(on) 规格 30 mΩ）：状态「<strong>完全导通</strong>」、实际导通电阻 <strong>30 mΩ</strong>、导通损耗 <strong>120 mW</strong>、负载端电压 <strong>4.94 V</strong>，提示「栅压足够，MOSFET 完全导通，导通损耗很小。」——2 A 只在管子上损失 60 mV，这就是好开关。</li><li><strong>Vgs 拖到 0.0 V</strong>：状态「<strong>关断</strong>」、导通电阻显示「<strong>—</strong>」、损耗 <strong>0 mW</strong>、负载电压 <strong>0.00 V</strong>，提示「Vgs 低于阈值，沟道未形成，漏源近似开路：电流 0、负载电压 0.00 V，MOSFET 关断。」</li><li><strong>Vgs 拖到 1.5 V（正好等于阈值）</strong>：<strong>仍是关断</strong>，读数与上一条相同——<strong>等于阈值不算导通，必须超过</strong>。</li><li><strong>Vgs 拖到 2.0 V</strong>：状态变「<strong>线性区</strong>」、电阻 <strong>108 mΩ</strong>（是完全导通的 3.6 倍）、损耗 <strong>432 mW</strong>、负载电压 <strong>4.78 V</strong>，提示变橙：「刚过阈值：沟道电阻很大，MOSFET 处于线性区，会严重发热。」——<strong>同样是 2 A，损耗从 120 mW 涨到 432 mW，全多在刚过阈值这一段</strong>。</li><li><strong>Vgs 拖到 4.5 V 或 10.0 V</strong>：读数回到 <strong>30 mΩ / 120 mW / 4.94 V</strong>——本模型在 3.3 V 就到达规格值，继续加栅压不会更凉（真实器件还会略降，见右边曲线）。</li><li><strong>负载电流拖到 0.1 A</strong>：损耗只有 <strong>300 µW</strong>、负载电压 <strong>5.00 V</strong>——小电流时 MOSFET 几乎零损耗。</li><li><strong>负载电流拖到 8.0 A</strong>：损耗冲到 <strong>1.92 W</strong>、负载电压 <strong>4.76 V</strong>，提示变红：「导通损耗 1.92 W 偏大，需换更低 Rds(on) 或更大封装。」</li><li><strong>Rds(on) 规格拖到 10 mΩ</strong>（8 A）：损耗降到 <strong>640 mW</strong>、负载电压 <strong>4.92 V</strong>——<strong>同样的电流，管子好一档，损耗砍掉三分之二</strong>。</li><li><strong>Rds(on) 规格拖到 200 mΩ</strong>（8 A）：损耗 <strong>12.80 W</strong>、负载电压只剩 <strong>3.40 V</strong>——红色告警，这个配置第一秒就烧。</li><li><strong>极端角落</strong>（Vgs 0.0 V、8.0 A、200 mΩ）：关断、<strong>0 mW</strong>、<strong>0.00 V</strong>；另一角落（10.0 V、0.1 A、10 mΩ）：<strong>10 mΩ / 100 µW / 5.00 V</strong>——滑块推到两端没有任何 NaN 或 undefined。</li></ul>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>用 3.3 V 单片机驱动 NMOS 做开关，选型时最该关注数据手册里的哪个参数？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 最大漏源电压 Vds</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> Vgs=3.3V 时的 Rds(on)</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 封装尺寸</button></div>
   <div class="quiz-exp">逻辑电平 MOSFET 必须保证在 3.3 V 栅压下就有足够低的导通电阻。</div>
 </div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>Vgs 正好等于 Vgs(th) 时，MOSFET 处于什么状态？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 完全导通</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 关断（临界，不保证导通）</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 源漏短路</button></div>
+  <div class="quiz-exp">阈值是「开始导通」的门槛，等于阈值时沟道几乎没形成，工程上视为关断。</div>
+</div>
 <hr>
-<h2>10.2 导通电阻：损耗来自这里</h2>
+<h2>10.2 导通损耗：电流平方地烧</h2>
 <p>MOSFET 完全导通后，漏源之间等效为一个小电阻 <span class="math">R<sub>ds(on)</sub></span>，常见几十毫欧。损耗为：</p>
 <div class="formula">P = I<sup>2</sup> × R<sub>ds(on)</sub></div>
-<p><strong>算例</strong>：AO3400 在 Vgs = 3.3 V 时 Rds(on) 约 30 mΩ，通过 2 A 电流：</p>
-<div class="formula">P = 4 × 0.03 = 0.12 W</div>
-<p>SOT-23 封装能承受约 0.3–0.5 W，所以这个应用没问题。如果电流增到 5 A，损耗变成 0.75 W，就必须换更大封装或更低 Rds(on) 的型号。</p>
-<p><strong>注意 Rds(on) 随温度升高而增大</strong>（约每升高 100 ℃ 增加 50%），高温下要留更多余量。</p>
+<p><strong>算例一</strong>：AO3400 在 Vgs = 3.3 V 时 Rds(on) 约 30 mΩ，通过 2 A 电流：</p>
+<div class="formula">P = 2^2 × 0.03 = 0.12 W = 120 mW</div>
+<p>SOT-23 封装能承受约 0.3–0.5 W，所以这个应用没问题。</p>
+<p><strong>算例二（电流翻倍，损耗翻四倍）</strong>：电流从 2 A 涨到 4 A，<span class="math">P = 16 × 0.03 = 0.48 W</span>——<strong>已经超过 SOT-23 的舒适区</strong>。要扛 8 A（组件里拖到 8.0 A 读到 1.92 W），要么换 10 mΩ 的型号（640 mW），要么换 SOP-8、DFN 等大封装。<strong>Rds(on) 每降一半，同电流下损耗减半；电流每翻倍，损耗翻四倍</strong>——大电流场景永远先看电流平方。</p>
+<p><strong>算例三（温度系数）</strong>：Rds(on) 随温度升高而增大，约每升高 100 °C 增加 50%。25 °C 时 30 mΩ 的管子到 125 °C 变 45 mΩ，同样 2 A 下损耗从 120 mW 涨到 180 mW——<strong>发热让电阻涨、电阻涨让发热更多，这是正反馈</strong>，散热设计必须按热态电阻留余量，不能抄手册 25 °C 的值。</p>
 <hr>
 <h2>10.3 低边开关与高边开关</h2>
 <table><thead><tr><th>接法</th><th>电路</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td><strong>低边开关</strong></td><td>负载接 V+，NMOS 接在负载与 GND 之间</td><td>驱动简单，NMOS 便宜性能好</td><td>负载一端不接地</td></tr><tr><td><strong>高边开关</strong></td><td>PMOS 或 NMOS 接在 V+ 与负载之间</td><td>负载共地，安全</td><td>驱动复杂，PMOS 性能较差</td></tr></tbody></table>
-<p>绝大多数简单应用用<strong>低边开关</strong>：单片机 GPIO → 栅极电阻 → NMOS 栅极，源极接 GND，漏极接负载。</p>
-<h3>三颗电阻/元件的分工</h3>
-<table><thead><tr><th>元件</th><th>典型值</th><th>作用</th></tr></thead><tbody><tr><td><strong>栅极串联电阻</strong></td><td>10–100 Ω</td><td>抑制栅极振铃，限制浪涌电流</td></tr><tr><td><strong>栅源下拉电阻</strong></td><td>10–100 kΩ</td><td>单片机未初始化时把栅极拉到 GND，防止误导通</td></tr><tr><td><strong>续流二极管</strong></td><td>1N5819 等</td><td>感性负载断电时提供电流回路</td></tr></tbody></table>
-<blockquote><p><strong>回收伏笔</strong>：第 6 课的续流二极管、第 9 课的驱动思路，在这里组合成了完整的电机/继电器驱动电路。</p></blockquote>
+<p>绝大多数简单应用用<strong>低边开关</strong>：单片机 GPIO → 栅极电阻 → NMOS 栅极，源极接 GND，漏极接负载——正是 hero 图左边那张图。</p>
+<p><strong>为什么高边难</strong>：低边开关的栅极以地为参考，3.3 V 直接就能抬起来；高边的 NMOS 源极跟着负载电压浮动，要让 Vgs 达到 3.3 V，栅极得被抬到「负载电压 + 3.3 V」——<strong>栅压比电源还高</strong>，要么用自举电容（第 12 课会见到），要么用专用高边驱动芯片。图省事就换 PMOS：栅极拉低导通，但 PMOS 同规格的 Rds(on) 通常是 NMOS 的 2–3 倍（载流子迁移率差异），损耗更大。</p>
+<h3>三颗电阻的分工</h3>
+<table><thead><tr><th>元件</th><th>典型值</th><th>作用</th></tr></thead><tbody><tr><td><strong>栅极串联电阻 Rg</strong></td><td>10–100 Ω（hero 图取 22 Ω）</td><td>抑制栅极振铃，限制驱动瞬间的浪涌电流</td></tr><tr><td><strong>栅源下拉电阻 Rd</strong></td><td>10–100 kΩ（hero 图取 100 kΩ）</td><td>单片机未初始化时把栅极拉到 GND，防止误导通</td></tr><tr><td><strong>续流二极管</strong></td><td>1N5819 等</td><td>感性负载断电时提供电流回路</td></tr></tbody></table>
+<p><strong>算例（下拉电阻多大合适）</strong>：100 kΩ 下拉在 3.3 V 下只漏 33 µA，功耗 0.11 mW，可忽略；但栅极等效电容（典型 1 nF）和它构成的 RC 时间常数是 <span class="math">100 kΩ × 1 nF = 100 µs</span>——上电爬升慢，恰好<strong>防止误触发</strong>。若下拉取 1 kΩ，静态漏 3.3 mA 太费电，还可能和 GPIO 打架（分压后栅压不足）。<strong>10–100 kΩ 是「拉得住又不费电」的折中</strong>。</p>
+<p><strong>算例（Rg 取值）</strong>：驱动芯片输出摆率约 10 V/µs，栅极电容 2 nF，瞬间充电电流 <span class="math">I = C · dv/dt = 2 nF × 10 V/µs = 20 mA</span>；串 22 Ω 后峰值被限制住，同时 22 Ω 与栅极电容构成的阻尼能吃掉走线电感引发的振铃。<strong>Rg 太小振铃、太大开关慢</strong>，10–100 Ω 是工程常用区间。</p>
+<blockquote><p><strong>回收伏笔</strong>：第 6 课的续流二极管、第 9 课的驱动思路，在这里组合成了完整的电机/继电器驱动电路。<strong>电机这种感性负载，缺了续流二极管，关断瞬间的高压会直接击穿 MOSFET 的 Vds</strong>。</p></blockquote>
 <hr>
 <h2>10.4 寄生电容、米勒效应与静电</h2>
-<p>MOSFET 栅极是一块金属板，和沟道之间天然有电容。每次开关都要给这个电容充放电，所以：</p>
-<ul><li>栅极驱动能力弱 → 开关变慢 → 开关损耗变大、发热</li><li>栅极走线长、阻抗高 → 容易振铃甚至误导通</li><li>漏极电压突变会通过米勒电容耦合到栅极 → 可能把 MOSFET 重新打开</li></ul>
-<p><strong>静电是 MOSFET 的头号杀手</strong>：栅氧化层只有几十纳米厚，人体静电就能击穿。</p>
-<ul><li>存放和运输用防静电袋</li><li>焊接时烙铁接地，避免触摸栅极</li><li>电路上栅极加下拉电阻，必要时串稳压管钳位 Vgs</li></ul>
+<p>MOSFET 栅极是一块金属板，和沟道之间天然有电容（Cgs、Cgd、Cds）。每次开关都要给它们充放电，所以：</p>
+<ul><li><strong>驱动能力弱 → 充电慢 → 开关变慢 → 开关损耗变大、发热</strong></li><li><strong>栅极走线长、阻抗高 → 容易振铃甚至误导通</strong></li><li><strong>漏极电压突变通过米勒电容 Cgd 耦合到栅极</strong> → 栅压被「按住」不升，形成<strong>米勒平台</strong>，可能把 MOSFET 重新打开</li></ul>
+<p><strong>静电是 MOSFET 的头号杀手</strong>：栅氧化层只有几十纳米厚，人体静电（可达几 kV）就能击穿。</p>
+<ul><li>存放和运输用防静电袋</li><li>焊接时烙铁接地，避免触摸栅极</li><li>电路上栅极加下拉电阻，必要时在栅源之间串稳压管钳位 Vgs（常见 ±18 V 或 ±20 V 的绝对最大值）</li></ul>
+<p><strong>算例（栅极驱动电流）</strong>：要让 MOSFET 在 50 ns 内完成开关，栅极电荷 <span class="math">Q<sub>g</sub> = 20 nC</span>（典型逻辑电平管），所需平均驱动电流 <span class="math">I = Q<sub>g</sub>/t = 20 nC/50 ns = 400 mA</span>——<strong>普通单片机引脚给不出 400 mA</strong>，所以高频开关要用专门的驱动芯片；而在第 9 课那种工频（几十 Hz）开关里，引脚慢慢充也来得及，这正是 MOSFET「不吃电流」优势的边界条件。</p>
 <hr>
-<h2>10.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>MOSFET 一直半导通发热</td><td>Vgs 没到足够高，或选了非逻辑电平型号</td><td>换 Vgs=3.3 V 规格的型号</td></tr><tr><td>上电瞬间灯闪一下</td><td>栅极浮空，GPIO 未初始化</td><td>加 10 kΩ 栅源下拉</td></tr><tr><td>MOSFET 无故烧毁</td><td>静电击穿或 Vgs 超过绝对值上限</td><td>防静电操作，栅极加钳位</td></tr><tr><td>电机转动时单片机复位</td><td>电机噪声窜入电源和地</td><td>独立供电、共地一点、加续流与去耦</td></tr><tr><td>高边开关怎么也导不通</td><td>NMOS 栅极电压不够高于电源</td><td>改用 PMOS 或专用高边驱动芯片</td></tr></tbody></table>
+<h2>10.5 两类损耗：先分清谁是主角</h2>
+<p><img src="assets/lesson10-drive.svg" alt="MOSFET 驱动与损耗"></p>
+<p>上图是驱动波形：<strong>Vgs 先跨过 Vgs(th) 1.5 V 的红色虚线</strong>（此时「刚过阈值：仍在放大区」），再爬到 <strong>4.5 V 平台（米勒效应）</strong>，最后到 <strong>10 V 完全导通</strong>。下图左边画出开关瞬间 <strong>Vds 下降与 Id 上升的交叠区</strong>——<strong>tr + tf ≈ 60 ns，每次开关都发热一次</strong>；右边是默认档 <strong>10 kHz、2 A、3.3 V</strong> 的损耗构成：<strong>导通 54.0 mW、开关 13.1 mW、总损耗 67.1 mW、温升仅 4.0 °C</strong>，并预告「<strong>频率拉到 100 kHz，开关损耗涨到 130.9 mW</strong>」。</p>
+<p>公式先摆出来，两个算例都由组件实时算给你看：</p>
+<div class="formula">P<sub>cond</sub> = I<sup>2</sup> R<sub>ds(on)</sub> D,  P<sub>sw</sub> = tfrac{1}{2} V<sub>ds</sub> I (t<sub>r</sub> + t<sub>f</sub>) f</div>
+<ul><li><strong>导通损耗</strong>只和电流、电阻、占空比有关，<strong>与频率无关</strong></li><li><strong>开关损耗</strong>和频率成正比——<strong>每开关一次就交叠发热一次</strong></li></ul>
+<!-- 交互组件：MOSFET 开关损耗 vs 导通损耗 · 第 10 课 -->
+<div class="wgt wgt-ml" id="wg-mosfetloss">
+  <div class="wgt-head"><span>交互实验：开关损耗 vs 导通损耗</span><span class="wgt-badge">拖频率、栅压、电流，看两种损耗此消彼长</span></div>
+  <div class="wgt-body">
+    <div class="wg-ml-grid">
+      <div class="wg-ml-ctrl">
+        <label>开关频率 f = <b id="xmosfetloss-f">10.0</b> kHz<input type="range" id="xmosfetloss-fin" min="0" max="100" step="1" value="50"></label>
+        <label>栅极电压 Vgs = <b id="xmosfetloss-v">3.3</b> V<input type="range" id="xmosfetloss-vin" min="3" max="10" step="0.1" value="3.3"></label>
+        <label>负载电流 Id = <b id="xmosfetloss-i">2.0</b> A<input type="range" id="xmosfetloss-iin" min="0.1" max="5" step="0.1" value="2"></label>
+        <div class="wg-ml-read">
+          <div><span>导通电阻 Rds(on)</span><b id="xmosfetloss-rds">27.0 mΩ</b></div>
+          <div><span>开关时间 tr+tf</span><b id="xmosfetloss-ts">109.1 ns</b></div>
+          <div><span>导通损耗 P_cond</span><b id="xmosfetloss-pc">54.0 mW</b></div>
+          <div><span>开关损耗 P_sw</span><b id="xmosfetloss-ps">13.1 mW</b></div>
+          <div><span>总损耗 P_total</span><b id="xmosfetloss-pt">67.1 mW</b></div>
+          <div><span>温升 ΔT / 结温 Tj</span><b id="xmosfetloss-dt">4.0 °C</b></div>
+          <div><span>主导损耗</span><b id="xmosfetloss-st">导通损耗主导</b></div>
+          <div><span>开关占比</span><b id="xmosfetloss-share">20%</b></div>
+        </div>
+        <div id="xmosfetloss-note" class="wg-ml-note">导通损耗 54.0 mW 大于开关损耗 13.1 mW：电流大、频率低时先抠 Rds(on)。</div>
+        <button type="button" id="xmosfetloss-reset">重置</button>
+      </div>
+      <div class="wg-ml-vis">
+        <svg viewBox="0 0 340 176" width="100%" role="img" aria-label="MOSFET 损耗构成与温升">
+          <rect width="340" height="176" fill="#fbfdfe"/>
+          <text x="10" y="18" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">损耗构成（Vds = 12 V，占空比 D = 0.5）</text>
+          <rect x="40" y="30" width="260" height="22" rx="4" fill="#e9eef2"/>
+          <rect id="xmosfetloss-barc" x="40" y="30" width="208" height="22" rx="4" fill="#0f766e"/>
+          <rect id="xmosfetloss-bars" x="248" y="30" width="52" height="22" rx="4" fill="#b45309"/>
+          <text x="40" y="66" fill="#0f766e" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">■ 导通损耗</text>
+          <text id="xmosfetloss-labc" x="112" y="66" fill="#0f766e" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">54.0 mW</text>
+          <text x="180" y="66" fill="#b45309" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">■ 开关损耗</text>
+          <text id="xmosfetloss-labs" x="256" y="66" fill="#b45309" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">13.1 mW</text>
+          <path d="M40 84H300" stroke="#e1e7ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="10" y="106" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">温升 ΔT（RthJA = 60 °C/W）</text>
+          <rect x="40" y="114" width="260" height="16" rx="4" fill="#e9eef2"/>
+          <rect id="xmosfetloss-temp" x="40" y="114" width="17" height="16" rx="4" fill="#0f766e"/>
+          <path d="M213.3 110V134" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="213.3" y="148" text-anchor="middle" fill="#be123c" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif">告警 40 °C</text>
+          <text x="40" y="148" fill="#66748a" font-size="10">0</text>
+          <text x="300" y="148" text-anchor="end" fill="#66748a" font-size="10">60 °C</text>
+          <text id="xmosfetloss-tmplab" x="170" y="170" text-anchor="middle" fill="#164e63" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">ΔT = 4.0 °C，结温约 29.0 °C</text>
+        </svg>
+        <p class="wgt-hint">Rds(on) 按 Vgs = 3 V / 30 mΩ、4.5 V / 15 mΩ、10 V / 10 mΩ 分段插值；tr、tf 取 20 ns / 40 ns 并随栅压按 6 V/Vgs 缩放；P_cond = Id²·Rds·D，P_sw = ½·Vds·Id·(tr+tf)·f。所有读数实时计算，拖到两端不会出现 NaN。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wg-ml-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wg-ml-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-ml-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wg-ml-ctrl b{color:#0f766e}
+.wg-ml-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-ml-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wg-ml-read span{display:block;color:#66748a}
+.wg-ml-read b{font-family:Consolas,monospace;font-size:1.02em;color:#b45309}
+.wg-ml-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-ml-note.warn{background:#fff4e5;color:#b45309}
+.wg-ml-note.bad{background:#fdecef;color:#be123c}
+.wg-ml-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wg-ml-vis .wgt-hint{margin-top:8px}
+@media(max-width:620px){.wg-ml-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-mosfetloss');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var VDS = 12, DUTY = 0.5, RTH = 60, TAMBIENT = 25;
+  var TR0 = 20e-9, TF0 = 40e-9, VREF = 6;
+  var RDS_PTS = [[3, 0.030], [4.5, 0.015], [10, 0.010]];
+  var $ = function (id) { return document.getElementById(id); };
+  var fin = $('xmosfetloss-fin'), vin = $('xmosfetloss-vin'), iin = $('xmosfetloss-iin');
+  var lf = $('xmosfetloss-f'), lv = $('xmosfetloss-v'), li = $('xmosfetloss-i');
+  var lrds = $('xmosfetloss-rds'), lts = $('xmosfetloss-ts'), lpc = $('xmosfetloss-pc'), lps = $('xmosfetloss-ps');
+  var lpt = $('xmosfetloss-pt'), ldt = $('xmosfetloss-dt'), lst = $('xmosfetloss-st'), lsh = $('xmosfetloss-share');
+  var note = $('xmosfetloss-note'), reset = $('xmosfetloss-reset');
+  var barc = $('xmosfetloss-barc'), bars = $('xmosfetloss-bars'), temp = $('xmosfetloss-temp');
+  var labc = $('xmosfetloss-labc'), labs = $('xmosfetloss-labs'), tmplab = $('xmosfetloss-tmplab');
+  function num(v, d) { return isFinite(v) ? v : d; }
+  function rdsOf(vgs) {
+    vgs = num(vgs, 3);
+    if (vgs <= RDS_PTS[0][0]) return RDS_PTS[0][1];
+    for (var k = 1; k < RDS_PTS.length; k++) {
+      if (vgs <= RDS_PTS[k][0]) {
+        var a = RDS_PTS[k - 1], b = RDS_PTS[k];
+        var t = (vgs - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * t;
+      }
+    }
+    return RDS_PTS[RDS_PTS.length - 1][1];
+  }
+  function fmtP(p) {
+    if (!isFinite(p) || p <= 0) return '0.0 µW';
+    var mw = p * 1000;
+    if (mw >= 1) return mw.toFixed(1) + ' mW';
+    return (p * 1e6).toFixed(1) + ' µW';
+  }
+  function calc() {
+    var fHz = Math.pow(10, 3 + num(+fin.value, 50) / 100 * 2);
+    var vgs = num(+vin.value, 3.3);
+    var id = num(+iin.value, 2);
+    if (!isFinite(fHz) || fHz <= 0) fHz = 1000;
+    var rds = rdsOf(vgs);
+    var scale = VREF / Math.max(vgs, 0.1);
+    var tr = Math.min(60e-9, Math.max(10e-9, TR0 * scale));
+    var tf = Math.min(120e-9, Math.max(20e-9, TF0 * scale));
+    var ts = tr + tf;
+    var pcond = id * id * rds * DUTY;
+    var psw = 0.5 * VDS * id * ts * fHz;
+    var ptot = pcond + psw;
+    var dt = ptot * RTH;
+    if (!isFinite(dt)) dt = 0;
+    var share = ptot > 0 ? psw / ptot : 0;
+    return { fHz: fHz, vgs: vgs, id: id, rds: rds, ts: ts, pcond: pcond, psw: psw, ptot: ptot, dt: dt, share: share };
+  }
+  function upd() {
+    var s = calc();
+    var fTxt = s.fHz >= 1000 ? (s.fHz / 1000).toFixed(1) : (s.fHz / 1000).toFixed(2);
+    lf.textContent = fTxt;
+    lv.textContent = s.vgs.toFixed(1);
+    li.textContent = s.id.toFixed(1);
+    lrds.textContent = (s.rds * 1000).toFixed(1) + ' mΩ';
+    lts.textContent = (s.ts * 1e9).toFixed(1) + ' ns';
+    lpc.textContent = fmtP(s.pcond);
+    lps.textContent = fmtP(s.psw);
+    lpt.textContent = fmtP(s.ptot);
+    ldt.textContent = s.dt.toFixed(1) + ' °C';
+    var dom = s.psw > s.pcond;
+    lst.textContent = dom ? '开关损耗主导' : '导通损耗主导';
+    lsh.textContent = Math.round(s.share * 100) + '%';
+    tmplab.textContent = 'ΔT = ' + s.dt.toFixed(1) + ' °C，结温约 ' + (TAMBIENT + s.dt).toFixed(1) + ' °C';
+    var cls = s.dt > 40 ? 'bad' : (s.dt > 20 ? 'warn' : '');
+    var msg;
+    if (s.dt > 40) {
+      msg = '总损耗 ' + fmtP(s.ptot) + ' 让温升冲到 ' + s.dt.toFixed(1) + ' °C（结温约 ' + (TAMBIENT + s.dt).toFixed(1) + ' °C）：先降频、降电流，或换更低 Rds(on) 的封装。';
+    } else if (dom) {
+      var times = s.pcond > 0 ? (s.psw / s.pcond).toFixed(1) : '—';
+      msg = '开关损耗 ' + fmtP(s.psw) + ' 是导通损耗 ' + fmtP(s.pcond) + ' 的 ' + times + ' 倍：这一档降频率或加快开关（提高 Vgs、减小 Rg）才有效，抠 Rds(on) 收益很小。';
+    } else {
+      msg = '导通损耗 ' + fmtP(s.pcond) + ' 大于开关损耗 ' + fmtP(s.psw) + '：电流大、频率低时先抠 Rds(on)。';
+    }
+    note.className = 'wg-ml-note' + (cls ? ' ' + cls : '');
+    note.textContent = msg;
+    var total = s.ptot > 0 ? s.ptot : 1;
+    var wc = Math.max(0, Math.min(260, 260 * s.pcond / total));
+    barc.setAttribute('width', wc.toFixed(1));
+    bars.setAttribute('x', (40 + wc).toFixed(1));
+    bars.setAttribute('width', (260 - wc).toFixed(1));
+    labc.textContent = fmtP(s.pcond);
+    labs.textContent = fmtP(s.psw);
+    var tw = Math.max(2, Math.min(260, 260 * Math.min(s.dt, 60) / 60));
+    temp.setAttribute('width', tw.toFixed(1));
+    temp.setAttribute('fill', s.dt > 40 ? '#be123c' : (s.dt > 20 ? '#b45309' : '#0f766e'));
+  }
+  fin.addEventListener('input', upd);
+  vin.addEventListener('input', upd);
+  iin.addEventListener('input', upd);
+  reset.addEventListener('click', function () {
+    fin.value = '50'; vin.value = '3.3'; iin.value = '2'; upd();
+  });
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖一遍：</strong></p>
+<ul><li><strong>默认</strong>（10.0 kHz、3.3 V、2.0 A）：Rds(on) <strong>27.0 mΩ</strong>、tr+tf <strong>109.1 ns</strong>、导通 <strong>54.0 mW</strong>、开关 <strong>13.1 mW</strong>、总损耗 <strong>67.1 mW</strong>、温升 <strong>4.0 °C</strong>、主导「<strong>导通损耗主导</strong>」、开关占比 <strong>20%</strong>，图上标注「ΔT = 4.0 °C，结温约 29.0 °C」，提示「导通损耗 54.0 mW 大于开关损耗 13.1 mW：电流大、频率低时先抠 Rds(on)。」</li><li><strong>频率拖到最小 1.0 kHz</strong>：开关损耗掉到 <strong>1.3 mW</strong>、总损耗 <strong>55.3 mW</strong>、温升 <strong>3.3 °C</strong>、占比只剩 <strong>2%</strong>——低频下开关损耗可以完全忽略。</li><li><strong>频率拖到最大 100.0 kHz</strong>：开关损耗涨到 <strong>130.9 mW</strong>、总损耗 <strong>184.9 mW</strong>、温升 <strong>11.1 °C</strong>、主导变「<strong>开关损耗主导</strong>」、占比 <strong>71%</strong>，提示变「开关损耗 130.9 mW 是导通损耗 54.0 mW 的 2.4 倍：这一档降频率或加快开关（提高 Vgs、减小 Rg）才有效，抠 Rds(on) 收益很小。」——<strong>和 SVG 上那句预告逐字一致</strong>。</li><li><strong>Vgs 拖到 3.0 V</strong>：Rds(on) <strong>30.0 mΩ</strong>、tr+tf <strong>120.0 ns</strong>、导通 <strong>60.0 mW</strong>、开关 <strong>14.4 mW</strong>、总 <strong>74.4 mW</strong>、温升 <strong>4.5 °C</strong>、开关占比 <strong>19%</strong>。</li><li><strong>Vgs 拖到 4.5 V</strong>：Rds(on) 降到 <strong>15.0 mΩ</strong>、tr+tf 缩到 <strong>80.0 ns</strong>、导通 <strong>30.0 mW</strong>、开关 <strong>9.6 mW</strong>、总 <strong>39.6 mW</strong>、温升 <strong>2.4 °C</strong>、占比 <strong>24%</strong>——<strong>栅压从 3.0 升到 4.5 V，两类损耗同时腰斩</strong>，这就是「栅压给足」的回报。</li><li><strong>Vgs 拖到 10.0 V</strong>：<strong>10.0 mΩ / 36.0 ns / 20.0 mW / 4.3 mW / 24.3 mW / 1.5 °C</strong>、占比 <strong>18%</strong>——全面最优，但要确认栅源绝对最大值允许。</li><li><strong>电流拖到 0.1 A</strong>（10 V）：导通只有 <strong>50.0 µW</strong>，开关 <strong>216.0 µW</strong> 反而更大，总损耗 <strong>266.0 µW</strong>、温升 <strong>0.0 °C</strong>，主导变「开关损耗主导」、占比 <strong>81%</strong>，提示「开关损耗 216.0 µW 是导通损耗 50.0 µW 的 4.3 倍……」——<strong>轻载高频时主角彻底换人</strong>。</li><li><strong>电流拖到 5.0 A</strong>（10 V）：导通 <strong>125.0 mW</strong>、开关 <strong>10.8 mW</strong>、总 <strong>135.8 mW</strong>、温升 <strong>8.1 °C</strong>、占比回到 <strong>8%</strong>。</li><li><strong>重载高频角落</strong>（100.0 kHz、10.0 V、5.0 A）：导通 <strong>125.0 mW</strong>、开关 <strong>108.0 mW</strong>、总 <strong>233.0 mW</strong>、温升 <strong>14.0 °C</strong>、占比 <strong>46%</strong>——<strong>同一颗管子、同样 5 A，只因频率从 10 kHz 提到 100 kHz，开关损耗从 10.8 mW 涨到 108.0 mW，整整十倍</strong>。</li><li><strong>告警角落</strong>（100.0 kHz、3.0 V、5.0 A）：导通 <strong>375.0 mW</strong>、开关 <strong>360.0 mW</strong>、总 <strong>735.0 mW</strong>、温升 <strong>44.1 °C</strong>，提示变红：「总损耗 735.0 mW 让温升冲到 44.1 °C（结温约 69.1 °C）：先降频、降电流，或换更低 Rds(on) 的封装。」</li><li><strong>另一角落</strong>（1.0 kHz、3.0 V、0.1 A）：<strong>30.0 mΩ / 120.0 ns / 150.0 µW / 72.0 µW / 222.0 µW / 0.0 °C</strong>，占比 32%。</li><li><strong>点「重置」</strong>：回到 10.0 kHz、3.3 V、2.0 A 的默认档。</li></ul>
+<p><strong>判断口诀</strong>：开关占比 &lt; 30% → 抠 Rds(on)、加强散热；占比 &gt; 50% → 降频率、加快开关（提 Vgs、减小 Rg）、换 Qg 更小的管子。<strong>方向错了，优化就白做</strong>——同一颗管子在 1 kHz 的继电器驱动里只需 SOT-23，在 100 kHz 的 DC-DC 里却要 SOP-8 加铺铜。</p>
+<p><strong>算例（按温升反推封装）</strong>：环境 25 °C、允许结温 125 °C，组件按 RthJA = 60 °C/W（铺铜良好的 DFN/SOP-8 典型值）计算，允许总损耗 <span class="math">P = (125-25)/60 ≈ 1.67 W</span>。默认档 67.1 mW 只用掉 4.0 °C 的温升预算，余量 25 倍；告警角落的 735.0 mW 吃掉 44.1 °C，<strong>看似还有余量，但那是按 25 °C 环境算的</strong>——夏天机箱内 60 °C 时结温已到 104 °C，再叠上前面说的温度系数，电阻涨、损耗涨，就逼近红线了。<strong>同一颗管子若挤在无铺铜的小板上，RthJA 可能劣化到 250 °C/W，允许损耗只剩 0.4 W</strong>——这就是前文说 SOT-23 只扛 0.3–0.5 W 的出处。<strong>热设计永远从最坏环境温度和最差散热条件起算。</strong></p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>MOSFET 导通损耗的近似公式是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> P = Vgs × Id</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> P = Id² × Rds(on)</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> P = Cgs × V²</button></div>
+  <div class="quiz-exp">导通时漏源等效为电阻，损耗是 I²R；栅极只在开关瞬间充放电。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>把开关频率从 10 kHz 提到 100 kHz（其余不变），最先恶化的损耗是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 导通损耗</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 开关损耗</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 栅极静态损耗</button></div>
+  <div class="quiz-exp">开关损耗与频率成正比，每开关一次交叠发热一次；导通损耗只看电流和电阻，与频率无关。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>MOSFET 是电压控制开关</strong>，静态驱动几乎不耗电。</li><li><strong>3.3 V 系统必须选逻辑电平型号</strong>，看 Vgs=3.3 V 时的 Rds(on)。</li><li><strong>低边开关最常用</strong>；栅极串电阻、栅源下拉、感性负载续流二极管缺一不可。</li><li><strong>栅极怕静电、怕浮空</strong>，布局和焊接都要特别小心。</li></ul>
+<ul><li><strong>MOSFET 是电压控制开关</strong>，稳态栅极几乎不耗电；BJT 要持续基极电流。</li><li><strong>Vgs(th) 只是「开始导通」</strong>，刚过阈值还在放大区、电阻大发热狠；<strong>3.3 V 系统必须选逻辑电平型号</strong>，看 Vgs = 3.3 V 时的 Rds(on)。</li><li><strong>导通损耗 <span class="math">I<sup>2</sup> R<sub>ds(on)</sub></span> 与频率无关，开关损耗 <span class="math"><span class="frac"><span>1</span><span>2</span></span> V I (t<sub>r</sub>+t<sub>f</sub>) f</span> 与频率成正比</strong>——先看开关占比再决定优化方向。</li><li><strong>低边开关最常用</strong>；栅极串 10–100 Ω、栅源下拉 10–100 kΩ、感性负载续流二极管缺一不可。</li><li><strong>栅极怕静电、怕浮空</strong>，布局和焊接都要防静电；Qg 大的管子高频驱动要专门的驱动芯片。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在损耗实验里固定 2 A、3.3 V，把频率从 1 kHz 拖到 100 kHz，记录五个温升读数，画出「温升 vs 频率」曲线；再回答：哪个频率点开始由导通损耗主导变成开关损耗主导？</li><li><strong>动脑</strong>：5 V 逻辑选 IRLZ44N（Vgs = 5 V 规格 22 mΩ）、3.3 V 逻辑选 AO3400（约 30 mΩ 档），各驱动 3 A 负载，算出损耗与封装要求，解释为什么「同一颗管子换套逻辑就从够用变不行」。</li><li><strong>伏笔</strong>：第 12 课开关电源工作在 50–200 kHz，开关损耗会成为主角——把本课 100 kHz 档「开关占比 71%」和温升公式记住，到时直接用；专家轨第 28 课 Boost 设计会按这套损耗模型选管子。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 MOSFET 与三极管的控制方式差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释为什么 3.3 V 系统要选逻辑电平 MOSFET</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 Rds(on) 与电流决定的导通损耗</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出低边开关电路并标出三个关键元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里调低 Vgs，观察 MOSFET 进入线性区</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 MOSFET 与三极管的控制方式差别，并解释为什么稳态栅极不耗电</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 Vgs(th) 与「完全导通」的区别，说明 3.3 V 系统为什么必须查 3.3 V 下的 Rds(on)</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出给定电流与 Rds(on) 的导通损耗，并解释电流翻倍损耗翻四倍</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出低边开关电路并标出 Rg、下拉电阻、续流二极管三个关键元件</li><li class="task-item"><input type="checkbox" class="task-cb"> 在转移特性实验里把 Vgs 拖到 1.5 V 和 2.0 V，说出关断与线性区的读数差别</li><li class="task-item"><input type="checkbox" class="task-cb"> 在损耗实验里把频率拖到 100 kHz，说出开关占比从 20% 变到 71% 该优化哪一项</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>MOSFET 一直半导通发热</td><td>Vgs 没到足够高，或选了非逻辑电平型号</td><td>换 Vgs = 3.3 V 规格的型号，实测 Rds(on) 对应栅压</td></tr><tr><td>上电瞬间灯闪一下</td><td>栅极浮空，GPIO 未初始化</td><td>加 10–100 kΩ 栅源下拉</td></tr><tr><td>MOSFET 无故烧毁</td><td>静电击穿，或 Vgs 超过绝对最大值</td><td>防静电操作，栅极加钳位稳压管</td></tr><tr><td>电机转动时单片机复位</td><td>电机噪声窜入电源和地</td><td>独立供电、共地一点、加续流与去耦</td></tr><tr><td>高边开关怎么也导不通</td><td>NMOS 栅极电压不够高于电源</td><td>改用 PMOS 或专用高边驱动芯片</td></tr><tr><td>低频没事，一提频率就烫</td><td>开关损耗随频率线性上涨</td><td>降频率、加快开关，或换 Qg 更小的管子</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>现在你能用开关控制大电流了。如果要让信号<strong>按输入成比例放大</strong>而不是简单开关，需要运放。下一课用两条黄金法则，看懂大部分运放电路。</p>

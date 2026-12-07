@@ -1,0 +1,217 @@
+<!-- 交互组件：封装选型与降额曲线 · 第 4 课 -->
+<div class="wgt wgt-pr" id="wg-powerrating">
+  <div class="wgt-head"><span>交互实验：封装选型与降额曲线</span><span class="wgt-badge">占额定值超 50% 变黄，超 100% 变红</span></div>
+  <div class="wgt-body">
+    <div class="wg-pr-grid">
+      <div class="wg-pr-ctrl">
+        <div class="wg-pr-row"><span class="wg-pr-lb">封装</span><span class="wg-pr-pks">
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk0">0402</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk1">0603</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk2">0805</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk3">1206</button>
+          <button type="button" class="wg-pr-pk" id="wg-pr-pk4">2512</button>
+        </span></div>
+        <div class="wg-pr-row"><span class="wg-pr-lb">驱动</span><span class="wg-pr-pks">
+          <button type="button" class="wg-pr-mb active" id="wg-pr-mv">电压 P=V²÷R</button>
+          <button type="button" class="wg-pr-mb" id="wg-pr-mi">电流 P=I²R</button>
+        </span></div>
+        <label>阻值 R = <b id="wg-pr-r">220 Ω</b><input type="range" id="wg-pr-rin" min="0" max="28" step="1" value="17"></label>
+        <label id="wg-pr-vlab">电压 V = <b id="wg-pr-v">5 V</b><input type="range" id="wg-pr-vin" min="0" max="120" step="1" value="5"></label>
+        <label id="wg-pr-ilab" style="display:none">电流 I = <b id="wg-pr-i">50 mA</b><input type="range" id="wg-pr-iin" min="0" max="1000" step="5" value="50"></label>
+        <label>环境温度 T = <b id="wg-pr-t">25 °C</b><input type="range" id="wg-pr-tin" min="25" max="150" step="5" value="25"></label>
+        <div class="wg-pr-read">
+          <div><span>实际功耗 P</span><b id="wg-pr-p">114 mW</b></div>
+          <div><span>降额后允许</span><b id="wg-pr-allow">125 mW</b></div>
+          <div><span>占额定值</span><b id="wg-pr-pct">91%</b></div>
+          <div><span>状态</span><b id="wg-pr-st" class="wg-pr-stx warn">警告</b></div>
+        </div>
+        <div id="wg-pr-note" class="wg-pr-note warn">已越过 50% 降额线（占 91%，允许 125 mW）：样机勉强能跑，量产前建议换 1206（1/4 W）、把电压降下来，或加散热铜箔。</div>
+        <button type="button" id="wg-pr-reset">重置</button>
+      </div>
+      <div class="wg-pr-vis">
+        <svg viewBox="0 0 340 176" width="100%" role="img" aria-label="封装尺寸与功率降额曲线">
+          <rect width="340" height="176" fill="#fbfdfe"/>
+          <text x="10" y="18" fill="#52667a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">封装尺寸（按真实比例）</text>
+          <rect id="wg-pr-pkg" x="54" y="65" width="36" height="22.5" rx="3" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+          <rect id="wg-pr-t1" x="54" y="65" width="8" height="22.5" fill="#94a3b8"/>
+          <rect id="wg-pr-t2" x="82" y="65" width="8" height="22.5" fill="#94a3b8"/>
+          <text id="wg-pr-pkgn" x="72" y="126" text-anchor="middle" fill="#164e63" font-size="12" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">0805 · 1/8 W</text>
+          <text id="wg-pr-pkgd" x="72" y="144" text-anchor="middle" fill="#66748a" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">2.0 × 1.25 mm</text>
+          <path d="M144 24V152" stroke="#e1e7ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M150 26V138H330" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M150 30H214.8L330 138" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+          <path id="wg-pr-drop" d="M150 138V30" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle id="wg-pr-dot" cx="150" cy="30" r="5" fill="#be123c"/>
+          <text x="152" y="24" fill="#7c3aed" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">100% 额定</text>
+          <text x="218" y="46" fill="#7c3aed" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">70 °C 起线性降额</text>
+          <text x="150" y="152" text-anchor="middle" fill="#66748a" font-size="10">25 °C</text>
+          <text x="215" y="152" text-anchor="middle" fill="#66748a" font-size="10">70 °C</text>
+          <text x="330" y="152" text-anchor="end" fill="#66748a" font-size="10">150 °C</text>
+          <text id="wg-pr-tp" x="150" y="170" fill="#164e63" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">25 °C → 允许 125 mW</text>
+        </svg>
+        <div class="wg-pr-bar"><span>占额定值</span><div class="wg-pr-track"><div id="wg-pr-fill"></div></div></div>
+      </div>
+    </div>
+    <table class="wg-pr-tb">
+      <thead><tr><th>封装</th><th>尺寸</th><th>常见额定功率</th><th>最高工作电压</th></tr></thead>
+      <tbody>
+        <tr id="wg-pr-tb0"><td>0402</td><td>1.0 × 0.5 mm</td><td>1/16 W</td><td>50 V</td></tr>
+        <tr id="wg-pr-tb1"><td>0603</td><td>1.6 × 0.8 mm</td><td>1/10 W</td><td>75 V</td></tr>
+        <tr id="wg-pr-tb2"><td>0805</td><td>2.0 × 1.25 mm</td><td>1/8 W</td><td>150 V</td></tr>
+        <tr id="wg-pr-tb3"><td>1206</td><td>3.2 × 1.6 mm</td><td>1/4 W</td><td>200 V</td></tr>
+        <tr id="wg-pr-tb4"><td>2512</td><td>6.35 × 3.2 mm</td><td>1 W</td><td>200 V</td></tr>
+      </tbody>
+    </table>
+    <p class="wgt-hint">额定功率与最高工作电压取常见厚膜贴片电阻典型值；降额规则：≤70 °C 全额可用，70 °C 以上线性降额，150 °C 归零。所有读数由 P = V²÷R / P = I²R 实时算出。</p>
+  </div>
+</div>
+<style>
+.wg-pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wg-pr-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.wg-pr-lb{font-size:.86em;color:#66748a;min-width:2.4em}
+.wg-pr-pk,.wg-pr-mb{font-family:inherit;font-size:.84em;padding:.3em .7em;border-radius:7px;border:1px solid #e1e7ee;background:#fff;cursor:pointer;transition:.15s}
+.wg-pr-pk.active,.wg-pr-mb.active{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.wg-pr-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-pr-ctrl input[type=range]{width:100%;margin-top:4px;accent-color:#7c3aed}
+.wg-pr-ctrl b{color:#7c3aed}
+.wg-pr-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-pr-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wg-pr-read span{display:block;color:#66748a}
+.wg-pr-read b{font-family:Consolas,monospace;font-size:1.05em;color:#164e63}
+.wg-pr-stx.ok{color:#0f766e}.wg-pr-stx.warn{color:#b45309}.wg-pr-stx.bad{color:#be123c}
+.wg-pr-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-pr-note.warn{background:#fff4e5;color:#b45309}
+.wg-pr-note.bad{background:#fdecef;color:#be123c}
+.wg-pr-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+.wg-pr-bar{display:flex;align-items:center;gap:8px;font-size:.8em;color:#66748a;margin-top:8px}
+.wg-pr-track{flex:1;height:9px;border-radius:99px;background:#e9eef2;overflow:hidden}
+.wg-pr-track div{height:100%;width:0;background:#0f766e;transition:width .2s,background .2s}
+.wg-pr-track div.warn{background:#b45309}
+.wg-pr-track div.bad{background:#be123c}
+.wg-pr-tb{margin-top:12px}
+.wg-pr-tb tr.wg-pr-sel td{background:#e3f4f7;font-weight:700;color:#164e63}
+@media(max-width:620px){.wg-pr-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-powerrating');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var PKG = [
+    { n: '0402', d: '1.0 × 0.5 mm', w: 1.0, h: 0.5, rated: 0.0625, rs: '1/16 W', vmax: 50 },
+    { n: '0603', d: '1.6 × 0.8 mm', w: 1.6, h: 0.8, rated: 0.1, rs: '1/10 W', vmax: 75 },
+    { n: '0805', d: '2.0 × 1.25 mm', w: 2.0, h: 1.25, rated: 0.125, rs: '1/8 W', vmax: 150 },
+    { n: '1206', d: '3.2 × 1.6 mm', w: 3.2, h: 1.6, rated: 0.25, rs: '1/4 W', vmax: 200 },
+    { n: '2512', d: '6.35 × 3.2 mm', w: 6.35, h: 3.2, rated: 1, rs: '1 W', vmax: 200 }
+  ];
+  var RS = [1, 1.2, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 12, 15, 22, 33, 47, 68, 100, 120, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000, 22000];
+  var S = 18, CX = 72, CY = 76;
+  var pk = 2, mode = 'v';
+  function $(id) { return document.getElementById(id); }
+  var rin = $('wg-pr-rin'), vin = $('wg-pr-vin'), iin = $('wg-pr-iin'), tin = $('wg-pr-tin');
+  var lr = $('wg-pr-r'), lv = $('wg-pr-v'), li = $('wg-pr-i'), lt = $('wg-pr-t');
+  var lp = $('wg-pr-p'), lallow = $('wg-pr-allow'), lpct = $('wg-pr-pct'), lst = $('wg-pr-st');
+  var note = $('wg-pr-note'), fill = $('wg-pr-fill');
+  var vlab = $('wg-pr-vlab'), ilab = $('wg-pr-ilab');
+  var rect = $('wg-pr-pkg'), t1 = $('wg-pr-t1'), t2 = $('wg-pr-t2');
+  var pkgn = $('wg-pr-pkgn'), pkgd = $('wg-pr-pkgd');
+  var dot = $('wg-pr-dot'), drop = $('wg-pr-drop'), tp = $('wg-pr-tp');
+  var pkBtns = [$('wg-pr-pk0'), $('wg-pr-pk1'), $('wg-pr-pk2'), $('wg-pr-pk3'), $('wg-pr-pk4')];
+  var mv = $('wg-pr-mv'), mi = $('wg-pr-mi'), reset = $('wg-pr-reset');
+  var tbs = [$('wg-pr-tb0'), $('wg-pr-tb1'), $('wg-pr-tb2'), $('wg-pr-tb3'), $('wg-pr-tb4')];
+  function fmtW(w) {
+    if (!isFinite(w) || w <= 0) return '0 mW';
+    if (w < 1) return Math.round(w * 1000) + ' mW';
+    if (w < 1000) return w.toFixed(2) + ' W';
+    return Math.round(w) + ' W';
+  }
+  function fmtR(r) { return r < 1000 ? r + ' Ω' : (r % 1000 === 0 ? (r / 1000) : (r / 1000).toFixed(1)) + ' kΩ'; }
+  function tx(T) { return 150 + (Math.max(25, Math.min(150, T)) - 25) / 125 * 180; }
+  function ty(f) { return 138 - f * 108; }
+  function upd() {
+    var i = parseInt(rin.value, 10), V = parseFloat(vin.value), I = parseFloat(iin.value), T = parseFloat(tin.value);
+    if (!isFinite(i)) i = 17; if (!isFinite(V)) V = 0; if (!isFinite(I)) I = 0; if (!isFinite(T)) T = 25;
+    var R = RS[i]; if (typeof R !== 'number') R = 220;
+    var p = PKG[pk];
+    var f = T <= 70 ? 1 : (150 - T) / 80; if (f < 0 || !isFinite(f)) f = 0;
+    var allow = p.rated * f;
+    var P = mode === 'v' ? (V * V / R) : (I / 1000) * (I / 1000) * R;
+    if (!isFinite(P)) P = 0;
+    var ctrl = mode === 'v' ? '电压' : '电流';
+    var fix = pk < 4 ? ('换 ' + PKG[pk + 1].n + '（' + PKG[pk + 1].rs + '）、把' + ctrl + '降下来，或加散热铜箔')
+      : ('把' + ctrl + '降下来，或用电阻并联分流——2512 已是常见最大封装');
+    var pct = 0, st = '正常', cls = 'ok', msg = '';
+    if (P <= 0) {
+      pct = 0;
+      msg = '当前没有功耗（' + ctrl + '为 0）：拖动滑块，看这颗电阻吃掉多少额定功率。';
+    } else if (mode === 'v' && V > p.vmax) {
+      pct = allow > 0 ? P / allow * 100 : 9999;
+      st = '危险'; cls = 'bad';
+      msg = '电压 ' + V + ' V 超过 ' + p.n + ' 的 ' + p.vmax + ' V 最高工作电压：先换耐压更高的封装（1206/2512 是 200 V），电压超限会打火击穿，功耗再安全也没用。';
+    } else if (allow <= 0) {
+      pct = 9999;
+      st = '危险'; cls = 'bad';
+      msg = '环境温度 ' + T + ' °C 时降额系数为 0，允许功耗只剩 0 mW：任何功耗都会烧——先散热，或等温度降回 70 °C 以下。';
+    } else {
+      pct = P / allow * 100;
+      if (pct > 100) {
+        st = '危险'; cls = 'bad';
+        msg = '实际 ' + fmtW(P) + ' 是允许值 ' + Math.round(allow * 1000) + ' mW 的 ' + Math.round(pct) + '%：超过 100% 会阻值漂移、发黄、几分钟内烧断。对策：' + fix + '。';
+      } else if (pct > 50) {
+        st = '警告'; cls = 'warn';
+        msg = '已越过 50% 降额线（占 ' + Math.round(pct) + '%，允许 ' + Math.round(allow * 1000) + ' mW）：样机勉强能跑，量产前建议' + fix + '。';
+      } else {
+        msg = '占额定值 ' + Math.round(pct) + '%，在 50% 降额线以内：' + p.n + '（' + p.rs + '）可长期安全工作，还有 ' + Math.round((1 - pct / 100) * 100) + '% 余量留给温升。';
+      }
+    }
+    var pctTxt = pct >= 300 ? '>300%' : Math.round(pct) + '%';
+    lr.textContent = fmtR(R);
+    lv.textContent = V + ' V';
+    li.textContent = I + ' mA';
+    lt.textContent = T + ' °C';
+    lp.textContent = fmtW(P);
+    lallow.textContent = Math.round(allow * 1000) + ' mW';
+    lpct.textContent = pctTxt;
+    lst.textContent = st;
+    lst.className = 'wg-pr-stx ' + cls;
+    note.className = 'wg-pr-note' + (cls === 'ok' ? '' : ' ' + cls);
+    note.textContent = msg;
+    fill.className = cls === 'ok' ? '' : cls;
+    fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    var wp = p.w * S, hp = p.h * S, x0 = CX - wp / 2, y0 = CY - hp / 2;
+    var tw = Math.max(5, Math.min(10, wp * 0.22));
+    rect.setAttribute('x', x0.toFixed(1)); rect.setAttribute('y', y0.toFixed(1));
+    rect.setAttribute('width', wp.toFixed(1)); rect.setAttribute('height', hp.toFixed(1));
+    rect.setAttribute('fill', cls === 'ok' ? '#e8f5f2' : (cls === 'warn' ? '#fff4e5' : '#fdecef'));
+    rect.setAttribute('stroke', cls === 'ok' ? '#0f766e' : (cls === 'warn' ? '#b45309' : '#be123c'));
+    t1.setAttribute('x', x0.toFixed(1)); t1.setAttribute('y', y0.toFixed(1));
+    t1.setAttribute('width', tw.toFixed(1)); t1.setAttribute('height', hp.toFixed(1));
+    t2.setAttribute('x', (x0 + wp - tw).toFixed(1)); t2.setAttribute('y', y0.toFixed(1));
+    t2.setAttribute('width', tw.toFixed(1)); t2.setAttribute('height', hp.toFixed(1));
+    pkgn.textContent = p.n + ' · ' + p.rs;
+    pkgd.textContent = p.d;
+    var dx = tx(T), dy = ty(f);
+    dot.setAttribute('cx', dx.toFixed(1)); dot.setAttribute('cy', dy.toFixed(1));
+    drop.setAttribute('d', 'M' + dx.toFixed(1) + ' 138V' + dy.toFixed(1));
+    tp.textContent = T + ' °C → 允许 ' + Math.round(allow * 1000) + ' mW';
+    for (var k = 0; k < 5; k++) {
+      pkBtns[k].className = 'wg-pr-pk' + (k === pk ? ' active' : '');
+      tbs[k].className = k === pk ? 'wg-pr-sel' : '';
+    }
+    mv.className = 'wg-pr-mb' + (mode === 'v' ? ' active' : '');
+    mi.className = 'wg-pr-mb' + (mode === 'i' ? ' active' : '');
+    vlab.style.display = mode === 'v' ? '' : 'none';
+    ilab.style.display = mode === 'i' ? '' : 'none';
+  }
+  for (var k = 0; k < 5; k++) {
+    (function (idx) { pkBtns[idx].addEventListener('click', function () { pk = idx; upd(); }); })(k);
+  }
+  mv.addEventListener('click', function () { mode = 'v'; upd(); });
+  mi.addEventListener('click', function () { mode = 'i'; upd(); });
+  [rin, vin, iin, tin].forEach(function (el) { el.addEventListener('input', upd); });
+  reset.addEventListener('click', function () {
+    pk = 2; mode = 'v'; rin.value = '17'; vin.value = '5'; iin.value = '50'; tin.value = '25'; upd();
+  });
+  upd();
+})();
+</script>

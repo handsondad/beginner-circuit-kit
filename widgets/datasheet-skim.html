@@ -1,0 +1,122 @@
+<!-- 交互组件：数据手册速读 · 第 17 课 -->
+<div class="wgt wgt-datasheet-skim" id="wg-datasheetskim">
+  <div class="wgt-head"><span>交互实验：数据手册速读三区</span><span class="wgt-badge">推荐区 / 警戒区 / 损坏区</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>供电电压 Vcc = <b id="xdatasheetsk-vcc">3.3</b> V（74HC04）<input type="range" id="xdatasheetsk-vccin" min="1" max="7" step="0.1" value="3.3"></label>
+        <label>单脚输出电流 I = <b id="xdatasheetsk-i">8</b> mA<input type="range" id="xdatasheetsk-iin" min="0" max="50" step="1" value="8"></label>
+        <div class="wgx-read">
+          <div><span>工作区</span><b id="xdatasheetsk-zone">推荐区</b></div>
+          <div><span>封装功耗 P</span><b id="xdatasheetsk-p">26.4 mW</b></div>
+          <div><span>状态</span><b id="xdatasheetsk-st">合格</b></div>
+          <div><span>速读页码</span><b id="xdatasheetsk-page">第 3 页 电气特性</b></div>
+        </div>
+        <div id="xdatasheetsk-note" class="wgx-note">Vcc 3.3 V 在推荐 2–6 V 内，8 mA &lt; 25 mA，P = 26.4 mW &lt; 500 mW——三项都过。</div>
+        <button type="button" id="xdatasheetsk-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 180" width="100%" role="img" aria-label="数据手册三区与工作点">
+          <rect width="330" height="180" fill="#f8fbfd"/>
+          <rect x="30" y="40" width="80" height="34" fill="#fdecef"/>
+          <rect x="110" y="40" width="60" height="34" fill="#fff4e5"/>
+          <rect x="170" y="40" width="90" height="34" fill="#e8f5f2"/>
+          <rect x="260" y="40" width="40" height="34" fill="#fdecef"/>
+          <text x="70" y="61" text-anchor="middle" fill="#be123c" font-size="11">0–2 不保证</text>
+          <text x="140" y="61" text-anchor="middle" fill="#b45309" font-size="11">警戒</text>
+          <text x="215" y="61" text-anchor="middle" fill="#0f766e" font-size="11">2–6 推荐</text>
+          <text x="280" y="61" text-anchor="middle" fill="#be123c" font-size="11">&gt;7</text>
+          <text x="30" y="34" fill="#64748b" font-size="11">Absolute Maximum：0 / 2 / 6 / 7 V</text>
+          <rect id="xdatasheetsk-cursor" x="160" y="30" width="3" height="54" fill="#0e7490"/>
+          <text id="xdatasheetsk-lbv" x="160" y="26" fill="#0e7490" font-size="12" font-family="monospace">3.3 V</text>
+          <!-- 电流条 -->
+          <text x="30" y="108" fill="#64748b" font-size="11">单脚驱动能力（74HC04：±25 mA）</text>
+          <rect x="30" y="116" width="270" height="18" fill="#eef2f5" rx="4"/>
+          <rect id="xdatasheetsk-bari" x="30" y="116" width="130" height="18" fill="#0f766e" rx="4"/>
+          <text id="xdatasheetsk-lbi" x="36" y="130" fill="#fff" font-size="11" font-family="monospace">8 mA</text>
+          <line x1="195" y1="112" x2="195" y2="138" stroke="#be123c" stroke-width="2"/>
+          <text x="199" y="150" fill="#be123c" font-size="11" font-family="monospace">25 mA 上限</text>
+          <text x="30" y="172" fill="#64748b" font-size="11">速读顺序：绝对最大 → 推荐区 → 电气特性 → 应用电路</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">74HC04 手册：推荐 Vcc 2–6 V、绝对最大 7 V、每脚 ±25 mA、SOIC 封装 500 mW。绝对最大值是红线，不是工作区。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#be123c}
+.wgx-ctrl b{color:#be123c}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xdatasheetsk-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-datasheetskim");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vin=document.getElementById("xdatasheetsk-vccin"),iin=document.getElementById("xdatasheetsk-iin");
+  var lv=document.getElementById("xdatasheetsk-vcc"),li=document.getElementById("xdatasheetsk-i");
+  var zone=document.getElementById("xdatasheetsk-zone"),pw=document.getElementById("xdatasheetsk-p");
+  var st=document.getElementById("xdatasheetsk-st"),page=document.getElementById("xdatasheetsk-page");
+  var note=document.getElementById("xdatasheetsk-note"),cur=document.getElementById("xdatasheetsk-cursor");
+  var lbv=document.getElementById("xdatasheetsk-lbv"),bari=document.getElementById("xdatasheetsk-bari"),lbi=document.getElementById("xdatasheetsk-lbi");
+  var reset=document.getElementById("xdatasheetsk-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var v=num(vin,3.3),i=num(iin,8);
+    if(v<0)v=0;if(i<0)i=0;
+    var p=v*i;
+    lv.textContent=v.toFixed(1);
+    li.textContent=String(Math.round(i));
+    pw.textContent=p.toFixed(1)+" mW";
+    // 电压游标：1–7 V 映射到 x 30–300
+    var x=30+(Math.max(1,Math.min(7,v))-1)/6*270;
+    cur.setAttribute("x",x.toFixed(1));
+    lbv.setAttribute("x",Math.max(30,Math.min(250,x-16)).toFixed(1));
+    lbv.textContent=v.toFixed(1)+" V";
+    // 电流条：0–50 mA 映射宽 0–270
+    var w=Math.max(2,Math.min(270,i/50*270));
+    bari.setAttribute("width",String(w));
+    bari.setAttribute("fill",i>25?"#be123c":"#0f766e");
+    lbi.textContent=Math.round(i)+" mA";
+    note.className="wgx-note";
+    if(v>=7){
+      zone.textContent="损坏区";st.textContent="危险";page.textContent="第 2 页 绝对最大值";
+      note.className="wgx-note bad";
+      note.textContent="Vcc "+v.toFixed(1)+" V 达到绝对最大 7 V：器件可能立即损坏——第一页的红线是极限，不是工作区。";
+    }else if(v>6){
+      zone.textContent="警戒区";st.textContent="越界";page.textContent="第 2 页 绝对最大值";
+      note.className="wgx-note warn";
+      note.textContent="Vcc "+v.toFixed(1)+" V 在 6–7 V 之间：超出推荐 2–6 V，参数不保证，量产绝不能用。";
+    }else if(v<2){
+      zone.textContent="不保证区";st.textContent="越界";page.textContent="第 3 页 电气特性";
+      note.className="wgx-note bad";
+      note.textContent="Vcc "+v.toFixed(1)+" V 低于推荐下限 2 V：逻辑电平和时序都不保证，芯片「活着」也不算数。";
+    }else if(i>25){
+      zone.textContent="推荐区";st.textContent="过流";page.textContent="第 4 页 输出驱动";
+      note.className="wgx-note bad";
+      note.textContent="单脚 "+Math.round(i)+" mA 超过 ±25 mA 上限：并联引脚或换 74HC244 缓冲器，别硬扛。";
+    }else if(p>500){
+      zone.textContent="推荐区";st.textContent="过热";page.textContent="第 6 页 封装热阻";
+      note.className="wgx-note bad";
+      note.textContent="P = "+p.toFixed(1)+" mW 超过 SOIC 封装 500 mW 上限：加铺铜、降负载或换封装。";
+    }else{
+      zone.textContent="推荐区";st.textContent="合格";page.textContent="第 3 页 电气特性";
+      note.textContent="Vcc "+v.toFixed(1)+" V 在推荐 2–6 V 内，"+Math.round(i)+" mA < 25 mA，P = "+p.toFixed(1)+" mW < 500 mW——三项都过。";
+    }
+  }
+  vin.addEventListener("input",upd);iin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vin.value="3.3";iin.value="8";upd();});
+  upd();
+})();
+</script>

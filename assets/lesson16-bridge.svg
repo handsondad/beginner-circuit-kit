@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="惠斯通电桥结构与信号链误差来源图解">
+  <defs><linearGradient id="glesson16bridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#glesson16bridge)"/>
+  <text x="36" y="46" fill="#0f766e" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">电桥怎么把「电阻变化」变成「电压」</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是惠斯通电桥的四臂，右边是误差从哪一路混进来</text>
+
+  <!-- 左：电桥 -->
+  <rect x="40" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="122" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">惠斯通电桥：四臂一差分</text>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M180 150v28M180 178l50 32M180 178l-50 32M280 178l-50 32M280 178l50 32M180 242v-32M280 242v-32M180 242h100"/>
+    <path d="M180 150h-40M280 150h40M140 150v92M320 150v92M140 242h40M280 242h40"/>
+  </g>
+  <rect x="164" y="154" width="32" height="20" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+  <rect x="164" y="222" width="32" height="20" fill="#eef2f5" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="264" y="154" width="32" height="20" fill="#eef2f5" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="264" y="222" width="32" height="20" fill="#fdeef0" stroke="#be123c" stroke-width="2"/>
+  <text x="202" y="168" fill="#0f766e" font-size="11" font-family="monospace">R+ΔR</text>
+  <text x="202" y="237" fill="#64748b" font-size="11" font-family="monospace">R</text>
+  <text x="300" y="168" fill="#64748b" font-size="11" font-family="monospace">R</text>
+  <text x="300" y="237" fill="#be123c" font-size="11" font-family="monospace">R</text>
+  <text x="120" y="146" fill="#64748b" font-size="12" font-family="monospace">Vex 5 V</text>
+  <text x="146" y="266" fill="#64748b" font-size="12" font-family="monospace">GND</text>
+  <path d="M180 200h100" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="196" y="196" fill="#b45309" font-size="13" font-family="monospace">Vout ≈ Vex·ΔR/4R</text>
+  <text x="60" y="296" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">ΔR/R = 0.1% → 5 V 激励只出 1.25 mV</text>
+
+  <!-- 右：误差来源 -->
+  <rect x="420" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="122" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">误差从哪一路混进来</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+    <rect x="440" y="138" width="300" height="34" rx="6" fill="#e8f5f2" stroke="#0f766e"/>
+    <text x="452" y="160" fill="#0f766e">① 电桥失调：桥臂失配 → 淹没 mV 信号</text>
+    <rect x="440" y="180" width="300" height="34" rx="6" fill="#fff4e5" stroke="#b45309"/>
+    <text x="452" y="202" fill="#b45309">② 放大器漂移：CMRR 不足、零点随温度跑</text>
+    <rect x="440" y="222" width="300" height="34" rx="6" fill="#fdecef" stroke="#be123c"/>
+    <text x="452" y="244" fill="#be123c">③ 噪声与工频：50 Hz、长线天线效应</text>
+    <rect x="440" y="264" width="300" height="34" rx="6" fill="#eef2f5" stroke="#64748b"/>
+    <text x="452" y="286" fill="#475569">④ ADC 量化：12 位 0.81 mV 一个台阶</text>
+  </g>
+
+  <text x="36" y="338" fill="#0f766e" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">对策：调零 → 仪用放大（高 CMRR）→ RC 滤波 → 校准——每一步都在删上面的一行</text>
+</svg>

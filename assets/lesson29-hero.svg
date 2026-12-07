@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="差模与共模电流路径及环路面积辐射图解">
+  <defs>
+    <linearGradient id="gh29" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr29h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr29r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+    <marker id="arr29t" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#0f766e"/></marker>
+  </defs>
+  <rect width="800" height="360" rx="14" fill="url(#gh29)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">差模走线里，共模走天上</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边看两种电流的路径，右边看环路面积怎么变成天线</text>
+
+  <!-- 左：差模 vs 共模 -->
+  <rect x="40" y="92" width="340" height="226" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">两种电流，两条路</text>
+  <!-- 差模 -->
+  <text x="60" y="150" fill="#0f766e" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">差模 DM：一去一回</text>
+  <line x1="70" y1="170" x2="330" y2="170" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr29t)"/>
+  <line x1="330" y1="190" x2="70" y2="190" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr29t)"/>
+  <text x="76" y="165" fill="#0f766e" font-size="11" font-family="Consolas, monospace">I+</text>
+  <text x="300" y="207" fill="#0f766e" font-size="11" font-family="Consolas, monospace">I−</text>
+  <text x="150" y="186" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">磁场抵消 · 不辐射</text>
+  <!-- 共模 -->
+  <text x="60" y="234" fill="#be123c" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">共模 CM：同向并肩</text>
+  <line x1="70" y1="254" x2="330" y2="254" stroke="#be123c" stroke-width="2.5" marker-end="url(#arr29r)"/>
+  <line x1="70" y1="274" x2="330" y2="274" stroke="#be123c" stroke-width="2.5" marker-end="url(#arr29r)"/>
+  <text x="76" y="249" fill="#be123c" font-size="11" font-family="Consolas, monospace">I</text>
+  <text x="300" y="249" fill="#be123c" font-size="11" font-family="Consolas, monospace">I</text>
+  <text x="140" y="296" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">经电缆/外壳回流 → 变成天线</text>
+  <text x="60" y="310" fill="#173b4b" font-size="12" font-family="Consolas, monospace">CM 扼流圈：反向抵消、同向高阻</text>
+
+  <!-- 右：环路面积 -->
+  <rect x="410" y="92" width="350" height="226" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="430" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">环路面积 = 天线口径</text>
+  <!-- 小环路 -->
+  <rect x="450" y="146" width="70" height="48" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <text x="446" y="212" fill="#0f766e" font-size="12" font-family="Consolas, monospace">A = 1 cm²</text>
+  <text x="446" y="230" fill="#64748b" font-size="11" font-family="Consolas, monospace">37.9 dBµV/m</text>
+  <text x="446" y="248" fill="#be123c" font-size="11" font-family="Consolas, monospace">超限 7.9 dB</text>
+  <!-- 大环路 -->
+  <rect x="600" y="140" width="130" height="80" fill="none" stroke="#be123c" stroke-width="3"/>
+  <text x="600" y="238" fill="#be123c" font-size="12" font-family="Consolas, monospace">A = 100 cm²</text>
+  <text x="600" y="256" fill="#64748b" font-size="11" font-family="Consolas, monospace">77.9 dBµV/m</text>
+  <text x="600" y="274" fill="#be123c" font-size="11" font-family="Consolas, monospace">超限 47.9 dB</text>
+  <line x1="540" y1="170" x2="585" y2="170" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr29h)"/>
+  <text x="536" y="162" fill="#b45309" font-size="11" font-family="Consolas, monospace">×100 → +40 dB</text>
+  <text x="430" y="296" fill="#173b4b" font-size="13" font-family="Consolas, monospace">E ∝ I · A · f²</text>
+  <text x="430" y="312" fill="#64748b" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">面积 ×10 → 场强 −20 dB（最便宜的一刀）</text>
+
+  <text x="36" y="344" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：差模的问题在信号，共模的问题在结构——先缩环路，再治共模</text>
+</svg>

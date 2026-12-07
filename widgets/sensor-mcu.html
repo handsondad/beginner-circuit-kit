@@ -1,0 +1,155 @@
+<!-- 交互组件：传感器 → 增益 → ADC 量程匹配 -->
+<div class="wgt wgt-sensor-mcu" id="wg-sensormcu">
+  <div class="wgt-head"><span>交互实验：传感链量程匹配</span><span class="wgt-badge">满幅占用 · 量化 LSB · 削顶判定</span></div>
+  <div class="wgt-body">
+    <div class="wgsm-grid">
+      <div class="wgsm-ctrl">
+        <label>传感器满量程 Vs = <b id="xmcu-vs">50</b> mV<input type="range" id="xmcu-vsin" min="10" max="1000" step="1" value="50"></label>
+        <label>程控增益 G = <b id="xmcu-g">66</b>×<input type="range" id="xmcu-gin" min="1" max="200" step="1" value="66"></label>
+        <label>ADC 基准 Vref = <b id="xmcu-vref">3.3</b> V<input type="range" id="xmcu-vrefin" min="1" max="5" step="0.1" value="3.3"></label>
+        <label>ADC 位数 = <b id="xmcu-bits">12</b> bit<input type="range" id="xmcu-bitsin" min="8" max="16" step="1" value="12"></label>
+        <div class="wgsm-read">
+          <div><span>增益后满幅</span><b id="xmcu-vspan">—</b></div>
+          <div><span>推荐增益</span><b id="xmcu-grec">—</b></div>
+          <div><span>量程占用</span><b id="xmcu-occ">—</b></div>
+          <div><span>量化 LSB</span><b id="xmcu-lsb">—</b></div>
+          <div><span>折算传感器</span><b id="xmcu-lsbs">—</b></div>
+          <div><span>判定</span><b id="xmcu-st">—</b></div>
+        </div>
+        <div id="xmcu-note" class="wgsm-note">默认 50 mV × 66 ≈ 3.3 V，正好吃满 12 bit 基准。</div>
+        <button type="button" id="xmcu-reset">重置</button>
+      </div>
+      <div class="wgsm-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="传感器信号经增益后在 ADC 量程中的位置">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <text x="30" y="28" fill="#475569" font-size="11">增益后的信号在 ADC 量程里的位置</text>
+          <!-- ADC 量程柱 -->
+          <rect x="40" y="44" width="46" height="140" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="34" y1="44" x2="92" y2="44" stroke="#0f766e" stroke-width="2"/>
+          <line x1="34" y1="184" x2="92" y2="184" stroke="#94a3b8" stroke-width="2"/>
+          <text x="98" y="48" fill="#0f766e" font-size="10" id="xmcu-lbtop">Vref 3.300 V</text>
+          <text x="98" y="188" fill="#64748b" font-size="10">0 V</text>
+          <!-- 信号柱 -->
+          <rect id="xmcu-sigbar" x="52" y="52" width="22" height="124" fill="#b45309" opacity="0.85"/>
+          <text id="xmcu-lbsig" x="98" y="76" fill="#b45309" font-size="10">满幅 3.300 V</text>
+          <!-- 削顶警戒线 -->
+          <line id="xmcu-clip" x1="34" y1="44" x2="300" y2="44" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text id="xmcu-lbclip" x="212" y="40" fill="#be123c" font-size="10">削顶线</text>
+          <!-- LSB 刻度示意 -->
+          <text x="176" y="120" fill="#66748a" font-size="10" id="xmcu-lblsb">1 LSB = 805.7 µV</text>
+          <text x="176" y="140" fill="#64748b" font-size="10" id="xmcu-lblsbs">折算 12.2 µV/LSB</text>
+          <text x="176" y="164" fill="#475569" font-size="10" id="xmcu-lbnote">占用 100.0% · 12 bit</text>
+        </svg>
+        <p class="wgsm-hint">G = Vref/Vs 时吃满量程；占用 &gt; 100% 削顶，&lt; 50% 白丢有效位。LSB = Vref/2ⁿ。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgsm-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgsm-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgsm-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgsm-ctrl b{color:#173b4b}
+.wgsm-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgsm-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgsm-read span{display:block;color:#66748a}
+.wgsm-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgsm-note.warn{background:#fff4e5;color:#b45309}
+.wgsm-note.bad{background:#fdecef;color:#be123c}
+.wgsm-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgsm-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgsm-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-sensormcu");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var vsin=document.getElementById("xmcu-vsin"),
+      gin=document.getElementById("xmcu-gin"),
+      vrefin=document.getElementById("xmcu-vrefin"),
+      bitsin=document.getElementById("xmcu-bitsin");
+  var lvs=document.getElementById("xmcu-vs"),
+      lg=document.getElementById("xmcu-g"),
+      lvref=document.getElementById("xmcu-vref"),
+      lbits=document.getElementById("xmcu-bits");
+  var evspan=document.getElementById("xmcu-vspan"),
+      egrec=document.getElementById("xmcu-grec"),
+      eocc=document.getElementById("xmcu-occ"),
+      elsb=document.getElementById("xmcu-lsb"),
+      elsbs=document.getElementById("xmcu-lsbs"),
+      st=document.getElementById("xmcu-st"),
+      note=document.getElementById("xmcu-note"),
+      sigbar=document.getElementById("xmcu-sigbar"),
+      clip=document.getElementById("xmcu-clip"),
+      lbtop=document.getElementById("xmcu-lbtop"),
+      lbsig=document.getElementById("xmcu-lbsig"),
+      lbclip=document.getElementById("xmcu-lbclip"),
+      lblsb=document.getElementById("xmcu-lblsb"),
+      lblsbs=document.getElementById("xmcu-lblsbs"),
+      lbnote=document.getElementById("xmcu-lbnote");
+  var reset=document.getElementById("xmcu-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function volt(v){
+    if(v>=1) return num(v,3)+" V";
+    if(v>=0.001) return num(v*1000,3)+" mV";
+    return num(v*1e6,1)+" µV";
+  }
+  function upd(){
+    var Vs=+vsin.value, G=+gin.value, Vref=+vrefin.value, bits=+bitsin.value;
+    if(!isFinite(Vs)||Vs<10)Vs=10;
+    if(!isFinite(G)||G<1)G=1;
+    if(!isFinite(Vref)||Vref<1)Vref=1;
+    if(!isFinite(bits)||bits<8)bits=8; if(bits>16)bits=16;
+    lvs.textContent=String(Vs); lg.textContent=String(G);
+    lvref.textContent=num(Vref,1); lbits.textContent=String(bits);
+    var vsV=Vs/1000;
+    var span=vsV*G;
+    var grec=Vref/vsV;
+    var occ=span/Vref*100;
+    var lsb=Vref/Math.pow(2,bits);
+    var lsbs=lsb/G;
+    evspan.textContent=volt(span);
+    egrec.textContent=num(grec,1);
+    eocc.textContent=num(occ,1)+" %";
+    elsb.textContent=volt(lsb);
+    elsbs.textContent=volt(lsbs);
+    var h=Math.max(4,Math.min(140,140*span/Vref));
+    sigbar.setAttribute("y",String(184-h));
+    sigbar.setAttribute("height",h.toFixed(1));
+    sigbar.setAttribute("fill",occ>100.5?"#be123c":"#b45309");
+    lbtop.textContent="Vref "+num(Vref,3)+" V";
+    lbsig.textContent="满幅 "+volt(span);
+    lbsig.setAttribute("y",String(Math.max(60,184-h+16)));
+    lbclip.setAttribute("x","40");
+    lbclip.textContent=occ>100.5?"已越过削顶线":"削顶线";
+    clip.setAttribute("stroke",occ>100.5?"#be123c":"#cbd5e1");
+    lblsb.textContent="1 LSB = "+volt(lsb);
+    lblsbs.textContent="折算 "+volt(lsbs)+"/LSB";
+    lbnote.textContent="占用 "+num(occ,1)+"% · "+bits+" bit";
+    note.className="wgsm-note";
+    if(occ>100.5){
+      st.textContent="削顶"; st.style.color="#be123c";
+      note.className="wgsm-note bad";
+      note.textContent="满幅 "+volt(span)+" 超过基准 "+num(Vref,3)+" V（占用 "+num(occ,1)+"%）：高位全被削平——把增益降到 "+num(grec,1)+" 或换更高基准。";
+    }else if(occ>=90){
+      st.textContent="匹配良好"; st.style.color="#0f766e";
+      note.textContent="满幅 "+volt(span)+" 吃满基准 "+num(Vref,3)+" V 的 "+num(occ,1)+"%，量化 LSB "+volt(lsb)+"，折算到传感器 "+volt(lsbs)+"/LSB——量程用得刚刚好。";
+    }else if(occ>=50){
+      st.textContent="量程偏松"; st.style.color="#b45309";
+      note.className="wgsm-note warn";
+      note.textContent="只占用 "+num(occ,1)+"%：把增益从 "+String(G)+" 提到 "+num(grec,1)+" 能多赚 "+num(Math.log(Vref/span)/Math.LN2,1)+" 个有效位，当前 LSB "+volt(lsb)+"。";
+    }else{
+      st.textContent="量程浪费"; st.style.color="#b45309";
+      note.className="wgsm-note warn";
+      note.textContent="只占用 "+num(occ,1)+"%，白白丢掉 "+num(Math.log(Vref/span)/Math.LN2,1)+" 个有效位——增益该调到 "+num(grec,1)+"（当前 "+String(G)+"），否则小信号全埋在量化噪声里。";
+    }
+  }
+  vsin.addEventListener("input",upd);
+  gin.addEventListener("input",upd);
+  vrefin.addEventListener("input",upd);
+  bitsin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){vsin.value=50;gin.value=66;vrefin.value=3.3;bitsin.value=12;upd();});
+  upd();
+})();
+</script>

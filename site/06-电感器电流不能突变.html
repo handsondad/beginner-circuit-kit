@@ -151,28 +151,27 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 6 / 25 课</span>
+  <span class="meta-pill">阶段二 · 无源元件与交流 · 第 6 / 31 课</span>
   <span class="quick-jump"><a href="05-%E7%94%B5%E5%AE%B9%E5%99%A8%E5%85%85%E6%94%BE%E7%94%B5%E4%B8%8E%E6%97%B6%E9%97%B4%E5%B8%B8%E6%95%B0.html">‹ 上一课</a><a href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html">下一课 ›</a></span>
 </nav>
 <h1>第 6 课：电感器——电流不能突变</h1>
-<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★★☆☆ ｜ 预计用时：30–40 分钟</p></blockquote>
+<blockquote><p><strong>阶段二 · 无源元件与交流</strong> ｜ 难度：★★★☆☆ ｜ 预计用时：50 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson06-hero.svg" alt="电感线圈与续流回路"></p>
-<blockquote><p>学完这课，你能解释继电器线圈断电时为什么会产生几百伏高压，也能看懂开关电源里那颗「续流二极管」在保护谁。</p></blockquote>
+<blockquote><p>学完这课，你能解释继电器线圈断电瞬间为什么能打出几百伏高压、为什么开关触点会烧蚀，也能看懂开关电源里那颗「续流二极管」在保护谁——并会用公式算出尖峰有多高、加了钳位能削掉多少。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解电感储存磁场能量、电流不能突变</li><li>✅ 会算电感电压 <span class="math">V = L × di/dt</span>，知道断电高压从哪来</li><li>✅ 知道续流二极管的作用和接法</li><li>✅ 认识电感类型、饱和电流，以及它和电容的对称关系</li></ol>
+<ol><li>✅ 说清电感把能量存在磁场里，并用 <span class="math">E = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></span> 算出真实储能</li><li>✅ 用 <span class="math">V = L × di/dt</span> 算出断电瞬间的感应高压，解释它为什么能打火</li><li>✅ 画出续流二极管的接法，算出钳位后的电压，并说出它带来的代价</li><li>✅ 算出 <span class="math">τ = L / R</span>，和第 5 课的 <span class="math">τ = RC</span> 对举，理解衰减快慢</li><li>✅ 算感抗 <span class="math">X<sub>L</sub></span>，说清频率升高时电感的「脾气」怎么变</li></ol>
 <hr>
 <h2>6.1 电感是什么：把能量存进磁场</h2>
-<p>导线绕成线圈，通电后周围产生磁场，能量就存在磁场里。电感量单位是亨利（H），常见 mH、µH。</p>
+<p>导线绕成线圈，通上线圈周围就建立起<strong>磁场</strong>，能量存在这个磁场里。断电时磁场塌缩，能量要么继续变成电流往外送，要么打火放掉——电感所有的「脾气」都从这里来。</p>
+<p>电感量的单位是<strong>亨利</strong>（H），工程上常用 mH（10⁻³ H）和 µH（10⁻⁶ H）。储能公式和第 5 课的电容 <span class="math">E = <span class="frac"><span>1</span><span>2</span></span> C V<sup>2</sup></span> 只差一个字母：</p>
 <div class="formula">E = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></div>
-<p>和电容对照着记，会清楚很多：</p>
-<table><thead><tr><th></th><th>电容</th><th>电感</th></tr></thead><tbody><tr><td>储存什么</td><td>电荷（电场）</td><td>电流（磁场）</td></tr><tr><td>不能突变的是</td><td><strong>电压</strong></td><td><strong>电流</strong></td></tr><tr><td>时间常数</td><td>τ = RC</td><td>τ = L/R</td></tr><tr><td>直流稳态</td><td>开路（隔直）</td><td>短路（通直）</td></tr><tr><td>典型作用</td><td>平滑电压、去耦</td><td>平滑电流、滤波、储能</td></tr></tbody></table>
-<p><strong>电感电流不能突变</strong>，这一条是理解所有电感电路的钥匙。电流想变快，电感就产生一个反向电压来阻止它。</p>
-<div class="formula">V<sub>L</sub> = L × <span class="frac"><span>di</span><span>dt</span></span></div>
-<p><strong>算例</strong>：一个 10 mH 的继电器线圈，电流 100 mA，开关在 1 µs 内断开。</p>
-<div class="formula">V = 0.01 × <span class="frac"><span>0.1</span><span>1 × 10^{-6}</span></span> = 1000 V</div>
-<p>1000 V！这就是为什么断开感性负载时开关触点会打火，也是为什么必须加续流二极管。实际电压会受寄生电容和开关速度限制，但几十到几百伏很常见。</p>
+<p><strong>算例一</strong>：100 µH 的电感流过 2 A，储能 E = ½ × 100 µH × (2 A)² = 0.5 × 100 × 10⁻⁶ × 4 = <strong>0.2 mJ</strong>。</p>
+<p><strong>算例二</strong>：同样一秒钟，100 µF 电容充到 12 V 存的是 ½ × 100 µF × 12² = <strong>7.2 mJ</strong>——是刚才那颗电感的 36 倍。所以「大口存能量」的活儿基本交给电容，电感擅长的是另一件事：<strong>顶住电流的变化</strong>。</p>
+<p>第 5 课你已经背过「电容电压不能突变」，现在把两个元件摆在一起，会发现它们是一对镜像：</p>
+<table><thead><tr><th></th><th>电容（第 5 课）</th><th>电感（本课）</th></tr></thead><tbody><tr><td>储存什么</td><td>电场（电荷）</td><td>磁场（电流）</td></tr><tr><td><strong>不能突变的量</strong></td><td><strong>电压</strong></td><td><strong>电流</strong></td></tr><tr><td>时间常数</td><td>τ = R × C</td><td>τ = L ÷ R</td></tr><tr><td>直流稳态</td><td>相当于开路（隔直）</td><td>相当于短路（通直）</td></tr><tr><td>频率越高</td><td>容抗越小</td><td>感抗越大</td></tr><tr><td>典型角色</td><td>平滑电压、就地去耦</td><td>平滑电流、储能、滤波</td></tr></tbody></table>
+<p>一句话记住：<strong>电容按住电压，电感按住电流</strong>。第 5 课结尾预告的「继电器旁边那颗二极管」，答案就藏在这张表的第三行里。</p>
 <!-- 交互组件：电感与续流 · 第 6 课 -->
 <div class="wgt wgt-ind" id="wg-ind">
   <div class="wgt-head"><span>交互实验：电感断电时会发生什么</span><span class="wgt-badge">拨开关，看反向电压尖峰</span></div>
@@ -300,39 +299,314 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
-<div class="quiz" data-answer="0">
-  <div class="quiz-q"><span class="quiz-tag">想一想</span>电感线圈断电瞬间产生高压的直接原因是什么？</div>
-  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 线圈想维持原来的电流，产生反向电动势</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电源电压突然升高</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 线圈电阻变大</button></div>
-  <div class="quiz-exp">电感电流不能突变，断电时它会产生反向电动势维持电流，电压可达电源电压的许多倍。</div>
+<p><strong>推荐玩法</strong>：默认状态是「开关断开、续流二极管开」，参数 L = 10 mH、R = 50 Ω、V = 12 V。先读三个数：稳态电流 <strong>240 mA</strong>（12 V ÷ 50 Ω）、储存能量 <strong>0.29 mJ</strong>、线圈电压 <strong>1 V</strong>（被钳住的 0.7 V 四舍五入），下方是绿色提示「开关断开：电流经二极管缓慢衰减，电压被钳位在约 0.7 V。」然后点「闭合开关」：<strong>当前电感电流</strong>一帧帧往上爬，约一秒后停在 <strong>240 mA</strong>，线圈电压回到 <strong>0 V</strong>，提示仍是绿色「开关闭合：电流稳定在线圈电阻决定的数值上。」最后点「续流二极管：关」，再点「断开开关」——提示立刻变成琥珀色「开关断开且无续流：电流被迫瞬间归零，产生几百伏反向尖峰！」，线圈电压读数瞬间跳到 <strong>200 V 以上</strong>，不到半秒电流归零。把 V 拖到 24 V、R 拖到 10 Ω，稳态电流变成 <strong>2400 mA</strong>、储存能量 <strong>28.80 mJ</strong>：电流翻十倍，储能翻一百倍。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>关于电感，下面哪一句是对的？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电感两端的电压不能突变</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电感里的电流不能突变</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电感既不让电压变也不让电流变</button></div>
+  <div class="quiz-exp">电感靠磁场储能，电流变化越快，感应出的电压越大，所以电流不能突变。「电压不能突变」说的是第 5 课的电容。</div>
 </div>
 <hr>
-<h2>6.2 续流二极管：给电流留一条退路</h2>
-<p>在线圈两端<strong>反向并联</strong>一颗二极管（阴极接电源正侧，阳极接负侧）：</p>
-<ul><li>正常通电时，二极管反偏，不影响电路</li><li>断电瞬间，电感产生反向电压，二极管正偏导通</li><li>电流在线圈 → 二极管组成的回路里慢慢衰减，电压被钳位在约 0.7 V</li></ul>
-<table><thead><tr><th>负载</th><th>是否需要续流</th><th>推荐二极管</th></tr></thead><tbody><tr><td>继电器线圈</td><td>必须</td><td>1N4148、1N4007</td></tr><tr><td>直流电机</td><td>强烈建议</td><td>SS14、1N5819（肖特基更快）</td></tr><tr><td>螺线管、电磁阀</td><td>必须</td><td>按线圈电流选型</td></tr><tr><td>小信号变压器</td><td>视情况</td><td>注意分布电容和速度</td></tr></tbody></table>
-<blockquote><p><strong>注意</strong>：续流二极管会拖慢继电器释放时间（电流衰减变慢）。需要快速释放的场合改用 TVS 二极管或电阻+二极管组合。</p></blockquote>
+<h2>6.2 为什么不能突变：v = L × di/dt</h2>
+<p>先想直觉：电流是磁场的「原料」。要让 2 A 电流在 1 µs 内归零，等于瞬间掐灭整个磁场——磁场会拼命反抗，在线圈两端感应出一个极高的电压，把电流硬顶回去。反抗的强度写成公式就是：</p>
+<div class="formula">V<sub>L</sub> = L × <span class="frac"><span>di</span><span>dt</span></span></div>
+<p>其中 di/dt 是<strong>电流变化率</strong>（每秒变化多少安培）。电流不变时 di/dt = 0，感应电压为零——这就是电感在直流下「相当于短路」的原因；电流变得越猛，电压越高。</p>
+<p><strong>算例一（打火的来历）</strong>：100 µH 线圈正流着 2 A，开关在 1 µs 内把它切断：</p>
+<div class="formula">V = L × <span class="frac"><span>ΔI</span><span>Δt</span></span> = 100 µH × <span class="frac"><span>2 A</span><span>1 µs</span></span> = 200 V</div>
+<p>1 µs 里感应出 200 V。真实开关还有触点电容和引线电感，实际波形会有限幅和振铃，但「几十到几百伏」非常常见——足以让空气击穿打火。</p>
+<p><strong>算例二（反过来看，电流爬坡有多快）</strong>：把 12 V 直接加在 100 µH 上：</p>
+<div class="formula"><span class="frac"><span>di</span><span>dt</span></span> = <span class="frac"><span>V</span><span>L</span></span> = <span class="frac"><span>12</span><span>100 µH</span></span> = 120 000 A/s</div>
+<p>也就是每毫秒 120 A。电流从 0 爬到 2 A 需要 Δt = 2 ÷ 120 000 ≈ <strong>16.7 µs</strong>。先记住这个数，6.4 节会发现它正是续流回路的 τ = L ÷ R。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>100 µH 的电感在 1 µs 内被切断 2 A，感应电压最接近哪个数？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 2 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 200 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 20 000 V</button></div>
+  <div class="quiz-exp">V = L × ΔI ÷ Δt = 100 µH × 2 A ÷ 1 µs = 200 V。电感越大、电流越大、切断越快，尖峰越高。</div>
+</div>
 <hr>
-<h2>6.3 电感的种类与关键参数</h2>
-<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>绕线电感</strong></td><td>电流大、Q 值高、体积大</td><td>功率电源、EMI 滤波</td></tr><tr><td><strong>叠层片式电感</strong></td><td>小、便宜、电流小</td><td>信号线滤波、射频</td></tr><tr><td><strong>磁珠</strong></td><td>高频时呈现电阻性，把干扰变成热</td><td>电源和信号线抑制高频噪声</td></tr><tr><td><strong>共模电感</strong></td><td>两根线同向绕，抑制共模干扰</td><td>USB、网口、电源入口</td></tr></tbody></table>
-<p>选型时最关键是<strong>饱和电流</strong>：超过它磁芯饱和，电感量骤降，电流猛增，开关管可能烧毁。其次是直流电阻（DCR），它决定导通损耗 <span class="math">P = I<sup>2</sup> × DCR</span>。</p>
+<h2>6.3 断电瞬间：尖峰有多高，风险有多大</h2>
+<p><img src="assets/lesson06-spike.svg" alt="断电瞬间电压尖峰与续流钳位对比"></p>
+<p>对照上图，左、右两格一起读：</p>
+<ul><li><strong>左格（续流回路）</strong>：12 V 电源经 100 µH 线圈流到低边开关，紫色虚线箭头是断开后电流的真实走法——线圈电流不能突变，于是从节点改道向上穿过<strong>续流二极管</strong>（阴极接 +12 V，通电时反偏不影响电路），再回到电源正极，形成一个闭合回路。红色虚线圈住的那个节点，断开瞬间的电压是 12 V + 200 V = <strong>212 V</strong>。</li><li><strong>右格（波形对比）</strong>：红色曲线是不加续流的样子——1 µs 内冲到 <strong>212 V</strong>，越过了橙色虚线那条 <strong>60 V 器件耐压</strong>，随后靠寄生参数衰减回落；紫色曲线是加了续流的样子——只升到 <strong>12.7 V</strong> 就被钳住，等线圈电流耗尽才落回 0 V。同一颗电感，一条曲线要命，一条曲线安全。</li></ul>
+<p><strong>尖峰电压的大小可以用下面这张表估算</strong>（无钳位尖峰 = 电源电压 V + L × ΔI ÷ Δt，切断时间按 1 µs）：</p>
+<table><thead><tr><th>实验台参数</th><th>感应电压 L × ΔI ÷ Δt</th><th>无钳位尖峰</th><th>相对 60 V 耐压</th><th>会发生什么</th></tr></thead><tbody><tr><td>L = 10 µH、I = 2 A</td><td>20 V</td><td>32 V</td><td>53%，余量 28 V</td><td>触点间已可能轻微打火</td></tr><tr><td>L = 100 µH、I = 2 A</td><td>200 V</td><td>212 V</td><td>3.5 倍</td><td>MOSFET 漏源击穿、触点拉弧烧蚀</td></tr><tr><td>L = 1000 µH、I = 5 A</td><td>5000 V</td><td>5012 V</td><td>83.5 倍</td><td>瞬间击穿，强拉弧甚至烧结</td></tr><tr><td>继电器线圈 10 mH、100 mA</td><td>1000 V</td><td>≈1000 V</td><td>16.7 倍</td><td>未钳位时足以击穿触点间隙</td></tr></tbody></table>
+<blockquote><p><strong>动手前的安全底线</strong>：本课的尖峰实验只在低压小电流下做（3–48 V、5 A 以内）。真实市电整流后的 310 V、汽车 12 V 蓄电池上百安的短路电流、大电感储能回路，都属于「一次疏忽就见火花」的场景——先断电、再改线，感性负载先确认钳位器件在位再上电。带电改接线圈、用镊子短接通电线圈，绝对不要试。</p></blockquote>
+<p><strong>打火能量也有硬指标</strong>：断电释放的 E = ½LI²。IEC 60079 与 GB 3836.14 的<strong>最小点燃能量</strong>：甲烷 0.28 mJ、氢气 0.02 mJ。</p>
+<table><thead><tr><th>场景</th><th>储能 E = ½LI²</th><th>对照最小点燃能量</th></tr></thead><tbody><tr><td>100 µH、5 A 断电</td><td>0.5 × 100 µH × 25 = <strong>1.25 mJ</strong></td><td>甲烷门槛的 4.5 倍，0/1/2 区属点火源</td></tr></tbody></table>
 <hr>
-<h2>6.4 电感与电容的对称之美</h2>
-<p>这两个元件像镜像，把它俩放在一起记，比单独背要牢得多：</p>
-<table><thead><tr><th>特性</th><th>电容</th><th>电感</th></tr></thead><tbody><tr><td>对抗的变化</td><td>电压变化</td><td>电流变化</td></tr><tr><td>储能公式</td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span>CV<sup>2</sup></span></td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span>LI<sup>2</sup></span></td></tr><tr><td>串联</td><td>等效电容变小</td><td>等效电感相加</td></tr><tr><td>并联</td><td>等效电容相加</td><td>等效电感变小（有互感时更复杂）</td></tr><tr><td>与频率的关系</td><td>频率越高阻抗越小</td><td>频率越高阻抗越大</td></tr></tbody></table>
-<p>两者组合就是 <strong>LC 谐振电路</strong>：能量在电场和磁场之间来回倒腾，在某个特定频率上交换最剧烈。这是第 7 课和射频课程的基础。</p>
-<blockquote><p><strong>埋伏笔</strong>：第 12 课的 Buck 电源，就是靠「开关 + 电感 + 二极管」把输入电压切成脉冲再平滑成更低的直流。那时你会回来重看这一课的续流回路。</p></blockquote>
+<h2>6.4 续流二极管：给电流留一条退路</h2>
+<p>对策只有一个思路：<strong>电流不能突变，那就给它留一条能走完的路</strong>。在线圈两端<strong>反并联</strong>一颗二极管即可——阴极（有色环的一端）接电源正侧，阳极接开关侧：</p>
+<ul><li><strong>正常通电时</strong>：线圈上端是正电位，二极管反偏截止，对电路零影响；</li><li><strong>断开瞬间</strong>：线圈极性翻转，二极管立刻正偏导通，线圈电流改走「线圈 → 二极管」这个小回路；</li><li><strong>钳位值</strong>：二极管导通后线圈两端约 0.7 V，低边开关的节点看到的是 V + Vf = 12 V + 0.7 V = <strong>12.7 V</strong>——对比上一节的 212 V，尖峰被削掉 <strong>94.0%</strong>；</li><li><strong>能量去向</strong>：0.2 mJ 的磁场能量全部在「线圈电阻 + 二极管」上变成热，几毫秒内耗尽，不再有打火。</li></ul>
+<p><strong>代价也要算清楚</strong>：电流按 τ = L ÷ R 衰减，R 是线圈自身的直流电阻。以电感实验台的默认参数为例：</p>
+<div class="formula">τ = <span class="frac"><span>L</span><span>R</span></span> = <span class="frac"><span>10 mH</span><span>50 Ω</span></span> = 0.2 ms</div>
+<p>同是 50 Ω，10 mH 的 τ = 10 mH ÷ 50 Ω = <strong>0.2 ms</strong>，10 µF 的 τ = 10 µF × 50 Ω = <strong>0.5 ms</strong>；储能也成对——10 µF 充到 12 V 存 <strong>0.72 mJ</strong>，100 µH 流 2 A 存 <strong>0.2 mJ</strong>。</p>
+<p>电流降到 5% 大约要 3τ = <strong>0.6 ms</strong>——继电器的释放因此慢了半毫秒左右。需要快释放的场合改用 <strong>TVS</strong>（钳位电压更高，电流衰减更快）。这张对策表建议存档：</p>
+<table><thead><tr><th>负载 / 场景</th><th>为什么必须处理</th><th>推荐方案</th></tr></thead><tbody><tr><td>继电器线圈（几十 mA）</td><td>反向高压窜进电源，单片机复位</td><td>反并联 1N4148 或 1N4007</td></tr><tr><td>螺线管、电磁阀（1–5 A）</td><td>电流大、储能大，尖峰能量高</td><td>按线圈电流选型，如 1N5408、肖特基 SS14</td></tr><tr><td>直流电机</td><td>换向本身就是感性负载</td><td>肖特基二极管 + 吸收电容</td></tr><tr><td>钳位要求高、释放要快</td><td>二极管把释放拖得太慢</td><td>TVS（钳在更高电压，能量更快耗尽）</td></tr><tr><td>开关节点仍有振铃</td><td>走线电感与寄生电容谐振</td><td>RC 吸收、TVS，第 19 课展开</td></tr></tbody></table>
+<h3>续流二极管怎么选型</h3>
+<p>24 V 继电器线圈（150 Ω、约 160 mA）配 <strong>1N4007</strong>（1 A / 1000 V）绰绰有余。0.7 V 压降折算成等效电阻 0.7 V ÷ I：240 mA 时约 2.9 Ω，衰减常数由 0.2 ms 缩到 L ÷ 52.9 Ω ≈ <strong>0.19 ms</strong>。低压续流优先肖特基（Vf 约 0.4 V）；但<strong>高压或高频场合不能用肖特基替代快恢复管</strong>——肖特基漏电随温度上升、耐压通常只到 200 V，高压母线选 1N4007 或 UF4007（trr 75 ns）。</p>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>继电器线圈反并联续流二极管时，阴极（有色环那端）应该接哪一侧？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 线圈靠电源正的一侧</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 线圈靠开关的一侧</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 随便接，反正只有一个方向</button></div>
+  <div class="quiz-exp">通电时线圈上端是正电位，二极管必须反偏才不影响电路，所以阴极接电源正侧；断电时线圈极性翻转，它才正偏导通。接反了通电即短路。</div>
+</div>
 <hr>
-<h2>6.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>继电器动作时单片机复位</td><td>线圈反向高压窜入电源</td><td>线圈两端反向并续流二极管，电源加去耦</td></tr><tr><td>开关触点很快烧蚀</td><td>感性负载拉弧</td><td>加 RC 吸收或续流二极管</td></tr><tr><td>电感发烫、电流失控</td><td>超过饱和电流</td><td>选饱和电流更大的型号</td></tr><tr><td>磁珠当作普通电感用</td><td>磁珠在高频是电阻，不是储能元件</td><td>按用途选，滤波用磁珠，储能用电感</td></tr><tr><td>电感并联使用均流不均</td><td>互感与参数离散</td><td>除非专门设计，否则不随意并联</td></tr></tbody></table>
+<h2>6.5 对比实验台：把 212 V 和 12.7 V 亲手拖出来</h2>
+<p>下面这个实验台把 6.3、6.4 两节做成可拖的量：三个滑块（L、I、V）实时算出感应电压、无钳位尖峰、钳位值、储能和 τ，红紫两条波形同屏对比，状态分<strong>正常（绿）/ 警告（黄）/ 危险（红）</strong>三级。</p>
+<!-- 交互组件：断电尖峰与续流钳位对比 · 第 6 课 -->
+<div class="wgt wgt-fc" id="wg-flybackclamp">
+  <div class="wgt-head"><span>交互实验：断电尖峰 vs 续流钳位</span><span class="wgt-badge">拖 L / I / V，双波形实时对比</span></div>
+  <div class="wgt-body">
+    <div class="wg-fc-bar">
+      <button type="button" id="wfc-sw">开关：断开</button>
+      <button type="button" id="wfc-dio">续流二极管：关</button>
+      <button type="button" id="wfc-reset">重置</button>
+      <span class="wg-fc-badge">切断时间 Δt = 1 µs（固定）</span>
+    </div>
+    <div class="wg-fc-grid">
+      <div class="wg-fc-ctrl">
+        <label>电感 L = <b id="wfc-l">100</b> µH<input type="range" id="wfc-lin" min="10" max="1000" step="10" value="100"></label>
+        <label>关断前电流 I = <b id="wfc-i">2.0</b> A<input type="range" id="wfc-iin" min="0.1" max="5" step="0.1" value="2"></label>
+        <label>电源电压 V = <b id="wfc-v">12</b> V<input type="range" id="wfc-vin" min="3" max="48" step="1" value="12"></label>
+        <div class="wg-fc-read">
+          <div><span>电流变化率 di/dt</span><b id="wfc-didi">2.0 A/µs</b></div>
+          <div><span>感应电压 L × di/dt</span><b id="wfc-vl">200 V</b></div>
+          <div><span>无钳位尖峰（V + L·di/dt）</span><b id="wfc-free">212 V</b></div>
+          <div><span>钳位后尖峰（V + 0.7 V）</span><b id="wfc-clamp">12.7 V</b></div>
+          <div><span>储能 ½ × L × I²</span><b id="wfc-e">0.2 mJ</b></div>
+          <div><span>续流 τ = L ÷ R</span><b id="wfc-tau">16.7 µs</b></div>
+          <div><span>钳位削掉</span><b id="wfc-cut">94.0%</b></div>
+          <div><span>状态</span><b id="wfc-state" class="bad">危险</b></div>
+        </div>
+        <div id="wfc-note" class="wg-fc-note bad">开关断开且无续流：节点尖峰 212 V，是 60 V 耐压的 3.5 倍——电流被强行切断，200 V 感应电压无处可去，只能打火放掉。必须反并联续流二极管或 TVS！</div>
+      </div>
+      <div class="wg-fc-vis">
+        <svg viewBox="0 0 340 200" width="100%" role="img" aria-label="断开瞬间开关节点电压：无钳位尖峰与有钳位对比">
+          <rect width="340" height="200" fill="#f8fbfd"/>
+          <path d="M46 24V160H318" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path id="wfc-l60" d="M46 126H318" fill="none" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="228" y="122" fill="#b45309" font-size="10">60 V 器件耐压</text>
+          <path id="wfc-ip" d="M46 160" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+          <path id="wfc-freep" d="M46 160" fill="none" stroke="#be123c" stroke-width="2.5"/>
+          <path id="wfc-clampp" d="M46 160" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle id="wfc-dot" cx="81" cy="40" r="4.5" fill="#be123c"/>
+          <text id="wfc-pk" x="88" y="36" fill="#be123c" font-size="11" font-weight="700">尖峰 212 V</text>
+          <text id="wfc-cl" x="196" y="148" fill="#7c3aed" font-size="11">钳位 12.7 V</text>
+          <text x="248" y="42" fill="#66748a" font-size="10">iL（按比例）</text>
+          <text x="36" y="32" fill="#64748b" font-size="10">V</text>
+          <text x="40" y="176" fill="#64748b" font-size="10">t = 0</text>
+          <text x="150" y="188" text-anchor="middle" fill="#64748b" font-size="10">开关节点电压 · 前 3 µs 放大显示</text>
+        </svg>
+        <div class="wg-fc-legend">
+          <span><i class="dot red"></i>无续流：感应电压叠上电源</span>
+          <span><i class="dot purple"></i>有续流：被二极管钳在 V + 0.7 V</span>
+          <span><i class="dot gray"></i>iL：线圈电流（按比例画）</span>
+        </div>
+      </div>
+    </div>
+    <p class="wgt-hint">所有读数由公式实时计算：感应电压 = L × I ÷ Δt（Δt 固定 1 µs），无钳位尖峰 = V + 感应电压，钳位后尖峰 = V + 0.7 V，储能 = ½ × L × I²，续流时间常数 τ = L ÷ R，其中线圈电阻按 R = V ÷ I 估算。拖到任意端点都不会出现 NaN。</p>
+  </div>
+</div>
+<style>
+.wg-fc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.wg-fc-badge { margin-left: auto; font-family: Consolas, monospace; font-size: .82em; color: #0e7490; background: #e3f4f7; border-radius: 7px; padding: .3em .7em; }
+.wg-fc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+.wg-fc-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wg-fc-ctrl input { width: 100%; margin-top: 4px; accent-color: #be123c; }
+.wg-fc-ctrl b { color: #0f766e; }
+.wg-fc-read { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.wg-fc-read div { background: #f8fbfd; border: 1px solid #d7e4ea; border-radius: 8px; padding: .4em .6em; font-size: .8em; }
+.wg-fc-read span { display: block; color: #66748a; }
+.wg-fc-read b { font-family: Consolas, monospace; font-size: 1.04em; color: #b45309; }
+.wg-fc-read b.ok { color: #0f766e; }
+.wg-fc-read b.warn { color: #b45309; }
+.wg-fc-read b.bad { color: #be123c; }
+.wg-fc-note { margin-top: 10px; font-size: .85em; background: #e8f5f2; color: #0f766e; border-radius: 8px; padding: .5em .7em; line-height: 1.55; }
+.wg-fc-note.warn { background: #fff4e5; color: #b45309; }
+.wg-fc-note.bad { background: #fdecef; color: #be123c; }
+.wg-fc-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; }
+.wg-fc-legend { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; font-size: .8em; color: #52667a; }
+.wg-fc-legend .dot { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: .18em; }
+.wg-fc-legend .dot.red { background: #be123c; }
+.wg-fc-legend .dot.purple { background: #7c3aed; }
+.wg-fc-legend .dot.gray { background: #94a3b8; }
+@media (max-width: 620px) { .wg-fc-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-flybackclamp');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  function g(id) { return document.getElementById(id); }
+  var sw = g('wfc-sw'), dio = g('wfc-dio'), rst = g('wfc-reset');
+  var lin = g('wfc-lin'), iin = g('wfc-iin'), vin = g('wfc-vin');
+  var lL = g('wfc-l'), lI = g('wfc-i'), lV = g('wfc-v');
+  var eDi = g('wfc-didi'), eVl = g('wfc-vl'), eFree = g('wfc-free'), eClamp = g('wfc-clamp');
+  var eE = g('wfc-e'), eTau = g('wfc-tau'), eCut = g('wfc-cut'), eState = g('wfc-state');
+  var note = g('wfc-note');
+  var pFree = g('wfc-freep'), pClamp = g('wfc-clampp'), pCur = g('wfc-ip'), p60 = g('wfc-l60');
+  var dot = g('wfc-dot'), tPk = g('wfc-pk'), tCl = g('wfc-cl');
+  var closed = false, diode = false;
+  var DEF = { L: 100, I: 2, V: 12 };
+
+  function num(inp, dflt) { var v = parseFloat(inp.value); return isFinite(v) ? v : dflt; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function params() {
+    return { L: clamp(num(lin, DEF.L), 10, 1000), I: clamp(num(iin, DEF.I), 0.1, 5), V: clamp(num(vin, DEF.V), 3, 48) };
+  }
+  function fmtE(x) {           // x 单位 mJ，太小换成 µJ，避免显示成「0 mJ」
+    if (!isFinite(x) || x < 0) x = 0;
+    if (x < 0.01) return (x * 1000).toFixed(2).replace(/0+$/, '').replace(/\.$/, '') + ' µJ';
+    var s = x.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return s + ' mJ';
+  }
+  function fmtTau(us) {        // µs，小于 1 µs 换成 ns
+    if (!isFinite(us) || us <= 0) return '0 ns';
+    if (us < 1) return Math.max(Math.round(us * 1000), 1) + ' ns';
+    return us.toFixed(1) + ' µs';
+  }
+
+  function upd() {
+    var p = params();
+    var vL = p.L * p.I;                 // µH × A ÷ µs = V（Δt = 1 µs）
+    var vFree = p.V + vL;
+    var vCl = p.V + 0.7;
+    var E = 0.5 * (p.L * 1e-6) * p.I * p.I * 1000;   // mJ
+    var R = p.V / p.I;                  // Ω，线圈直流电阻按稳态估算
+    var tau = (p.L * 1e-6) / R * 1e6;   // µs
+    var cut = (1 - vCl / vFree) * 100;
+
+    lL.textContent = String(Math.round(p.L));
+    lI.textContent = p.I.toFixed(1);
+    lV.textContent = String(Math.round(p.V));
+    eDi.textContent = p.I.toFixed(1) + ' A/µs';
+    eVl.textContent = Math.round(vL) + ' V';
+    eFree.textContent = Math.round(vFree) + ' V';
+    eClamp.textContent = vCl.toFixed(1) + ' V';
+    eE.textContent = fmtE(E);
+    eTau.textContent = fmtTau(tau);
+    eCut.textContent = cut.toFixed(1) + '%';
+
+    sw.textContent = '开关：' + (closed ? '通' : '断开');
+    sw.className = closed ? 'active' : '';
+    dio.textContent = '续流二极管：' + (diode ? '开' : '关');
+    dio.className = diode ? 'active' : '';
+
+    var st, cls = '', txt;
+    if (closed) {
+      st = '正常';
+      txt = '开关闭合：电流稳定在 ' + p.I.toFixed(1) + ' A，线圈两端电压约 0 V；但断开的一瞬间会感应 ' + Math.round(vL) + ' V（见读数），磁场里还存着 ' + fmtE(E) + ' 能量。';
+    } else if (diode) {
+      st = '正常';
+      txt = '开关断开：续流二极管导通，线圈电压被钳在 0.7 V，开关节点只升到 ' + vCl.toFixed(1) + ' V（V + 0.7 V）——' + Math.round(vL) + ' V 感应电压被旁路成热，远低于 60 V 耐压，安全。';
+    } else if (vFree <= 60) {
+      st = '警告'; cls = 'warn';
+      txt = '开关断开且无续流：节点尖峰 ' + Math.round(vFree) + ' V，距 60 V 耐压还剩 ' + Math.round(60 - vFree) + ' V 余量——但没有钳位，关断瞬间仍可能在触点或管脚间打火，加续流二极管更稳妥。';
+    } else {
+      st = '危险'; cls = 'bad';
+      txt = '开关断开且无续流：节点尖峰 ' + Math.round(vFree) + ' V，是 60 V 耐压的 ' + (vFree / 60).toFixed(1) + ' 倍——电流被强行切断，' + Math.round(vL) + ' V 感应电压无处可去，只能打火放掉。必须反并联续流二极管或 TVS！';
+    }
+    eState.textContent = st;
+    eState.className = st === '正常' ? 'ok' : (st === '警告' ? 'warn' : 'bad');
+    note.className = 'wg-fc-note' + (cls ? ' ' + cls : '');
+    note.textContent = txt;
+
+    // —— 波形 ——
+    var yMax = Math.max(vFree, 70) * 1.12;
+    var x0 = 46, base = 160, h = 136, t1 = 3;
+    var span2 = Math.max(5 * tau, 1);
+    function xOf(t) {
+      if (!isFinite(t)) t = 0;
+      if (t <= t1) return x0 + (t / t1) * 104;
+      return 150 + clamp((t - t1) / span2, 0, 1) * 168;
+    }
+    function yOf(v) { return base - clamp(v, 0, yMax) / yMax * h; }
+
+    var ts = [];
+    for (var t = 0; t <= t1 + 1e-9; t += 0.1) ts.push(t);
+    for (var k = 1; k <= 24; k++) ts.push(t1 + span2 * k / 24);
+    var df = '', dc = '', di = '';
+    for (var i = 0; i < ts.length; i++) {
+      var u = ts[i];
+      var vf = u < 1 ? vFree * u : vFree * Math.exp(-(u - 1) / 3);
+      var vcf = u < 1 ? vCl * u : (u < 1 + 5 * tau ? vCl : vCl * clamp(1 - (u - 1 - 5 * tau) / 0.4, 0, 1));
+      var fr = u < 1 ? u : Math.exp(-u / Math.max(tau, 1e-6));
+      df += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + yOf(vf).toFixed(1);
+      dc += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + yOf(vcf).toFixed(1);
+      di += (i ? ' L' : 'M') + xOf(u).toFixed(1) + ' ' + (base - clamp(fr, 0, 1) * 70).toFixed(1);
+    }
+    pFree.setAttribute('d', df);
+    pClamp.setAttribute('d', dc);
+    pCur.setAttribute('d', di);
+    p60.setAttribute('d', 'M46 ' + yOf(60).toFixed(1) + 'H318');
+    dot.setAttribute('cx', xOf(1).toFixed(1));
+    dot.setAttribute('cy', yOf(vFree).toFixed(1));
+    tPk.setAttribute('x', (xOf(1) + 7).toFixed(1));
+    tPk.setAttribute('y', Math.max(yOf(vFree) - 6, 16).toFixed(1));
+    tPk.textContent = '尖峰 ' + Math.round(vFree) + ' V';
+    tCl.setAttribute('y', Math.max(yOf(vCl) - 5, 16).toFixed(1));
+    tCl.textContent = '钳位 ' + vCl.toFixed(1) + ' V';
+  }
+
+  sw.addEventListener('click', function () { closed = !closed; upd(); });
+  dio.addEventListener('click', function () { diode = !diode; upd(); });
+  rst.addEventListener('click', function () {
+    lin.value = String(DEF.L); iin.value = String(DEF.I); vin.value = String(DEF.V);
+    closed = false; diode = false; upd();
+  });
+  lin.addEventListener('input', upd);
+  iin.addEventListener('input', upd);
+  vin.addEventListener('input', upd);
+  upd();
+})();
+</script>
+
+<p><strong>推荐玩法</strong>（默认 L = 100 µH、I = 2.0 A、V = 12 V、开关断开、续流二极管关）：</p>
+<ol><li><strong>先看默认的红</strong>：电流变化率 <strong>2.0 A/µs</strong>、感应电压 <strong>200 V</strong>、无钳位尖峰 <strong>212 V</strong>、钳位后尖峰 <strong>12.7 V</strong>、储能 <strong>0.2 mJ</strong>、τ = L ÷ R = <strong>16.7 µs</strong>、钳位削掉 <strong>94.0%</strong>，状态是红色「危险」，提示写着「…尖峰 212 V，是 60 V 耐压的 3.5 倍…必须反并联续流二极管或 TVS！」</li><li><strong>点「续流二极管：开」</strong>：状态立刻变绿「正常」，提示换成「…线圈电压被钳在 0.7 V，开关节点只升到 12.7 V（V + 0.7 V）——200 V 感应电压被旁路成热，远低于 60 V 耐压，安全。」</li><li><strong>点「开关：通」</strong>：提示仍是绿色「开关闭合：电流稳定在 2.0 A，线圈两端电压约 0 V；但断开的一瞬间会感应 200 V（见读数），磁场里还存着 0.2 mJ 能量。」</li><li><strong>把 L 拖到最小的 10 µH</strong>（开关断开、二极管关）：感应电压降到 <strong>20 V</strong>、尖峰 <strong>32 V</strong>，状态由红转黄「警告」，提示告诉你「距 60 V 耐压还剩 28 V 余量」；此时储能只有 <strong>0.02 mJ</strong>、τ 只有 <strong>1.7 µs</strong>、钳位只削掉 <strong>60.3%</strong>。</li><li><strong>把 L 拖到 1000 µH、I 拖到 5 A</strong>：感应电压 <strong>5000 V</strong>、尖峰 <strong>5012 V</strong>、储能 <strong>12.5 mJ</strong>、τ <strong>416.7 µs</strong>，提示升级成「是 60 V 耐压的 83.5 倍」——同样是「断电」，参数不同后果差两个数量级。</li></ol>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>开关断开的瞬间触点之间为什么会打火？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 触点材质在断开时发热</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 线圈电流被强行切断，感应高压击穿空气</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电源电压在断开时突然升高</button></div>
+  <div class="quiz-exp">V = L × di/dt：电流被迫在极短时间内归零，di/dt 极大，感应高压击穿触点间隙放电——加续流二极管给电流留退路即可消除。</div>
+</div>
+<hr>
+<h2>6.6 感抗：换到频率轴上看电感</h2>
+<p>前面所有讨论都在直流和开关瞬态里。把信号换成交流，电感对变化的「抵抗」可以量化成<strong>感抗</strong>：</p>
+<div class="formula">X<sub>L</sub> = 2π f L</div>
+<p><strong>算例</strong>：同一颗 100 µH 电感，接不同频率的交流信号：</p>
+<table><thead><tr><th>频率 f</th><th>感抗 <span class="math">X<sub>L</sub> = 2π f L</span></th><th>直觉</th></tr></thead><tbody><tr><td>1 kHz</td><td>2 × 3.14 × 1000 × 100 µH ≈ <strong>0.63 Ω</strong></td><td>几乎不拦，和短路差不多</td></tr><tr><td>100 kHz</td><td>≈ <strong>62.8 Ω</strong></td><td>已经开始明显挡电流</td></tr><tr><td>10 MHz</td><td>≈ <strong>6.28 kΩ</strong></td><td>高频下它像个大电阻</td></tr></tbody></table>
+<p>频率越高感抗越大——<strong>感抗与频率成正比</strong>。这解释了电感的经典分工：直流（f = 0）时 X_L = 0，畅通无阻；频率越高越「顶」。和第 5 课电容的容抗（频率越高越畅通）正好反过来。</p>
+<h3>感抗的工程意义</h3>
+<p>开关电源 100 kHz 的纹波想窜进负载，先撞上 100 µH <strong>扼流圈</strong>的 X_L ≈ <strong>62.8 Ω</strong>；若负载只有 10 Ω，纹波按分压只剩约 14%。这条曲线第 12 课 Buck 要用，第 20 课 LC 谐振和容抗交叉出 f₀。</p>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>把同一个电感接到频率更高的交流信号上，它的感抗会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 变小</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 不变</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 变大</button></div>
+  <div class="quiz-exp">X_L = 2πfL 与频率成正比：频率越高感抗越大，所以电感「通直流、阻高频」。这条性质是第 7 课滤波和第 20 课 LC 谐振的伏笔。</div>
+</div>
+<hr>
+<h2>6.7 电感怎么选，以及它和电容的对称之美</h2>
+<h3>常见类型与用途</h3>
+<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>绕线电感</strong></td><td>电流大、Q 值高、体积大</td><td>电源储能、EMI 滤波</td></tr><tr><td><strong>叠层片式电感</strong></td><td>小、便宜、电流小</td><td>信号线滤波、射频</td></tr><tr><td><strong>磁珠</strong></td><td>高频呈电阻性，把干扰变成热</td><td>电源和信号线抑制高频噪声</td></tr><tr><td><strong>共模电感</strong></td><td>两组线圈同向绕，抑制共模干扰</td><td>USB、网口、电源入口</td></tr></tbody></table>
+<h3>两个要命的参数</h3>
+<p><strong>饱和电流 Isat</strong>：磁芯一旦饱和，电感量骤降，di/dt = V ÷ L 猛增，电流瞬间失控，开关管可能烧毁——选型必须留 1.5–2 倍余量。<strong>直流电阻 DCR</strong> 决定导通损耗，<strong>算例</strong>：2 A 流过 DCR = 100 mΩ 的电感，P = I² × DCR = 4 × 0.1 = <strong>0.4 W</strong>——足够让小电感明显发烫，所以 DCR 要按实际电流平方去算，别只看电感量。</p>
+<h3>电感选型参数表</h3>
+<table><thead><tr><th>参数</th><th>典型值 / 判据</th><th>选型含义</th></tr></thead><tbody><tr><td>电感量公差</td><td>±10%（常规）、±20%（廉价件）</td><td>按最坏值核算 τ 与截止频率</td></tr><tr><td>DCR（直流电阻）</td><td>100 µH 功率电感约 20–100 mΩ</td><td>代入 P = I² × DCR 算发热</td></tr><tr><td>Isat（饱和电流）</td><td>电感量下降 <strong>30%</strong> 的电流</td><td>超过它 L 骤降，留 1.5 倍余量</td></tr><tr><td>Irms（温升电流）</td><td>磁芯温升 40 ℃ 时的电流</td><td>与 Isat 取较小者降额</td></tr></tbody></table>
+<p><strong>算例</strong>：2 A 流过 DCR = 50 mΩ，P = I² × DCR = 4 × 0.05 = <strong>0.2 W</strong>。Isat 管电路失控，Irms 管线圈绝缘烫坏。</p>
+<h3>镜像表：把电容和电感钉在一起记</h3>
+<table><thead><tr><th>特性</th><th>电容</th><th>电感</th></tr></thead><tbody><tr><td>对抗什么变化</td><td>电压变化</td><td>电流变化</td></tr><tr><td>储能公式</td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span> C V<sup>2</sup></span></td><td><span class="math">E = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></span></td></tr><tr><td>串联</td><td>等效电容变小</td><td>等效电感相加</td></tr><tr><td>并联</td><td>等效电容相加</td><td>等效电感变小（有互感时更复杂）</td></tr><tr><td>频率越高</td><td>容抗越小</td><td>感抗越大</td></tr></tbody></table>
+<p>两者一组合就是 <strong>LC 谐振</strong>：能量在电场和磁场之间来回倒腾，某个频率上交换最剧烈——第 20 课会把频率点 f₀ 算出来；第 7 课先用 RC 把频率、截止这些概念铺好。</p>
+<blockquote><p><strong>三支伏笔，请收好</strong>：① 本课的「开关 + 电感 + 二极管」三件套，就是第 12 课 <strong>Buck 电源</strong>的核心——那时你会回来重看这个续流回路；② 「续流二极管到底保护谁」，到第 19 课会和 <strong>TVS、保险丝</strong>摆在一起比较；③ 感抗随频率升高，到第 7 课、第 20 课会变成滤波与谐振的定量工具。</p></blockquote>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>电感存磁场能量，电流不能突变</strong>；电压 <span class="math">V = L · di/dt</span>。</li><li><strong>断电高压</strong>来自电流被迫快速变化；感性负载必须加<strong>续流二极管</strong>。</li><li>选型看<strong>饱和电流和 DCR</strong>；磁珠用于消耗高频噪声，不是储能。</li><li>电感与电容互为镜像：一个对抗电流变化，一个对抗电压变化。</li></ul>
+<ul><li><strong>电感把能量存进磁场</strong>，<span class="math">E = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></span>：100 µH 流 2 A 只存 0.2 mJ，同体积的电容能存得多得多。</li><li><strong>电流不能突变</strong>：<span class="math">V = L × di/dt</span>，100 µH、1 µs 切断 2 A 就是 200 V，叠加电源后节点可达 212 V——打火的全部原因。</li><li><strong>续流二极管反并联</strong>（阴极接电源正侧），把尖峰钳在 V + 0.7 V = 12.7 V，削掉 94.0%，代价是释放变慢（τ = L ÷ R）。</li><li><strong>τ = L ÷ R</strong>：10 mH 配 50 Ω 线圈电阻，τ = 0.2 ms，和第 5 课的 τ = R C 一模一样地描述「多快算完」。</li><li><strong>感抗 X_L = 2πfL</strong>：频率越高越挡，电感通直流、阻高频。</li><li><strong>选型看 Isat 与 DCR</strong>：饱和会让电流失控，DCR 决定发热（2 A × 100 mΩ = 0.4 W）。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>手算尖峰</strong>：一个 10 mH 的继电器线圈流着 100 mA，开关在 1 µs 内切断，算出感应电压（答案：1000 V），再想想它会击穿什么、该怎么钳。</li><li><strong>探索边界</strong>：在对比实验台把 V 保持 12 V、L 拖到 10 µH、I 拖到 5 A——尖峰算出来是 62 V，刚刚越过 60 V 那条线，看状态是不是从黄色「警告」翻成红色「危险」，用一句话解释为什么 2 V 的差别会改变结论。</li><li><strong>跨课埋雷</strong>：本课的续流回路只在开关断开时工作。第 7 课你会先用频率的视角重新认识这两个元件，第 12 课 <strong>Buck 电源</strong>则把这个回路变成每秒开关几万次的常态——届时 12 V 怎么变成 5 V，答案全在这节课里。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能说出「电感电流不能突变」的原因和后果</li><li class="task-item"><input type="checkbox" class="task-cb"> 能定性解释断电高压为什么能达到几百伏</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出续流二极管的接法并说明导通时机</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出饱和电流和 DCR 为什么重要</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里断开电感电流，观察到反向电压尖峰</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能写出 v = L × di/dt，并算出 100 µH 在 1 µs 切断 2 A 得到 200 V</li><li class="task-item"><input type="checkbox" class="task-cb"> 能对举「电容电压不能突变」与「电感电流不能突变」，说出各自的时间常数</li><li class="task-item"><input type="checkbox" class="task-cb"> 能画出续流二极管的接法，说明阴极接哪侧、钳位后节点是多少伏</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出续流二极管的代价（τ = L/R 导致释放变慢）以及该换 TVS 的场合</li><li class="task-item"><input type="checkbox" class="task-cb"> 在电感实验台读到稳态电流 240 mA、储能 0.29 mJ，并触发无续流的琥珀色告警</li><li class="task-item"><input type="checkbox" class="task-cb"> 在对比实验台默认状态读到 212 V、12.7 V、94.0%，把 L 拖到 10 µH 看到状态转黄</li><li class="task-item"><input type="checkbox" class="task-cb"> 把两个组件的滑块全部拖到端点，确认读数无 NaN、波形不出框</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>继电器一吸合单片机就复位</td><td>线圈断电的反向高压窜进电源</td><td>线圈两端反并联续流二极管，电源脚加 100 nF 去耦</td></tr><tr><td>开关触点用几天就烧蚀发黑</td><td>感性负载断电时拉弧</td><td>加续流二极管或 RC 吸收，触点选型留余量</td></tr><tr><td>加了续流二极管后继电器释放变慢</td><td>电流按 τ = L/R 慢慢衰减</td><td>需要快释放改用 TVS，或二极管串一个小电阻</td></tr><tr><td>电感发烫、电流不受控</td><td>超过饱和电流，电感量骤降</td><td>换 Isat 更大的型号，按 1.5–2 倍降额</td></tr><tr><td>拿磁珠当电感用，滤波没效果</td><td>磁珠高频是电阻，不是储能元件</td><td>储能用电感，吸噪声用磁珠</td></tr><tr><td>续流二极管一上电电源就短路</td><td>二极管方向接反，通电时正偏</td><td>阴极（有色环端）接电源正侧</td></tr><tr><td>两个电感直接并联后发热不均</td><td>参数离散与互感</td><td>除非专门设计，否则不随意并联</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
-<p>电阻、电容、电感都认识过了。接下来把时间轴拉出来：什么是频率、周期、有效值？为什么电容能滤掉高频？下一课用波形和波特图把「频率」这件事讲清楚。</p>
+<p>这节课你说了一句关键的话：<strong>频率越高，感抗越大</strong>。但它到底「大」到什么程度、截止在哪里、一条正弦和一条方波通过电路后差在哪？下一课把时间轴换成频率轴，用波形、有效值和 RC 滤波把这些疑问一次讲透——顺手还会给 LC 谐振开个头。</p>
 <section class="ref-block">
 <h2>📚 权威参考</h2>
 <p class="ref-intro">以下来源用于核对本课的公式与数值，链接在新标签页打开（需联网）。</p>

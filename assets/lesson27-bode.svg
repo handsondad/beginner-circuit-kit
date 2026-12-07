@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="容性负载与隔离电阻对相位裕度的影响对照图">
+  <defs>
+    <linearGradient id="gb27" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f4fd"/><stop offset="1" stop-color="#f4fafb"/>
+    </linearGradient>
+    <marker id="arr27b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#gb27)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">容性负载吃掉相位，隔离电阻把它补回来</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">三条曲线就是实验台的三组真实读数：CL 100 pF → CL 2 nF → 再串 100 Ω</text>
+
+  <!-- 左：相位波特图 -->
+  <rect x="40" y="92" width="380" height="230" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="60" y="120" fill="#0f766e" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">相位曲线：极点左移，裕度塌方</text>
+  <line x1="70" y1="300" x2="400" y2="300" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="70" y1="140" x2="70" y2="300" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="70" y1="220" x2="400" y2="220" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="76" y="216" fill="#64748b" font-size="10" font-family="Consolas, monospace">-90°</text>
+  <line x1="70" y1="260" x2="400" y2="260" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="76" y="274" fill="#64748b" font-size="10" font-family="Consolas, monospace">-135°</text>
+  <line x1="70" y1="300" x2="400" y2="300" stroke="#be123c" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="76" y="296" fill="#be123c" font-size="10" font-family="Consolas, monospace">-180° 危险线</text>
+  <!-- 曲线1：CL100p 默认 -->
+  <path d="M75 150 L200 158 L300 178 L395 205" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <text x="300" y="150" fill="#0f766e" font-size="11" font-family="Consolas, monospace">CL100p PM 73.3°</text>
+  <!-- 曲线2：CL2000p -->
+  <path d="M75 150 L150 172 L220 235 L300 272 L395 288" fill="none" stroke="#be123c" stroke-width="3"/>
+  <text x="150" y="250" fill="#be123c" font-size="11" font-family="Consolas, monospace">CL2nF PM 22.5° 振荡</text>
+  <!-- 曲线3：CL2000p + Rs100 -->
+  <path d="M75 150 L170 156 L260 166 L395 192" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text x="240" y="140" fill="#7c3aed" font-size="11" font-family="Consolas, monospace">+Rs100 PM 87.8°</text>
+  <line x1="235" y1="146" x2="222" y2="163" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr27b)"/>
+  <text x="70" y="316" fill="#64748b" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif">频率 →（100 kHz … 100 MHz）</text>
+
+  <!-- 右：PM 条形对照 -->
+  <rect x="450" y="92" width="310" height="230" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="470" y="120" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">同一块板，三种结局</text>
+  <g font-family="Consolas, monospace" font-size="12">
+    <text x="470" y="158" fill="#475569">CL100p</text>
+    <rect x="545" y="144" width="140" height="18" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="693" y="158" fill="#0f766e">73.3° 稳定</text>
+    <text x="470" y="196" fill="#475569">CL2nF</text>
+    <rect x="545" y="182" width="44" height="18" rx="4" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+    <text x="597" y="196" fill="#be123c">22.5° 振荡</text>
+    <text x="470" y="234" fill="#475569">+Rs100</text>
+    <rect x="545" y="220" width="170" height="18" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="723" y="234" fill="#7c3aed">87.8°</text>
+    <line x1="634" y1="138" x2="634" y2="268" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="596" y="266" fill="#b45309">45° 底线</text>
+    <text x="470" y="296" fill="#475569" font-size="11">fp：31.83 MHz → 1.59 MHz → 530.5 kHz</text>
+    <text x="470" y="314" fill="#64748b" font-size="11">Rs 串进去，零点 fz 把相位又拉了回来</text>
+  </g>
+
+  <text x="36" y="354" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：容性负载把 fp 拉进环路，裕度就塌；串电阻造出零点，裕度就回来</text>
+</svg>

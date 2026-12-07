@@ -1,0 +1,170 @@
+<!-- 交互组件：BJT 静态工作点与负载线 · 第 9 课 -->
+<div class="wgt wgt-bjt-qpoint" id="wg-bjtqpoint">
+  <div class="wgt-head"><span>交互实验：静态工作点与负载线</span><span class="wgt-badge">调偏置，看 Q 点滑进哪个区</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>驱动电压 VD = <b id="xbjtqpoint-vd">3.3</b> V<input type="range" id="xbjtqpoint-vdin" min="0" max="5" step="0.1" value="3.3"></label>
+        <label>基极电阻 RB = <b id="xbjtqpoint-rb">470</b> kΩ<input type="range" id="xbjtqpoint-rbin" min="10" max="1000" step="10" value="470"></label>
+        <label>集电极电阻 RC = <b id="xbjtqpoint-rc">1000</b> Ω<input type="range" id="xbjtqpoint-rcin" min="100" max="4700" step="100" value="1000"></label>
+        <label>电流放大系数 β = <b id="xbjtqpoint-beta">100</b><input type="range" id="xbjtqpoint-betain" min="20" max="300" step="10" value="100"></label>
+        <div class="wgx-read">
+          <div><span>基极电流 IB</span><b id="xbjtqpoint-ib">5.5 µA</b></div>
+          <div><span>集电极电流 IC</span><b id="xbjtqpoint-ic">0.55 mA</b></div>
+          <div><span>VCE（Q 点横坐标）</span><b id="xbjtqpoint-vce">11.45 V</b></div>
+          <div><span>强制 β</span><b id="xbjtqpoint-bf">100.0</b></div>
+          <div><span>工作状态</span><b id="xbjtqpoint-st">放大</b></div>
+          <div><span>负载线饱和端</span><b id="xbjtqpoint-imax">11.80 mA</b></div>
+        </div>
+        <div id="xbjtqpoint-note" class="wgx-note">Q 点在放大区：IC = β × IB。把 RB 拖小或把 VD 拖大，看 Q 点沿负载线滑向饱和。</div>
+        <button type="button" id="xbjtqpoint-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 340 190" width="100%" role="img" aria-label="输出特性曲线与负载线上的 Q 点">
+          <rect width="340" height="190" fill="#f8fbfd"/>
+          <path id="xbjtqpoint-satband" d="M44 20H70V160H44Z" fill="#fdecef" opacity="0.7"/>
+          <path d="M44 160V20M44 160H325" stroke="#94a3b8" stroke-width="2"/>
+          <text x="8" y="26" fill="#64748b" font-size="11">IC mA</text>
+          <text x="308" y="176" fill="#64748b" font-size="11">VCE V</text>
+          <g id="xbjtqpoint-curves"></g>
+          <path id="xbjtqpoint-load" d="M44 40L325 160" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+          <path id="xbjtqpoint-gh" d="M44 100H180" stroke="#0e7490" stroke-width="1" stroke-dasharray="3 3"/>
+          <path id="xbjtqpoint-gv" d="M180 160V100" stroke="#0e7490" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle id="xbjtqpoint-dot" cx="180" cy="100" r="6" fill="#b45309" stroke="#fff" stroke-width="2"/>
+          <text id="xbjtqpoint-lblq" x="186" y="94" fill="#b45309" font-size="11" font-weight="700">Q</text>
+          <text x="50" y="34" fill="#be123c" font-size="10">饱和区</text>
+          <text x="150" y="40" fill="#0f766e" font-size="10">放大区</text>
+          <text x="262" y="152" fill="#64748b" font-size="10">截止区</text>
+          <text x="250" y="176" fill="#7c3aed" font-size="10">负载线</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">紫色虚线是负载线（VCC = 12 V 固定），彩色细线是不同 IB 的输出特性曲线，橙点是 Q 点。VD 拖到 0 进截止，RB 拖到 10 kΩ 进饱和。全部读数由公式实时计算。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.88em;margin-bottom:7px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#b45309}
+.wgx-ctrl b{color:#b45309}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{font-family:Consolas,monospace;color:#0e7490}
+.wgx-note{font-size:.85em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-bjtqpoint');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var VCC = 12, VCESAT = 0.2;
+  var vd = document.getElementById('xbjtqpoint-vdin'), rb = document.getElementById('xbjtqpoint-rbin');
+  var rc = document.getElementById('xbjtqpoint-rcin'), be = document.getElementById('xbjtqpoint-betain');
+  var lvd = document.getElementById('xbjtqpoint-vd'), lrb = document.getElementById('xbjtqpoint-rb');
+  var lrc = document.getElementById('xbjtqpoint-rc'), lbe = document.getElementById('xbjtqpoint-beta');
+  var lib = document.getElementById('xbjtqpoint-ib'), lic = document.getElementById('xbjtqpoint-ic');
+  var lvce = document.getElementById('xbjtqpoint-vce'), lbf = document.getElementById('xbjtqpoint-bf');
+  var st = document.getElementById('xbjtqpoint-st'), limax = document.getElementById('xbjtqpoint-imax');
+  var note = document.getElementById('xbjtqpoint-note'), reset = document.getElementById('xbjtqpoint-reset');
+  var load = document.getElementById('xbjtqpoint-load'), dot = document.getElementById('xbjtqpoint-dot');
+  var gh = document.getElementById('xbjtqpoint-gh'), gv = document.getElementById('xbjtqpoint-gv');
+  var lblq = document.getElementById('xbjtqpoint-lblq'), band = document.getElementById('xbjtqpoint-satband');
+  var gCur = document.getElementById('xbjtqpoint-curves');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var X0 = 44, X1 = 325, Y0 = 160, Y1 = 20, VMAX = 12;
+  var ibCurves = []; // 预建特性曲线路径
+  [10, 25, 50, 100, 250, 500].forEach(function (uA) {
+    var p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#94a3b8');
+    p.setAttribute('stroke-width', '1.3'); p.setAttribute('opacity', '0.85');
+    var t = document.createElementNS(SVGNS, 'text');
+    t.setAttribute('fill', '#94a3b8'); t.setAttribute('font-size', '9');
+    t.textContent = uA + 'µA';
+    gCur.appendChild(p); gCur.appendChild(t);
+    ibCurves.push({ uA: uA, path: p, text: t });
+  });
+  function xOf(v) { return X0 + Math.max(0, Math.min(v, VMAX)) / VMAX * (X1 - X0); }
+  function yOf(i, imax) { return Y0 - Math.max(0, Math.min(i, imax * 1.25)) / (imax * 1.25) * (Y0 - Y1); }
+  function fmtI(ibMa) {
+    if (ibMa <= 0) return '0.0 µA';
+    if (ibMa < 1) return (ibMa * 1000).toFixed(1) + ' µA';
+    return ibMa.toFixed(3) + ' mA';
+  }
+  function calc() {
+    var VD = parseFloat(vd.value), RB = parseFloat(rb.value) * 1000, RC = parseFloat(rc.value), beta = parseFloat(be.value);
+    if (!isFinite(VD)) VD = 0; if (!isFinite(RB)) RB = 1e6; if (!isFinite(RC)) RC = 1000; if (!isFinite(beta)) beta = 100;
+    var ibMa = VD > 0.7 ? (VD - 0.7) / RB * 1000 : 0;          // mA
+    var imax = (VCC - VCESAT) / RC * 1000;                       // mA，负载线饱和端
+    var icIdeal = ibMa * beta;
+    var ic = Math.min(icIdeal, imax);
+    var vce = VCC - ic * RC / 1000;                              // V（ic 单位 mA → ×RC/1000）
+    var state = ibMa <= 0 ? '截止' : (icIdeal >= imax * 0.98 ? '饱和' : '放大');
+    var bf = ibMa > 0 ? ic / ibMa : 0;
+    return { VD: VD, RB: RB, RC: RC, beta: beta, ibMa: ibMa, imax: imax, ic: ic, vce: vce, state: state, bf: bf };
+  }
+  function update() {
+    var s = calc();
+    lvd.textContent = s.VD.toFixed(1);
+    lrb.textContent = String(Math.round(s.RB / 1000));
+    lrc.textContent = String(Math.round(s.RC));
+    lbe.textContent = String(s.beta);
+    lib.textContent = fmtI(s.ibMa);
+    lic.textContent = s.ic.toFixed(2) + ' mA';
+    lvce.textContent = s.vce.toFixed(2) + ' V';
+    lbf.textContent = s.bf > 0 ? s.bf.toFixed(1) : '—';
+    st.textContent = s.state;
+    limax.textContent = s.imax.toFixed(2) + ' mA';
+    // 负载线：(0, imax) → (VCC, 0)
+    load.setAttribute('d', 'M' + xOf(0).toFixed(1) + ' ' + yOf(s.imax, s.imax).toFixed(1) + 'L' + xOf(VMAX).toFixed(1) + ' ' + yOf(0, s.imax).toFixed(1));
+    // 饱和带：VCE < 1 V 的左侧竖带
+    band.setAttribute('d', 'M' + X0 + ' 20H' + xOf(1).toFixed(1) + 'V160H' + X0 + 'Z');
+    // 特性曲线：IC = β·IB，VCE < 0.2 V 段线性爬升，顶端截断
+    ibCurves.forEach(function (c) {
+      var icSatCurve = c.uA / 1000 * s.beta; // mA
+      var pts = [];
+      for (var k = 0; k <= 40; k++) {
+        var v = k / 40 * VMAX;
+        var i = v < VCESAT ? icSatCurve * (v / VCESAT) : icSatCurve;
+        pts.push(xOf(v).toFixed(1) + ' ' + yOf(i, s.imax).toFixed(1));
+      }
+      c.path.setAttribute('d', 'M' + pts.join('L'));
+      var iEnd = icSatCurve;
+      var ye = yOf(iEnd, s.imax);
+      c.text.setAttribute('x', String(X1 - 46));
+      c.text.setAttribute('y', String(Math.max(Y1 + 9, Math.min(Y0 - 3, ye - 3))));
+      c.text.setAttribute('text-anchor', 'end');
+      c.path.setAttribute('opacity', icSatCurve > s.imax * 1.25 ? '0.25' : '0.85');
+      c.text.setAttribute('opacity', icSatCurve > s.imax * 1.25 ? '0.3' : '1');
+    });
+    // Q 点与投影线
+    var qx = xOf(s.vce), qy = yOf(s.ic, s.imax);
+    dot.setAttribute('cx', qx.toFixed(1)); dot.setAttribute('cy', qy.toFixed(1));
+    gh.setAttribute('d', 'M' + X0 + ' ' + qy.toFixed(1) + 'H' + qx.toFixed(1));
+    gv.setAttribute('d', 'M' + qx.toFixed(1) + ' ' + Y0 + 'V' + qy.toFixed(1));
+    lblq.setAttribute('x', String(Math.min(qx + 6, X1 - 30)));
+    lblq.setAttribute('y', String(Math.max(qy - 8, Y1 + 10)));
+    // 提示
+    note.className = 'wgx-note';
+    if (s.state === '截止') {
+      note.className = 'wgx-note bad';
+      note.textContent = 'VD = ' + s.VD.toFixed(1) + ' V 不足以让 VBE 达到 0.7 V，IB = 0，Q 点落在截止区，VCE = ' + s.vce.toFixed(2) + ' V 等于电源电压——开关「关」。';
+    } else if (s.state === '饱和') {
+      note.textContent = 'IB = ' + fmtI(s.ibMa) + ' 足够大，IC 被负载钳在 ' + s.imax.toFixed(2) + ' mA，VCE 只剩 ' + s.vce.toFixed(2) + ' V，强制 β 掉到 ' + s.bf.toFixed(1) + '（设计值 10–20）——Q 点贴在饱和区，开关「开」。';
+    } else {
+      note.className = 'wgx-note warn';
+      note.textContent = 'Q 点在放大区：IC = β × IB = ' + s.ic.toFixed(2) + ' mA，VCE = 12.00 − IC × RC = ' + s.vce.toFixed(2) + ' V。把 RB 拖到 10 kΩ 或 VD 拖大，看 Q 点沿负载线滑向饱和。';
+    }
+  }
+  vd.addEventListener('input', update); rb.addEventListener('input', update);
+  rc.addEventListener('input', update); be.addEventListener('input', update);
+  reset.addEventListener('click', function () {
+    vd.value = 3.3; rb.value = 470; rc.value = 1000; be.value = 100; update();
+  });
+  update();
+})();
+</script>

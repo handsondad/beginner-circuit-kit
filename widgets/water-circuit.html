@@ -71,15 +71,17 @@
   }
   function state() {
     var V = parseFloat(vin.value), open = parseFloat(kin.value);
-    var R = 20 + (100 - open) * 8;
-    var I = R > 0 ? V / R * 1000 : 0;
+    if (!isFinite(V)) V = 0;
+    if (!isFinite(open)) open = 0;
+    var R = open === 0 ? Infinity : 20 + (100 - open) * 8;
+    var I = isFinite(R) && R > 0 ? V / R * 1000 : 0;
     return { V: V, open: open, R: R, I: I };
   }
   function update() {
     var s = state();
     lv.textContent = s.V.toFixed(1);
     lk.textContent = s.open.toFixed(0);
-    lr.textContent = Math.round(s.R) + ' Ω';
+    lr.textContent = isFinite(s.R) ? Math.round(s.R) + ' Ω' : '∞（关死）';
     li.textContent = s.I.toFixed(1) + ' mA';
     valve.setAttribute('width', String(4 + s.open * 0.24));
     note.className = 'wg-water-note';

@@ -1,0 +1,144 @@
+<!-- 交互组件：相位裕度到时域阶跃响应 -->
+<div class="wgt wgt-phase-margin" id="wg-phasemargin">
+  <div class="wgt-head"><span>交互实验：相位裕度 → 阶跃响应</span><span class="wgt-badge">裕度换过冲与振铃</span></div>
+  <div class="wgt-body">
+    <div class="wgpm-grid">
+      <div class="wgpm-ctrl">
+        <label>相位裕度 PM = <b id="xphasemargin-pm">60</b>°<input type="range" id="xphasemargin-pmin" min="5" max="85" step="1" value="60"></label>
+        <label>穿越频率 fc = <b id="xphasemargin-fc">10</b> MHz<input type="range" id="xphasemargin-fcin" min="1" max="100" step="1" value="10"></label>
+        <div class="wgpm-read">
+          <div><span>阻尼比 ζ</span><b id="xphasemargin-zeta">—</b></div>
+          <div><span>过冲 OS</span><b id="xphasemargin-os">—</b></div>
+          <div><span>振铃频率</span><b id="xphasemargin-ring">—</b></div>
+          <div><span>建立时间 2%</span><b id="xphasemargin-ts">—</b></div>
+        </div>
+        <div class="wgpm-state">状态：<b id="xphasemargin-st">—</b></div>
+        <div id="xphasemargin-note" class="wgpm-note">拖动相位裕度，看阶跃响应怎么变。</div>
+        <button type="button" id="xphasemargin-reset">重置</button>
+      </div>
+      <div class="wgpm-vis">
+        <svg viewBox="0 0 330 210" width="100%" role="img" aria-label="二阶系统阶跃响应曲线">
+          <rect width="330" height="210" fill="#f8fbfd"/>
+          <line x1="40" y1="10" x2="40" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="190" x2="320" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="103" x2="320" y2="103" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="44" y="100" fill="#64748b" font-size="10">目标值 1.00</text>
+          <line x1="40" y1="79" x2="320" y2="79" stroke="#fdecef" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="44" y="76" fill="#be123c" font-size="10">1.10（+10%）</text>
+          <path id="xphasemargin-curve" d="" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+          <circle id="xphasemargin-peak" cx="0" cy="0" r="4.5" fill="#be123c"/>
+          <text id="xphasemargin-lbpeak" x="60" y="40" fill="#be123c" font-size="11" font-weight="600">过冲 —</text>
+          <text x="40" y="206" fill="#64748b" font-size="9">0</text>
+          <text id="xphasemargin-lbt" x="270" y="206" fill="#64748b" font-size="9">t</text>
+          <text x="282" y="30" fill="#64748b" font-size="10">y(t)</text>
+        </svg>
+        <p class="wgpm-hint">ζ = PM / 100（工程近似），过冲 OS = e^(−πζ/√(1−ζ²))，建立时间按 4/(ζ·2π·fc) 估算。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.wgpm-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wgpm-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgpm-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgpm-ctrl b{color:#173b4b}
+.wgpm-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgpm-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgpm-read span{display:block;color:#66748a}
+.wgpm-state{font-size:.86em;margin-bottom:6px}
+.wgpm-state b{color:#0f766e}
+.wgpm-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgpm-note.warn{background:#fff4e5;color:#b45309}
+.wgpm-note.bad{background:#fdecef;color:#be123c}
+.wgpm-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px;background:#fff}
+.wgpm-hint{font-size:.78em;color:#66748a;margin:6px 0 0}
+@media(max-width:620px){.wgpm-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-phasemargin");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var pmin=document.getElementById("xphasemargin-pmin"),
+      fcin=document.getElementById("xphasemargin-fcin");
+  var lpm=document.getElementById("xphasemargin-pm"),
+      lfc=document.getElementById("xphasemargin-fc");
+  var ez=document.getElementById("xphasemargin-zeta"),
+      eos=document.getElementById("xphasemargin-os"),
+      ering=document.getElementById("xphasemargin-ring"),
+      ets=document.getElementById("xphasemargin-ts"),
+      est=document.getElementById("xphasemargin-st"),
+      note=document.getElementById("xphasemargin-note");
+  var curve=document.getElementById("xphasemargin-curve"),
+      peak=document.getElementById("xphasemargin-peak"),
+      lbpeak=document.getElementById("xphasemargin-lbpeak"),
+      lbt=document.getElementById("xphasemargin-lbt");
+  var reset=document.getElementById("xphasemargin-reset");
+  function num(v,d){ return (v<0?"-":"")+Math.abs(v).toFixed(d); }
+  function tstr(ns){
+    if(ns>=1000) return num(ns/1000,2)+" µs";
+    return num(ns,1)+" ns";
+  }
+  function draw(zeta,fcM,tmax,osPct,tp){
+    var i,t,x,y,phase,env,path="";
+    for(i=0;i<=160;i++){
+      t=tmax*i/160;
+      env=Math.exp(-zeta*2*Math.PI*fcM*1e6*t);
+      phase=2*Math.PI*fcM*1e6*Math.sqrt(1-zeta*zeta)*t;
+      y=1-env*(Math.cos(phase)+zeta/Math.sqrt(1-zeta*zeta)*Math.sin(phase));
+      x=40+(t/tmax)*280;
+      var yy=190-(y/1.9)*175; if(yy<12)yy=12; if(yy>190)yy=190;
+      path+=(i?" L":"M")+x.toFixed(1)+" "+yy.toFixed(1);
+    }
+    curve.setAttribute("d",path);
+    var pxx=40+(tp/tmax)*280;
+    var py=190-((1+osPct/100)/1.9)*175; if(py<12)py=12;
+    peak.setAttribute("cx",pxx.toFixed(1)); peak.setAttribute("cy",py.toFixed(1));
+    lbpeak.setAttribute("x",Math.min(pxx+8,246).toFixed(1));
+    lbpeak.setAttribute("y",Math.max(py-8,20).toFixed(1));
+    lbpeak.textContent="过冲 "+num(osPct,1)+"%";
+    lbt.setAttribute("x","284");
+    lbt.textContent=num(tmax,2)+"×10⁻⁷ s";
+  }
+  function upd(){
+    var pm=+pmin.value, fcM=+fcin.value;
+    if(!isFinite(pm)||pm<5)pm=5;
+    if(!isFinite(fcM)||fcM<1)fcM=1;
+    lpm.textContent=String(pm); lfc.textContent=String(fcM);
+    var zeta=Math.min(pm/100,0.99);
+    var osPct=100*Math.exp(-Math.PI*zeta/Math.sqrt(1-zeta*zeta));
+    var wn=2*Math.PI*fcM*1e6;
+    var wd=wn*Math.sqrt(1-zeta*zeta);
+    var ringM=wd/(2*Math.PI)/1e6;
+    var ts=4/(zeta*wn)*1e9;
+    var tp=Math.PI/wd*1e9;
+    ez.textContent=num(zeta,2);
+    eos.textContent=num(osPct,1)+" %";
+    ering.textContent=num(ringM,2)+" MHz";
+    ets.textContent=tstr(ts);
+    var tmax=Math.max(ts*1.4,tp*3)*1e-9;
+    draw(zeta,fcM,tmax,osPct,tp*1e-9);
+    note.className="wgpm-note";
+    if(pm<30){
+      est.textContent="振荡风险"; est.style.color="#be123c";
+      note.className="wgpm-note bad";
+      note.textContent="PM "+pm+"° 只换来 ζ = "+num(zeta,2)+"：过冲 "+num(osPct,1)+"%、以 "+num(ringM,2)+" MHz 振铃、建立要 "+tstr(ts)+"——这是振荡的门口，回去把裕度补到 45° 以上。";
+    }else if(pm<45){
+      est.textContent="过冲明显"; est.style.color="#b45309";
+      note.className="wgpm-note warn";
+      note.textContent="PM "+pm+"° → ζ = "+num(zeta,2)+"，过冲 "+num(osPct,1)+"%、振铃 "+num(ringM,2)+" MHz、建立 "+tstr(ts)+"——能收敛但抖得肉眼可见。";
+    }else if(pm<=60){
+      est.textContent="良好"; est.style.color="#0f766e";
+      note.textContent="PM "+pm+"° → ζ = "+num(zeta,2)+"，过冲 "+num(osPct,1)+"%、振铃 "+num(ringM,2)+" MHz、建立 "+tstr(ts)+"——工程甜点区，快而不疯。";
+    }else{
+      est.textContent="偏保守"; est.style.color="#b45309";
+      note.className="wgpm-note warn";
+      note.textContent="PM "+pm+"° → ζ = "+num(zeta,2)+"，过冲只有 "+num(osPct,1)+"%——裕度给足了；但真电路里高裕度常常是拿带宽换的，够用就收手。";
+    }
+  }
+  pmin.addEventListener("input",upd);
+  fcin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){pmin.value=60;fcin.value=10;upd();});
+  upd();
+})();
+</script>

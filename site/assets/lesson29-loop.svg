@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="共模扼流圈原理与三大布局雷区对照图">
+  <defs>
+    <linearGradient id="gb29" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f4fd"/><stop offset="1" stop-color="#f4fafb"/>
+    </linearGradient>
+    <marker id="arr29b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+    <marker id="arr29c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#gb29)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">扼流圈按在共模路上，雷区清在回流路上</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是扼流圈的两张面孔，右边是三块必拆的布局雷区</text>
+
+  <!-- 左上：扼流圈 -->
+  <rect x="40" y="92" width="350" height="140" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="58" y="118" fill="#0f766e" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">共模扼流圈：一张芯，两张脸</text>
+  <rect x="70" y="140" width="40" height="64" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="76" y="176" fill="#475569" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">磁芯</text>
+  <path d="M62 152 q7 -10 14 0 q7 -10 14 0 q7 -10 14 0" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <path d="M62 192 q7 10 14 0 q7 10 14 0 q7 10 14 0" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="118" y1="152" x2="170" y2="152" stroke="#be123c" stroke-width="2.5"/>
+  <line x1="118" y1="192" x2="170" y2="192" stroke="#0f766e" stroke-width="2.5"/>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12">
+    <text x="178" y="150" fill="#be123c">共模：两线同向 → 磁通相加 → 高阻</text>
+    <text x="178" y="176" fill="#0f766e">差模：两线反向 → 磁通抵消 → 通</text>
+    <text x="178" y="204" fill="#475569">默认 100 µH @10 MHz：Zcm 6.28 kΩ</text>
+    <text x="178" y="224" fill="#64748b">共模抑制 42.1 dB，差模只掉 1.0 dB</text>
+  </g>
+
+  <!-- 左下：读数条 -->
+  <rect x="40" y="246" width="350" height="100" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="58" y="272" fill="#7c3aed" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">代价：漏感把差模也一起削</text>
+  <rect x="60" y="288" width="230" height="16" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="298" y="301" fill="#0f766e" font-size="12" font-family="Consolas, monospace">共模 42.1 dB</text>
+  <rect x="60" y="314" width="14" height="16" rx="4" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="82" y="327" fill="#b45309" font-size="12" font-family="Consolas, monospace">差模 1.0 dB（漏感 0.1 µH）</text>
+  <text x="240" y="327" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">漏感 ≤1 µH 是底线</text>
+
+  <!-- 右：三大雷区 -->
+  <rect x="420" y="92" width="340" height="254" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="120" fill="#be123c" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">三块必拆的布局雷区</text>
+  <!-- 雷区1 跨分割 -->
+  <rect x="440" y="136" width="300" height="64" rx="8" fill="#fdecef" stroke="#be123c" stroke-width="1.5"/>
+  <text x="452" y="158" fill="#be123c" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">① 信号跨分割地</text>
+  <line x1="452" y1="176" x2="540" y2="176" stroke="#475569" stroke-width="2.5"/>
+  <line x1="580" y1="176" x2="728" y2="176" stroke="#475569" stroke-width="2.5"/>
+  <path d="M540 176 Q560 150 580 176" fill="none" stroke="#be123c" stroke-width="2.5" marker-end="url(#arr29c)"/>
+  <text x="546" y="148" fill="#be123c" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">回流绕远</text>
+  <!-- 雷区2 天线线 -->
+  <rect x="440" y="212" width="300" height="60" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="452" y="234" fill="#b45309" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">② 长飞线当天线</text>
+  <path d="M452 252 q14 -14 28 0 q14 14 28 0 q14 -14 28 0" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="546" y="258" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">λ/20 以上就别硬扛</text>
+  <!-- 雷区3 SW 铜皮 -->
+  <rect x="440" y="284" width="300" height="54" rx="8" fill="#e8f5f2" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="452" y="306" fill="#0f766e" font-size="13" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">③ 开关节点铜皮过大</text>
+  <text x="452" y="328" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">dV/dt 天线：铜皮能小就小</text>
+
+  <text x="36" y="368" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：扼流圈治共模、布局治回流——两条腿都走，EMC 才过</text>
+</svg>

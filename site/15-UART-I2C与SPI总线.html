@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段四 · 数字与系统 · 第 15 / 25 课</span>
+  <span class="meta-pill">阶段四 · 数字与系统 · 第 15 / 31 课</span>
   <span class="quick-jump"><a href="14-ADC-DAC%E4%B8%8EPWM.html">‹ 上一课</a><a href="16-%E4%BC%A0%E6%84%9F%E5%99%A8%E4%B8%8E%E4%BF%A1%E5%8F%B7%E8%B0%83%E7%90%86.html">下一课 ›</a></span>
 </nav>
 <h1>第 15 课：UART、I²C 与 SPI 总线</h1>
@@ -161,17 +161,29 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p><img src="assets/lesson15-hero.svg" alt="三种总线时序对比"></p>
 <blockquote><p>学完这课，你能在一张引脚图上认出 TX/RX、SDA/SCL、MOSI/MISO，也能说出「为什么 I²C 一定要上拉电阻」。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 读懂 UART 的一帧数据：起始位、数据位、校验位、停止位</li><li>✅ 理解 I²C 的地址寻址、应答和上拉电阻</li><li>✅ 理解 SPI 的四根线与时钟极性/相位</li><li>✅ 能根据速率、距离、设备数选合适的总线</li></ol>
+<ol><li>✅ 读懂 UART 的一帧数据：起始位、数据位、校验位、停止位</li><li>✅ 理解 I²C 的地址寻址、应答和上拉电阻（会算 Rp 上下限）</li><li>✅ 理解 SPI 的四根线与时钟极性/相位</li><li>✅ 能根据速率、距离、设备数选合适的总线</li><li>✅ 会用两台实验台验证总线时序与上拉选型的每个读数</li></ol>
 <hr>
 <h2>15.1 UART：最简单的一对一对话</h2>
+<p>上面的 hero 图就是本课的地图，标题「<strong>芯片之间怎么说话：三种总线</strong>」下并排三张卡片：<strong>UART · 2 根线</strong>（TX、RX，标注「约定波特率，交叉接线」）、<strong>I²C · 2 根线</strong>（SCL、SDA，标注「地址寻址，需上拉电阻」）、<strong>SPI · 4 根线</strong>（SCK、MOSI，标注「全双工高速，片选寻址」）。三张卡片的副标题就是各自最要命的一条规矩——<strong>UART 怕不共地，I²C 怕没上拉，SPI 怕模式不匹配</strong>，本课三节正好逐一拆解。</p>
 <p>UART（通用异步收发器）只需要两根信号线：</p>
 <table><thead><tr><th>线</th><th>接法</th></tr></thead><tbody><tr><td>TX</td><td>发送端，接对方的 RX</td></tr><tr><td>RX</td><td>接收端，接对方的 TX</td></tr><tr><td>GND</td><td><strong>必须共地</strong>，否则电平参考不一致</td></tr></tbody></table>
-<p>「异步」意味着双方没有共享时钟，必须事先约定<strong>波特率</strong>（每秒符号数）。常见的 9600、115200 就是波特率。双方差 2% 以上就会开始丢数据。</p>
+<p>「异步」意味着双方没有共享时钟，必须事先约定<strong>波特率</strong>（每秒符号数）。常见的 9600、115200 就是波特率。</p>
 <p>一帧数据的结构：</p>
 <table><thead><tr><th>位</th><th>作用</th></tr></thead><tbody><tr><td>空闲</td><td>线路保持高电平</td></tr><tr><td>起始位</td><td>拉低 1 位，告诉对方「我要开始了」</td></tr><tr><td>数据位</td><td>5–9 位，通常 8 位，低位先发</td></tr><tr><td>校验位</td><td>可选，奇校验/偶校验</td></tr><tr><td>停止位</td><td>拉高 1 或 2 位</td></tr></tbody></table>
-<p><strong>算例</strong>：9600 波特率，8N1（8 数据位、无校验、1 停止位），一帧 10 位，每秒最多传 960 字节。115200 约 11.5 KB/s。</p>
+<p><strong>算例（一帧能传多少）</strong>：9600 波特率、8N1（8 数据位、无校验、1 停止位），一帧 = 1 起始 + 8 数据 + 1 停止 = <strong>10 位</strong>，每秒最多传 9600 ÷ 10 = <strong>960 字节</strong>；115200 同理是 11520 B/s ≈ <strong>11.5 KB/s</strong>。若开奇校验 + 2 停止位，一帧变 12 位，同样波特率下吞吐直接掉到 800 B/s——<strong>帧格式也是要算进开销的</strong>。</p>
+<p><strong>算例（波特率误差为什么会丢数据）</strong>：接收方在每位<strong>中间</strong>采样，一帧 10 位，到停止位时已累计走 9.5 位。若双方波特率差 5%，累计偏差 = 9.5 × 5% = <strong>0.475 位</strong>——逼近 0.5 位的采样余量，稍有噪声就采错位；差 8% 时 = 0.76 位，<strong>必然乱码</strong>。所以工程经验是<strong>双方误差不超过 2%–3%</strong>：这也是 115200 常配 11.0592 MHz 晶振的原因——115200 能被它整除，误差 0%，而用 12 MHz 算出来误差约 3.5%，刚好踩在悬崖边。</p>
 <p>UART 的缺点：只支持点对点，没有地址机制，速率不高。优点是简单、几乎所有 MCU 都有。</p>
-<blockquote><p><strong>回收伏笔</strong>：第 1 课说「共地是一切通讯的前提」，UART 是你第一次真正用到它。两台设备不共地，TX/RX 电平就没有共同参考，必然乱码。</p></blockquote>
+<blockquote><p><strong>回收伏笔</strong>：第 1 课说「共地是一切通讯的前提」，UART 是你第一次真正用到它。两台设备不共地，TX/RX 电平就没有共同参考，必然乱码——第 24 课的 RS-485 用差分信号把「共地」这件事也一起解决了。</p></blockquote>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>9600 波特率、8N1 格式，每秒最多传多少字节？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 9600</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 1152</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 960</button></div>
+  <div class="quiz-exp">一帧 10 位（1 起始 + 8 数据 + 1 停止），9600 ÷ 10 = 960 字节/秒。</div>
+</div>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>UART 通信乱码，最先查什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 换更贵的线</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 双方波特率是否一致、是否共地</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 提高供电电压</button></div>
+  <div class="quiz-exp">异步通信没有时钟线，波特率不一致或没共地是最常见的两个乱码原因。</div>
+</div>
 <hr>
 <h2>15.2 I²C：两根线挂很多芯片</h2>
 <p>I²C（IIC）用两根线：</p>
@@ -183,10 +195,156 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <ul><li>阻值太小：电流大、功耗高，设备可能拉不低</li><li>阻值太大：上升沿太慢，高速时波形畸变</li></ul>
 <p>常用起点：<strong>4.7 kΩ（100 kHz）</strong>、<strong>2.2 kΩ（400 kHz）</strong>。但 NXP UM10204 给出的正式边界是：</p>
 <div class="formula">R<sub>p(min)</sub> = <span class="frac"><span>V<sub>DD</sub> - V<sub>OL(max)</sub></span><span>I<sub>OL</sub></span></span>,  R<sub>p(max)</sub> = <span class="frac"><span>t<sub>r</sub></span><span>0.8473 C<sub>bus</sub></span></span></div>
-<p>其中标准模式下 <span class="math">t<sub>r</sub> le 1000</span> ns，快速模式 <span class="math">t<sub>r</sub> le 300</span> ns，总线电容上限 400 pF。举例：400 pF + 快速模式时 <span class="math">R<sub>p(max)</sub> ≈ 885 Ω</span>——此时 <strong>4.7 kΩ 会让上升沿严重超标</strong>。所以「4.7 kΩ 万能上拉」只在短总线、低电容、低速时成立；高速或长线必须用示波器看上升沿，必要时减小阻值或加总线缓冲。</p>
+<p>其中标准模式下 <span class="math">t<sub>r</sub> le 1000</span> ns，快速模式 <span class="math">t<sub>r</sub> le 300</span> ns，总线电容上限 400 pF。</p>
+<p><strong>算例（两个边界各算一遍）</strong>：VDD = 3.3 V、VOL = 0.4 V、IOL = 3 mA，得 <span class="math">R<sub>p(min)</sub> = (3.3 - 0.4)/3 mA = mathbf{967 Ω}</span>——再小从机就拉不动线了。另一边，100 kHz、Cb = 100 pF 时 <span class="math">R<sub>p(max)</sub> = 1000 ns/(0.8473 × 100 pF) ≈ mathbf{11.8 kΩ}</span>。<strong>4.7 kΩ 正好躺在 967 Ω–11.8 kΩ 中间</strong>，这就是它成为默认值的来历。但若 400 pF + 快速模式：<span class="math">R<sub>p(max)</sub> ≈ 885 Ω</span>——此时 <strong>4.7 kΩ 会让上升沿严重超标</strong>。所以「4.7 kΩ 万能上拉」只在短总线、低电容、低速时成立；高速或长线必须用示波器看上升沿，必要时减小阻值或加总线缓冲。</p>
+<p>上升时间的实用近似：<span class="math">t<sub>r</sub> ≈ 0.8 × R<sub>p</sub> × C<sub>bus</sub></span>（0.3→0.7 VDD），下面这台实验台把它和 3 mA 电流上限一起做成滑块：</p>
+<!-- 交互组件：I2C 上拉阻值 · 第 15 课 -->
+<div class="wgt wgt-i2c-pullup" id="wg-i2cpullup">
+  <div class="wgt-head"><span>交互实验：I²C 上拉电阻选型</span><span class="wgt-badge">太小发热、太大起不来</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>上拉电阻 Rp = <b id="xi2cpullup-rp">4700</b> Ω<input type="range" id="xi2cpullup-rpin" min="330" max="10000" step="10" value="4700"></label>
+        <label>总线电容 Cb = <b id="xi2cpullup-cb">100</b> pF<input type="range" id="xi2cpullup-cbin" min="10" max="500" step="5" value="100"></label>
+        <div class="wgt-btnbar" role="group" aria-label="总线速率">
+          <button type="button" id="xi2cpullup-f100" data-k="100" class="active">100 kHz</button>
+          <button type="button" id="xi2cpullup-f400" data-k="400">400 kHz</button>
+          <button type="button" id="xi2cpullup-f1m" data-k="1000">1 MHz</button>
+        </div>
+        <div class="wgx-read">
+          <div><span>上升时间 tr</span><b id="xi2cpullup-tr">376 ns</b></div>
+          <div><span>规范限值</span><b id="xi2cpullup-lim">1000 ns</b></div>
+          <div><span>拉低电流</span><b id="xi2cpullup-i">0.62 mA</b></div>
+          <div><span>状态</span><b id="xi2cpullup-st">正常</b></div>
+        </div>
+        <div id="xi2cpullup-note" class="wgx-note">Rp = 4.7 kΩ、Cb = 100 pF：上升 376 ns &lt; 1000 ns，拉低电流 0.62 mA &lt; 3 mA——规范内。</div>
+        <button type="button" id="xi2cpullup-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="I2C 总线电平的指数上升与上升时间">
+          <rect width="320" height="170" fill="#f8fbfd"/>
+          <path d="M40 140V22M40 140H300" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="40" y1="52" x2="300" y2="52" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="40" y1="97" x2="300" y2="97" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path id="xi2cpullup-wave" d="" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <rect id="xi2cpullup-trband" x="150" y="40" width="40" height="70" fill="#b45309" opacity="0.12"/>
+          <text x="46" y="48" fill="#0f766e" font-size="11">0.7 VDD</text>
+          <text x="46" y="93" fill="#0f766e" font-size="11">0.3 VDD</text>
+          <text x="46" y="34" fill="#64748b" font-size="11">VDD 3.3 V</text>
+          <text id="xi2cpullup-lb" x="150" y="126" fill="#b45309" font-size="12" font-family="monospace">tr = 376 ns</text>
+          <text x="272" y="156" fill="#64748b" font-size="11">t</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">tr ≈ 0.8 × Rp × Cb（0.3→0.7 VDD）；限值 100 kHz/1000 ns、400 kHz/300 ns、1 MHz/120 ns；拉低电流 (VDD−0.4 V)/Rp 不得超 3 mA。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgt-btnbar{display:flex;gap:6px;margin:2px 0 8px}
+.wgt-btnbar button{font-size:.8em;padding:.3em .7em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+.wgt-btnbar button.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xi2cpullup-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-i2cpullup");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var rin=document.getElementById("xi2cpullup-rpin"),cin=document.getElementById("xi2cpullup-cbin");
+  var lrp=document.getElementById("xi2cpullup-rp"),lcb=document.getElementById("xi2cpullup-cb");
+  var tr=document.getElementById("xi2cpullup-tr"),lim=document.getElementById("xi2cpullup-lim");
+  var cur=document.getElementById("xi2cpullup-i"),st=document.getElementById("xi2cpullup-st");
+  var note=document.getElementById("xi2cpullup-note"),lb=document.getElementById("xi2cpullup-lb");
+  var wave=document.getElementById("xi2cpullup-wave"),band=document.getElementById("xi2cpullup-trband");
+  var reset=document.getElementById("xi2cpullup-reset");
+  var fs=100;
+  var fbtns=[document.getElementById("xi2cpullup-f100"),document.getElementById("xi2cpullup-f400"),document.getElementById("xi2cpullup-f1m")];
+  var fkeys=[100,400,1000];
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function fmtTr(ns){return ns>=1000?(ns/1000).toFixed(2)+" µs":Math.round(ns)+" ns";}
+  function fmtRp(ohm){return ohm>=1000?(ohm/1000).toFixed(2)+" kΩ":Math.round(ohm)+" Ω";}
+  function limOf(m){return m===100?1000:m===400?300:120;}
+  function upd(){
+    var rp=num(rin,4700),cb=num(cin,100);
+    if(rp<1)rp=1;if(cb<1)cb=1;
+    var trns=0.8*(rp/1000)*(cb);           // kΩ × pF → ns
+    var lm=limOf(fs);
+    var ilow=(3.3-0.4)/(rp/1000);          // mA
+    lrp.textContent=String(Math.round(rp));
+    lcb.textContent=String(Math.round(cb));
+    tr.textContent=fmtTr(trns);
+    lim.textContent=fmtTr(lm);
+    cur.textContent=ilow.toFixed(2)+" mA";
+    lb.textContent="tr = "+fmtTr(trns);
+    // 波形：先拉低，再按指数上升
+    var x0=110,x1=300,ylo=132,yhi=30;
+    var rise=Math.max(20,Math.min(150,(trns/1000)*60+20));
+    var d="M40 "+yhi+"H"+x0+"V"+ylo;
+    var N=40;
+    for(var k=1;k<=N;k++){
+      var t=k/N*1, x=x0+rise*t, y=ylo+(yhi-ylo)*(1-Math.exp(-3.2*t));
+      d+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    d+=" L"+(x0+rise).toFixed(1)+" "+yhi+"H"+x1;
+    wave.setAttribute("d",d);
+    band.setAttribute("x",String(x0));
+    band.setAttribute("width",String(Math.max(6,rise)));
+    note.className="wgx-note";
+    if(ilow>3){
+      note.className="wgx-note bad";st.textContent="功耗超标";
+      note.textContent="拉低电流 "+ilow.toFixed(2)+" mA 超过 3 mA 上限：Rp 太小，从机拉不动线还发热——最小取 1 kΩ。";
+    }else if(trns>lm){
+      note.className="wgx-note bad";st.textContent="上升太慢";
+      note.textContent="上升 "+fmtTr(trns)+" 超过 "+fs+" kHz 的 "+fmtTr(lm)+" 限值：数据还没爬到高电平就被采样——减小 Rp 或缩短走线（Cb 变小）。";
+    }else if(trns>lm*0.7){
+      note.className="wgx-note warn";st.textContent="临界";
+      note.textContent="上升 "+fmtTr(trns)+" 接近 "+fmtTr(lm)+" 限值（"+fs+" kHz）：留点余量，挂更多设备 Cb 会变大。";
+    }else{
+      st.textContent="正常";
+      note.textContent="Rp = "+fmtRp(rp)+"、Cb = "+Math.round(cb)+" pF：上升 "+fmtTr(trns)+" < "+fmtTr(lm)+"，拉低电流 "+ilow.toFixed(2)+" mA < 3 mA——规范内。";
+    }
+  }
+  for(var i=0;i<fbtns.length;i++){
+    (function(b,m){
+      if(!b)return;
+      b.addEventListener("click",function(){
+        fs=m;
+        for(var j=0;j<fbtns.length;j++)if(fbtns[j])fbtns[j].classList.remove("active");
+        b.classList.add("active");
+        upd();
+      });
+    })(fbtns[i],fkeys[i]);
+  }
+  rin.addEventListener("input",upd);cin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){
+    rin.value="4700";cin.value="100";fs=100;
+    for(var j=0;j<fbtns.length;j++)if(fbtns[j])fbtns[j].classList.remove("active");
+    if(fbtns[0])fbtns[0].classList.add("active");
+    upd();
+  });
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖/点一遍：</strong></p>
+<ul><li><strong>默认（Rp 4700 Ω、Cb 100 pF、100 kHz）</strong>：上升时间 <strong>376 ns</strong>、规范限值 <strong>1.00 µs</strong>、拉低电流 <strong>0.62 mA</strong>、状态「<strong>正常</strong>」，绿色提示「Rp = 4.70 kΩ、Cb = 100 pF：上升 376 ns &lt; 1.00 µs，拉低电流 0.62 mA &lt; 3 mA——规范内。」，图上标注 <strong>tr = 376 ns</strong>——<strong>正是上一节算例里 4.7 kΩ 落在区间中间的现场版</strong>。</li><li><strong>Rp 拖到 330 Ω</strong>：电流飙到 <strong>8.79 mA</strong>、状态「<strong>功耗超标</strong>」，红色提示「拉低电流 8.79 mA 超过 3 mA 上限：Rp 太小，从机拉不动线还发热——最小取 1 kΩ。」——<strong>规范的 967 Ω 下限在这里被踩穿</strong>。</li><li><strong>Rp 拖到 10000 Ω</strong>：电流降到 <strong>0.29 mA</strong>，但上升变成 <strong>800 ns</strong>、状态「<strong>临界</strong>」，橙色提示「上升 800 ns 接近 1.00 µs 限值（100 kHz）：留点余量，挂更多设备 Cb 会变大。」——<strong>省了电流就欠了速度，两端拉扯正是选型的本质</strong>。</li><li><strong>Cb 拖到 500 pF</strong>（长线、多设备）：上升 <strong>1.88 µs</strong>、状态「<strong>上升太慢</strong>」，提示「上升 1.88 µs 超过 100 kHz 的 1.00 µs 限值：数据还没爬到高电平就被采样——减小 Rp 或缩短走线（Cb 变小）。」</li><li><strong>点 400 kHz</strong>：限值收紧到 <strong>300 ns</strong>，同一套 4.7 kΩ 立刻变红——「上升 376 ns 超过 400 kHz 的 300 ns 限值：数据还没爬到高电平就被采样——减小 Rp 或缩短走线（Cb 变小）。」——<strong>阻值没变，规范变严就违规了</strong>。</li><li><strong>点 1 MHz</strong>：限值再收到 <strong>120 ns</strong>，提示「上升 376 ns 超过 1000 kHz 的 120 ns 限值：……」——<strong>1 MHz 这档 4.7 kΩ 彻底出局</strong>。</li><li><strong>点「重置」</strong>：回到 4700 Ω / 100 pF / 100 kHz 的正常档。</li><li><strong>极端角落</strong>（330 Ω / 10 pF）：<strong>tr 3 ns、8.79 mA、功耗超标</strong>；另一角落（10000 Ω / 500 pF）：<strong>tr 4.00 µs、0.29 mA、上升太慢</strong>——两端都没有 NaN。</li></ul>
 <h3>一次传输长什么样</h3>
 <ol><li>主机发<strong>起始条件</strong>：SCL 高时 SDA 由高变低</li><li>发 7 位地址 + 1 位读写方向</li><li>从机回 ACK</li><li>传输若干字节，每字节后都有 ACK</li><li>主机发<strong>停止条件</strong>：SCL 高时 SDA 由低变高</li></ol>
 <blockquote><p><strong>埋伏笔</strong>：第 16 课接传感器时，你会发现 BMP280、MPU6050、OLED 都能挂在同一个 I²C 口上，只需要两根线。地址冲突时怎么办？课里会讲。</p></blockquote>
+<p>下面这台时序台把三种总线放进同一块屏幕，先点一遍：</p>
 <!-- 交互组件：三种总线时序 · 第 15 课 -->
 <div class="wgt wgt-bus" id="wg-bus">
   <div class="wgt-head"><span>交互实验：UART / I²C / SPI 时序对比</span><span class="wgt-badge">切换总线，看线和帧怎么变</span></div>
@@ -285,10 +443,17 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
+<p><strong>按顺序点一遍（顶排切换总线、最后点播放）：</strong></p>
+<ul><li><strong>默认 UART</strong>：线数 <strong>2 根（TX / RX）</strong>、速率 <strong>9600 – 115200</strong>、寻址 <strong>无，点对点</strong>、当前帧 <strong>起始位 + 8 数据位 + 停止位</strong>，提示「UART 没有时钟线，双方必须约定同样的波特率；两根信号线要交叉接，并且必须共地。」——<strong>图上只有 TX、RX 两条波形，TX拉低起始的那一下就是 15.1 讲的起始位</strong>。</li><li><strong>点 I²C</strong>：变 <strong>2 根（SDA / SCL）</strong>、<strong>100 kHz / 400 kHz</strong>、<strong>7 位地址，多设备</strong>、帧 <strong>起始 + 地址 + ACK + 数据</strong>，提示「I²C 设备是开漏输出，必须外接 4.7 kΩ 上拉电阻；每个设备有独立地址，两根线可挂多个芯片。」——<strong>SCL 规整地打时钟、SDA 在时钟间隙变化，ACK 位就是 SDA 被从机拉低的那一下</strong>。</li><li><strong>点 SPI</strong>：变 <strong>4 根 + N 条片选</strong>、<strong>1 – 几十 MHz</strong>、<strong>片选 CS 选中</strong>、帧 <strong>时钟沿逐位收发</strong>，提示「SPI 全双工高速，靠 CS 选中从机；主从设备的 CPOL/CPHA 模式必须一致。」——<strong>四条波形里 CS 只在整帧开头拉低一次，中间 SCK、MOSI、MISO 三线并行跑数据</strong>。</li><li><strong>点「▶ 播放时序」</strong>：按钮变「<strong>❚❚ 暂停</strong>」，红色游标从左向右扫过波形，<strong>再点一次回到「▶ 播放时序」</strong>——扫一遍的时长就是一帧的真实时间比例。</li></ul>
 <div class="quiz" data-answer="0">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>I²C 总线为什么需要外部上拉电阻？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 设备输出是开漏，只能拉低不能拉高</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 为了提高通信电压</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 为了给设备供电</button></div>
   <div class="quiz-exp">开漏输出释放总线时呈高阻，必须靠上拉电阻把 SDA/SCL 拉回高电平。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>400 kHz 快速模式、总线电容 400 pF 时，上拉电阻最大约多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 885 Ω</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 11.8 kΩ</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 4.7 kΩ</button></div>
+  <div class="quiz-exp">Rp(max) = 300 ns / (0.8473 × 400 pF) ≈ 885 Ω——此时 4.7 kΩ 会让上升沿严重超标。</div>
 </div>
 <hr>
 <h2>15.3 SPI：四根线的高速全双工</h2>
@@ -300,20 +465,48 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <p>SPI 有四种模式，由两个参数组合：</p>
 <table><thead><tr><th>参数</th><th>含义</th></tr></thead><tbody><tr><td>CPOL</td><td>时钟空闲时的电平（0 = 低，1 = 高）</td></tr><tr><td>CPHA</td><td>在时钟的第几个边沿采样（0 = 第一个，1 = 第二个）</td></tr></tbody></table>
 <p>主从设备必须配置成同一种模式，否则数据完全对不上。常见传感器/Flash 多用模式 0 和模式 3。</p>
+<p><strong>算例（SPI 到底快多少）</strong>：SPI 跑 10 MHz，每个时钟沿传 1 位 → <strong>10 Mbit/s = 1.25 MB/s</strong>；I²C 快速模式 400 kHz，一帧要 9 位（8 数据 + 1 ACK）→ 400k ÷ 9 ≈ 44.4 kbit/s ≈ <strong>5.5 KB/s</strong>。<strong>SPI 比 I²C 快约 22 倍</strong>，代价是多两根线（SCK/MOSI/MISO）加每从机一根 CS，且没有 ACK——<strong>快是拿应答和布线换的</strong>。刷一块 8 MB 的 Flash：SPI 约 6.7 秒，I²C 要 24 分钟——这就是为什么 TFT 屏和 Flash 几乎清一色 SPI。</p>
+<p><strong>算例（模式不匹配长什么样）</strong>：主机 CPOL=0/CPHA=0（模式 0，上升沿采样），从机配成模式 3（下降沿采样），从机恰好在数据稳定前的跳变沿采样——读到的每一位都可能是上一位的尾巴，<strong>结果往往不是全 0 就是全 1，或者稳定地错开一位</strong>。排查口诀：<strong>先对照两边数据手册抄同一个模式号，再怀疑接线</strong>。</p>
+<h3>片选与从机的边界条件</h3>
+<p>CS 不只是「选中谁」，它还划定了<strong>一帧的边界</strong>：CS 拉低期间从机才把 MISO 交给总线，CS 一拉高，从机立刻松手进高阻——<strong>这就是 SPI 不会像两个输出怼在一起那样打架的原因</strong>（第 13 课讲的三态，这里就是三态的实战岗位）。</p>
+<p><strong>算例（CS 时序的最小约束）</strong>：多数 Flash 要求 CS 拉高后至少 tSHSL = 50 ns 才能拉低开始下一帧，主机若连续快速发两笔而中间不留间隔，从机还没准备好就又被选中，第二笔会读回上一笔的尾巴。<strong>驱动 SPI 的代码里「片选前后各加一点延时」不是迷信，是数据手册的硬指标</strong>——和第 17 课要讲的「读手册看时序图」是同一件事。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>SPI 主从通信前必须对齐什么？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 波特率与共地</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> CPOL/CPHA 模式</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 设备地址</button></div>
+  <div class="quiz-exp">CPOL 决定时钟空闲电平、CPHA 决定采样边沿，两边不一致数据完全对不上。</div>
+</div>
 <hr>
 <h2>15.4 三种总线怎么选</h2>
 <table><thead><tr><th>维度</th><th>UART</th><th>I²C</th><th>SPI</th></tr></thead><tbody><tr><td>线数</td><td>2 + GND</td><td>2 + GND</td><td>3 + N 片选</td></tr><tr><td>速度</td><td>慢（115200 常见）</td><td>中（400 kHz）</td><td>快（几十 MHz）</td></tr><tr><td>设备数</td><td>点对点</td><td>多设备（地址）</td><td>多设备（片选）</td></tr><tr><td>双工</td><td>全双工</td><td>半双工</td><td>全双工</td></tr><tr><td>典型用途</td><td>调试串口、GPS、蓝牙模块</td><td>传感器、OLED、EEPROM</td><td>TFT 屏、Flash、高速 ADC</td></tr><tr><td>上拉</td><td>不需要</td><td><strong>必须</strong></td><td>不需要</td></tr></tbody></table>
+<p>选型三问：<strong>① 挂几个设备？</strong>（点对点 → UART；多设备 → I²C/SPI）<strong>② 要多快？</strong>（KB/s 级够用 → I²C；要 MB/s → SPI）<strong>③ 线多不多？</strong>（引脚紧张 → I²C 两根走天下）。三个答案交集几乎总能唯一确定一种总线。</p>
 <p>还有几个常见变体：</p>
 <ul><li><strong>1-Wire</strong>：一根线，DS18B20 温度传感器</li><li><strong>CAN</strong>：差分、抗干扰强，汽车和工业</li><li><strong>RS-485</strong>：差分、长距离，多台设备</li><li><strong>USB</strong>：复杂但通用，现代设备首选</li></ul>
-<hr>
-<h2>15.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>串口乱码</td><td>波特率不一致或没共地</td><td>双方设同一波特率，连通 GND</td></tr><tr><td>I²C 扫不到设备</td><td>忘接上拉、地址错误、接线反</td><td>查 SDA/SCL，加 4.7 kΩ，用扫描程序</td></tr><tr><td>I²C 高速时波形圆滑</td><td>上拉太大，总线电容大</td><td>减小上拉到 2.2 kΩ，缩短走线</td></tr><tr><td>SPI 读到全 0 或全 1</td><td>CPOL/CPHA 模式不匹配</td><td>对照数据手册改模式</td></tr><tr><td>多个设备互相干扰</td><td>片选同时有效或地址冲突</td><td>检查 CS，改设备地址</td></tr><tr><td>长线通信不稳定</td><td>没用差分、速率太高</td><td>降速、用 RS-485/CAN</td></tr></tbody></table>
+<h3>混搭与转换：三种总线怎么互相说话</h3>
+<p>现实里三种总线经常要过桥：USB 转串口芯片 CP2102 把 USB 变成 UART；I²C 桥 TCA9548 把一条 I²C 分成 8 路并隔离地址冲突；SPI 转 I²C 的扩展芯片让只有 SPI 的 MCU 驱动 I²C 外设。<strong>选桥的原则只有一条：慢的一端决定整体速度</strong>——把 400 kHz 的 I²C 挂到 10 MHz 的 SPI 后面，实测吞吐还是 400 kHz 那一档，桥只是翻译，不创造带宽。</p>
+<p><img src="assets/lesson15-buses.svg" alt="三种总线对照"></p>
+<p>先看中插图把 15.2 的上拉选型钉死：左半边「<strong>开漏 + 上拉：线与逻辑的地基</strong>」画了完整结构——VDD 3.3 V 下来经过绿色锯齿 <strong>Rp 4.7 kΩ</strong> 到 <strong>SDA 总线</strong>（橙点），再进从机 <strong>MOSFET</strong> 到地，底下一行字点破机制：「<strong>MOSFET 导通 = 拉低；截止 = 由 Rp 拉高</strong>」；右半边「<strong>Rp 选型：两头都不能过线</strong>」是三条曲线的对号入座——红线「<strong>Rp 太小：拉低电流 &gt; 3 mA，发热</strong>」、绿线「<strong>Rp 合适：tr &lt; 限值，边沿干净</strong>」、橙线「<strong>Rp 太大：tr 超限，爬不上高电平</strong>」，顶部标着两档硬指标「<strong>100 kHz 限 1000 ns ｜ 400 kHz 限 300 ns</strong>」，框底给出工程起点「<strong>常用起点 4.7 kΩ：兼顾速度与功耗</strong>」。图底那行公式把实验台的滑块串起来：「<strong>tr ≈ 0.8 × Rp × Cb（0.3→0.7 VDD）——挂的设备越多、走线越长，Cb 越大，Rp 要相应减小</strong>」。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>板上 4 个传感器 + 1 个 OLED，引脚又紧，选哪种总线？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> UART</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> I²C</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> SPI</button></div>
+  <div class="quiz-exp">多设备 + 只要两根线，I²C 是唯一同时满足的答案；速度不够用时再考虑 SPI。</div>
+</div>
+<div class="quiz" data-answer="0">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>SPI 10 MHz 时理论带宽约为？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1.25 MB/s</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 10 MB/s</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 125 KB/s</button></div>
+  <div class="quiz-exp">每个时钟沿传 1 位：10 Mbit/s ÷ 8 = 1.25 MB/s——比 400 kHz 的 I²C 快约 22 倍。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>UART</strong>：两根线交叉接，必须共地，靠约定波特率，点对点。</li><li><strong>I²C</strong>：SDA/SCL 两根线，地址寻址，<strong>开漏输出必须上拉</strong>（4.7 kΩ 常用）。</li><li><strong>SPI</strong>：SCK/MOSI/MISO/CS，高速全双工，靠片选，注意 CPOL/CPHA 模式。</li><li>按<strong>速度、设备数、距离</strong>选总线；长距离用 RS-485/CAN。</li></ul>
+<ul><li><strong>UART</strong>：两根线交叉接，必须共地，靠约定波特率，点对点；8N1 一帧 10 位，9600 → 960 B/s，误差 &lt; 2%–3%。</li><li><strong>I²C</strong>：SDA/SCL 两根线，地址寻址，<strong>开漏输出必须上拉</strong>；Rp 落在 (VDD−0.4)/3mA 与 tr/0.8473Cb 之间，4.7 kΩ 只是短总线低速的默认值。</li><li><strong>SPI</strong>：SCK/MOSI/MISO/CS，高速全双工（10 MHz → 1.25 MB/s），靠片选，注意 CPOL/CPHA 模式。</li><li>按<strong>速度、设备数、距离</strong>选总线；长距离用 RS-485/CAN。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在上拉实验台把 Rp 从 330 Ω 拖到 10000 Ω，抄下电流 8.79 mA → 0.62 mA → 0.29 mA 与状态 功耗超标 → 正常 → 临界 三组读数；再点 400 kHz、1 MHz，记下限值 1.00 µs → 300 ns → 120 ns 的收紧过程。</li><li><strong>动脑</strong>：用 Rp(min) 和 Rp(max) 两个公式验算实验台默认档（4.7 kΩ 落在 967 Ω–11.8 kΩ 之间）；再算 10 MHz SPI 与 400 kHz I²C 刷 8 MB Flash 的耗时差（约 6.7 秒 vs 24 分钟）。</li><li><strong>伏笔</strong>：I²C 靠地址选设备、SPI 靠片选线，设备一多就露怯——第 16 课传感器会讲地址冲突怎么办；而长距离、强干扰场景要靠差分信号，第 24 课差分总线与终端电阻会拆 RS-485 的端接之谜。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能画出一帧 UART 数据的结构并算出 9600 8N1 的字节率</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 I²C 上拉电阻的作用和典型阻值</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 SPI 四根线的名称与 CPOL/CPHA 的含义</li><li class="task-item"><input type="checkbox" class="task-cb"> 能根据应用场景在三种总线间做出选择</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里对比三种时序，找出起始位和 ACK</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能画出一帧 UART 数据的结构并算出 9600 8N1 的字节率</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 I²C 上拉电阻的作用、典型阻值和 Rp 上下限公式</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出 SPI 四根线的名称与 CPOL/CPHA 的含义</li><li class="task-item"><input type="checkbox" class="task-cb"> 能根据应用场景在三种总线间做出选择（会用选型三问）</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里对比三种时序，找出起始位和 ACK</li><li class="task-item"><input type="checkbox" class="task-cb"> 能解释同一套 4.7 kΩ 为什么在 400 kHz 下会违规</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>串口乱码</td><td>波特率不一致或没共地</td><td>双方设同一波特率，连通 GND</td></tr><tr><td>I²C 扫不到设备</td><td>忘接上拉、地址错误、接线反</td><td>查 SDA/SCL，加 4.7 kΩ，用扫描程序</td></tr><tr><td>I²C 高速时波形圆滑</td><td>上拉太大，总线电容大</td><td>减小上拉到 2.2 kΩ，缩短走线</td></tr><tr><td>I²C 拉低后高电平起不来</td><td>上拉太大或从机灌电流超 3 mA</td><td>按 Rp(min) = (VDD−0.4)/3mA 重算</td></tr><tr><td>SPI 读到全 0 或全 1</td><td>CPOL/CPHA 模式不匹配</td><td>对照数据手册改模式</td></tr><tr><td>多个设备互相干扰</td><td>片选同时有效或地址冲突</td><td>检查 CS，改设备地址</td></tr><tr><td>长线通信不稳定</td><td>没用差分、速率太高</td><td>降速、用 RS-485/CAN</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>总线学会了，终于可以把真实世界的温度、压力、光线读进来了。下一课讲传感器与信号调理：从微小的电阻变化，到单片机能读的数字。</p>

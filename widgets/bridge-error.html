@@ -1,0 +1,139 @@
+<!-- 交互组件：惠斯通电桥失调与误差 · 第 16 课 -->
+<div class="wgt wgt-bridge-error" id="wg-bridgeerror">
+  <div class="wgt-head"><span>交互实验：电桥失调与信号淹没</span><span class="wgt-badge">失调比信号还大就白测了</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>应变 ΔR = <b id="xbridgeerror-dr">0.70</b> Ω（350 Ω 应变片）<input type="range" id="xbridgeerror-drin" min="0" max="2" step="0.05" value="0.70"></label>
+        <label>桥臂失配 e = <b id="xbridgeerror-e">0.05</b> %<input type="range" id="xbridgeerror-emin" min="0" max="2" step="0.05" value="0.05"></label>
+        <div class="wgx-read">
+          <div><span>等效应变</span><b id="xbridgeerror-ust">1000 µε</b></div>
+          <div><span>信号 Vsig</span><b id="xbridgeerror-vsig">2.50 mV</b></div>
+          <div><span>失调 Voff</span><b id="xbridgeerror-voff">-0.62 mV</b></div>
+          <div><span>合成 Vout</span><b id="xbridgeerror-vout">1.87 mV</b></div>
+          <div><span>失调/信号</span><b id="xbridgeerror-ratio">25 %</b></div>
+          <div><span>状态</span><b id="xbridgeerror-st">正常</b></div>
+        </div>
+        <div id="xbridgeerror-note" class="wgx-note">失调 0.62 mV 只占信号 2.50 mV 的 25%：尚可读数，量产前仍需调零。</div>
+        <div class="wgt-btnbar">
+          <button type="button" id="xbridgeerror-zero">调零</button>
+          <button type="button" id="xbridgeerror-reset">重置</button>
+        </div>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 330 200" width="100%" role="img" aria-label="惠斯通电桥与信号失调对比条">
+          <rect width="330" height="200" fill="#f8fbfd"/>
+          <!-- 电桥 -->
+          <g stroke="#475569" stroke-width="2" fill="none">
+            <path d="M60 40v30M60 70l30 25M60 70L30 95M60 130v-35M60 130l30-25M60 130l-30-25M30 95v35M90 95v35M30 130h60"/>
+            <path d="M60 40H20M60 130H20M20 40v90"/>
+          </g>
+          <rect x="44" y="44" width="32" height="22" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+          <rect x="44" y="108" width="32" height="22" fill="#fdeef0" stroke="#be123c" stroke-width="2"/>
+          <text x="82" y="60" fill="#0f766e" font-size="11" font-family="monospace">R+ΔR</text>
+          <text x="82" y="124" fill="#be123c" font-size="11" font-family="monospace">R(1+e)</text>
+          <text x="8" y="36" fill="#64748b" font-size="11" font-family="monospace">Vex 5 V</text>
+          <text x="96" y="100" fill="#b45309" font-size="12" font-family="monospace" id="xbridgeerror-lbv">Vout</text>
+          <!-- 对比条 -->
+          <text x="150" y="46" fill="#475569" font-size="12">信号（蓝）vs 失调（红）</text>
+          <rect x="150" y="56" width="160" height="20" fill="#eef2f5" rx="4"/>
+          <rect id="xbridgeerror-bars" x="150" y="56" width="50" height="20" fill="#0e7490" rx="4"/>
+          <text id="xbridgeerror-lbs" x="156" y="71" fill="#fff" font-size="11" font-family="monospace">2.50 mV</text>
+          <rect x="150" y="90" width="160" height="20" fill="#eef2f5" rx="4"/>
+          <rect id="xbridgeerror-baro" x="150" y="90" width="20" height="20" fill="#be123c" rx="4"/>
+          <text id="xbridgeerror-lbo" x="156" y="105" fill="#fff" font-size="11" font-family="monospace">0.62 mV</text>
+          <text x="150" y="140" fill="#64748b" font-size="11" font-family="monospace">满刻度 8 mV</text>
+          <text id="xbridgeerror-lb2" x="150" y="162" fill="#b45309" font-size="12" font-family="monospace">失调占信号 25%</text>
+          <text x="150" y="184" fill="#64748b" font-size="11" font-family="monospace">Vout = Vsig + Voff</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">Vsig = Vex·ΔR / (2·(2R+ΔR))；Voff = Vex·[1/2 − (1+e)/(2+e)]（R=350 Ω、Vex=5 V、GF=2）。失调超过信号即被淹没。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#0f766e}
+.wgx-ctrl b{color:#0f766e}
+.wgt-btnbar{display:flex;gap:6px;margin:2px 0 8px}
+.wgt-btnbar button{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-bridgeerror");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var drin=document.getElementById("xbridgeerror-drin"),emin=document.getElementById("xbridgeerror-emin");
+  var ldr=document.getElementById("xbridgeerror-dr"),le=document.getElementById("xbridgeerror-e");
+  var ust=document.getElementById("xbridgeerror-ust"),vsig=document.getElementById("xbridgeerror-vsig");
+  var voff=document.getElementById("xbridgeerror-voff"),vout=document.getElementById("xbridgeerror-vout");
+  var ratio=document.getElementById("xbridgeerror-ratio"),st=document.getElementById("xbridgeerror-st");
+  var note=document.getElementById("xbridgeerror-note"),lb2=document.getElementById("xbridgeerror-lb2");
+  var bars=document.getElementById("xbridgeerror-bars"),baro=document.getElementById("xbridgeerror-baro");
+  var lbs=document.getElementById("xbridgeerror-lbs"),lbo=document.getElementById("xbridgeerror-lbo");
+  var zero=document.getElementById("xbridgeerror-zero"),reset=document.getElementById("xbridgeerror-reset");
+  var zeroed=false;
+  var VEX=5,R=350,GF=2;
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  function upd(){
+    var dr=num(drin,0.7),e=num(emin,0.05);
+    if(dr<0)dr=0;if(e<0)e=0;
+    var vs=VEX*dr/(2*(2*R+dr));                    // V（信号）
+    var vo=VEX*(0.5-(1+e/100)/(2+e/100));          // V（失调，负）
+    if(zeroed)vo=0;
+    var vt=vs+vo;
+    var ustv=Math.round(dr/(R*GF)*1e6);
+    var r=(Math.abs(vo)>1e-12&&vs>1e-12)?Math.abs(vo)/vs*100:0;
+    ldr.textContent=dr.toFixed(2);
+    le.textContent=e.toFixed(2);
+    ust.textContent=ustv+" µε";
+    vsig.textContent=(vs*1000).toFixed(2)+" mV";
+    voff.textContent=(vo*1000).toFixed(2)+" mV";
+    vout.textContent=(vt*1000).toFixed(2)+" mV";
+    ratio.textContent=(vs>1e-12?Math.round(r)+" %":"—");
+    lbs.textContent=(vs*1000).toFixed(2)+" mV";
+    lbo.textContent=(Math.abs(vo)*1000).toFixed(2)+" mV";
+    lb2.textContent=vs>1e-12?("失调占信号 "+Math.round(r)+" %"):("无信号，输出 "+(vt*1000).toFixed(2)+" mV");
+    bars.setAttribute("width",String(Math.max(2,Math.min(160,vs*1000/8*160))));
+    baro.setAttribute("width",String(Math.max(2,Math.min(160,Math.abs(vo)*1000/8*160))));
+    note.className="wgx-note";
+    if(zeroed){
+      st.textContent="已调零";
+      note.textContent="已调零：失调被补偿，输出 = 信号 "+(vs*1000).toFixed(2)+" mV——这就是调零电阻与校准的作用。";
+    }else if(vs<=1e-12&&Math.abs(vo)>1e-12){
+      st.textContent="失调主导";
+      note.className="wgx-note bad";
+      note.textContent="无应变信号，输出全是失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV：电桥没调平，先调零再谈测量。";
+    }else if(vs<=1e-12){
+      st.textContent="平衡";
+      note.textContent="电桥平衡：信号与失调都是 0.00 mV，输出 0.00 mV。";
+    }else if(r>=100){
+      st.textContent="失调淹没信号";
+      note.className="wgx-note bad";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 是信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：信号被完全淹没，必须调零或用仪表放大器。";
+    }else if(r>30){
+      st.textContent="临界";
+      note.className="wgx-note warn";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 占信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：读数还能用，但误差已明显——调零或换更匹配的电阻。";
+    }else{
+      st.textContent="正常";
+      note.textContent="失调 "+(Math.abs(vo)*1000).toFixed(2)+" mV 只占信号 "+(vs*1000).toFixed(2)+" mV 的 "+Math.round(r)+"%：尚可读数，量产前仍需调零。";
+    }
+  }
+  drin.addEventListener("input",function(){zeroed=false;upd();});
+  emin.addEventListener("input",function(){zeroed=false;upd();});
+  zero.addEventListener("click",function(){zeroed=true;upd();});
+  reset.addEventListener("click",function(){drin.value="0.70";emin.value="0.05";zeroed=false;upd();});
+  upd();
+})();
+</script>

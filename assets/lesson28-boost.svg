@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="Boost 电感电流 CCM 与 DCM 波形对照及纹波系数选型图">
+  <defs>
+    <linearGradient id="gb28" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4fafb"/><stop offset="1" stop-color="#fbf8f2"/>
+    </linearGradient>
+    <marker id="arr28b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="url(#gb28)"/>
+  <text x="36" y="46" fill="#173b4b" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">电感选型两条判据：纹波多大，电流归不归零</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是同一颗电感的 CCM/DCM 两种结局，右边是纹波系数 r 的甜点区</text>
+
+  <!-- 左：CCM 波形 -->
+  <rect x="40" y="92" width="350" height="150" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="58" y="118" fill="#0f766e" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">CCM：电流不归零（默认参数）</text>
+  <line x1="60" y1="225" x2="372" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="60" y1="132" x2="60" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="60" y1="176" x2="372" y2="176" stroke="#b45309" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="300" y="172" fill="#b45309" font-size="11" font-family="Consolas, monospace">IL 1.20 A</text>
+  <path d="M60 196 L112 156 L164 196 L216 156 L268 196 L320 156 L372 196" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <line x1="86" y1="156" x2="86" y2="196" stroke="#be123c" stroke-width="2" marker-start="url(#arr28b)" marker-end="url(#arr28b)"/>
+  <text x="94" y="150" fill="#be123c" font-size="11" font-family="Consolas, monospace">ΔI 0.58 A</text>
+  <text x="60" y="238" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">半纹波 0.29 A &lt; 平均 1.20 A → 三角波悬在零线之上</text>
+
+  <!-- 左下：DCM 波形 -->
+  <rect x="40" y="254" width="350" height="94" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="58" y="278" fill="#b45309" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">DCM：轻载时电流归零一截</text>
+  <line x1="60" y1="334" x2="372" y2="334" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="60" y1="288" x2="60" y2="334" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M60 334 L112 296 L150 334 L204 334 L256 296 L294 334 L348 334 L372 334" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <text x="160" y="328" fill="#64748b" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif">贴零走一截</text>
+  <text x="240" y="310" fill="#7c3aed" font-size="11" font-family="Consolas, monospace">IL 0.12 A &lt; 0.29 A</text>
+
+  <!-- 右：纹波系数甜点区 -->
+  <rect x="420" y="92" width="340" height="256" rx="10" fill="#fff" stroke="#d7e4ea" stroke-width="2"/>
+  <text x="440" y="120" fill="#0f766e" font-size="15" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">纹波系数 r = ΔI / IL 的刻度尺</text>
+  <line x1="455" y1="200" x2="735" y2="200" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="560" y="188" width="90" height="24" rx="4" fill="#e8f5f2" stroke="#0f766e" stroke-width="2"/>
+  <text x="576" y="205" fill="#0f766e" font-size="12" font-weight="600" font-family="Consolas, monospace">0.2–0.4 甜点</text>
+  <line x1="455" y1="176" x2="455" y2="224" stroke="#be123c" stroke-width="2"/>
+  <text x="440" y="242" fill="#be123c" font-size="11" font-family="Consolas, monospace">0 太死</text>
+  <line x1="560" y1="176" x2="560" y2="224" stroke="#475569" stroke-width="1.5"/>
+  <text x="536" y="172" fill="#475569" font-size="11" font-family="Consolas, monospace">0.2</text>
+  <line x1="650" y1="176" x2="650" y2="224" stroke="#475569" stroke-width="1.5"/>
+  <text x="640" y="172" fill="#475569" font-size="11" font-family="Consolas, monospace">0.4</text>
+  <line x1="735" y1="176" x2="735" y2="224" stroke="#b45309" stroke-width="2"/>
+  <text x="712" y="242" fill="#b45309" font-size="11" font-family="Consolas, monospace">1.0 起过大</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12">
+    <text x="440" y="278" fill="#475569">默认 L 10 µH → r 99.7%，偏大，警告</text>
+    <text x="440" y="302" fill="#0f766e">L 加到 25 µH → r 39.9%，落进甜点区</text>
+    <text x="440" y="326" fill="#b45309">L 拉到 100 µH → r 10.0%，电感偏大</text>
+  </g>
+
+  <text x="36" y="368" fill="#173b4b" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">一句收束：先用 ΔI/IL 把 r 摁进 0.2–0.4，再用半纹波与平均电流比一比看 CCM/DCM</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="量化台阶与采样混叠图解">
+  <defs><linearGradient id="g14quant" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef7fa"/><stop offset="1" stop-color="#f4f1fd"/></linearGradient></defs>
+  <rect width="800" height="360" rx="14" fill="url(#g14quant)"/>
+  <text x="36" y="46" fill="#0e7490" font-size="24" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">量化与混叠：ADC 的两道坎</text>
+  <text x="36" y="72" fill="#64748b" font-size="14" font-family="PingFang SC, Microsoft YaHei, sans-serif">左边是「切多细」，右边是「切多快」——位数和采样率各管一头</text>
+
+  <!-- 左：量化台阶 -->
+  <rect x="40" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#dbe5ea" stroke-width="2"/>
+  <text x="60" y="122" fill="#0e7490" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">量化：台阶越细越准</text>
+  <path d="M62 280V145M62 280H350" stroke="#8aa0b0" stroke-width="2"/>
+  <path d="M62 250h40v-30h40v-35h40v25h40v-40h40v55h40v-30h48" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M62 245h70v-25h70v-35h70v-30h78" fill="none" stroke="#0e7490" stroke-width="3"/>
+  <text x="72" y="160" fill="#0e7490" font-size="13" font-family="monospace">4 位：16 级，LSB = 0.22 V</text>
+  <text x="72" y="180" fill="#94a3b8" font-size="13" font-family="monospace">12 位：4096 级，LSB = 0.81 mV</text>
+  <text x="62" y="300" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">误差最大半个台阶：4 位时 ±110 mV，12 位时 ±0.4 mV</text>
+
+  <!-- 右：混叠 -->
+  <rect x="420" y="92" width="340" height="216" rx="10" fill="#fff" stroke="#e2ddf5" stroke-width="2"/>
+  <text x="440" y="122" fill="#7c3aed" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">混叠：切太快切出假频率</text>
+  <path d="M442 210H740M442 210V140" stroke="#8aa0b0" stroke-width="2"/>
+  <path d="M442 190q7-40 14 0t14 0q7-40 14 0t14 0q7-40 14 0t14 0q7-40 14 0t14 0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M442 190q35-40 70 0t70 0q35-40 70 0t70 0" fill="none" stroke="#b45309" stroke-width="3"/>
+  <g fill="#0f766e">
+    <circle cx="456" cy="181" r="4"/><circle cx="498" cy="160" r="4"/><circle cx="540" cy="181" r="4"/>
+    <circle cx="582" cy="196" r="4"/><circle cx="624" cy="181" r="4"/><circle cx="666" cy="160" r="4"/>
+    <circle cx="708" cy="181" r="4"/>
+  </g>
+  <text x="440" y="140" fill="#94a3b8" font-size="13" font-family="monospace">原始 900 Hz（虚线）</text>
+  <text x="440" y="235" fill="#b45309" font-size="13" font-family="monospace">fs = 1 kHz 采样点（绿）</text>
+  <text x="440" y="258" fill="#b45309" font-size="14" font-family="monospace">重建 = 100 Hz 假信号！</text>
+  <text x="440" y="290" fill="#173b4b" font-size="13" font-family="PingFang SC, Microsoft YaHei, sans-serif">奈奎斯特：fs &gt; 2 × fmax，否则真假不分</text>
+
+  <text x="36" y="338" fill="#0e7490" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">对策：位数不够就过采样平均，采样不够就先加抗混叠 RC 低通（第 7 课的 fc 用在这里）</text>
+</svg>

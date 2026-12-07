@@ -1,0 +1,119 @@
+<!-- 交互组件：示波器带宽滚降 -->
+<div class="wgt wgt-scope-bw" id="wg-scopebw">
+  <div class="wgt-head"><span>交互实验：示波器带宽滚降</span><span class="wgt-badge">带宽不够，读数悄悄偏低</span></div>
+  <div class="wgt-body">
+    <div class="wgx-grid">
+      <div class="wgx-ctrl">
+        <label>信号最高频率 f = <b id="xscopebw-a">100</b> MHz<input type="range" id="xscopebw-ain" min="1" max="500" step="1" value="100"></label>
+        <label>示波器带宽 BW = <b id="xscopebw-b">200</b> MHz<input type="range" id="xscopebw-bin" min="50" max="1000" step="10" value="200"></label>
+        <div class="wgx-read">
+          <div><span>幅度保留</span><b id="xscopebw-amp">89.4 %</b></div>
+          <div><span>幅度衰减</span><b id="xscopebw-db">-0.97 dB</b></div>
+          <div><span>带宽倍数</span><b id="xscopebw-ratio">2.0 倍</b></div>
+          <div><span>示波器 tr</span><b id="xscopebw-tr">1.75 ns</b></div>
+          <div><span>信号 tr</span><b id="xscopebw-str">3.50 ns</b></div>
+          <div><span>状态</span><b id="xscopebw-st">偏差偏大</b></div>
+        </div>
+        <div id="xscopebw-note" class="wgx-note">带宽只有信号的 2.0 倍（&lt;3）：幅度掉到 89.4%，误差 10.6%，读数明显偏低，边沿开始变圆。</div>
+        <button type="button" id="xscopebw-reset">重置</button>
+      </div>
+      <div class="wgx-vis">
+        <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="示波器带宽滚降曲线">
+          <rect width="320" height="160" fill="#f8fbfd"/>
+          <path d="M40 20V130M40 130H300" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xscopebw-curve" d="" fill="none" stroke="#475569" stroke-width="3"/>
+          <path d="M40 59.3H300" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M105 20V130" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle id="xscopebw-dot" cx="72" cy="40" r="5" fill="#b45309"/>
+          <text x="46" y="34" fill="#475569" font-size="12">幅度</text>
+          <text x="238" y="55" fill="#be123c" font-size="11">-3 dB（70.7%）</text>
+          <text x="92" y="145" fill="#b45309" font-size="11">f = BW</text>
+          <text x="252" y="145" fill="#64748b" font-size="11">f/BW →</text>
+          <text x="46" y="156" fill="#94a3b8" font-size="10">单极点滚降：幅度 = 1/√(1+(f/BW)²)</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">tr ≈ 0.35 / BW：带宽 200 MHz 的示波器只能还原 1.75 ns 的边沿。选型经验：带宽 ≥ 5 × 信号最高频率，示波器 tr ≤ 信号 tr 的 1/3。</p>
+  </div>
+</div>
+<style>
+.wgx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgx-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgx-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgx-ctrl b{color:#475569}
+.wgx-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgx-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgx-read span{display:block;color:#66748a}
+.wgx-read b{color:#b45309;font-family:Consolas,monospace}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wgx-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wgx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-scopebw");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var ain=document.getElementById("xscopebw-ain"),bin=document.getElementById("xscopebw-bin");
+  var la=document.getElementById("xscopebw-a"),lb=document.getElementById("xscopebw-b");
+  var lamp=document.getElementById("xscopebw-amp"),ldb=document.getElementById("xscopebw-db");
+  var lrat=document.getElementById("xscopebw-ratio"),ltr=document.getElementById("xscopebw-tr");
+  var lstr=document.getElementById("xscopebw-str"),st=document.getElementById("xscopebw-st");
+  var note=document.getElementById("xscopebw-note"),curve=document.getElementById("xscopebw-curve"),dot=document.getElementById("xscopebw-dot");
+  var reset=document.getElementById("xscopebw-reset");
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  /* 静态滚降曲线：r = f/BW 从 0 到 4 */
+  (function(){
+    var d="";
+    for(var i=0;i<=40;i++){
+      var r=i/10,amp=1/Math.sqrt(1+r*r);
+      var x=(40+(r/4)*260).toFixed(1),y=(130-amp*100).toFixed(1);
+      d+=(i===0?"M":"L")+x+" "+y+" ";
+    }
+    curve.setAttribute("d",d);
+  })();
+  function upd(){
+    var f=num(ain,100),bw=num(bin,200);
+    if(f<1)f=1;if(f>500)f=500;
+    if(bw<50)bw=50;if(bw>1000)bw=1000;
+    la.textContent=String(f);lb.textContent=String(bw);
+    var r=f/bw;
+    var amp=1/Math.sqrt(1+r*r);
+    var db=-10*Math.log(1+r*r)/Math.LN10;
+    var ratio=bw/f;
+    var ampS=(amp*100).toFixed(1),errS=((1-amp)*100).toFixed(1);
+    var dbS=(db<=-0.005?db.toFixed(2):"0.00");
+    var ratS=ratio.toFixed(1);
+    lamp.textContent=ampS+" %";
+    ldb.textContent=dbS+" dB";
+    lrat.textContent=ratS+" 倍";
+    ltr.textContent=(350/bw).toFixed(2)+" ns";
+    lstr.textContent=(350/f).toFixed(2)+" ns";
+    note.className="wgx-note";
+    if(ratio>=5){
+      st.textContent="准确";
+      note.textContent="带宽是信号的 "+ratS+" 倍（≥5）：幅度还有 "+ampS+"%，误差 "+errS+"%，满足 5 倍法则，读数可信。";
+    }else if(ratio>=3){
+      st.textContent="可用";
+      note.className="wgx-note warn";
+      note.textContent="带宽是信号的 "+ratS+" 倍（≥3）：幅度衰减到 "+ampS+"%，误差 "+errS+"%，定性观察够用，定量测量要修正。";
+    }else if(ratio>=2){
+      st.textContent="偏差偏大";
+      note.className="wgx-note warn";
+      note.textContent="带宽只有信号的 "+ratS+" 倍（<3）：幅度掉到 "+ampS+"%，误差 "+errS+"%，读数明显偏低，边沿开始变圆。";
+    }else{
+      st.textContent="严重失真";
+      note.className="wgx-note bad";
+      note.textContent="带宽不足信号的 2 倍：幅度只剩 "+ampS+"%（"+dbS+" dB），误差 "+errS+"%，波形严重失真，这个测量结果不能用。";
+    }
+    var rc=Math.max(0,Math.min(4,r));
+    dot.setAttribute("cx",(40+(rc/4)*260).toFixed(1));
+    dot.setAttribute("cy",(130-amp*100).toFixed(1));
+  }
+  ain.addEventListener("input",upd);bin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){ain.value="100";bin.value="200";upd();});
+  upd();
+})();
+</script>

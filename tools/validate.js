@@ -29,9 +29,13 @@ for (const lf of lessonFiles) {
   if (!/^#\s+第\s*\d+\s*课[：:]/m.test(md)) warn(`lessons/${lf}: 一级标题建议用「# 第 N 课：...」`);
   if (!/^>\s*\*\*阶段[^*]+\*\*\s*｜\s*难度：/m.test(md)) warn(`lessons/${lf}: 缺少阶段／难度元信息行`);
   if (!/^- \[[ xX]\]\s+/m.test(md)) fail(`lessons/${lf}: 缺少验收 Checklist 条目`);
-  if (!/\{\{widget:[\w-]+\}\}/.test(md)) fail(`lessons/${lf}: 缺少交互组件引用 {{widget:...}}`);
-  if (!/!\[[^\]]*\]\(assets\/[^)]+\)/.test(md)) fail(`lessons/${lf}: 缺少 SVG 插画引用`);
-  if (!/\{\{quiz\|/.test(md)) fail(`lessons/${lf}: 缺少随堂测验 {{quiz|...}}`);
+  const widgetRefs = [...md.matchAll(/\{\{widget:[\w-]+\}\}/g)];
+  if (widgetRefs.length < 2) fail(`lessons/${lf}: 厚课需 ≥2 个交互组件，实为 ${widgetRefs.length}`);
+  const imgRefs = [...md.matchAll(/!\[[^\]]*\]\(assets\/[^)]+\)/g)];
+  if (imgRefs.length < 2) fail(`lessons/${lf}: 厚课需 ≥2 张 SVG（头图+中插），实为 ${imgRefs.length}`);
+  const quizRefs = [...md.matchAll(/\{\{quiz\|/g)];
+  if (quizRefs.length < 2) fail(`lessons/${lf}: 厚课需 ≥2 道随堂测验，实为 ${quizRefs.length}`);
+  if (!/##\s*课后挑战/.test(md)) fail(`lessons/${lf}: 缺少「## 课后挑战」小节`);
   if (/\{\s*\/\*[^*]*原样放这里/.test(md)) fail(`lessons/${lf}: 存在未补全的占位代码`);
   const refs = [...md.matchAll(/\{\{widget:([\w-]+)\}\}/g)].map((m) => m[1]);
   for (const r of refs) if (!widgetNames.has(r)) fail(`lessons/${lf}: 引用了不存在的组件 ${r}`);

@@ -1,0 +1,145 @@
+<!-- 交互组件：方波经 RC 失真 · 第 7 课 -->
+<div class="wgt wgt-rcsq" id="wg-rcsquare">
+  <div class="wgt-head"><span>交互实验：方波经 RC 失真</span><span class="wgt-badge">拖频率 / R / C，看边沿变钝还是积分成三角波</span></div>
+  <div class="wgt-body">
+    <div class="wg-rcsq-grid">
+      <div class="wg-rcsq-ctrl">
+        <label>频率 f = <b id="xrcsq-f">1,000 Hz</b><input type="range" id="xrcsq-fin" min="0" max="1000" step="1" value="600"></label>
+        <label>电阻 R = <b id="xrcsq-r">1.0 kΩ</b><input type="range" id="xrcsq-rin" min="0" max="1000" step="1" value="250"></label>
+        <label>电容 C = <b id="xrcsq-c">100 nF</b><input type="range" id="xrcsq-cin" min="0" max="1000" step="1" value="400"></label>
+        <div class="wg-rcsq-read">
+          <div><span>时间常数 τ = RC</span><b id="xrcsq-tau">100.0 µs</b></div>
+          <div><span>截止频率 fc</span><b id="xrcsq-fc">1,592 Hz</b></div>
+          <div><span>上升时间 10–90%</span><b id="xrcsq-tr">220.0 µs</b></div>
+          <div><span>半周期 ÷ τ</span><b id="xrcsq-ratio">5.0</b></div>
+        </div>
+        <div id="xrcsq-st" class="wg-rcsq-state">状态：边沿清晰</div>
+        <div id="xrcsq-note" class="wgx-note">拖动滑块，观察波形怎么变。</div>
+        <button type="button" id="xrcsq-reset">重置</button>
+      </div>
+      <div class="wg-rcsq-vis">
+        <svg viewBox="0 0 340 170" width="100%" role="img" aria-label="方波经 RC 失真波形">
+          <rect width="340" height="170" fill="#f8fbfd"/>
+          <path d="M40 20V150M40 150H325" stroke="#94a3b8" stroke-width="2"/>
+          <text x="8" y="26" fill="#64748b" font-size="11">V</text>
+          <text x="290" y="165" fill="#64748b" font-size="11">时间 →</text>
+          <path id="xrcsq-in" d="M40 30H110V138H180V30H250V138H320" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+          <path id="xrcsq-out" d="M40 138" fill="none" stroke="#b45309" stroke-width="2.6"/>
+          <text x="46" y="46" fill="#7c3aed" font-size="11">输入方波</text>
+          <text x="46" y="128" fill="#b45309" font-size="11">RC 输出</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">全部读数由 τ = RC 实时算出；拖到两端不会出现 NaN。点重置回到默认。</p>
+  </div>
+</div>
+<style>
+.wg-rcsq-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wg-rcsq-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-rcsq-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wg-rcsq-ctrl b{color:#7c3aed}
+.wg-rcsq-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-rcsq-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wg-rcsq-read span{display:block;color:#66748a;font-size:.92em}
+.wg-rcsq-state{font-size:.85em;font-weight:700;color:#0f766e;margin-bottom:6px}
+.wg-rcsq-state.warn{color:#b45309}
+.wg-rcsq-state.bad{color:#be123c}
+.wgx-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgx-note.warn{background:#fff4e5;color:#b45309}
+.wgx-note.bad{background:#fdecef;color:#be123c}
+.wg-rcsq-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wg-rcsq-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-rcsquare");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var fin=document.getElementById("xrcsq-fin"),rin=document.getElementById("xrcsq-rin"),cin=document.getElementById("xrcsq-cin");
+  var lf=document.getElementById("xrcsq-f"),lr=document.getElementById("xrcsq-r"),lc=document.getElementById("xrcsq-c");
+  var ltau=document.getElementById("xrcsq-tau"),lfc=document.getElementById("xrcsq-fc"),ltr=document.getElementById("xrcsq-tr"),lratio=document.getElementById("xrcsq-ratio");
+  var st=document.getElementById("xrcsq-st"),note=document.getElementById("xrcsq-note");
+  var pin=document.getElementById("xrcsq-in"),pout=document.getElementById("xrcsq-out");
+  var reset=document.getElementById("xrcsq-reset");
+
+  function grp(n){var s=String(Math.round(n)),o="",c=0;for(var i=s.length-1;i>=0;i--){o=s[i]+o;if(++c%3===0&&i>0)o=","+o;}return o;}
+  function fmtTime(s){
+    var a=Math.abs(s);
+    if(a<1e-6)return grp(s*1e9)+" ns";
+    if(a<1e-3)return (s*1e6).toFixed(1)+" µs";
+    if(a<1)return (s*1e3).toFixed(2)+" ms";
+    return s.toFixed(2)+" s";
+  }
+  function fmtHz(f){
+    if(f<0.01)return "<0.01 Hz";
+    if(f<1000)return f.toFixed(1)+" Hz";
+    return grp(f)+" Hz";
+  }
+  function fmtRatio(r){
+    if(r<10)return r.toFixed(1);
+    if(r<1000)return String(Math.round(r));
+    return grp(r);
+  }
+
+  function upd(){
+    var fv=+fin.value,rv=+rin.value,cv=+cin.value;
+    if(!isFinite(fv))fv=600;if(!isFinite(rv))rv=250;if(!isFinite(cv))cv=400;
+    var f=Math.pow(10,fv/200);          // 1 Hz .. 100 kHz
+    var R=Math.pow(10,2+rv/250);        // 100 Ω .. 1 MΩ
+    var C=Math.pow(10,-9+cv/200);       // 1 nF .. 100 µF
+    var tau=R*C;
+    var fc=1/(2*Math.PI*tau);
+    var tr=2.2*tau;
+    var T=1/f;
+    var half=T/2;
+    var ratio=half/tau;
+    var reach=(1-Math.exp(-ratio))*100;
+
+    lf.textContent=grp(f)+" Hz";
+    lr.textContent=(R>=1e6?(R/1e6).toFixed(1)+" MΩ":(R>=1000?(R/1000).toFixed(1)+" kΩ":Math.round(R)+" Ω"));
+    lc.textContent=(C>=1e-6?((C*1e6).toFixed(C*1e6<10?1:0)+" µF"):(C>=1e-9?(grp(C*1e9)+" nF"):(grp(C*1e12)+" pF")));
+    ltau.textContent=fmtTime(tau);
+    lfc.textContent=fmtHz(fc);
+    ltr.textContent=fmtTime(tr);
+    lratio.textContent=fmtRatio(ratio);
+
+    var cls="wgx-note",scls="wg-rcsq-state",msg;
+    var reachTxt=reach>=99?"99% 以上":(reach<1?"不足 1%":Math.round(reach)+"%");
+    if(ratio>=4){
+      st.textContent="状态：边沿清晰";
+      msg="半周期含 "+fmtRatio(ratio)+" 个 τ，输出能充到"+reachTxt+"再翻转，方波保形。";
+    }else if(ratio>=1){
+      scls+=" warn";cls+=" warn";
+      st.textContent="状态：边沿圆钝";
+      msg="半周期只有 "+fmtRatio(ratio)+" 个 τ，顶部只充到"+reachTxt+"就开始放电，边沿被磨圆了。";
+    }else{
+      scls+=" bad";cls+=" bad";
+      st.textContent="状态：积分成三角波";
+      msg="半周期仅 "+fmtRatio(ratio)+" 个 τ，输出最多充到"+reachTxt+"就掉头，方波被积成三角波。";
+    }
+    st.className=scls;note.className=cls;note.textContent=msg;
+
+    // 绘制：稳态输出（迭代到稳态后画 2 个周期）
+    var v=0,i,j;
+    for(i=0;i<80;i++){var tg=(i%2===0)?1:0;v=tg+(v-tg)*Math.exp(-half/tau);}
+    var hi=28,lo=138,halfPx=70,N=48;
+    var pts=[],x0=40;
+    for(i=0;i<4;i++){
+      var target=(i%2===0)?1:0;
+      var v0=v;
+      for(j=0;j<=N;j++){
+        var t=(j/N)*half;
+        var vv=target+(v0-target)*Math.exp(-t/tau);
+        pts.push((x0+(j/N)*halfPx).toFixed(1)+" "+(lo-vv*(lo-hi)).toFixed(1));
+      }
+      v=target+(v0-target)*Math.exp(-half/tau);
+      x0+=halfPx;
+    }
+    pout.setAttribute("d","M"+pts.join("L"));
+  }
+
+  fin.addEventListener("input",upd);rin.addEventListener("input",upd);cin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){fin.value=600;rin.value=250;cin.value=400;upd();});
+  upd();
+})();
+</script>

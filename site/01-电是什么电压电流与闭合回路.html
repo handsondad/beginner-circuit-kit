@@ -151,22 +151,39 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 1 / 25 课</span>
+  <span class="meta-pill">阶段一 · 建立电路直觉 · 第 1 / 31 课</span>
   <span class="quick-jump"><a href="02-%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E7%9F%A5%E9%81%93%E4%B8%A4%E4%B8%AA%E9%87%8F%E5%B0%B1%E5%A4%9F.html">下一课 ›</a></span>
 </nav>
 <h1>第 1 课：电是什么？电压、电流与闭合回路</h1>
-<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★☆☆☆☆ ｜ 预计用时：25–35 分钟</p></blockquote>
+<blockquote><p><strong>阶段一 · 建立电路直觉</strong> ｜ 难度：★☆☆☆☆ ｜ 预计用时：35–45 分钟</p></blockquote>
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson01-hero.svg" alt="电压、电流与闭合回路"></p>
-<blockquote><p>学完这课，你能看懂一张最简单的电路图：为什么电池、导线和灯泡连成一圈灯才亮，为什么断开一根线全电路停工，为什么两根导线直接碰在一起会打火。</p></blockquote>
+<blockquote><p>学完这课，你能看懂一张最简单的电路图：为什么电池、导线和灯泡连成一圈灯才亮，为什么断开一根线全电路停工，为什么两根导线直接碰在一起会打火——并且会用万用表亲手把这三种状态测出来。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 用「水压与水流量」说清电压、电流、电阻三者的关系</li><li>✅ 判断一个电路是通路、断路还是短路</li><li>✅ 说出电流的方向约定，并知道电子实际往哪走</li><li>✅ 知道万用表测电压、电流、电阻时分别怎么接</li></ol>
+<ol><li>✅ 用「水压与水流量」说清电压、电流、电阻三者的关系</li><li>✅ 判断一个电路是通路、断路还是短路，并算出短路电流到底有多大</li><li>✅ 说出电流方向的约定，并解释「开关一合灯立刻亮」的真正原因</li><li>✅ 用万用表正确测出电压、电流、电阻三个量</li><li>✅ 记住新手第一次接线的三条安全底线</li></ol>
+<hr>
+<h2>⏱️ 开课前 3 分钟：先猜三个问题</h2>
+<p>不用预习任何公式，先凭生活经验猜一猜，读完这课再回头核对：</p>
+<ol><li><strong>电池里真的「装着电」吗？</strong> 为什么新电池是 1.5 V，用久了只剩 1.2 V，最后设备直接不干活了？</li><li><strong>为什么鸟能稳稳站在高压线上，人碰到却会出事？</strong> 难道鸟不怕电？</li><li><strong>短路为什么会起火？</strong> 导线又不是火柴，它凭什么发热发光？</li></ol>
+<p>三个问题分别对应本课的三块内容：水压与回路（1.1–1.2）、三种状态（1.3）、电池的真相（1.5）。<strong>先猜再学</strong>，比直接背定义记得牢得多。</p>
+<p><strong>这课怎么用</strong>：每读完一小节，先把对应的交互组件拖到「夸张」的位置——滑块拉满、开关拨到底——看看会发生什么，再回来读文字；最后做随堂测验。测验错了不扣分，<strong>错的那题才是这课真正的重点</strong>。</p>
 <hr>
 <h2>1.1 电最像水：一个够用一辈子的类比</h2>
-<p>把导线想成水管，把电池想成水泵。水泵把水从低处抽到高处，制造了<strong>压力差</strong>；水管接成闭环，水才会持续流动；水管里塞一团棉花，水流就变小。</p>
+<p>把导线想成水管，把电池想成水泵。水泵把水从低处抽到高处，制造了<strong>压力差</strong>；水管接成闭环，水才会持续流动；水管里塞一团棉花，水流就变小。电的世界里有一模一样的三件事：</p>
 <table><thead><tr><th>电路里的量</th><th>符号 / 单位</th><th>水管类比</th><th>一句话</th></tr></thead><tbody><tr><td><strong>电压</strong> Voltage</td><td>V / 伏特（V）</td><td>水压差</td><td>推动电荷流动的「压力差」，没有差值就没有电流</td></tr><tr><td><strong>电流</strong> Current</td><td>I / 安培（A）</td><td>水流量</td><td>每秒通过某个截面的电荷量，灯亮不亮、马达有力没力看它</td></tr><tr><td><strong>电阻</strong> Resistance</td><td>R / 欧姆（Ω）</td><td>细水管、阀门</td><td>阻碍电流的程度，故意加电阻是为了把电流限制在安全范围</td></tr></tbody></table>
-<p>这里有个特别容易被忽略的点：<strong>电压永远是「两点之间」的差</strong>。说「某点有 5 V」其实是省略说法，完整意思是「这点相对地（GND）有 5 V」。没有参考点，电压就没有意义。</p>
+<p>这里有个特别容易被忽略的点：<strong>电压永远是「两点之间」的差</strong>。说「某点有 5 V」其实是省略说法，完整意思是「这点相对地（GND）有 5 V」。没有参考点，电压就没有意义——就像说「山顶高 100 米」，必须先讲清是从山脚算还是从海平面算。</p>
+<p>再往深一层：电压差的本质是<strong>电场</strong>。电源把正电荷从低电位「搬」到高电位，两端就维持住电位差；导线一接通，电场沿线建立，电荷受力开始定向移动。所以电压是「因」，电流是「果」。</p>
+<h3>案例：鸟站在电线上，为什么没事？</h3>
+<p>这正是「电压是两点之差」的最好检验。高压线上的鸟两只脚踩在同一根导线上，两脚之间不过十几厘米——这段导线的电阻大约 <strong>1.7 mΩ</strong>（10 cm 长、1 mm² 截面的铜线）。假设线路流过 10 A，两脚之间的压降只有 10 A × 0.0017 Ω ≈ <strong>17 mV</strong>。</p>
+<p>鸟体电阻有几百千欧，于是流过鸟身的电流 ≈ 0.017 V ÷ 几百 kΩ ≈ <strong>零点几微安</strong>，它根本感觉不到。而人站在<strong>大地</strong>上摸 220 V 火线时，一端是手、一端是脚下的地，整段电压全部加在人体（干燥时约 1–2 kΩ）上：220 V ÷ 1500 Ω ≈ <strong>147 mA</strong>——远超 50 mA 的工频室颤危险线。</p>
+<table><thead><tr><th>场景</th><th>加在身上的电压</th><th>流过的电流</th><th>结果</th></tr></thead><tbody><tr><td>鸟站在同一根线上</td><td>两脚间约 17 mV</td><td>约 0.1 µA</td><td>毫无感觉</td></tr><tr><td>人赤脚站在地面摸 220 V 火线</td><td>220 V</td><td>约 147 mA</td><td>远超危险值，可能致命</td></tr><tr><td>人穿干燥绝缘鞋摸火线</td><td>被鞋的绝缘电阻分担</td><td>降到 mA 以下</td><td>仍有风险，潮湿时绝缘会失效</td></tr></tbody></table>
+<p><strong>结论</strong>：危险从来不是「有没有电」，而是「身上被加了多少伏、流过多少毫安」。这也解释了为什么检修高压线要先验电、要穿屏蔽服——第 19 课的绝缘与保护，就是把这张表变成产品规范。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>高压线上的鸟两脚之间只有约 17 mV，几乎不流过电流，最根本的原因是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 鸟的爪子是绝缘材料</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 两脚之间的导线电阻很小，压降也极小</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 鸟体内没有电流通道</button></div>
+  <div class="quiz-exp">电压是两点之差：两脚间导线只有十几厘米、电阻约 1.7 mΩ，10 A 流过只产生约 17 mV 压降；再除以鸟体几百千欧的电阻，电流近似为零。</div>
+</div>
 <!-- 交互组件：水流类比 · 第 1 课 -->
 <div class="wgt wgt-water" id="wg-water">
   <div class="wgt-head"><span>交互实验：把电路想成水管</span><span class="wgt-badge">拖动滑块，看蓝点流速怎么变</span></div>
@@ -240,15 +257,17 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
   }
   function state() {
     var V = parseFloat(vin.value), open = parseFloat(kin.value);
-    var R = 20 + (100 - open) * 8;
-    var I = R > 0 ? V / R * 1000 : 0;
+    if (!isFinite(V)) V = 0;
+    if (!isFinite(open)) open = 0;
+    var R = open === 0 ? Infinity : 20 + (100 - open) * 8;
+    var I = isFinite(R) && R > 0 ? V / R * 1000 : 0;
     return { V: V, open: open, R: R, I: I };
   }
   function update() {
     var s = state();
     lv.textContent = s.V.toFixed(1);
     lk.textContent = s.open.toFixed(0);
-    lr.textContent = Math.round(s.R) + ' Ω';
+    lr.textContent = isFinite(s.R) ? Math.round(s.R) + ' Ω' : '∞（关死）';
     li.textContent = s.I.toFixed(1) + ' mA';
     valve.setAttribute('width', String(4 + s.open * 0.24));
     note.className = 'wg-water-note';
@@ -281,7 +300,9 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
-<p>刚才拖动滑块时你应该看到：水压（电压）越大，水里的蓝点跑得越快；阀门越关小（电阻越大），蓝点越稀疏。这就是下一课要写成公式的东西。</p>
+<p>拖动上面的滑块时你应该看到三件事：</p>
+<ul><li><strong>水压（电压）越大</strong>，蓝点跑得越快——同样阀门开度下电流读数变大；</li><li><strong>阀门越关小（电阻越大）</strong>，蓝点跑得越慢——电流读数跟着变小；</li><li><strong>阀门关到 0%</strong>，提示立刻变红变成「断路」：再高的水压也没有水流。</li></ul>
+<p>这三条直觉就是下一课要写成公式的东西。</p>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>把一节电池接在灯泡两端，灯泡亮了。如果把电池两根线中的一根剪断，会发生什么？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 灯泡变暗但还亮着</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 电流立刻归零，灯灭</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 电压变大，灯更亮</button></div>
@@ -291,34 +312,366 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <h2>1.2 回路：电流必须「有去有回」</h2>
 <p>电流不像水会从管口漏掉，它必须绕一圈回到起点。一个能工作的电路至少包含四样东西：</p>
 <ol><li><strong>电源</strong>：提供电压差，比如电池、USB 口、稳压电源</li><li><strong>负载</strong>：真正消耗电能的器件，比如灯泡、电阻、芯片</li><li><strong>导线</strong>：连接各部分的路径，通常是铜线或 PCB 走线</li><li><strong>闭合路径</strong>：从电源正极出发，经过负载，回到电源负极</li></ol>
+<h3>单回路的两条铁律</h3>
+<p>只有一个回路时，下面两条铁律后面每一课都要用，现在就把直觉建立起来：</p>
+<p><strong>铁律一：电流处处一样大。</strong> 水在一根管子里流，任一截面每秒过去的水量都相同，电也一样。回路里不存在「靠近正极电流大、靠近负极电流小」。第 3 课的串联、1.6 节的电流测量，全都以这条为前提。</p>
+<p><strong>铁律二：电压是台阶，升多少就降多少。</strong> 电源把电荷从 0 V「抬」到 5 V，沿途每经过一个负载就往下掉一截，回到负极时正好归零。5 V 只接一个灯泡，灯泡两端必然掉下 5 V；接两个一模一样的灯泡，各掉 2.5 V——你已经提前会算<strong>分压</strong>了，第 3 课正式讲。</p>
+<p>两条合起来就是一句工程口语：<strong>电流走回路，电压降在负载上。</strong></p>
 <h3>三种状态，必须分清</h3>
 <table><thead><tr><th>状态</th><th>长什么样</th><th>电流</th><th>后果</th></tr></thead><tbody><tr><td><strong>通路</strong></td><td>正负极经过负载连成一圈</td><td>由负载决定</td><td>正常工作</td></tr><tr><td><strong>断路</strong></td><td>回路某处断开，或开关没合上</td><td>0</td><td>灯灭、设备不工作，通常不损坏元件</td></tr><tr><td><strong>短路</strong></td><td>正负极几乎不经过负载直接相连</td><td>极大</td><td>导线发热、电池发烫、冒烟甚至起火</td></tr></tbody></table>
-<p>短路之所以危险，是因为回路里只剩导线那点小小的电阻（常常小于 0.1 Ω）。下一课你会用欧姆定律亲手算出来：5 V 加在 0.1 Ω 上，电流是 50 A——足够把细导线烧红。</p>
-<blockquote><p><strong>动手前的安全底线</strong>：第一次搭电路时先断开电源接线，检查正负极和极性元件（LED、电解电容、芯片）没接反，再上电。电源两端绝对不要用导线直接相连。</p></blockquote>
+<p>短路之所以危险，是因为回路里只剩导线和电源内阻那点小小的电阻（常常只有 0.1 Ω 上下）。下一课你会用欧姆定律把这笔账算得清清楚楚：5 V 加在 0.1 Ω 上，电流是 50 A——足够把细导线瞬间烧红。</p>
+<h3>算一笔账：50 A 到底是什么概念</h3>
+<p>普通面包板杜邦线的载流能力大约 1 A，PCB 上 10 mm 宽、1 oz 铜的走线长期载流也就 2 A 左右。50 A 是它们的几十倍，导线电阻上的发热功率随电流<strong>平方</strong>增长（第 4 课会给出公式），结果就是几秒内塑料外皮熔化。不同场景的短路风险差别巨大，下面这张表建议记住：</p>
+<table><thead><tr><th>场景</th><th>典型短路电流</th><th>会发生什么</th><th>第一道防线</th></tr></thead><tbody><tr><td>5 V USB 口短路（线阻约 0.1 Ω）</td><td>约 50 A</td><td>线缆秒级发烫，塑料熔化</td><td>主板保险丝 / PTC 自恢复保险丝</td></tr><tr><td>12 V 车载电瓶短路（内阻毫欧级）</td><td>数百至上千安</td><td>电火花、极柱熔焊</td><td>大电流保险丝（数十安级）</td></tr><tr><td>3.7 V 锂电池短路</td><td>数十至上百安</td><td>高温、鼓包，甚至起火</td><td>电池保护板（PCM）限流切断</td></tr><tr><td>220 V 市电短路</td><td>瞬时数百安</td><td>弧光、跳闸，有人身触电风险</td><td>空气开关 + 漏电保护器</td></tr></tbody></table>
+<blockquote><p><strong>动手前的安全底线</strong>：第一次搭电路时先断开电源接线，检查正负极和极性元件（LED、电解电容、芯片）没接反，再上电。电源两端绝对不要用导线直接相连。市电、锂电池、大电流这三类场景没有「试一下没关系」——照表里的防线先确认保护器件在位。</p></blockquote>
+<h3>五个最常见的误解（先拆掉再往下学）</h3>
+<table><thead><tr><th>误解</th><th>真相</th></tr></thead><tbody><tr><td>「电压会流动」</td><td>流动的是<strong>电流</strong>；电压是两点之间的状态，本身不流动</td></tr><tr><td>「断路时电压为零」</td><td>恰恰相反：断口两端的电压等于电源电压，只是没有电流流过，所以「带电但不放电」</td></tr><tr><td>「电阻大的地方电流小」</td><td>单回路里电流处处一样大；电阻决定的是<strong>整个回路</strong>电流多大，不是某一段被「堵小」</td></tr><tr><td>「电流到负极就用完了」</td><td>电流在回路里循环、从不减少；被消耗的是电荷的<strong>能量</strong>（电位下降），不是电荷本身</td></tr><tr><td>「电流从正极跑向负极」</td><td>那是约定方向；金属里真实移动的电子反向跑。全篇用约定方向计算，结论完全正确</td></tr></tbody></table>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>一个断开的开关两端接在 5 V 电源上，用万用表量开关两端，读数最接近多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 约 5 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 取决于表的量程</button></div>
+  <div class="quiz-exp">断口没有电流，但两端分别连着电源正负极，量到的就是电源电压——「断路不等于没电压」。</div>
+</div>
 <hr>
-<h2>1.3 电流方向：约定和真实，不一样</h2>
+<h2>1.3 三种状态，动手看一遍</h2>
+<p><img src="assets/lesson01-loop.svg" alt="通路、断路、短路三种回路状态对比"></p>
+<p>对照上图从左往右读：</p>
+<ul><li><strong>左格（通路）</strong>：回路闭合，青色箭头是约定的电流方向，从正极出发经负载回到负极，灯泡发光；</li><li><strong>中格（断路）</strong>：开关断开，回路缺了一环，电流归零灯灭——注意断口两端其实有电压（等于电源电压），只是没有电流流过，所以「断口带电」但不「断口放电」；</li><li><strong>右格（短路）</strong>：一根红色短路线把负载整个旁路，电流抄近道狂奔，灯反而灭了，短路线发热发红。</li></ul>
+<p>下面的实验台把这三种状态做成了三个按钮：</p>
+<!-- 交互组件：通路、断路与短路实验台 · 第 1 课 -->
+<div class="wgt wgt-os" id="wg-os">
+  <div class="wgt-head"><span>交互实验：通路、断路与短路实验台</span><span class="wgt-badge">切三种回路状态，看电流、功率与告警一起变</span></div>
+  <div class="wgt-body">
+    <div class="wgo-bar">
+      <button type="button" id="wgo-mnorm" class="active">① 正常回路</button>
+      <button type="button" id="wgo-mopen">② 断路</button>
+      <button type="button" id="wgo-mshort">③ 短路</button>
+      <button type="button" id="wgo-reset">重置</button>
+    </div>
+    <div class="wgo-grid">
+      <div class="wgo-ctrl">
+        <label>电源电压 V = <b id="wgo-v">5.0</b> V
+          <input type="range" id="wgo-vin" min="0" max="12" step="0.5" value="5"></label>
+        <label>负载电阻 R = <b id="wgo-r">220</b> Ω
+          <input type="range" id="wgo-rin" min="10" max="1000" step="10" value="220"></label>
+        <label>短路回路总电阻 R短 = <b id="wgo-rs">0.10</b> Ω
+          <input type="range" id="wgo-rsin" min="0.05" max="1" step="0.05" value="0.1"></label>
+        <div class="wgo-read">
+          <div><span>回路电流 I</span><b id="wgo-i">22.6 mA</b></div>
+          <div><span>电源输出功率 P</span><b id="wgo-p">113 mW</b></div>
+          <div><span>灯状态</span><b id="wgo-lamp">亮</b></div>
+          <div><span>模式</span><b id="wgo-mode">正常</b></div>
+        </div>
+        <div id="wgo-note" class="wgo-note">正常回路：电流从正极出发，经负载回到负极。</div>
+      </div>
+      <div class="wgo-vis">
+        <svg class="wgo-svg" viewBox="0 0 340 190" role="img" aria-label="回路原理图：电池、开关、负载与短路线">
+          <rect width="340" height="190" fill="#fbfdfe"/>
+          <!-- 回路导线 -->
+          <path d="M50 45h220M270 45v105M270 150H50M50 150V45" fill="none" stroke="#334155" stroke-width="3"/>
+          <!-- 断路遮罩与开关 -->
+          <rect id="wgo-gapmask" x="158" y="39" width="44" height="12" fill="#fbfdfe" opacity="0"/>
+          <g id="wgo-switch" opacity="0">
+            <circle cx="160" cy="45" r="3.5" fill="#fbfdfe" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="200" cy="45" r="3.5" fill="#fbfdfe" stroke="#334155" stroke-width="2.5"/>
+            <path d="M160 45l38-20" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- 电池 -->
+          <path d="M34 91h32M42 103h16" stroke="#334155" stroke-width="3"/>
+          <text x="24" y="86" fill="#0e7490" font-size="13">+</text>
+          <text x="24" y="112" fill="#64748b" font-size="13">−</text>
+          <text x="14" y="140" fill="#64748b" font-size="10">内阻 0.1 Ω</text>
+          <!-- 短路线 -->
+          <path id="wgo-shortwire" d="M110 45v105" stroke="#be123c" stroke-width="5" stroke-linecap="round" opacity="0"/>
+          <circle id="wgo-shortdot1" cx="110" cy="45" r="4.5" fill="#be123c" opacity="0"/>
+          <circle id="wgo-shortdot2" cx="110" cy="150" r="4.5" fill="#be123c" opacity="0"/>
+          <text id="wgo-shortlabel" x="118" y="80" fill="#be123c" font-size="11" font-weight="700" opacity="0">短路线</text>
+          <!-- 负载：电阻 + 灯 -->
+          <rect x="257" y="60" width="26" height="28" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <text x="292" y="78" fill="#b45309" font-size="12">R</text>
+          <circle id="wgo-lampbulb" cx="270" cy="122" r="15" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <path d="M259 111l22 22M281 111l-22 22" stroke="#b45309" stroke-width="2.5" id="wgo-lampx"/>
+          <g id="wgo-glow" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+            <path d="M292 110l9-5M294 122h10M292 134l9 5M248 110l-9-5M246 122h-10M248 134l-9 5"/>
+          </g>
+          <!-- 流动电荷 -->
+          <g id="wgo-dots"></g>
+          <text x="60" y="36" fill="#0e7490" font-size="11">电流方向</text>
+        </svg>
+        <svg class="wgo-svg" viewBox="0 0 340 150" role="img" aria-label="电流随电压变化的 I-V 曲线">
+          <rect width="340" height="150" fill="#fbfdfe"/>
+          <path d="M46 16v104H316" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <path id="wgo-ivline" d="M46 120L316 30" fill="none" stroke="#0e7490" stroke-width="3"/>
+          <circle id="wgo-ivdot" cx="180" cy="75" r="5.5" fill="#b45309"/>
+          <text x="318" y="136" fill="#64748b" font-size="11">V</text>
+          <text x="36" y="14" fill="#64748b" font-size="11">I</text>
+          <text id="wgo-ivymax" x="10" y="24" fill="#64748b" font-size="10">—</text>
+          <text x="40" y="136" fill="#64748b" font-size="10">0</text>
+          <text id="wgo-ivcaption" x="60" y="26" fill="#0e7490" font-size="11">斜率 = 1 / R</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">三个模式分别对应真实电路的三种状态：正常时 <code>I = V / (R + 0.1)</code>；断路时电流为 0，但<b>断口两端仍有电压</b>；短路时回路只剩导线与电源内阻，电流按 <code>I = V / R短</code> 暴涨——把 V 拖到 5 V、R短 拖到 0.1 Ω，就是正文里那个 50 A。</p>
+  </div>
+</div>
+<style>
+.wgo-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.wgo-bar button { cursor: pointer; }
+.wgo-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+.wgo-ctrl label { display: block; font-size: .92em; margin-bottom: 10px; }
+.wgo-ctrl input { width: 100%; margin-top: 4px; accent-color: #0e7490; }
+.wgo-ctrl b { color: #0e7490; font-size: 1.06em; }
+.wgo-read { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.wgo-read div { background: #fafbfc; border: 1px solid #e1e7ee; border-radius: 8px; padding: .42em .6em; font-size: .8em; }
+.wgo-read span { display: block; color: #66748a; }
+.wgo-read b { font-family: Consolas, monospace; font-size: 1.1em; }
+.wgo-note { font-size: .86em; border-radius: 8px; padding: .5em .7em; line-height: 1.55; background: #e8f5f2; color: #0f766e; }
+.wgo-note.warn { background: #fff4e5; color: #b45309; }
+.wgo-note.bad { background: #fdecef; color: #be123c; }
+.wgo-vis svg { display: block; background: #fbfdfe; border: 1px solid #e1e7ee; border-radius: 8px; margin-bottom: 8px; }
+@media (max-width: 620px) { .wgo-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-os');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('wgo-vin');
+  var rin = document.getElementById('wgo-rin');
+  var rsin = document.getElementById('wgo-rsin');
+  var lv = document.getElementById('wgo-v');
+  var lr = document.getElementById('wgo-r');
+  var lrs = document.getElementById('wgo-rs');
+  var li = document.getElementById('wgo-i');
+  var lp = document.getElementById('wgo-p');
+  var llamp = document.getElementById('wgo-lamp');
+  var lmode = document.getElementById('wgo-mode');
+  var note = document.getElementById('wgo-note');
+  var gapmask = document.getElementById('wgo-gapmask');
+  var swg = document.getElementById('wgo-switch');
+  var shortwire = document.getElementById('wgo-shortwire');
+  var sdot1 = document.getElementById('wgo-shortdot1');
+  var sdot2 = document.getElementById('wgo-shortdot2');
+  var slabel = document.getElementById('wgo-shortlabel');
+  var bulb = document.getElementById('wgo-lampbulb');
+  var glow = document.getElementById('wgo-glow');
+  var dotsG = document.getElementById('wgo-dots');
+  var ivline = document.getElementById('wgo-ivline');
+  var ivdot = document.getElementById('wgo-ivdot');
+  var ivymax = document.getElementById('wgo-ivymax');
+  var ivcaption = document.getElementById('wgo-ivcaption');
+  var btns = { norm: document.getElementById('wgo-mnorm'), open: document.getElementById('wgo-mopen'), short: document.getElementById('wgo-mshort') };
+  var reset = document.getElementById('wgo-reset');
+  var mode = 'norm';
+  var Rsrc = 0.1;
+  var N = 10, dots = [], phase = 0, last = 0;
+  var NORMAL_PATH = [[50, 45], [270, 45], [270, 150], [50, 150], [50, 45]];
+  var SHORT_PATH = [[50, 45], [110, 45], [110, 150], [50, 150], [50, 45]];
+  for (var j = 0; j < N; j++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '5'); c.setAttribute('fill', '#0284c7');
+    dotsG.appendChild(c); dots.push(c);
+  }
+  function num(v, def) { v = parseFloat(v); return isFinite(v) ? v : def; }
+  function fmtI(i) {
+    if (i >= 1) return i.toFixed(i >= 10 ? 1 : 2) + ' A';
+    return (i * 1000).toFixed(i >= 0.1 ? 0 : 1) + ' mA';
+  }
+  function fmtP(p) {
+    if (p >= 100) return p.toFixed(0) + ' W';
+    if (p >= 1) return p.toFixed(1) + ' W';
+    return (p * 1000).toFixed(0) + ' mW';
+  }
+  function state() {
+    var V = num(vin.value, 0), R = num(rin.value, 220), Rs = num(rsin.value, 0.1);
+    if (V < 0) V = 0; if (V > 12) V = 12;
+    if (R < 10) R = 10; if (Rs < 0.05) Rs = 0.05;
+    var I = 0;
+    if (mode === 'norm') I = V / (Rsrc + R);
+    else if (mode === 'short') I = V / Rs;
+    if (!isFinite(I)) I = 0;
+    return { V: V, R: R, Rs: Rs, I: I, P: V * I };
+  }
+  function update() {
+    var s = state();
+    lv.textContent = s.V.toFixed(1);
+    lr.textContent = String(Math.round(s.R));
+    lrs.textContent = s.Rs.toFixed(2);
+    li.textContent = fmtI(s.I);
+    lp.textContent = fmtP(s.P);
+    lmode.textContent = mode === 'norm' ? '正常' : (mode === 'open' ? '断路' : '短路');
+    // 开关 / 短路线可见性
+    var open = mode === 'open', shorting = mode === 'short';
+    gapmask.setAttribute('opacity', open ? '1' : '0');
+    swg.setAttribute('opacity', open ? '1' : '0');
+    shortwire.setAttribute('opacity', shorting ? '1' : '0');
+    sdot1.setAttribute('opacity', shorting ? '1' : '0');
+    sdot2.setAttribute('opacity', shorting ? '1' : '0');
+    slabel.setAttribute('opacity', shorting ? '1' : '0');
+    // 灯
+    var lit = mode === 'norm' && s.I > 0.004;
+    var dim = mode === 'norm' && s.I > 0.0005 && s.I <= 0.004;
+    bulb.setAttribute('fill', lit ? '#fde68a' : (dim ? '#f5e9c0' : '#e2e8f0'));
+    glow.setAttribute('opacity', lit ? '1' : '0');
+    llamp.textContent = lit ? '亮' : (dim ? '微亮' : '灭');
+    // 提示
+    note.className = 'wgo-note';
+    if (mode === 'open') {
+      note.textContent = '断路：电流为 0，灯灭；但断口两端仍有 ' + s.V.toFixed(1) + ' V 电压差——这正是「带电断口有电」的原因。';
+    } else if (mode === 'short') {
+      if (s.I >= 20) { note.className = 'wgo-note bad'; note.textContent = '危险！I = ' + fmtI(s.I) + '：导线会瞬间烧红，真实电路必须靠保险丝或 PTC 切断（第 19 课）。'; }
+      else if (s.I >= 3) { note.className = 'wgo-note bad'; note.textContent = 'I = ' + fmtI(s.I) + '，远超普通杜邦线与面包板的承载能力，电池会发烫。'; }
+      else if (s.I >= 0.5) { note.className = 'wgo-note warn'; note.textContent = 'I = ' + fmtI(s.I) + '：负载被短路线旁路，灯灭，回路电流全部走短路线。'; }
+      else { note.textContent = '短路回路电阻较大，电流只有 ' + fmtI(s.I) + '；把 R短 拖到 0.05 Ω 试试有多吓人。'; }
+    } else {
+      if (s.V === 0) { note.textContent = '电压为 0：没有电位差，再小的电阻也没有电流。'; }
+      else if (s.I > 0.5) { note.className = 'wgo-note warn'; note.textContent = 'I = ' + fmtI(s.I) + ' 偏大：R 太小或 V 太高，电阻会明显发热（第 4 课用 P = I²R 算给你看）。'; }
+      else if (s.I > 0.05) { note.className = 'wgo-note warn'; note.textContent = 'I = ' + fmtI(s.I) + '：对 LED 和小电阻已偏大，注意额定值。'; }
+      else { note.textContent = '正常回路：I = V ÷ (R + 0.1 Ω) = ' + fmtI(s.I) + '，灯亮，一切正常。'; }
+    }
+    updateIV(s);
+  }
+  function updateIV(s) {
+    // y 轴满量程 = 当前模式在 12 V 时的电流，保证曲线始终在画面内
+    var slope = mode === 'short' ? 1 / s.Rs : (mode === 'open' ? 0 : 1 / (Rsrc + s.R));
+    if (!isFinite(slope) || slope <= 0) slope = 0;
+    var y12 = 12 * slope;
+    var yMax = y12 > 0 ? y12 : 1;
+    var x0 = 46, y0 = 120, w = 270, h = 104;
+    var xEnd = x0 + w;
+    var yEnd = y0 - (y12 / yMax) * h;
+    ivline.setAttribute('d', 'M' + x0 + ' ' + y0 + 'L' + xEnd + ' ' + yEnd.toFixed(1));
+    ivline.setAttribute('stroke', mode === 'short' ? '#be123c' : (mode === 'open' ? '#94a3b8' : '#0e7490'));
+    ivline.setAttribute('stroke-dasharray', mode === 'open' ? '6 5' : '');
+    var dx = x0 + (s.V / 12) * w;
+    var dy = y0 - (s.I / yMax) * h;
+    if (!isFinite(dx)) dx = x0;
+    if (!isFinite(dy)) dy = y0;
+    dy = Math.max(yEnd - 4, Math.min(y0 + 4, dy));
+    ivdot.setAttribute('cx', dx.toFixed(1));
+    ivdot.setAttribute('cy', dy.toFixed(1));
+    ivdot.setAttribute('fill', mode === 'short' ? '#be123c' : '#b45309');
+    ivymax.textContent = mode === 'short' ? fmtI(yMax) : (yMax >= 1 ? yMax.toFixed(1) + ' A' : (yMax * 1000).toFixed(0) + ' mA');
+    ivcaption.textContent = mode === 'short' ? '斜率 = 1 / R短' : (mode === 'open' ? '断路：I 恒为 0' : '斜率 = 1 / (R + 0.1)');
+  }
+  function pathPos(path, t) {
+    var segs = [], total = 0, k;
+    for (k = 0; k < path.length - 1; k++) {
+      var dx = path[k + 1][0] - path[k][0], dy = path[k + 1][1] - path[k][1];
+      var len = Math.sqrt(dx * dx + dy * dy);
+      segs.push(len); total += len;
+    }
+    if (!(total > 0)) return path[0];
+    var dist = (t % 1) * total, acc = 0;
+    for (k = 0; k < segs.length; k++) {
+      if (dist <= acc + segs[k]) {
+        var f = segs[k] > 0 ? (dist - acc) / segs[k] : 0;
+        return [path[k][0] + (path[k + 1][0] - path[k][0]) * f, path[k][1] + (path[k + 1][1] - path[k][1]) * f];
+      }
+      acc += segs[k];
+    }
+    return path[path.length - 1];
+  }
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    var s = state();
+    var norm = mode === 'short' ? Math.min(s.I / 50, 1) : Math.min(s.I / 1, 1);
+    var speed = s.I > 0.0002 ? 0.08 + norm * 0.75 : 0;
+    phase = (phase + dt * speed) % 1;
+    var path = mode === 'short' ? SHORT_PATH : NORMAL_PATH;
+    for (var j2 = 0; j2 < N; j2++) {
+      var p = (j2 / N + phase) % 1;
+      var pt = pathPos(path, p);
+      dots[j2].setAttribute('cx', pt[0].toFixed(1));
+      dots[j2].setAttribute('cy', pt[1].toFixed(1));
+      dots[j2].setAttribute('fill', mode === 'short' ? '#be123c' : '#0284c7');
+      dots[j2].setAttribute('opacity', s.I > 0.0002 ? '0.95' : '0.1');
+    }
+    requestAnimationFrame(frame);
+  }
+  function setMode(m) {
+    mode = m;
+    for (var k in btns) btns[k].classList.toggle('active', k === m);
+    update();
+  }
+  btns.norm.addEventListener('click', function () { setMode('norm'); });
+  btns.open.addEventListener('click', function () { setMode('open'); });
+  btns.short.addEventListener('click', function () { setMode('short'); });
+  reset.addEventListener('click', function () {
+    vin.value = 5; rin.value = 220; rsin.value = 0.1;
+    setMode('norm');
+  });
+  vin.addEventListener('input', update);
+  rin.addEventListener('input', update);
+  rsin.addEventListener('input', update);
+  update();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<p><strong>推荐玩法</strong>：先在「① 正常回路」把 R 拖到最小的 10 Ω，读数约 <strong>495 mA</strong>、提示变黄警告「对 LED 和小电阻已偏大」；再把 V 拖到 6 V，电流越过 0.5 A，警告升级成「R 太小或 V 太高，电阻会明显发热」。然后切「② 断路」，先把 V 拖回 5 V，读数是 <strong>0.0 mA</strong>，同时留意提示里那句「<strong>断口两端仍有 5.0 V 电压差</strong>」——它永远等于你设的 V，断路不等于没电压。最后切「③ 短路」，把 V 拖到 5 V、R短 拖到 0.1 Ω——读数应该正好停在 <strong>50.0 A</strong>，告警变红。右侧 I–V 曲线的斜率也会跟着变陡：斜率就是 1 除以回路电阻，越陡代表电阻越小。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>短路时回路电阻接近零，电流会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 几乎不变</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 变得极大并危险</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 变成零</button></div>
+  <div class="quiz-exp">欧姆定律 I = V ÷ R，R 趋近 0 时电流趋于极大，导线与电源会发烫甚至损坏。</div>
+</div>
+<hr>
+<h2>1.4 电流方向：约定和真实，不一样</h2>
 <p>这节只需记住两句话，不要在这里纠结：</p>
 <ul><li><strong>约定电流方向</strong>：从电源正极流出，经过负载，流回负极。所有电路图和公式都用这个方向。</li><li><strong>电子实际运动方向</strong>：金属导体里真正移动的是电子，它们带负电，所以实际是<strong>从负极往正极跑</strong>，和约定方向相反。</li></ul>
 <p>这个「历史遗留问题」不影响计算：只要全篇都用约定方向，欧姆定律、基尔霍夫定律都成立。只有在讨论二极管、三极管内部载流子时才会切回物理视角，到时候课程会明确说明。</p>
+<h3>到底谁在动？不同材料不一样</h3>
+<table><thead><tr><th>材料</th><th>真正移动的载流子</th><th>在哪节课切回物理视角</th></tr></thead><tbody><tr><td>铜、铝等金属</td><td>只有<strong>自由电子</strong></td><td>本课；第 18 课讲 PCB 走线时还会提</td></tr><tr><td>硅等半导体</td><td><strong>电子</strong>和<strong>空穴</strong>一起动，方向相反</td><td>第 8 课二极管、第 9 课三极管</td></tr><tr><td>电解液、电镀槽</td><td><strong>正负离子</strong>都能动</td><td>第 12 课电解与电源</td></tr><tr><td>等离子体、闪电</td><td>电子与正离子</td><td>第 25 课射频与高压</td></tr></tbody></table>
+<p><strong>空穴</strong>听起来玄，其实就是「电子走了留下的空位被邻近电子补上，空位看起来在反向移动」——第 8 课你会亲手用它解释二极管为什么只单向导电。本课先记住：<strong>无论谁在动，工程上一律用约定方向算账</strong>。</p>
+<h3>两个反直觉的数字（这节课最值得带走的干货）</h3>
+<p><strong>电子漂移速度慢得惊人。</strong> 铜导体里自由电子数密度约 8.5 × 10²⁸ 个每立方米，按 1 A 电流、线径 1 mm 算，电子的平均漂移速度只有约 <strong>0.1 mm/s</strong>——比蜗牛还慢。那为什么开关一合，灯立刻亮？</p>
+<p><strong>因为跑的不是电子，是电场。</strong> 开关闭合瞬间，沿导线的电场以约 2 × 10⁸ m/s（真空中光速的三分之二）建立起来，沿途所有电荷几乎同时受力开始移动。电子确实只挪了极小一步，但「可以流动」的指令瞬间传遍全回路。<strong>亮灯靠的是场，不是电子跑完全程</strong>——这和你按下开关、整条街的灯同时亮，是同一个道理。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>为什么开关一合上灯立刻亮，而不是等电子从电池挤到灯泡？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电子跑得比光还快</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 导线里的电场以接近光速建立，电子只是原地接力漂移</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 灯泡自己有电</button></div>
+  <div class="quiz-exp">电场建立速度约 2×10⁸ m/s，电子漂移速度却只有约 0.1 mm/s——亮灯靠的是场，不是电子跑完全程。</div>
+</div>
 <hr>
-<h2>1.4 万用表：三个档位，三种接法</h2>
+<h2>1.5 电压从哪来：电池内部发生了什么</h2>
+<p>电池不是「装电的罐子」，而是<strong>把化学能转换成电势能的搬运工</strong>。电池内部发生化学反应，产生一种非静电力，把正电荷从低电位「顶」到高电位，两极之间就维持住电位差。电荷被搬上去，就像水泵把水抽到高处——水本身没有变多，变的是高度差。</p>
+<p>一节干电池标称 1.5 V，它的准确含义是：<strong>每移动 1 库仑电荷，电池做功 1.5 焦耳</strong>。如果电路里持续流过 1 A（每秒 1 库仑），电池的输出功率就是 1.5 J/s = 1.5 W。你已经在无意中用到了第 4 课的主角公式 <span class="math">P = V × I</span>。</p>
+<h3>那电池为什么会「没电」？</h3>
+<p>电池耗尽<strong>不是因为电用完了</strong>——电荷在整个回路里循环，一颗也不会少。耗尽的是化学反应的「燃料」：反应物变成生成物后，非静电力再也顶不动电荷，两极间的电位差随之塌陷。实际表现有两条线索：</p>
+<ul><li><strong>开路电压下降</strong>：碱性干电池从新电池的约 1.5 V 缓缓降到 1.2 V、1.0 V，多数设备在 1.0 V 左右就判定「没电」关机；</li><li><strong>内阻上升</strong>：新电池内阻不到 1 Ω，耗尽后可涨到几欧甚至十几欧。带载时端电压 = 电动势 − 内阻上的压降，所以<strong>旧电池一接负载电压就塌</strong>——万用表单独量还正常，装上设备立刻不行，就是这个原因。</li></ul>
+<p>这条线索会贯穿后面好几课：第 4 课算它一共存了多少能量，第 12 课讲稳压电源如何把塌陷的电压重新顶起来。</p>
+<p>顺着这个直觉，第 2 课要回答的问题就很清楚了：电压已经知道了，<strong>电流到底被什么决定了、大到多少</strong>？答案就是欧姆定律。</p>
+<hr>
+<h2>1.6 万用表：三个档位，三种接法</h2>
 <p>新手手里最有用的工具是一块几十块钱的数字万用表。它测电压、电流、电阻的方式完全不同，接错轻则读数乱跳，重则烧表里的保险丝。</p>
 <table><thead><tr><th>测量</th><th>档位符号</th><th>表笔怎么接</th><th>关键提醒</th></tr></thead><tbody><tr><td><strong>电压</strong></td><td>V（直流 V⎓）</td><td>表笔<strong>并联</strong>在被测两点之间</td><td>红表笔接高电位，黑表笔接低电位；接反只显示负号</td></tr><tr><td><strong>电流</strong></td><td>A（毫安 mA）</td><td>表笔<strong>串联</strong>进回路，断开一处把表接进去</td><td>必须先断开电路再接入；量程从大到小试，超过保险丝会烧</td></tr><tr><td><strong>电阻</strong></td><td>Ω</td><td>表笔接元件两端，<strong>元件必须断电</strong></td><td>带电测电阻读数无效，还可能损坏万用表</td></tr><tr><td><strong>通断</strong></td><td>蜂鸣档</td><td>表笔接导线两端</td><td>响 = 导通，不响 = 断路，查线最快的方法</td></tr></tbody></table>
-<blockquote><p><strong>测电压时表笔并联、测电流时表笔串联</strong>——这是最常考也最容易忘的一条。原因是电压表内阻极大（兆欧级），并联进去几乎不分流；电流表内阻极小（毫欧级），串联进去几乎不降压。</p></blockquote>
+<blockquote><p><strong>为什么测电压并联、测电流串联？</strong> 因为电压表内阻极大（兆欧级），并联进去几乎不分流，测到的就是原电路的电压；电流表内阻极小（毫欧级），串联进去几乎不降压，测到的就是原电路的电流。反过来接——电流表并联——等于把元件短路，几十安的电流瞬间灌进表里，保险丝就没了。</p></blockquote>
+<h3>第一次测量的 5 步流程（照着做就不会错）</h3>
+<ol><li><strong>先想清楚测什么</strong>：电压（并联）、电流（串联）、电阻（断电后并联）。想不清楚就先别接表。</li><li><strong>选档与量程</strong>：旋到对应符号（直流电压用 V⎓），量程<strong>从大往小</strong>试；不知道大概值就先用最大档，读数太小再降。</li><li><strong>正确接入</strong>：测电压把表笔搭在两点；测电流必须先断开电路，把表<strong>串</strong>进去再合上；测电阻务必断电。</li><li><strong>读数与极性</strong>：红表笔是高电位端，接反只显示负号、不烧表；屏幕显示「OL」= 超量程，往上换档。</li><li><strong>收工复位</strong>：测完把旋钮打回电压档或关机——下次误把电流档当电压档去量电源，是新手烧表的第一大原因。</li></ol>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>用万用表测电流时，正确的接法是？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 把表笔并联在元件两端</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 把万用表串进回路，断开一处再接入</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 随便接，读数都一样</button></div>
+  <div class="quiz-exp">电流表内阻极小，必须串联进回路；并联会把元件短路，可能烧表。</div>
+</div>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>想测一颗电阻的阻值，下面哪种做法是对的？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 电路通着电，把表笔搭在电阻两端</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 断电后把表笔搭在电阻两端</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 把万用表串联进回路</button></div>
-  <div class="quiz-exp">测电阻必须断电，且用电阻档并联在元件两端。带电测量读数无效。</div>
+  <div class="quiz-exp">测电阻必须断电，且电阻档并联在元件两端。带电测量读数无效，还可能损坏万用表。</div>
 </div>
 <hr>
-<h2>1.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>灯一直不亮，线路看着没问题</td><td>某处接触不良，面包板插错行</td><td>用蜂鸣档逐段测通断</td></tr><tr><td>一接上电源电池就发烫</td><td>正负极被导线直接连上了</td><td>立刻断电，检查短路点</td></tr><tr><td>测电压读数为负数</td><td>红黑表笔接反</td><td>调换表笔，或接受负号</td></tr><tr><td>测电流时万用表显示「OL」</td><td>超量程或没串联进回路</td><td>换更大量程，确认接法</td></tr><tr><td>测电阻读数一直跳</td><td>手捏住了电阻两端，人体电阻并联进去</td><td>只捏一侧，或用夹子固定</td></tr></tbody></table>
+<h2>1.7 从这课带走的 7 个词（后面每课都要用）</h2>
+<table><thead><tr><th>词</th><th>英文</th><th>一句话定义</th><th>展开在</th></tr></thead><tbody><tr><td>电压</td><td>Voltage</td><td>两点之间的电位差，推动电流的「压力」</td><td>第 2 课</td></tr><tr><td>电流</td><td>Current</td><td>每秒通过截面的电荷量，I = Q ÷ t</td><td>第 2 课</td></tr><tr><td>电阻</td><td>Resistance</td><td>对电流的阻碍，单位欧姆 Ω</td><td>第 2 课</td></tr><tr><td>通路 / 断路 / 短路</td><td>—</td><td>回路的三种状态，决定电流有无与大小</td><td>第 4、19 课</td></tr><tr><td>地 / GND</td><td>Ground</td><td>电压的参考零点，所有「某点几伏」都相对它</td><td>第 3 课</td></tr><tr><td>功率</td><td>Power</td><td>每秒消耗或产生的能量，P = V × I</td><td>第 4 课</td></tr><tr><td>载流子</td><td>Carrier</td><td>真正移动的电荷载体：电子、空穴或离子</td><td>第 8、9 课</td></tr></tbody></table>
+<p>这七个词会从第 1 课一直用到第 31 课。<strong>看不懂定义没关系，先混个脸熟</strong>——每到对应课次，它们都会被重新讲透一次。</p>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>电压是压力差，电流是流量，电阻是阻碍</strong>；三者构成几乎所有电路分析的基础。</li><li><strong>回路必须闭合</strong>，断路电流为零；短路电流极大，是安全第一大忌。</li><li><strong>约定电流从正到负</strong>，电子实际反向运动，计算统一用约定方向。</li><li><strong>测电压并联、测电流串联、测电阻断电</strong>，这三条能解决新手 90% 的测量问题。</li></ul>
+<ul><li><strong>电压是压力差，电流是流量，电阻是阻碍</strong>；电压永远是两点之间的差，本质是电场。</li><li><strong>回路必须闭合</strong>：断路电流为零；短路电流极大（5 V ÷ 0.1 Ω = 50 A），是安全第一大忌。</li><li><strong>约定电流从正到负</strong>，电子实际反向运动；亮灯靠电场近光速建立，电子漂移只有约 0.1 mm/s。</li><li><strong>测电压并联、测电流串联、测电阻断电</strong>，这三条能解决新手 90% 的测量问题。</li></ul>
 <hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手读数</strong>：在断路/短路实验台把 V 拖到 5 V、R短 拖到 0.1 Ω，把读到的电流写进笔记（应该是 50 A），再用一句话解释：为什么此时灯反而灭了？</li><li><strong>测量练习</strong>：用万用表测一节电池两端电压（真实或按步骤口述），说明为什么测电压不必拆开回路，而测电流必须拆开。</li><li><strong>跨课埋雷</strong>：记下「短路 50 A」这个数——第 4 课你会用功率公式算出这根导线每秒产生多少焦耳的热，第 19 课你会学到保险丝如何在它把线烧毁前切断电路。</li></ol>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能用自己的话解释「为什么断开一根线灯就灭」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能指出一张简单电路图里的电源、负载、导线和回路</li><li class="task-item"><input type="checkbox" class="task-cb"> 能分辨通路、断路、短路，并说出短路为什么危险</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说清测电压、电流、电阻时表笔分别怎么接</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里把水阀门关到最小，观察到电流归零</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能用自己的话解释「为什么断开一根线灯就灭」</li><li class="task-item"><input type="checkbox" class="task-cb"> 能指出一张简单电路图里的电源、负载、导线和回路</li><li class="task-item"><input type="checkbox" class="task-cb"> 能分辨通路、断路、短路，并说出短路为什么危险（含 50 A 的算例）</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说清测电压、电流、电阻时表笔分别怎么接，以及为什么</li><li class="task-item"><input type="checkbox" class="task-cb"> 能用「场建立 vs 电子漂移」解释开关一合灯立刻亮</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里把 R短 拖到 0.1 Ω，亲眼读出 50 A 并触发红色告警</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>灯一直不亮，线路看着没问题</td><td>某处接触不良，面包板插错行</td><td>用蜂鸣档逐段测通断</td></tr><tr><td>一接上电源电池就发烫</td><td>正负极被导线直接连上了</td><td>立刻断电，检查短路点</td></tr><tr><td>测电压读数为负数</td><td>红黑表笔接反</td><td>调换表笔，或接受负号</td></tr><tr><td>测电流时万用表显示「OL」</td><td>超量程或没串联进回路</td><td>换更大量程，确认接法</td></tr><tr><td>测电阻读数一直跳</td><td>手捏住了电阻两端，人体电阻并联进去</td><td>只捏一侧，或用夹子固定</td></tr><tr><td>灯闪一下就灭，电池不烫</td><td>接触电阻大或电池电量不足</td><td>换新电池、擦净触点再试</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>这一课我们把「电压越大、电流越大」当成直觉用了，但<strong>大到多少</strong>？下一课给你一个公式，从此任何简单电路你都能算出准确数字——同时你会第一次明白，为什么 LED 必须串一颗电阻。</p>

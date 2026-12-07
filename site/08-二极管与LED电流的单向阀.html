@@ -151,7 +151,7 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <body><div class="wrap">
 <nav class="top-nav">
   <span><a href="index.html">← 课程总目录</a> · <a href="references.html">📚 权威参考</a></span>
-  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 8 / 25 课</span>
+  <span class="meta-pill">阶段三 · 半导体与模拟电路 · 第 8 / 31 课</span>
   <span class="quick-jump"><a href="07-%E6%B3%A2%E5%BD%A2%E9%A2%91%E7%8E%87%E4%B8%8ERC%E6%BB%A4%E6%B3%A2%E5%99%A8.html">‹ 上一课</a><a href="09-%E4%B8%89%E6%9E%81%E7%AE%A1%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A7%E5%88%B6%E5%A4%A7%E7%94%B5%E6%B5%81.html">下一课 ›</a></span>
 </nav>
 <h1>第 8 课：二极管与 LED——电流的单向阀</h1>
@@ -159,18 +159,37 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 <hr>
 <h2>🎬 先看效果</h2>
 <p><img src="assets/lesson08-hero.svg" alt="二极管伏安特性与 LED"></p>
-<blockquote><p>学完这课，第 2 课埋下的疑问彻底破案：LED 两端电压为什么几乎不变？为什么必须串电阻？</p></blockquote>
+<blockquote><p>学完这课，第 2 课埋下的疑问彻底破案：LED 两端电压为什么几乎不变？为什么必须串电阻？再往前一步，你会看懂整流桥、稳压管和续流二极管各自在抢什么活。</p></blockquote>
 <p><strong>本课学习目标：</strong></p>
-<ol><li>✅ 理解 PN 结的正向导通与反向截止，知道压降从哪来</li><li>✅ 读懂二极管伏安曲线，解释 LED 的非线性</li><li>✅ 会算 LED 限流电阻并选标准值</li><li>✅ 认识整流二极管、肖特基、稳压管、光电器件的典型用途</li></ol>
+<ol><li>✅ 理解 PN 结的正向导通与反向截止，知道压降从哪来，会解释反向击穿与稳压管的关系</li><li>✅ 读懂二极管伏安曲线，解释 LED 的非线性与「陡」的含义，会用负载线求工作点</li><li>✅ 会算 LED 限流电阻并选标准值，会核算电阻功率</li><li>✅ 认识整流、肖特基、稳压、TVS、光电等家族成员的分工</li><li>✅ 看懂半波与桥式整流的波形差异</li></ol>
 <hr>
 <h2>8.1 PN 结：一道有门槛的门</h2>
 <p>二极管的核心是 <strong>PN 结</strong>：P 型半导体和 N 型半导体贴在一起，交界处形成一个没有自由载流子的<strong>耗尽层</strong>，它像一道门。</p>
-<ul><li><strong>正向偏置</strong>（P 接正、N 接负）：外加电压削弱耗尽层。电压超过门槛后，电流迅速增大。</li><li><strong>反向偏置</strong>（P 接负、N 接正）：耗尽层变宽，只有极小的漏电流通过。</li></ul>
+<ul><li><strong>正向偏置</strong>（P 接正、N 接负）：外加电压削弱耗尽层。电压超过门槛后，电流迅速增大。</li><li><strong>反向偏置</strong>（P 接负、N 接正）：耗尽层变宽，只有极小的漏电流通过（硅管典型 1 nA–1 µA 量级）。</li><li><strong>反向击穿</strong>：电压高到一定程度，耗尽层被击穿，电流猛增。稳压管就是故意工作在这区的（8.3 节），而普通二极管穿过去就坏了——两者只差「击穿后能不能稳住不烧」。</li></ul>
 <p>门槛电压（近似导通压降）：</p>
 <table><thead><tr><th>材料</th><th>典型压降</th><th>常见型号</th></tr></thead><tbody><tr><td>锗</td><td>0.2–0.3 V</td><td>1N34A（少见）</td></tr><tr><td><strong>硅</strong></td><td><strong>0.6–0.8 V</strong></td><td>1N4148、1N4007</td></tr><tr><td><strong>肖特基</strong></td><td><strong>0.2–0.4 V</strong></td><td>1N5819、SS14</td></tr><tr><td>红光 LED</td><td>1.8–2.2 V</td><td>5 mm 红 LED</td></tr><tr><td>蓝 / 白 LED</td><td>2.8–3.4 V</td><td>5 mm 白 LED</td></tr></tbody></table>
 <p>伏安特性近似遵循指数规律：</p>
 <div class="formula">I = I<sub>S</sub> (e<sup>V / (n V<sub>T</sub>)</sup> - 1)</div>
-<p>不用代入计算，只要看懂结论：<strong>过了门槛后，电压稍微增加一点，电流就成倍猛增</strong>。这正是 LED 必须限流的原因。</p>
+<p><span class="math">V<sub>T</sub></span> 是热电压，室温约 <strong>26 mV</strong>；<span class="math">n</span> 是理想因子，硅管约 2。不用代入计算，只要看懂结论：<strong>过了门槛后，电压每增加约 <span class="math">nV<sub>T</sub></span>（几十 mV），电流就翻一倍</strong>。26 mV 听起来很小——意味着电压从 2.0 V 漂到 2.1 V（多 100 mV，约 4 个 <span class="math">nV<sub>T</sub></span>），电流要翻 <span class="math">2^4 = 16</span> 倍。这正是 LED 必须限流的原因。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>二极管正向导通后，电压稍微增加一点，电流会怎样？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 按比例缓慢增加</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 成倍猛增</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 反而减小</button></div>
+  <div class="quiz-exp">伏安曲线是指数型：过门槛后电压每加几十 mV 电流翻倍，所以必须串电阻限流。</div>
+</div>
+<hr>
+<h2>8.2 破案：LED 为什么必须串电阻</h2>
+<p>现在回头看第 2 课的疑问。LED 导通后，它的伏安曲线在 2 V 附近几乎<strong>竖直上升</strong>：电压从 2.0 V 变到 2.1 V，电流可能从 5 mA 冲到 50 mA。</p>
+<p>如果直接把 LED 接到 5 V 电源上：</p>
+<ul><li>LED 会自己「钳住」电压在约 2 V</li><li>剩下的 3 V 落在电源内阻和导线上（可能总共 0.1 Ω）</li><li>电流 <span class="math">I = 3 / 0.1 = 30 A</span> —— 瞬间烧毁</li></ul>
+<p>所以限流电阻是必需品，而且公式里的 V 要减去 LED 压降：</p>
+<div class="formula">R = <span class="frac"><span>V<sub>电源</sub> - V<sub>LED</sub></span><span>I<sub>目标</sub></span></span></div>
+<p><strong>算例一（红光）</strong>：5 V 电源，红色 LED（Vf ≈ 2 V），目标 10 mA。</p>
+<div class="formula">R = <span class="frac"><span>5 - 2</span><span>0.01</span></span> = 300 Ω Rightarrow 选  330 Ω</div>
+<p><strong>算例二（白光）</strong>：同样 5 V、目标 10 mA，白色 LED Vf ≈ 3 V：</p>
+<div class="formula">R = <span class="frac"><span>5 - 3</span><span>0.01</span></span> = 200 Ω Rightarrow 选  220 Ω</div>
+<p><strong>算例三（低压电池）</strong>：3.3 V 供电驱红光 LED、目标 10 mA：<span class="math">R = (3.3 - 2)/0.01 = 130 Ω</span>，正好是 E12 标准值，直接用。</p>
+<p>电阻功率也要算：<span class="math">P = I<sup>2</sup>R = 0.01^2 × 330 ≈ 33 mW</span>，1/8 W（125 mW）电阻足够，还留了近 4 倍余量。</p>
+<h3>亲手拖出工作点</h3>
 <!-- 交互组件：二极管与 LED 伏安特性 · 第 8 课 -->
 <div class="wgt wgt-diode" id="wg-diode">
   <div class="wgt-head"><span>交互实验：二极管伏安特性与限流电阻</span><span class="wgt-badge">换颜色、改电阻，看工作点怎么移动</span></div>
@@ -289,18 +308,18 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 })();
 </script>
 
-<hr>
-<h2>8.2 破案：LED 为什么必须串电阻</h2>
-<p>现在回头看第 2 课的疑问。LED 导通后，它的伏安曲线在 2 V 附近几乎<strong>竖直上升</strong>：电压从 2.0 V 变到 2.1 V，电流可能从 5 mA 冲到 50 mA。</p>
-<p>如果直接把 LED 接到 5 V 电源上：</p>
-<ul><li>LED 会自己「钳住」电压在约 2 V</li><li>剩下的 3 V 落在电源内阻和导线上（可能总共 0.1 Ω）</li><li>电流 <span class="math">I = 3 / 0.1 = 30 A</span> —— 瞬间烧毁</li></ul>
-<p>所以限流电阻是必需品，而且公式里的 V 要减去 LED 压降：</p>
-<div class="formula">R = <span class="frac"><span>V<sub>电源</sub> - V<sub>LED</sub></span><span>I<sub>目标</sub></span></span></div>
-<p><strong>算例</strong>：5 V 电源，红色 LED（Vf ≈ 2 V），目标 10 mA。</p>
-<div class="formula">R = <span class="frac"><span>5 - 2</span><span>0.01</span></span> = 300 Ω Rightarrow 选  330 Ω</div>
-<p>蓝色 LED（Vf ≈ 3 V）用同样电源：</p>
-<div class="formula">R = <span class="frac"><span>5 - 3</span><span>0.01</span></span> = 200 Ω Rightarrow 选  220 Ω</div>
-<p>电阻功率也要算：<span class="math">P = I<sup>2</sup>R = 0.01^2 × 330 ≈ 33 mW</span>，1/8 W 电阻足够。</p>
+<p><strong>按顺序拖一遍，读数和课文逐字对得上：</strong></p>
+<ul><li><strong>默认状态</strong>（红光 LED、5.0 V、330 Ω）：压降 <strong>2.0 V</strong>、回路电流 <strong>9.1 mA</strong>、电阻上电压 <strong>3.0 V</strong>、电阻功率 <strong>27 mW</strong>，提示「电流 9.1 mA，工作点安全。压降几乎不随电流变化，这正是串电阻的原因。」，右下亮度「红光 LED · 亮度 45%」。</li><li><strong>点「硅二极管 0.7 V」按钮</strong>：压降掉到 <strong>0.7 V</strong>，电流升到 <strong>13.0 mA</strong>、电阻电压 <strong>4.3 V</strong>、功率 <strong>56 mW</strong>，灯变「硅二极管 · 无发光」——同一条负载线，门槛低了电流就大。</li><li><strong>点「白光 LED 3.0 V」按钮</strong>：压降 <strong>3.0 V</strong>、电流 <strong>6.1 mA</strong>、电阻电压 <strong>2.0 V</strong>、功率 <strong>12 mW</strong>、亮度 <strong>30%</strong>——白光门槛高，同样 5 V 电源电流反而最小。</li><li><strong>电源拖到 0.0 V</strong>：电流 <strong>0.0 mA</strong>、功率 <strong>0 mW</strong>，提示换成「电源电压未超过门槛电压，二极管截止，电流为零。」</li><li><strong>切回红光，3.3 V + 130 Ω</strong>：电流正好 <strong>10.0 mA</strong>、电阻电压 <strong>1.3 V</strong>、功率 <strong>13 mW</strong>、亮度 <strong>50%</strong>——这就是算例三的实物版。</li><li><strong>电阻拖到最小 10 Ω</strong>（3.3 V）：电流冲到 <strong>130.0 mA</strong>、功率 <strong>169 mW</strong>，提示变红：「电流 130.0 mA 超过 LED 的 20 mA 上限，会烧毁！」——<strong>限流电阻不是可选项，是保命项</strong>。</li><li><strong>电源拖到最大 12.0 V、电阻 2 kΩ</strong>：电流 <strong>5.0 mA</strong>、功率 <strong>50 mW</strong>——电压翻倍还这么小，全靠大电阻压着；再把电阻拖回 10 Ω，电流冲到 <strong>1000.0 mA</strong>、功率 <strong>10000 mW</strong>（10 W！），红灯告警——<strong>同一个 12 V，电阻从 2 kΩ 到 10 Ω，功率差 200 倍</strong>，这就是「先算再焊」的理由。</li></ul>
+<p>图上那条青色虚线是<strong>负载线</strong>：它由电源电压和电阻唯一确定，与伏安曲线的交点就是真实<strong>工作点</strong>。拖电阻时负载线在转，交点跟着滑——这个「两条线的交点」思想，第 9 课定三极管静态工作点时还会用。</p>
+<h3>负载线的两个端点：先定边界再找交点</h3>
+<p>不用解方程也能手画工作点，记住负载线两端：</p>
+<ul><li><strong>截止端</strong>（曲线与横轴交点）：电流为 0，全部电源电压落在二极管上，<span class="math">I = 0, V<sub>D</sub> = V<sub>s</sub></span></li><li><strong>短路端</strong>（曲线与纵轴延长线交点）：假设二极管压降为 0，<span class="math">I = V<sub>s</sub> / R, V<sub>D</sub> = 0</span></li></ul>
+<p><strong>算例</strong>：5 V 电源 + 330 Ω，两端是 (5 V, 0 mA) 和 (0 V, 15.2 mA)。两点连直线，与红光 LED 曲线（约 2 V 起跳）相交在 9.1 mA——和组件读数 <strong>9.1 mA</strong> 完全一致。换 10 Ω 电阻，短路端变成 500 mA，交点直接冲出安全区。</p>
+<p>这个方法的价值在于<strong>不用管曲线的指数公式</strong>：曲线画出来，直线画出来，交点量出来。第 11 课运放的整条负载线分析、第 26 课三极管偏置，用的都是这一套画图解法。</p>
+<p><strong>为什么3.3 V 时 130 Ω 正好 10 mA</strong>：<span class="math">I = (3.3 - 2.0)/130 = 10 mA</span>。反过来，如果手头只有 220 Ω，电流变成 <span class="math">1.3/220 = 5.9 mA</span>——LED 还是亮，只是亮度掉到 30% 左右（亮度大致与电流成正比，组件里 10 mA 对应 50%、9.1 mA 对应 45%）。</p>
+<h3>想更亮怎么办：三条路各有代价</h3>
+<ol><li><strong>加大电流</strong>：从 10 mA 提到 20 mA，亮度大约翻倍，但必须重新算电阻，且注意数据手册的 20 mA 是<strong>连续上限</strong>、脉冲可到 50–100 mA。</li><li><strong>恒流驱动</strong>：电流不随电源电压变。<strong>算例</strong>：3.3–5 V 供电的指示灯用恒流源定在 10 mA，电压从 3.3 V 涨到 5 V，电流纹丝不动——电阻限流时它会从 10 mA 涨到 15 mA。LED 越多串、电源越不稳，恒流越划算（第 12 课的 LED 驱动芯片就是这么干的）。</li><li><strong>PWM 调光</strong>：占空比 50%、频率 1 kHz 的方波喂给 LED，平均电流减半，人眼看不到闪烁（第 7 课的 RC 在这里还能把电流纹波再抹平一层）。<strong>手机屏幕亮度就是这么调的</strong>——不改峰值电流，只改「点亮的时间占比」，既保色温又省电。</li></ol>
+<p><strong>算例（串联分压的坑）</strong>：两颗白光 LED 串起来接 9 V，各自压降 3 V，看似 <span class="math">9 - 6 = 3 V</span> 落在一颗电阻上——但两颗 Vf 有离散（2.8–3.4 V），假设一颗 2.9 V、一颗 3.3 V，电阻实际只分到 <span class="math">9 - 6.2 = 2.8 V</span>，电流 <span class="math">2.8/R</span> 比按 3 V 算的高 7%。<strong>串得越多，离散越叠</strong>，所以 LED 灯带每 3 颗一组就要配一颗限流电阻，而不是整条共用一个。</p>
 <div class="quiz" data-answer="1">
   <div class="quiz-q"><span class="quiz-tag">想一想</span>5 V 电源驱动白色 LED（压降约 3 V），目标电流 10 mA，应选多大的限流电阻？</div>
   <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 500 Ω</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 200 Ω</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 100 Ω</button></div>
@@ -308,22 +327,199 @@ figcaption { font-size: .87em; color: var(--muted); margin-top: .5em; }
 </div>
 <hr>
 <h2>8.3 二极管的常见家族</h2>
-<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>整流二极管</strong> 1N4007</td><td>电流大（1 A）、速度慢</td><td>工频整流（第 12 课）</td></tr><tr><td><strong>高速二极管</strong> 1N4148</td><td>开关速度快、电流小</td><td>数字电路、续流、钳位</td></tr><tr><td><strong>肖特基</strong> SS14 / 1N5819</td><td>压降低、速度快、反向漏电大</td><td>续流、开关电源输出整流</td></tr><tr><td><strong>稳压二极管</strong> 1N4733</td><td>反向击穿时电压稳定</td><td>简单稳压、过压保护</td></tr><tr><td><strong>发光二极管 LED</strong></td><td>通电发光，压降按颜色</td><td>指示灯、显示屏</td></tr><tr><td><strong>光电二极管</strong></td><td>受光产生电流</td><td>光耦、光通信</td></tr><tr><td><strong>TVS</strong></td><td>瞬间高压时雪崩导通吸收能量</td><td>ESD 与浪涌保护</td></tr></tbody></table>
-<p><strong>稳压管</strong>的用法：反向并联在电路中，串一个限流电阻，让电流落在稳定区间。比如 5.1 V 稳压管 + 1 kΩ 电阻，可以从 12 V 得到一个粗略的 5.1 V 基准。</p>
+<table><thead><tr><th>类型</th><th>特点</th><th>典型用途</th></tr></thead><tbody><tr><td><strong>整流二极管</strong> 1N4007</td><td>电流大（1 A）、反向恢复慢（µs 级）</td><td>工频整流（第 12 课）</td></tr><tr><td><strong>高速二极管</strong> 1N4148</td><td>开关速度快（ns 级）、电流小（200 mA）</td><td>数字电路、续流、钳位</td></tr><tr><td><strong>肖特基</strong> SS14 / 1N5819</td><td>压降低（0.3 V）、速度快、反向漏电大</td><td>续流、开关电源输出整流</td></tr><tr><td><strong>稳压二极管</strong> 1N4733</td><td>反向击穿区电压稳定（5.1 V）</td><td>简单稳压、过压保护</td></tr><tr><td><strong>发光二极管 LED</strong></td><td>通电发光，压降按颜色</td><td>指示灯、显示屏</td></tr><tr><td><strong>光电二极管</strong></td><td>受光产生反向电流</td><td>光耦、光通信</td></tr><tr><td><strong>TVS</strong></td><td>瞬间高压时雪崩导通吸收能量</td><td>ESD 与浪涌保护</td></tr></tbody></table>
+<p><strong>稳压管</strong>的用法：反向并联在电路中，串一个限流电阻，让电流落在稳定区间。<strong>算例</strong>：12 V 电源、5.1 V 稳压管、串 1 kΩ 电阻，稳压管电流 <span class="math">I = (12 - 5.1)/1000 = 6.9 mA</span>，功耗 <span class="math">5.1 × 6.9 ≈ 35 mW</span>——1N4733 是 1 W 管子，余量充足，得到一个粗略的 5.1 V 基准。输入涨到 15 V 时电流变 9.9 mA，输出仍稳在 5.1 V 附近，这就是「简单稳压」。</p>
+<p><strong>肖特基为什么怕热</strong>：它的正向压降小是靠金属-半导体结换来的，代价是反向漏电流随温度指数上升。125 °C 时漏电可能是 25 °C 的几十倍——高温整流如果用错成肖特基，漏电发热正反馈，可能直接热失控。选型时看<strong>反向漏电规格</strong>，别只看压降。</p>
+<h3>三颗常用管的实数对比</h3>
+<table><thead><tr><th>型号</th><th>类型</th><th>IF(max)</th><th>VRRM</th><th>VF @IF</th><th>反向恢复</th><th>一句话分工</th></tr></thead><tbody><tr><td>1N4007</td><td>硅整流</td><td>1 A</td><td>1000 V</td><td>1.1 V @1 A</td><td>~30 µs</td><td>工频 50 Hz 整流</td></tr><tr><td>1N4148</td><td>高速开关</td><td>200 mA</td><td>100 V</td><td>1.0 V @10 mA</td><td>4 ns</td><td>数字电路、钳位、小信号</td></tr><tr><td>1N5819</td><td>肖特基</td><td>1 A</td><td>40 V</td><td>0.34 V @1 A</td><td>无（多数载流子）</td><td>低压大电流续流</td></tr></tbody></table>
+<p><strong>读表方法</strong>：VRRM 是能扛的最高反向峰值，IF(max) 是连续正向电流上限，VF @IF 是在标注电流下的压降（压降随电流升高）。<strong>1N4007 的 1000 V 耐压在 50 Hz 小电源里根本用不满，但它的反向恢复 30 µs 在 100 kHz 开关电源里就是灾难</strong>——每秒三十万次开合，每次关不干净，管子自己就发热烧了。同一颗管子，换个频率场景就从「够用」变「不行」，这就是第 7 课频率视角在器件选型上的第一次兑现。</p>
+<p><strong>稳压管的限流电阻也算一遍</strong>：12 V 输入、5.1 V 稳压管、要 5 mA 偏置电流，<span class="math">R = (12 - 5.1)/0.005 = </span> <strong>1.38 kΩ</strong>，取 E12 的 <strong>1.5 kΩ</strong>，实际电流 4.6 mA，稳压管功耗 <span class="math">5.1 × 4.6 = </span> <strong>23 mW</strong>——1N4733（1 W）完全无压力。输入波动到 15 V 时电流 6.6 mA、功耗 34 mW，仍然安全。<strong>稳压管电路的第一步永远是算电流落在哪个区间</strong>：太小稳不住，太大烧管。</p>
+<h3>四颗器件同台对比</h3>
+<p><img src="assets/lesson08-iv.svg" alt="二极管家族伏安"></p>
+<p>上面这张图把四条伏安曲线画在同一坐标里：横轴 0–5 V，四条曲线分别在 <strong>0.3 V、0.7 V、2.0 V、3.0 V</strong> 附近抬头，抬头之后几乎竖直——<strong>门槛不同，陡度相似</strong>。图上两条提示写着「抬头之后近乎竖直：电压多 0.1 V，电流翻数倍」和「所以必须串限流电阻，把『陡』交给电阻去管」。</p>
+<!-- 交互组件：二极管家族伏安对比 · 第 8 课 -->
+<div class="wgt wgt-diodefam" id="wg-diodefamily">
+  <div class="wgt-head"><span>交互实验：二极管家族伏安对比</span><span class="wgt-badge">拖电压，看四颗器件谁先起跳</span></div>
+  <div class="wgt-body">
+    <div class="wg-df-grid">
+      <div class="wg-df-ctrl">
+        <label>正向电压 V = <b id="xdf-v">0.0 V</b><input type="range" id="xdf-vin" min="0" max="5" step="0.1" value="0"></label>
+        <div class="wg-df-read">
+          <div><span>肖特基 1N5819</span><b id="xdf-i1">0.00 mA</b></div>
+          <div><span>硅 1N4148</span><b id="xdf-i2">0.00 mA</b></div>
+          <div><span>红光 LED</span><b id="xdf-i3">0.00 mA</b></div>
+          <div><span>白光 LED</span><b id="xdf-i4">0.00 mA</b></div>
+        </div>
+        <div id="xdf-st" class="wg-df-state">状态：全部截止</div>
+        <div id="xdf-note" class="wg-df-note">0.0 V 时四颗都没起跳——门槛没到，门就不开。</div>
+        <button type="button" id="xdf-reset">重置</button>
+      </div>
+      <div class="wg-df-vis">
+        <svg viewBox="0 0 340 180" width="100%" role="img" aria-label="四颗二极管伏安曲线对比">
+          <rect width="340" height="180" fill="#f8fbfd"/>
+          <path d="M40 150V18M40 150H325" stroke="#94a3b8" stroke-width="2"/>
+          <text x="10" y="24" fill="#64748b" font-size="11">mA</text>
+          <text x="305" y="168" fill="#64748b" font-size="11">V</text>
+          <path id="xdf-c1" d="M40 150" fill="none" stroke="#0e7490" stroke-width="2.4"/>
+          <path id="xdf-c2" d="M40 150" fill="none" stroke="#b45309" stroke-width="2.4"/>
+          <path id="xdf-c3" d="M40 150" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <path id="xdf-c4" d="M40 150" fill="none" stroke="#64748b" stroke-width="2.4"/>
+          <path id="xdf-vline" d="M40 18V150" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle id="xdf-d1" cx="40" cy="150" r="4" fill="#0e7490"/>
+          <circle id="xdf-d2" cx="40" cy="150" r="4" fill="#b45309"/>
+          <circle id="xdf-d3" cx="40" cy="150" r="4" fill="#dc2626"/>
+          <circle id="xdf-d4" cx="40" cy="150" r="4" fill="#64748b"/>
+          <text x="46" y="30" fill="#0e7490" font-size="10">肖特基</text>
+          <text x="46" y="44" fill="#b45309" font-size="10">硅</text>
+          <text x="46" y="58" fill="#dc2626" font-size="10">红 LED</text>
+          <text x="46" y="72" fill="#64748b" font-size="10">白 LED</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">四条曲线共用同一坐标：门槛越低越先起跳，起跳后越陡。全部读数由指数模型 I = I_S(e^(V/nV_T) − 1) 实时计算。</p>
+  </div>
+</div>
+<style>
+.wg-df-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.wg-df-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wg-df-ctrl input{width:100%;margin-top:3px;accent-color:#7c3aed}
+.wg-df-ctrl b{color:#7c3aed}
+.wg-df-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wg-df-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.8em}
+.wg-df-read span{display:block;color:#66748a}
+.wg-df-read b{font-family:Consolas,monospace;color:#0e7490}
+.wg-df-state{font-size:.85em;font-weight:700;color:#0f766e;margin-bottom:6px}
+.wg-df-state.warn{color:#b45309}
+.wg-df-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wg-df-note.warn{background:#fff4e5;color:#b45309}
+.wg-df-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+@media(max-width:620px){.wg-df-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('wg-diodefamily');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  var vin = document.getElementById('xdf-vin'), lv = document.getElementById('xdf-v');
+  var li = [document.getElementById('xdf-i1'), document.getElementById('xdf-i2'), document.getElementById('xdf-i3'), document.getElementById('xdf-i4')];
+  var st = document.getElementById('xdf-st'), note = document.getElementById('xdf-note'), reset = document.getElementById('xdf-reset');
+  var vline = document.getElementById('xdf-vline');
+  var cs = [document.getElementById('xdf-c1'), document.getElementById('xdf-c2'), document.getElementById('xdf-c3'), document.getElementById('xdf-c4')];
+  var ds = [document.getElementById('xdf-d1'), document.getElementById('xdf-d2'), document.getElementById('xdf-d3'), document.getElementById('xdf-d4')];
+  // 指数模型 + 管芯串联电阻 Rs：求 vd 使 (V−vd)/Rs = I_S(e^(vd/nV_T)−1)，对 vd 二分（f 单调减，必收敛）
+  var devs = [
+    { name: '肖特基', vf: 0.3, nv: 0.026, rs: 1, col: '#0e7490' },
+    { name: '硅', vf: 0.7, nv: 0.052, rs: 2, col: '#b45309' },
+    { name: '红 LED', vf: 2.0, nv: 0.052, rs: 8, col: '#dc2626' },
+    { name: '白 LED', vf: 3.0, nv: 0.052, rs: 12, col: '#64748b' }
+  ];
+  devs.forEach(function (d) { d.Is = 0.01 / Math.exp(d.vf / d.nv); });
+  function cur(d, V) {
+    if (V <= 0) return 0;
+    // f(vd) = (V−vd)/Rs − Is(e^(vd/nv)−1)，f(0)>0、f(V)<0，二分
+    var lo = 0, hi = V, i, mid, lhs, rhs;
+    for (i = 0; i < 40; i++) {
+      mid = (lo + hi) / 2;
+      lhs = (V - mid) / d.rs;
+      var x = mid / d.nv;
+      rhs = d.Is * (x > 700 ? Infinity : (Math.exp(x) - 1));
+      if (lhs > rhs) lo = mid; else hi = mid;
+    }
+    var vd = (lo + hi) / 2;
+    var I = (V - vd) / d.rs;
+    if (!isFinite(I) || I < 0) I = 0;
+    return Math.min(I * 1000, 100000); // mA
+  }
+  function fmtI(ma) {
+    if (ma < 0.005) return '0.00 mA';
+    if (ma < 1) return ma.toFixed(3) + ' mA';
+    if (ma < 1000) return ma.toFixed(1) + ' mA';
+    return '>1.0 A';
+  }
+  function upd() {
+    var V = parseFloat(vin.value);
+    if (!isFinite(V)) V = 0;
+    lv.textContent = V.toFixed(1) + ' V';
+    var is = devs.map(function (d) { return cur(d, V); });
+    for (var i = 0; i < 4; i++) li[i].textContent = fmtI(is[i]);
+    // 状态
+    var on = [];
+    if (is[0] > 0.05) on.push('肖特基');
+    if (is[1] > 0.05) on.push('硅管');
+    if (is[2] > 0.05) on.push('红 LED');
+    if (is[3] > 0.05) on.push('白 LED');
+    var cls = 'wg-df-note', scls = 'wg-df-state', msg;
+    if (on.length === 0) {
+      st.textContent = '状态：全部截止';
+      msg = V.toFixed(1) + ' V 时四颗都没起跳——门槛没到，门就不开。';
+    } else if (on.length < 4) {
+      scls += ' warn'; cls += ' warn';
+      st.textContent = '状态：' + on.length + '/4 导通';
+      msg = V.toFixed(1) + ' V 时 ' + on.join('、') + ' 已起跳，其余还在门槛下。同一电压，门槛低的先干活。';
+    } else {
+      st.textContent = '状态：全部导通';
+      msg = '四颗全部导通：肖特基 ' + fmtI(is[0]) + '、硅 ' + fmtI(is[1]) + '、红 LED ' + fmtI(is[2]) + '、白 LED ' + fmtI(is[3]) + '。曲线陡到电压只多一点点、电流就翻倍——限流电阻不能省。';
+    }
+    st.className = scls; note.className = cls; note.textContent = msg;
+    // 曲线：V 0..5 → x 40..320；I 0..50 mA → y 150..20
+    var N = 60, x0 = 40, x1 = 320, y0 = 150, y1 = 20, iMax = 50;
+    for (var k = 0; k < 4; k++) {
+      var pts = [];
+      for (var j = 0; j <= N; j++) {
+        var vv = j / N * 5;
+        var ii = Math.min(cur(devs[k], vv), iMax);
+        pts.push((x0 + vv / 5 * (x1 - x0)).toFixed(1) + ' ' + (y0 - ii / iMax * (y0 - y1)).toFixed(1));
+      }
+      cs[k].setAttribute('d', 'M' + pts.join('L'));
+      var xcur = x0 + V / 5 * (x1 - x0);
+      var ycur = y0 - Math.min(is[k], iMax) / iMax * (y0 - y1);
+      ds[k].setAttribute('cx', xcur.toFixed(1));
+      ds[k].setAttribute('cy', ycur.toFixed(1));
+    }
+    vline.setAttribute('d', 'M' + (x0 + V / 5 * (x1 - x0)).toFixed(1) + ' 18V150');
+  }
+  vin.addEventListener('input', upd);
+  reset.addEventListener('click', function () { vin.value = 0; upd(); });
+  upd();
+})();
+</script>
+
+<p><strong>按顺序拖电压，看谁先起跳：</strong></p>
+<ul><li><strong>默认 0.0 V</strong>：四路电流全是 <strong>0.00 mA</strong>，状态「全部截止」，提示「0.0 V 时四颗都没起跳——门槛没到，门就不开。」</li><li><strong>拖到 0.5 V</strong>：肖特基 <strong>132.8 mA</strong>、硅管 <strong>0.212 mA</strong>，红白 LED 仍是 <strong>0.00 mA</strong>，状态「2/4 导通」——<strong>门槛低的先干活</strong>，这就是肖特基做低压续流的底气。</li><li><strong>拖到 1.0 V</strong>：肖特基 <strong>593.8 mA</strong>、硅管 <strong>92.2 mA</strong>，LED 还没起跳，仍是「2/4 导通」。</li><li><strong>拖到 2.5 V</strong>：肖特基超过 1 A 显示 <strong>&gt;1.0 A</strong>、硅管 <strong>786.5 mA</strong>、红光 LED <strong>51.8 mA</strong>、白光 <strong>0.00 mA</strong>，状态「3/4 导通」——红光起跳了，白光还差一口气。</li><li><strong>拖到 3.0 V</strong>：白光 LED <strong>4.0 mA</strong> 起跳，状态变「全部导通」，提示「四颗全部导通：肖特基 &gt;1.0 A、硅 &gt;1.0 A、红 LED 109.4 mA、白 LED 4.0 mA。曲线陡到电压只多一点点、电流就翻倍——限流电阻不能省。」</li><li><strong>拖到最大 5.0 V</strong>：红光 <strong>351.9 mA</strong>、白光 <strong>154.8 mA</strong>——都是远超 20 mA 上限的电流，四颗全在裸奔，这正是「家族对比只给你看趋势，接真实电路必须先串电阻」的原因。</li><li><strong>点「重置」</strong>：回到 0.0 V、全部截止。</li></ul>
+<p>注意图里电流超过 100 mA 就被曲线绘制区截断在顶端——真实器件没限流时就是这个下场，所以实验台只给你看趋势，动手时电阻永远先接上。</p>
+<div class="quiz" data-answer="2">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>红色 LED 典型正向压降大约？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 0.2 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 0.7 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 2 V</button></div>
+  <div class="quiz-exp">可见光 LED 压降约 1.8–3.3 V；红色常约 2 V。硅整流管约 0.7 V。</div>
+</div>
 <hr>
 <h2>8.4 整流：把交流变成脉动直流</h2>
-<p>二极管只允许电流单向通过，所以接成桥式整流（4 颗二极管）后，交流电的正负半周都被翻到同一方向：</p>
+<p>二极管只允许电流单向通过，所以接成<strong>桥式整流</strong>（4 颗二极管）后，交流电的正负半周都被翻到同一方向：</p>
 <table><thead><tr><th>类型</th><th>输出</th><th>特点</th></tr></thead><tbody><tr><td>半波整流</td><td>只保留正半周</td><td>简单，效率低，纹波大</td></tr><tr><td>全波整流</td><td>正负半周都用</td><td>需要中心抽头变压器</td></tr><tr><td><strong>桥式整流</strong></td><td>正负半周都用</td><td>最常用，4 颗二极管</td></tr></tbody></table>
-<p>整流后加上滤波电容（第 5、12 课），就得到平滑的直流。开关电源的输出整流则用肖特基，因为它的低压降意味着更少的发热。</p>
-<hr>
-<h2>8.5 常见坑</h2>
-<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>LED 接上就烧</td><td>没串限流电阻，或电阻算错</td><td>按 <span class="math">(V<sub>s</sub> - V<sub>f</sub>)/I</span> 重新算</td></tr><tr><td>LED 极性接反</td><td>二极管反向截止</td><td>认准长脚是阳极，或看本体平边是阴极</td></tr><tr><td>亮度不够</td><td>电流太小或电阻偏大</td><td>目标电流取 5–10 mA，别超过 20 mA</td></tr><tr><td>肖特基二极管漏电导致电路异常</td><td>高温下漏电流明显</td><td>高温场合选漏电规格更好的型号</td></tr><tr><td>稳压管严重发热</td><td>限流电阻太小，电流过大</td><td>按 <span class="math">R=(V<sub>s</sub>-V<sub>z</sub>)/I<sub>z</sub></span> 选，并算功率</td></tr><tr><td>1N4007 用在高频开关电源</td><td>反向恢复太慢，发热严重</td><td>换肖特基或快恢复二极管</td></tr></tbody></table>
+<p><strong>算例（压降损失）</strong>：桥式整流的电流每个回路要过 2 颗二极管，硅管共损失 <span class="math">2 × 0.7 = </span> <strong>1.4 V</strong>。220 V 交流经变压器降到 12 V（有效值），整流后峰值只剩 <span class="math">12 × 1.414 - 1.4 ≈ </span> <strong>15.6 V</strong>；换成肖特基只损 0.6 V，峰值 16.3 V——大电流场景下这 0.7 V 的差别直接变成发热，这就是开关电源输出整流非肖特基不可的原因。</p>
+<p><strong>算例（纹波）</strong>：半波整流的纹波频率等于市电 <strong>50 Hz</strong>，全波和桥式翻倍成 <strong>100 Hz</strong>。同样 100 µF 滤波电容带 100 mA 负载，50 Hz 时纹波 <span class="math">V<sub>r</sub> ≈ I/(fC) = 0.1/(50 × 100 × 10^{-6}) = </span> <strong>20 V</strong>（根本不能用），100 Hz 时 <strong>10 V</strong>，再加容或加稳压才收得住——第 12 课会把这笔账算完整。</p>
+<h3>三种接法各输在哪</h3>
+<ul><li><strong>半波</strong>只用正半周：变压器利用率一半，纹波频率低，输出还带直流分量会磁化变压器铁芯——只在几百 mA 以下的廉价电源里苟着。</li><li><strong>全波（中心抽头）</strong>：每个回路只过 1 颗管，压降损失小一半，但变压器要多绕一个抽头，铜和铁都贵。</li><li><strong>桥式</strong>：不用改变压器，4 颗管轮流两两导通，压降翻倍但整体最便宜——<strong>12 V 以下小电源的默认答案</strong>。</li></ul>
+<p><strong>算例（反向耐压）</strong>：整流管的反向耐压必须按<strong>峰值</strong>留余量。220 V 直接整流（第 12 课的电容降压前级），峰值 311 V，1N4007 的 1000 V 耐压看着绰绰有余；但若输入是 264 V（220 V +20% 电网波动），峰值 373 V，再叠上关断瞬间的变压器漏感尖峰，1000 V 也只用到一半不到——<strong>这就是为什么整流管耐压宁可选大不选小</strong>，1N4001（50 V）在同样电路里第一秒就穿。</p>
+<p><strong>算例（续流）</strong>：第 6 课继电器断电瞬间的尖峰，会在电感两端感应出反向电压。并联一颗 1N4148 后，尖峰被钳位在 <span class="math">V<sub>电源</sub> + 0.7 = </span> <strong>5.7 V</strong>（硅管压降），三极管的 <span class="math">V<sub>CE</sub></span> 只需扛 5.7 V 而不是几百伏——二极管在这里不发光、不稳压，只是给能量找条退路。选 1N4148 而不是 1N4007，是因为继电器线圈断开是 µs 级的事，1N4007 的反向恢复太慢，等它开完门尖峰已经过去了。</p>
+<p>整流后加上滤波电容（第 5、12 课），就得到平滑的直流。</p>
+<div class="quiz" data-answer="1">
+  <div class="quiz-q"><span class="quiz-tag">想一想</span>桥式整流每个导通回路串联几颗二极管，220 V 峰值 311 V 整流后理论最高输出约多少？</div>
+  <div class="quiz-opts"><button type="button" class="quiz-opt" data-i="0"><b>A</b> 1 颗，约 310 V</button><button type="button" class="quiz-opt" data-i="1"><b>B</b> 2 颗，约 310 V</button><button type="button" class="quiz-opt" data-i="2"><b>C</b> 4 颗，约 309 V</button></div>
+  <div class="quiz-exp">桥式每个半周电流过 2 颗硅管，损失约 1.4 V，输出峰值 ≈ 311 − 1.4 ≈ 309.6 V。</div>
+</div>
 <hr>
 <h2>小结</h2>
-<ul><li><strong>PN 结正向导通、反向截止</strong>；硅管约 0.7 V，肖特基约 0.3 V。</li><li><strong>LED 伏安曲线极陡</strong>，电压几乎固定，必须用电阻限流：<span class="math">R = (V<sub>s</sub> - V<sub>f</sub>)/I</span>。</li><li><strong>整流、稳压、钳位、指示、光电</strong>是二极管五大典型应用。</li><li><strong>选型号看压降、电流和速度</strong>；1N4007 慢，1N4148 快，肖特基压降低。</li></ul>
+<ul><li><strong>PN 结正向导通、反向截止</strong>；硅管约 0.7 V，肖特基约 0.3 V，LED 按颜色 1.8–3.4 V。</li><li><strong>LED 伏安曲线极陡</strong>（电压每加几十 mV 电流翻倍），必须用电阻限流：<span class="math">R = (V<sub>s</sub> - V<sub>f</sub>)/I</span>，并核对 <span class="math">P = I<sup>2</sup>R</span>。</li><li><strong>负载线与曲线的交点是工作点</strong>——换电源或换电阻，交点就滑动。</li><li><strong>整流、稳压、钳位、指示、光电</strong>是二极管五大典型应用；桥式整流每回路过两管，压降翻倍。</li><li><strong>选型号看压降、电流和速度</strong>：1N4007 慢，1N4148 快，肖特基压降低但怕热。</li></ul>
+<hr>
+<h2>课后挑战</h2>
+<ol><li><strong>动手</strong>：在限流实验里把电源固定 5 V、目标电流 10 mA，分别给红光（Vf = 2 V）和白光（Vf = 3 V）算电阻并选 E12 标准值，再把组件读数和你的计算对一遍，解释偏差从哪来（Vf 不是常数、E12 取整）。</li><li><strong>动脑</strong>：桥式整流用 4 颗硅管，每回路导通 2 颗，为什么不是 4 颗都导通？画出电流路径说明，并算出 12 V 有效值输入时输出峰值。</li><li><strong>伏笔</strong>：第 12 课整流滤波要按 <strong>311 V 峰值</strong>选电容耐压、按 100 Hz 纹波算容量——把这课的 1.4 V 压降损失和 100 Hz 纹波两个数记牢，到时直接用。</li></ol>
 <hr>
 <h2>✅ 验收清单</h2>
-<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 PN 结为什么单向导电</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 3.3 V 驱动红光 LED（10 mA）的限流电阻并选标准值</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出硅管、肖特基、LED 的典型压降范围</li><li class="task-item"><input type="checkbox" class="task-cb"> 能区分整流、稳压、续流三种用途对应的二极管型号</li><li class="task-item"><input type="checkbox" class="task-cb"> 在交互实验里观察伏安曲线在门槛后如何陡升</li></ul>
+<ul><li class="task-item"><input type="checkbox" class="task-cb"> 能解释 PN 结为什么单向导电，并说出耗尽层在反偏时的变化</li><li class="task-item"><input type="checkbox" class="task-cb"> 能算出 3.3 V 驱动红光 LED（10 mA）的限流电阻（130 Ω）并选标准值</li><li class="task-item"><input type="checkbox" class="task-cb"> 能说出硅管、肖特基、红/白 LED 的典型压降范围</li><li class="task-item"><input type="checkbox" class="task-cb"> 能区分整流、稳压、续流三种用途对应的二极管型号</li><li class="task-item"><input type="checkbox" class="task-cb"> 在限流实验里把电阻拖到 10 Ω，读出 130.0 mA 超限告警并解释</li><li class="task-item"><input type="checkbox" class="task-cb"> 在家族对比实验里拖到 2.5 V，说出哪几颗已起跳、哪颗还差一口气</li></ul>
+<hr>
+<h2>🛠️ 常见坑</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody><tr><td>LED 接上就烧</td><td>没串限流电阻，或电阻算错</td><td>按 <span class="math">(V<sub>s</sub> - V<sub>f</sub>)/I</span> 重新算，并核对功率</td></tr><tr><td>LED 极性接反</td><td>二极管反向截止，不亮</td><td>认准长脚是阳极，或看本体平边是阴极</td></tr><tr><td>亮度不够</td><td>电流太小或电阻偏大</td><td>目标电流取 5–10 mA，别超过 20 mA</td></tr><tr><td>肖特基漏电导致电路异常</td><td>高温下反向漏电流明显增大</td><td>高温场合选漏电规格更好的型号，或换快恢复管</td></tr><tr><td>稳压管严重发热</td><td>限流电阻太小，电流过大</td><td>按 <span class="math">R=(V<sub>s</sub>-V<sub>z</sub>)/I<sub>z</sub></span> 选，并算功率留余量</td></tr><tr><td>1N4007 用在高频开关电源</td><td>反向恢复太慢，发热严重</td><td>换肖特基或快恢复二极管</td></tr></tbody></table>
 <hr>
 <h2>🔜 下一课预告</h2>
 <p>二极管只能被动地导通或截止，不能「放大」。下一课请来第一个真正的有源器件：三极管。用 20 µA 的小电流，我们就能控制 2 mA 的大电流。</p>

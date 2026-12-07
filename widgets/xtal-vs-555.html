@@ -1,0 +1,132 @@
+<!-- 交互组件：555 与晶振温漂对照 · 第 23 课 -->
+<div class="wgt wgt-xtal-vs-555" id="wg-xtalvs555">
+  <div class="wgt-head"><span>交互实验：555 vs 晶振</span><span class="wgt-badge">同样温度变化，谁的频率还站得住</span></div>
+  <div class="wgt-body">
+    <div class="wgxv-grid">
+      <div class="wgxv-ctrl">
+        <label>温度偏离 25 ℃ 的量 ΔT = <b id="xxtalvs555-dt">0</b> ℃<input type="range" id="xxtalvs555-ain" min="0" max="100" step="1" value="50"></label>
+        <label>电容温度系数 CTC = <b id="xxtalvs555-ctc">150</b> ppm/℃<input type="range" id="xxtalvs555-bin" min="0" max="600" step="10" value="150"></label>
+        <div class="wgxv-read">
+          <div><span>555 频率</span><b id="xxtalvs555-f555">1000.000 Hz</b></div>
+          <div><span>晶振频率</span><b id="xxtalvs555-fxtal">1000.000 Hz</b></div>
+          <div><span>555 偏差</span><b id="xxtalvs555-p555">0 ppm</b></div>
+          <div><span>晶振偏差</span><b id="xxtalvs555-pxtal">0 ppm</b></div>
+          <div><span>漂移倍数</span><b id="xxtalvs555-ratio">—</b></div>
+          <div><span>状态</span><b id="xxtalvs555-st">室温基准</b></div>
+        </div>
+        <div id="xxtalvs555-note" class="wgxv-note">ΔT = 0 ℃：两者都停在标称 1000.000 Hz，这是校准基准点。</div>
+        <button type="button" id="xxtalvs555-reset">重置</button>
+      </div>
+      <div class="wgxv-vis">
+        <svg viewBox="0 0 330 170" width="100%" role="img" aria-label="555 与晶振频率漂移曲线">
+          <rect width="330" height="170" fill="#f8fbfd"/>
+          <path d="M40 20V135M40 135H310" stroke="#94a3b8" stroke-width="2"/>
+          <path id="xxtalvs555-c555" d="" fill="none" stroke="#be123c" stroke-width="3"/>
+          <path id="xxtalvs555-cxtal" d="" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path d="M40 77H310" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle id="xxtalvs555-dot555" cx="175" cy="77" r="5" fill="#be123c"/>
+          <circle id="xxtalvs555-dotxtal" cx="175" cy="77" r="5" fill="#0f766e"/>
+          <text x="46" y="34" fill="#be123c" font-size="11" font-weight="600">555（RC 漂移）</text>
+          <text x="46" y="50" fill="#0f766e" font-size="11" font-weight="600">晶振（ppm 级）</text>
+          <text x="150" y="150" fill="#64748b" font-size="11">ΔT →</text>
+          <text x="248" y="72" fill="#94a3b8" font-size="10">标称 1000 Hz</text>
+        </svg>
+      </div>
+    </div>
+    <p class="wgt-hint">555 漂移 = ΔT × (200 + CTC)：电阻与芯片约 200 ppm/℃，电容按材质 0–600 ppm/℃；晶振按 0.5 ppm/℃。UART 3% 容差 = 30000 ppm。</p>
+  </div>
+</div>
+<style>
+.wgxv-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.wgxv-ctrl label{display:block;font-size:.9em;margin-bottom:8px}
+.wgxv-ctrl input{width:100%;margin-top:3px;accent-color:#475569}
+.wgxv-ctrl b{color:#475569}
+.wgxv-read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.wgxv-read div{background:#fafbfc;border:1px solid #e1e7ee;border-radius:8px;padding:.4em .6em;font-size:.82em}
+.wgxv-read span{display:block;color:#66748a}
+.wgxv-read b{color:#b45309;font-family:Consolas,monospace}
+.wgxv-note{font-size:.86em;border-radius:8px;padding:.5em .7em;line-height:1.5;background:#e8f5f2;color:#0f766e;margin-bottom:8px}
+.wgxv-note.warn{background:#fff4e5;color:#b45309}
+.wgxv-note.bad{background:#fdecef;color:#be123c}
+.wgxv-vis svg{display:block;border:1px solid #e1e7ee;border-radius:8px}
+#xxtalvs555-reset{font-size:.85em;padding:.35em .8em;border:1px solid #d7e4ea;border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:620px){.wgxv-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById("wg-xtalvs555");
+  if(!root||root.dataset.bound)return;
+  root.dataset.bound="1";
+  var ain=document.getElementById("xxtalvs555-ain"),bin=document.getElementById("xxtalvs555-bin");
+  var ldt=document.getElementById("xxtalvs555-dt"),lctc=document.getElementById("xxtalvs555-ctc");
+  var lf555=document.getElementById("xxtalvs555-f555"),lfxtal=document.getElementById("xxtalvs555-fxtal");
+  var lp555=document.getElementById("xxtalvs555-p555"),lpxtal=document.getElementById("xxtalvs555-pxtal");
+  var lratio=document.getElementById("xxtalvs555-ratio"),st=document.getElementById("xxtalvs555-st");
+  var note=document.getElementById("xxtalvs555-note");
+  var c555=document.getElementById("xxtalvs555-c555"),cxtal=document.getElementById("xxtalvs555-cxtal");
+  var d555=document.getElementById("xxtalvs555-dot555"),dxtal=document.getElementById("xxtalvs555-dotxtal");
+  var reset=document.getElementById("xxtalvs555-reset");
+  var F0=1000; // 标称 1000 Hz
+  function num(el,fb){var v=parseFloat(el.value);return isFinite(v)?v:fb;}
+  /* 静态曲线：ΔT 从 -50 到 +50 ℃ */
+  function pathFor(k){ // k = ppm/℃ 斜率
+    var d="";
+    for(var i=0;i<=40;i++){
+      var dt=-50+i*2.5;
+      var dev=dt*k/1e6; // 相对偏差
+      var y=77-dev*70*1e6/40000; // 归一化：±40000 ppm 映射到 ±70px
+      y=Math.max(24,Math.min(131,y));
+      var x=40+((dt+50)/100)*270;
+      d+=(i===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)+" ";
+    }
+    return d;
+  }
+  c555.setAttribute("d",pathFor(800));
+  cxtal.setAttribute("d",pathFor(0.5));
+  function upd(){
+    var raw=num(ain,50),ctc=num(bin,150);
+    if(raw<0)raw=0;if(raw>100)raw=100;
+    if(ctc<0)ctc=0;if(ctc>600)ctc=600;
+    var dt=raw-50; // -50..+50 ℃
+    var k555=200+ctc, kxtal=0.5;
+    var p555=dt*k555, pxtal=dt*kxtal;
+    var f555=F0*(1+p555/1e6), fxtal=F0*(1+pxtal/1e6);
+    ldt.textContent=String(dt);lctc.textContent=String(ctc);
+    lf555.textContent=f555.toFixed(3)+" Hz";
+    lfxtal.textContent=fxtal.toFixed(3)+" Hz";
+    lp555.textContent=(p555>0?"+":"")+Math.round(p555)+" ppm";
+    lpxtal.textContent=(pxtal>0?"+":"")+Math.round(pxtal)+" ppm";
+    var ap=Math.abs(p555);
+    if(dt===0){
+      lratio.textContent="—";
+      st.textContent="室温基准";
+      note.className="wgxv-note";
+      note.textContent="ΔT = 0 ℃：两者都停在标称 1000.000 Hz，这是校准基准点。";
+    }else{
+      var ratio=ap/Math.abs(pxtal);
+      lratio.textContent=Math.round(ratio)+"×";
+      if(ap>30000){
+        st.textContent="超出 UART 容差";
+        note.className="wgxv-note bad";
+        note.textContent="ΔT = "+dt+" ℃、CTC "+ctc+" ppm/℃：555 漂 "+Math.round(p555)+" ppm（"+f555.toFixed(3)+" Hz），超过 3%（30000 ppm）——串口会开始丢字节，这个时钟不能用于通信。";
+      }else if(ap>1000){
+        st.textContent="漂移明显";
+        note.className="wgxv-note warn";
+        note.textContent="ΔT = "+dt+" ℃、CTC "+ctc+" ppm/℃：555 漂 "+Math.round(p555)+" ppm（"+f555.toFixed(3)+" Hz），晶振只漂 "+Math.round(pxtal)+" ppm（"+fxtal.toFixed(3)+" Hz），差 "+Math.round(ratio)+" 倍——做指示灯可以，做时序基准不行。";
+      }else{
+        st.textContent="可接受";
+        note.className="wgxv-note";
+        note.textContent="ΔT = "+dt+" ℃、CTC "+ctc+" ppm/℃：555 漂 "+Math.round(p555)+" ppm（"+f555.toFixed(3)+" Hz），在 1000 ppm 以内——短时计时够用，长时间累计仍会走偏。";
+      }
+    }
+    /* 画当前点 */
+    var norm=function(p){return Math.max(24,Math.min(131,77-p*70/40000));};
+    var x=40+((dt+50)/100)*270;
+    d555.setAttribute("cx",x.toFixed(1));d555.setAttribute("cy",norm(p555).toFixed(1));
+    dxtal.setAttribute("cx",x.toFixed(1));dxtal.setAttribute("cy",norm(pxtal).toFixed(1));
+  }
+  ain.addEventListener("input",upd);bin.addEventListener("input",upd);
+  reset.addEventListener("click",function(){ain.value="50";bin.value="150";upd();});
+  upd();
+})();
+</script>
